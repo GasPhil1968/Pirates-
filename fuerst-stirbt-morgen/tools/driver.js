@@ -39,7 +39,7 @@ async function open(opts = {}) {
       await D.idle();
       let h = await p.evaluate(i => FSDBG.hot(i), id);
       if (!h) throw new Error('Hotspot nicht da: ' + id + ' in ' + JSON.stringify(await p.evaluate(() => FSDBG.hots())));
-      for (let k = 0; k < 4 && (h.fx < 0.03 || h.fx > 0.97); k++) { const r = await p.evaluate(() => FSDBG.ren()); await D.walk(Math.max(10, Math.min(h.rx, r.x + (h.fx > 0.5 ? 150 : -150))), r.y); h = await p.evaluate(i => FSDBG.hot(i), id); }
+      for (let k = 0; k < 4 && (h.fx < 0.03 || h.fx > 0.97); k++) { const r = await p.evaluate(() => FSDBG.ren()); await D.walk(Math.max(10, Math.min(h.rx, r.x + (h.fx > 0.5 ? 150 : -150))), r.y); h = await p.evaluate(i => FSDBG.hot(i), id); if (!h) return D.idle(); }
       const [x, y] = await D.canvasPt(h.fx, h.fy); await D.tapAt(x, y); await p.waitForTimeout(150);
       const which = p.locator('.menu button[data-h="' + id + '"]'); if (await which.count()) { await which.first().click(); await p.waitForTimeout(120); }
       if (verb) { const b = p.locator('.menu button[data-v="' + verb + '"]'); if (await b.count()) await b.first().click(); else if (await p.locator('.menu').count()) throw new Error('Verb fehlt: ' + verb + ' bei ' + id); }

@@ -131,7 +131,7 @@ function poseOf(a) {
   return FS.animPose(a.cast, a.idleAnim || 'stand', a.t / 1000, a);
 }
 function drawCat(dst, a, sx) {
-  const x = Math.round(sx), y = Math.round(a.y), m = a.dir === 'L' ? -1 : 1, look = a.catLook;
+  const x = Math.round(sx), y = Math.round(a.y), m = a.dir === 'L' ? -1 : 1, look = a.catLook || (GS.flags['p4.katzeWeg'] ? 'away' : 'me');
   const C = [F.k2, F.g1, F.g2]; dst.ellipse(x, y - 4, 6, 3, C[1]); dst.rect(x - 5 * m - (m < 0 ? 1 : 0), y - 3, 2, 3, C[0]); dst.rect(x + 3 * m - (m < 0 ? 1 : 0), y - 3, 2, 3, C[0]);
   dst.ellipse(x + 6 * m, y - 7, 3, 3, C[1]); dst.px(x + 5 * m, y - 10, C[1]); dst.px(x + 7 * m, y - 10, C[1]);
   dst.line(x - 6 * m, y - 5, x - 9 * m, y - 9 - Math.round(Math.sin(gt / 300) * 2), C[1]);
@@ -176,7 +176,7 @@ async function gotoRoom(id, entry, opt) {
     if (!opt.noFade) await fadeTo(0, 300);
     if (!opt.noSave && !room.noSave) autosave();
     if (room.enter) await room.enter(API, entry);
-  } catch (e) { report(e); } finally { busy--; }
+  } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); }
 }
 G.gotoRoom = gotoRoom;
 function camSet() { camX = room.camX !== undefined ? room.camX : Math.max(0, Math.min(room.width - W, Math.round(ren.x - 160))); }
@@ -300,24 +300,25 @@ async function doVerb(v, h, item) {
       else if (v === 'rede' && h.npc) await API.sag('Ich habe gerade nichts zu sagen.');
       else await API.sag(pick(DEF[v] || DEF.benutze));
     }
-    if (room.check) await room.check(API);
-  } catch (e) { report(e); } finally { busy--; API._talkTo = null; FS.UI && FS.UI.renderInv(); }
+    if (room && room.check && mode !== 'title') await room.check(API);
+    if (room && FS.afterAction && mode !== 'title') await FS.afterAction(API);
+  } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); API._talkTo = null; FS.UI && FS.UI.renderInv(); }
 }
 G.doVerb = doVerb;
 async function takeExit(h) {
   const e = typeof h.exit === 'function' ? h.exit(S(), GS) : h.exit; if (!e) return;
   if (h.canLeave) { const ok = await h.canLeave(API); if (!ok) return; }
   const st = typeof h.st === 'function' ? h.st(S(), GS) : h.st; if (st && !room.noRen) { const ok = await walkActor(ren, st[0], st[1]); if (!ok) return; }
-  busy--; try { await gotoRoom(e.to, e.entry); } finally { busy++; }
+  busy = Math.max(0, busy - 1); try { await gotoRoom(e.to, e.entry); } finally { busy++; }
 }
 async function combine(a, b) {
   if (busy) return; busy++;
-  try { const k = [a, b].sort().join('+'); if (COMBOS[k]) await runHandler(COMBOS[k], { key: 'combo:' + k }); else { FS.audio.sfx('fehl'); const fa = ITEMS[a] && ITEMS[a].failWith && ITEMS[a].failWith[b]; await API.sag(fa || pick(DEF.mit).replace('%a', itemName(a)).replace('%b', itemName(b))); } }
-  catch (e) { report(e); } finally { busy--; FS.UI.renderInv(); }
+  try { const k = [a, b].sort().join('+'); if (COMBOS[k]) await runHandler(COMBOS[k], { key: 'combo:' + k }); else { FS.audio.sfx('fehl'); const fa = ITEMS[a] && ITEMS[a].failWith && ITEMS[a].failWith[b]; await API.sag(fa || pick(DEF.mit).replace('%a', itemName(a)).replace('%b', itemName(b))); } if (room && FS.afterAction && mode !== 'title') await FS.afterAction(API); }
+  catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); FS.UI.renderInv(); }
 }
 G.combine = combine;
-async function lookItem(id) { if (busy) return; busy++; try { const it = ITEMS[id]; await runHandler(typeof it.look === 'function' ? it.look : (it.look || 'Nichts Besonderes.'), { key: 'look:' + id }); } catch (e) { report(e); } finally { busy--; } }
-async function useItemAlone(id) { if (busy) return; busy++; try { const it = ITEMS[id]; if (it.use) await runHandler(it.use, { key: 'use:' + id }); else await API.sag(it.useText || 'Allein bringt das nichts. Ich brauche etwas, woran ich es benutze.'); if (room && room.check) await room.check(API); } catch (e) { report(e); } finally { busy--; FS.UI.renderInv(); } }
+async function lookItem(id) { if (busy) return; busy++; try { const it = ITEMS[id]; await runHandler(typeof it.look === 'function' ? it.look : (it.look || 'Nichts Besonderes.'), { key: 'look:' + id }); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); } }
+async function useItemAlone(id) { if (busy) return; busy++; try { const it = ITEMS[id]; if (it.use) await runHandler(it.use, { key: 'use:' + id }); else await API.sag(it.useText || 'Allein bringt das nichts. Ich brauche etwas, woran ich es benutze.'); if (room && room.check && mode !== 'title') await room.check(API); if (room && FS.afterAction && mode !== 'title') await FS.afterAction(API); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); FS.UI.renderInv(); } }
 G.lookItem = lookItem; G.useItemAlone = useItemAlone;
 
 // ------------------------------------------------------------------ Eingabe (von ui.js aufgerufen)
@@ -328,7 +329,7 @@ G.tapWorld = function (rx, ry, sx, sy) {
   const held = FS.UI.heldItem();
   if (held) { FS.UI.holdItem(null); if (hs.length) { if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, function (h) { doVerb('benutze', h, held); }); else doVerb('benutze', hs[0], held); } else API.sag('Damit ins Leere zu fuchteln bringt nichts.'); return; }
   if (!hs.length) { if (room.noRen) return; const t = G.nearestWalk(x, ry); walkActor(ren, t[0], t[1]); return; }
-  const open = function (h) { const v = verbsFor(h); if (v.length === 1) doVerb(v[0], h); else if (h.exit && v.length === 2 && !h.schau) doVerb('geh', h); else FS.UI.verbMenu(sx, sy, h, v, function (vb) { doVerb(vb, h); }); };
+  const open = function (h) { const v = verbsFor(h); if (v.length === 1) doVerb(v[0], h); else if (h.exit && v.length === 2) doVerb('geh', h); else FS.UI.verbMenu(sx, sy, h, v, function (vb) { doVerb(vb, h); }); };
   if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, open); else open(hs[0]);
 };
 G.dropItem = function (id, rx, ry, sx, sy) { if (busy || mode === 'title') return; const hs = hitHotspots(rx, ry); if (!hs.length) { API.sag('Da ist nichts, woran ich ' + itemName(id) + ' benutzen könnte.'); return; } if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, function (h) { doVerb('benutze', h, id); }); else doVerb('benutze', hs[0], id); };
@@ -385,7 +386,7 @@ const API = {
   herzen: function (id) { return GS.heart[id] || 0; },
   notiz: function (t) { if (GS.notes.indexOf(t) < 0) { GS.notes.push(t); FS.UI.toast('Notiz: ' + (t.length > 60 ? t.slice(0, 57) + '…' : t)); } },
   doku: function (titel, text, o) { FS.audio.sfx('papier'); return FS.UI.doc(titel, text, o); },
-  gehZu: function (id, e, o) { busy--; return gotoRoom(id, e, o).finally(function () { busy++; }); },
+  gehZu: function (id, e, o) { busy = Math.max(0, busy - 1); return gotoRoom(id, e, o).finally(function () { busy++; }); },
   blende: function (v, ms) { return fadeTo(v, ms); },
   wackel: function (ms) { shake = ms || 300; },
   blitz: function (ms) { flash = ms || 120; },
@@ -416,14 +417,14 @@ async function openCloseup(id) {
   await fadeTo(1, 200); room = ROOMS[id]; S(); dirty = true; gridDirty = true; mode = 'closeup'; camX = 0; ren.visible = false;
   Object.keys(ACT).forEach(function (k) { if (k !== 'ren') delete ACT[k]; }); placeNpcs();
   FS.UI.closeupBar(true, typeof room.name === 'function' ? room.name(S(), GS) : room.name); await fadeTo(0, 200);
-  if (room.enter) { busy++; try { await room.enter(API); } finally { busy--; } }
+  if (room.enter) { busy++; try { await room.enter(API); } finally { busy = Math.max(0, busy - 1); } }
 }
 async function closeCloseup() {
   const c = closeStack.pop(); if (!c) return; await fadeTo(1, 200);
   room = ROOMS[c.room]; dirty = true; gridDirty = true; mode = 'play'; ren.visible = !room.noRen; ren.pose = null; ren.x = c.x; ren.y = c.y; ren.dir = c.dir; camX = c.cam;
   Object.keys(ACT).forEach(function (k) { if (k !== 'ren') delete ACT[k]; }); Object.keys(c.actors).forEach(function (k) { if (k !== 'ren') ACT[k] = c.actors[k]; });
   G.refresh(); FS.UI.closeupBar(false); await fadeTo(0, 200);
-  if (room.check) { busy++; try { await room.check(API); } finally { busy--; } }
+  if (room.check) { busy++; try { await room.check(API); } finally { busy = Math.max(0, busy - 1); } }
 }
 G.closeCloseup = function () { if (busy) return; closeCloseup(); };
 G.inCloseup = function () { return mode === 'closeup'; };
@@ -497,8 +498,8 @@ G.fightTime = function () { return fight ? fight.t : -1; };
 // ------------------------------------------------------------------ Akte, Aufgaben, Tipps
 async function startAct(n, fromScript) {
   const a = ACTS[n]; if (!a) return; GS.act = n;
-  if (fromScript) busy--;
-  try { await FS.UI.card('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][n], a.title, 3200); if (fromScript && a.room) await gotoRoom(a.room, a.entry, { noSave: true }); if (a.begin) { busy++; try { await a.begin(API); } finally { busy--; } } }
+  if (fromScript) busy = Math.max(0, busy - 1);
+  try { await FS.UI.card('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][n], a.title, 3200); if (fromScript && a.room) await gotoRoom(a.room, a.entry, { noSave: true }); if (a.begin) { busy++; try { await a.begin(API); } finally { busy = Math.max(0, busy - 1); } } }
   finally { if (fromScript) busy++; }
   autosave();
 }
@@ -533,7 +534,7 @@ G.startNew = async function (act) {
   setGS(newGame()); mode = 'play'; busy = 0; timers.length = 0; FS.UI.reset();
   const a = ACTS[act || 1]; if (a.setup) a.setup(GS, API); GS.act = act || 1;
   loadRoom(a.room, a.entry); FS.UI.renderInv(); FS.UI.hideBar(false); fade = 1;
-  busy++; try { await fadeTo(0, 500); if (a.intro) await a.intro(API); await FS.UI.card('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][GS.act], a.title, 3200); if (a.begin) await a.begin(API); } catch (e) { report(e); } finally { busy--; }
+  busy++; try { await fadeTo(0, 500); if (a.intro) await a.intro(API); await FS.UI.card('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][GS.act], a.title, 3200); if (a.begin) await a.begin(API); if (room && room.enter) await room.enter(API, a.entry); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); }
   autosave();
 };
 G.toTitle = function () { mode = 'title'; room = null; fight = null; moment = null; busy = 0; timers.length = 0; closeStack = []; FS.UI.reset(); FS.UI.title(); FS.audio.music('titel'); FS.audio.ambience(null); };

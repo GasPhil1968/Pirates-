@@ -1,0 +1,43 @@
+/* sw.js — Offline-Speicher für „Der Fürst stirbt erst morgen“. Von tools/build.py erzeugt.
+   Neue Fassung = neuer Cache-Name; alte Caches werden beim Aktivieren gelöscht. */
+var CACHE = 'fsm-1.0.0-6c7650cc8b';
+var DATEIEN = [
+"./",
+"./css/game.css",
+"./icon-180.png",
+"./icon-192.png",
+"./icon-512.png",
+"./index.html",
+"./js/art/cast.js",
+"./js/art/icons.js",
+"./js/art/portraits.js",
+"./js/art/scenery.js",
+"./js/content/act1.js",
+"./js/content/act2.js",
+"./js/content/act3.js",
+"./js/content/act4.js",
+"./js/content/act5.js",
+"./js/content/endings.js",
+"./js/content/fights.js",
+"./js/content/items.js",
+"./js/engine/audio.js",
+"./js/engine/engine.js",
+"./js/engine/figure.js",
+"./js/engine/main.js",
+"./js/engine/pix.js",
+"./js/engine/ui.js",
+"./js/version.js",
+"./manifest.webmanifest"
+];
+self.addEventListener('install', function (e) {
+  e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(DATEIEN.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));
+});
+self.addEventListener('activate', function (e) {
+  e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== CACHE; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); }).then(melde));
+});
+function melde() { return caches.open(CACHE).then(function (c) { return c.keys(); }).then(function (ks) { if (ks.length < DATEIEN.length) return; return self.clients.matchAll({ includeUncontrolled: true }).then(function (cl) { cl.forEach(function (x) { x.postMessage('offline-bereit'); }); }); }); }
+self.addEventListener('message', function (e) { if (e.data === 'pruefen') e.waitUntil(melde()); });
+self.addEventListener('fetch', function (e) {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(function (t) { return t || fetch(e.request).catch(function () { if (e.request.mode === 'navigate') return caches.match('./index.html'); }); }));
+});

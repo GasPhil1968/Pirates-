@@ -1,7 +1,5 @@
 const { open } = require('./driver');
-(async () => {
-  const D = await open(); const p = D.p;
-  try {
+async function act1(D) {
     await D.menuBtn('Neues Spiel'); await D.idle();
     await D.shot('a1_laden');
     await D.hot('tada', 'rede'); await D.say('woher'); await D.say('kennen'); await D.say('ende');
@@ -39,7 +37,9 @@ const { open } = require('./driver');
     await D.idle();
     console.log('Akt', (await D.st()).act, 'inv', (await D.st()).inv);
     await D.shot('a1_ende');
-  } catch (e) { console.log('FEHLER', e.message); await D.shot('fehler'); }
-  console.log(D.errs.join('\n') || 'keine Konsolenfehler');
-  await D.b.close();
+}
+module.exports = { act1 };
+if (require.main === module) (async () => {
+  const D = await open(); try { await act1(D); } catch (e) { console.log('FEHLER', e.message); await D.shot('fehler'); }
+  console.log(D.errs.join('\n') || 'keine Konsolenfehler'); await D.b.close();
 })();

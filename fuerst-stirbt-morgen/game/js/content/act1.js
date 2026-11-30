@@ -6,7 +6,7 @@ const F = FS.F, T = FS.T, R = FS.R, Img = FS.Img, ramp = FS.ramp, hash = FS.hash
 
 // ================================================================== LADEN TADA (Gegenwart)
 function paintLaden(S, G) {
-  const night = G.act >= 4, b = new Img(320, 144, F.k0);
+  const night = G.act === 4, b = new Img(320, 144, F.k0);
   // Rückwand: Holzpaneele unten, Papiertapete oben
   for (let y = 0; y < 100; y++) for (let x = 0; x < 320; x++) b.px(x, y, y > 62 ? tex.planksV(x, y, R('b1 b2 b3 b4'), 9, 2) : tex.plaster(x, y, R('c2 c3 c4 c5'), 0.55));
   sc.beam(b, 0, 320, 60, 4); sc.beam(b, 0, 320, 0, 6);
@@ -47,18 +47,18 @@ function paintLaden(S, G) {
   return b;
 }
 FS.room({
-  id: 'laden', name: function (S, G) { return G.act >= 4 ? 'Herrn Tadas Laden – nachts' : 'Antiquitäten Tada – Gegenwart'; }, width: 320, floor: 'holz', noSave: false,
-  music: function (S, G) { return G.act >= 4 ? 'nacht' : 'laden'; }, amb: 'regen', start: [60, 124, 'R'],
+  id: 'laden', name: function (S, G) { return G.act === 4 ? 'Herrn Tadas Laden – nachts' : 'Antiquitäten Tada – Gegenwart'; }, width: 320, floor: 'holz', noSave: false,
+  music: function (S, G) { return G.act === 4 ? 'nacht' : 'laden'; }, amb: 'regen', start: [60, 124, 'R'],
   walk: [[[10, 108], [312, 108], [312, 140], [10, 140]]],
   blocked: function () { return [[94, 100, 96, 10]]; },
   scale: function (y) { return 0.92 + (y - 110) * 0.004; },
   paint: paintLaden,
   anim: function (fb, v) { FS.rain(fb.constructor ? { line: function (x0, y0, x1, y1, c) { if (x0 > 16 && x0 < 66 && y0 > 18 && y0 < 56) fb.line(x0, y0, x1, y1, c); } } : fb, v.t, { n: 60, h: 144, c: F.n4, c2: F.n5 }); if (v.G.act < 4) FS.glow(fb, 146, 9, 20, v.t, 0.7); },
-  figLut: function (x, y, S, G) { return G.act >= 4 ? FS.LUT.moon : null; },
+  figLut: function (x, y, S, G) { return G.act === 4 ? FS.LUT.moon : null; },
   npcs: function (S, G) {
     const l = [];
     if (G.act < 4 && !G.flags['p0.teeWeg']) l.push({ id: 'tada', x: 158, y: 112, dir: 'L' });
-    l.push({ id: 'katze', cast: 'katze', x: 250, y: 124, dir: 'L', name: 'Katze' });
+    l.push({ id: 'katze', cast: 'katze', x: G.flags['p4.katzeWeg'] ? 200 : (G.act >= 4 ? 276 : 250), y: 124, dir: G.flags['p4.katzeWeg'] ? 'R' : 'L', name: 'Katze' });
     if (G.act >= 6) l.push({ id: 'tada', x: 158, y: 112, dir: 'L' });
     return l;
   },

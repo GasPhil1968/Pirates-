@@ -695,3 +695,33 @@ FS.hints([
   { act: 2, id: 'h2f', title: 'Die Maske', when: function (G) { return !G.flags['maskeRepariert']; }, steps: ['Die Maske ist gerissen. Wer hat sie geschnitzt?', 'Kiri braucht gekochten Hirschhaut-Leim und die Reihenfolge der Pflöcke, die du im Laden gesehen hast. Eine gerissene Trommel hat Suzu, einen Herd hat Kaede.', 'Trommelhaut bei Suzu holen, an Kaedes Herd kochen, Leim zu Kiri. Reihenfolge: rechts Welle, Mitte Mond, links Kiefer.'] }
 ]);
 })(FS);
+/* Das alte Burgtor: Malfunktion (Akt II verwehrt, Akt V Morgengrauen mit Konvoi und Trauerzug) */
+(function (FS) {
+'use strict';
+const F = FS.F, R = FS.R, Img = FS.Img, ramp = FS.ramp, hash = FS.hash, bayer = FS.bayer, sc = FS.sc, tex = FS.tex;
+FS.paintTor = function (S, G) {
+  const W = 480, b = new Img(W, 144, F.k0), five = G.act >= 5;
+  sc.sky(b, W, 80, five ? 'dawn' : 'grey'); sc.hills(b, W, 70, five ? 'v1 q1 q2 r3' : 'g1 g2 g3 g4', 6, 20);
+  if (five) FS.moon(b, 60, 22, 5, 0);
+  // Häuser links
+  for (let i = 0; i < 4; i++) { const x = i * 66; for (let y = 46; y < 108; y++) for (let xx = x + 4; xx < x + 60; xx++) b.px(xx, y, tex.planksV(xx, y, R('b0 b1 b2 b3'), 7, i)); sc.roof(b, x, x + 64, 36, 48, 'k1 g0 g1 g2', 2); sc.noren(b, x + 18, 62, 22, 16, ['i1 i2 i3', 'r1 r2 r3', 'p1 p2 p3', 'v1 v2 v3'][i]); }
+  // Mauern und Torbau
+  for (let y = 40; y < 112; y++) for (let x = 270; x < W; x++) if (x < 312 || x > 440) b.px(x, y, tex.stone(x, y, R('g0 g1 g2 g3 g4')));
+  for (let y = 20; y < 112; y++) for (let x = 312; x < 440; x++) b.px(x, y, y < 54 ? tex.plaster(x, y, R('w1 w2 w3'), 0.6) : tex.planksV(x, y, R('b0 b1 b2 b3'), 8, 3));
+  sc.roof(b, 300, 452, 6, 22, 'k1 g0 g1 g2', 4); sc.beam(b, 312, 440, 52, 4);
+  b.rect(336, 30, 14, 10, F.k1); b.rect(400, 30, 14, 10, F.k1);
+  // Torflügel: Akt V offen
+  if (five && G.flags['a5.torOffen']) { b.rect(340, 58, 72, 54, F.k0); for (let y = 58; y < 112; y++) for (let x = 342; x < 410; x++) b.px(x, y, ramp(R('v1 q1 q2 r4 o4'), 0.2 + (112 - y) / 80, x, y)); b.rect(326, 58, 14, 54, F.b2); b.rect(412, 58, 14, 54, F.b2); }
+  else { for (let y = 58; y < 112; y++) for (let x = 340; x < 412; x++) b.px(x, y, tex.planksV(x, y, R('b1 b2 b3 b4'), 9, 4)); b.vl(376, 58, 111, F.k1); for (let y = 66; y < 110; y += 14) { b.hl(340, 411, y, F.g1); for (let x = 346; x < 410; x += 10) b.px(x, y, F.g3); } }
+  // Pfosten mit Fleck
+  b.rect(430, 40, 12, 72, F.b2); b.ellipse(436, 74, 3, 5, F.r1); b.px(435, 72, F.r0);
+  // Gong im Torbau (Akt V wichtig)
+  b.rect(452, 70, 2, 20, F.b1); b.hl(446, 466, 70, F.b2); b.ellipse(458, 82, 7, 7, F.y2); b.ellipse(458, 82, 5, 5, F.y3); b.px(456, 80, F.y5);
+  // Straße
+  for (let y = 108; y < 144; y++) for (let x = 0; x < W; x++) b.px(x, y, tex.stone(x * 1.3, y * 2, R('g1 g2 g3 g4')));
+  sc.water(b, 444, W, 112, 144, 't1 t2 t3 t4'); for (let y = 112; y < 144; y++) b.px(444, y, F.k1);
+  FS.light(b, FS.lf.vignette(W, 144, 0.8));
+  if (five) sc.warm(b, FS.lf.hband(200, 480, 0.1, 0.45));
+  return b;
+};
+})(FS);
