@@ -444,33 +444,73 @@ G.momentBild = function () { return moment; };
 // ------------------------------------------------------------------ Kampfszenen
 function keysAt(keys, t) { let i = 0; while (i < keys.length - 1 && keys[i + 1].t <= t) i++; const a = keys[i], b = keys[Math.min(i + 1, keys.length - 1)]; const k = b.t > a.t ? Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t))) : 1; const e = b.ease === 'snap' ? (k > 0.5 ? 1 : 0) : (b.ease === 'in' ? k * k : (b.ease === 'lin' ? k : k * k * (3 - 2 * k))); return { a: a, b: b, k: e, raw: k }; }
 function poseFrom(x) { return typeof x === 'string' ? FS.POSES[x] : x; }
+function camAt(cam, t) {
+  if (!cam || !cam.length) return { x: 160, y: 72, z: 1 };
+  let i = 0; while (i < cam.length - 1 && cam[i + 1].t <= t) i++;
+  const a = cam[i], b = cam[Math.min(i + 1, cam.length - 1)], k0 = b.t > a.t ? Math.max(0, Math.min(1, (t - a.t) / (b.t - a.t))) : 1, k = b.cut ? (k0 > 0 ? 1 : 0) : k0 * k0 * (3 - 2 * k0);
+  return { x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k, z: a.z + (b.z - a.z) * k };
+}
+function slowAt(def, t) { const l = def.slow || []; for (let i = 0; i < l.length; i++) if (t >= l[i][0] && t < l[i][1]) return l[i][2]; return 1; }
+function actorState(f, k, t) {
+  const d = f.def.actors[k], q = keysAt(d.keys, t);
+  const pa = poseFrom(q.a.p || 'stand'), pb = poseFrom(q.b.p || q.a.p || 'stand');
+  let pose = FS.lerpPose(pa, pb, q.k);
+  if (q.b.walk) pose = FS.animPose(FS.CAST[d.cast], 'walk', t, { walkPh: t * 9 });
+  if (q.b.run) pose = FS.animPose(FS.CAST[d.cast], 'run', t, { walkPh: t * 9 });
+  if (q.b.lift !== undefined || q.a.lift !== undefined) { pose = Object.assign({}, pose); const la = q.a.lift || 0, lb = q.b.lift || 0; pose.lift = la + (lb - la) * q.k + (q.b.arc ? Math.sin(q.raw * Math.PI) * q.b.arc : 0); }
+  const ax = q.a.x !== undefined ? q.a.x : d.x, bx = q.b.x !== undefined ? q.b.x : ax;
+  const x = ax + (bx - ax) * (q.b.walk || q.b.run ? q.raw : q.k);
+  const ay = q.a.y !== undefined ? q.a.y : d.y, by = q.b.y !== undefined ? q.b.y : ay;
+  const y = ay + (by - ay) * q.k;
+  const dirn = (q.k > 0.5 ? q.b.d : q.a.d) || d.d || 'R';
+  return { y: y, x: x, pose: pose, d: d, dir: dirn, k: k };
+}
+let fightTmp = null, lastDt = 16; const GHOST = FS.stepLut(-3);
+function blitActor(f, e, t, lut) {
+  const c = FS.CAST[e.d.cast], view = (e.dir === 'F' || e.dir === 'B') ? e.dir : 'R';
+  const r = FS.drawFigure(c, e.pose, view, e.d.scale || 1, t);
+  const dm = e.d.mask ? function (x, y) { return e.d.mask(x, y, t) && (!f.def.mask || f.def.mask(x, y)); } : (f.def.mask || null);
+  fb.blit(r.img, Math.round(e.x - (e.dir === 'L' ? r.img.w - r.ox : r.ox)), Math.round(e.y - r.oy), e.dir === 'L', lut, dm);
+}
 function drawFight() {
-  const f = fight, t = Math.min(f.def.dur, (gt - f.t0) / 1000 * f.speed);
-  f.t = t;
-  f.def.bg(fb, t, f);
-  const list = [];
-  Object.keys(f.def.actors).forEach(function (k) {
-    const d = f.def.actors[k], keys = d.keys, q = keysAt(keys, t);
-    const pa = poseFrom(q.a.p || 'stand'), pb = poseFrom(q.b.p || q.a.p || 'stand');
-    let pose = FS.lerpPose(pa, pb, q.k); if (q.b.walk) { pose = FS.animPose(FS.CAST[d.cast], 'walk', t, { walkPh: t * 9 }); }
-    if (q.b.run) pose = FS.animPose(FS.CAST[d.cast], 'run', t, { walkPh: t * 9 });
-    const x = (q.a.x !== undefined ? q.a.x : d.x) + (((q.b.x !== undefined ? q.b.x : (q.a.x !== undefined ? q.a.x : d.x))) - (q.a.x !== undefined ? q.a.x : d.x)) * (q.b.walk || q.b.run ? q.raw : q.k);
-    const y = (q.a.y !== undefined ? q.a.y : d.y) + (((q.b.y !== undefined ? q.b.y : (q.a.y !== undefined ? q.a.y : d.y))) - (q.a.y !== undefined ? q.a.y : d.y)) * q.k;
-    const dirn = (q.k > 0.5 ? q.b.d : q.a.d) || d.d || 'R';
-    list.push({ y: y, x: x, pose: pose, d: d, dir: dirn, k: k });
-  });
+  const f = fight, def = f.def;
+  // Zeit: Zeitlupe, Trefferstopp, Überspringen
+  if (f.freeze > 0) f.freeze -= lastDt / 1000; else f.tt = Math.min(def.dur, f.tt + lastDt / 1000 * f.speed * slowAt(def, f.tt));
+  const t = f.tt; f.t = t;
+  def.bg(fb, t, f);
+  const keys = Object.keys(def.actors), list = keys.map(function (k) { return actorState(f, k, t); });
   list.sort(function (a, b) { return a.y - b.y; });
+  const trail = (def.trail || []).some(function (q) { return t >= q[0] && t < q[1]; });
   list.forEach(function (e) {
-    const c = FS.CAST[e.d.cast], view = (e.dir === 'F' || e.dir === 'B') ? e.dir : 'R';
-    const r = FS.drawFigure(c, e.pose, view, e.d.scale || 1, t);
-    const lut = f.def.lut ? f.def.lut(e, t) : null;
-    const dm = e.d.mask ? function (x, y) { return e.d.mask(x, y, t) && (!f.def.mask || f.def.mask(x, y)); } : (f.def.mask || null);
-    fb.blit(r.img, Math.round(e.x - (e.dir === 'L' ? r.img.w - r.ox : r.ox)), Math.round(e.y - r.oy), e.dir === 'L', lut, dm);
+    const base = def.lut ? def.lut(e, t) : null;
+    if (trail && !e.d.noTrail) [0.1, 0.05].forEach(function (dt) { const g = actorState(f, e.k, Math.max(0, t - dt)); if (Math.abs(g.x - e.x) > 1.5 || g.pose.swA !== e.pose.swA) blitActor(f, g, t - dt, base ? FS.stepLut(1) && base : GHOST); });
+    blitActor(f, e, t, base);
     f.pos[e.k] = [e.x, e.y];
   });
-  (f.def.fx || []).forEach(function (q) { const dt = t - q[0]; if (dt < 0 || dt > (q[3] || 0.35)) return; fxDraw(q[1], q[2], dt, q[3] || 0.35, f); });
-  (f.def.fx || []).forEach(function (q) { if (!f.fired[q[0] + q[1]] && t >= q[0]) { f.fired[q[0] + q[1]] = 1; if (q[1] === 'shake') shake = 260; if (q[1] === 'flash') flash = 90; if (q[1] === 'sfx') FS.audio.sfx(q[2]); if (q[1] === 'spark' && !q[2].silent) FS.audio.sfx('klinge'); if (q[1] === 'slash') FS.audio.sfx('hieb'); } });
-  if (f.def.front) f.def.front(fb, t, f);
+  (def.fx || []).forEach(function (q) { const dt = t - q[0]; if (dt < 0 || dt > (q[3] || 0.35)) return; if (q[1] === 'eyes' || q[1] === 'rush') return; fxDraw(q[1], q[2], dt, q[3] || 0.35, f); });
+  (def.fx || []).forEach(function (q, i) { if (!f.fired[i] && t >= q[0]) { f.fired[i] = 1; if (q[1] === 'shake') shake = 260; if (q[1] === 'flash') flash = 90; if (q[1] === 'hit') { f.freeze = q[2] && q[2].ms ? q[2].ms / 1000 : 0.11; flash = 60; shake = 200; FS.audio.sfx('treffer'); } if (q[1] === 'sfx') FS.audio.sfx(q[2]); if (q[1] === 'spark' && !q[2].silent) FS.audio.sfx('klinge'); if (q[1] === 'slash') FS.audio.sfx('hieb'); } });
+  if (def.front) def.front(fb, t, f);
+  // Kamera: Schwenk und Zoom
+  const cm = camAt(def.cam, t);
+  if (cm.z !== 1 || cm.x !== 160 || cm.y !== 72) {
+    if (!fightTmp) fightTmp = new Img(W, SH); fightTmp.d.set(fb.d);
+    for (let y = 0; y < SH; y++) { const sy = Math.max(0, Math.min(SH - 1, Math.floor(cm.y + (y - 72) / cm.z))); for (let x = 0; x < W; x++) { const sx = Math.max(0, Math.min(W - 1, Math.floor(cm.x + (x - 160) / cm.z))); fb.d[y * W + x] = fightTmp.d[sy * W + sx]; } }
+  }
+  // Bildschirmeffekte nach der Kamera: Tempolinien, Augen-Einblendung, Kinobalken
+  (def.fx || []).forEach(function (q) { const dt = t - q[0], dur = q[3] || 0.35; if (dt < 0 || dt > dur) return; if (q[1] === 'rush') fxRush(q[2], dt, dur); if (q[1] === 'eyes') fxEyes(q[2], dt, dur); });
+  if (def.letterbox !== false) { fb.rect(0, 0, W, 10, F.k0); fb.rect(0, SH - 10, W, 10, F.k0); }
+}
+function fxRush(p, dt, dur) {
+  for (let i = 0; i < 26; i++) { const y = 12 + Math.floor(FS.hash(i, 71) * 120), len = 20 + FS.hash(i, 72) * 60, sp = (dt * 900 + FS.hash(i, 73) * 400) % 420 - 60; const x = p.dir < 0 ? W - sp : sp; fb.hl(Math.round(x), Math.round(x + len * (p.dir < 0 ? 1 : -1)), y, i % 3 ? F.g3 : F.g5); }
+}
+function fxEyes(p, dt, dur) {
+  // geteiltes Bild: die Augen beider Kämpfer, groß, wie im Samuraifilm
+  const k = Math.min(1, dt / 0.25, (dur - dt) / 0.25), h = Math.round(30 * k);
+  [[p.a, 0, false], [p.b, 1, true]].forEach(function (q) {
+    const img = FS.portraitImg(q[0]); if (!img) return; const y0 = 72 - h - 1 + q[1] * (h + 2);
+    for (let y = 0; y < h; y++) { const sy = 22 + Math.floor((y + (30 - h) / 2) / 30 * 7); for (let x = 0; x < W; x++) { let sx = 4 + Math.floor(x / W * 40); if (q[2]) sx = 47 - sx; const c = img.get(sx, sy); fb.px(x, y0 + y, c === T ? F.k0 : c); } }
+    fb.hl(0, W - 1, y0 - 1, F.k0); fb.hl(0, W - 1, y0 + h, F.k0);
+  });
 }
 function fxDraw(type, p, dt, dur, f) {
   const k = dt / dur;
@@ -489,7 +529,7 @@ function playFight(id, replay) {
   const def = FIGHTS[id]; if (!def) return Promise.resolve();
   return new Promise(function (res) {
     const prev = mode; mode = 'fight';
-    fight = { id: id, def: def, t0: gt, speed: 1, fired: {}, pos: {}, res: res, prev: prev };
+    fight = { id: id, def: def, t0: gt, tt: 0, freeze: 0, speed: 1, fired: {}, pos: {}, res: res, prev: prev };
     FS.audio.music(def.music || 'kampf'); FS.UI.hideBar(true); FS.UI.fightControls(true, replay);
   }).then(function (how) {
     const prev = fight.prev; fight = null; mode = prev === 'fight' ? 'play' : prev; FS.UI.fightControls(false); FS.UI.hideBar(false);
@@ -497,12 +537,20 @@ function playFight(id, replay) {
     return how;
   });
 }
-G.fightSkip = function () { if (!fight) return; fight.t0 = gt - fight.def.dur * 1000 - 10; };
+G.fightSkip = function () { if (!fight) return; fight.tt = fight.def.dur; fight.freeze = 0; };
 G.fightDone = function () { if (!fight) return false; return fight.t >= fight.def.dur; };
-G.fightReplay = function () { if (!fight) return; fight.t0 = gt; fight.fired = {}; };
+G.fightReplay = function () { if (!fight) return; fight.tt = 0; fight.freeze = 0; fight.fired = {}; };
 G.fightFinish = function (how) { if (fight && fight.res) { const r = fight.res; fight.res = null; r(how || 'ok'); } };
 G.playFightGallery = function (id) { if (mode !== 'play' && mode !== 'title') return; const was = mode; playFight(id, true).then(function () { mode = was; if (was === 'title') FS.UI.title(); }); };
 G.fightTime = function () { return fight ? fight.t : -1; };
+G.videoStart = function (id) { const def = FIGHTS[id]; if (!def) return false; fight = { id: id, def: def, tt: 0, freeze: 0, speed: 1, fired: {}, pos: {}, video: true, prev: mode }; mode = 'fight'; return def.dur; };
+G.videoStep = function (dtSec) {   // für tools/fight_video.js: genau ein Bild weiter, in Echtzeit inkl. Zeitlupe und Trefferstopp
+  if (!fight || !fight.video) return null; lastDt = dtSec * 1000; if (shake > 0) shake -= lastDt; if (flash > 0) flash -= lastDt; drawFight();
+  if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
+  FS.toRGBA(fb, imgData.data); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
+  return { t: fight.tt, done: fight.tt >= fight.def.dur && fight.freeze <= 0 };
+};
+G.endVideo = function () { if (fight && fight.video) { mode = fight.prev; fight = null; } };
 
 // ------------------------------------------------------------------ Akte, Aufgaben, Tipps
 async function startAct(n, fromScript) {
@@ -554,7 +602,8 @@ function report(e) { ERR.push(String(e && e.stack || e)); console.error(e); }
 FS.report = report;
 let ctx2 = null, imgData = null;
 function frame(now) {
-  const dt = Math.min(100, lastT ? now - lastT : 16); lastT = now; gt += dt;
+  const dt = Math.min(100, lastT ? now - lastT : 16); lastT = now; gt += dt; lastDt = dt;
+  if (fight && fight.video) { requestAnimationFrame(frame); return; }
   if (mode !== 'title') GS.ms += dt;
   tickTimers();
   if (fadeRes) { const k = Math.min(1, (gt - fadeRes.t0) / fadeRes.ms); fade = fadeRes.from + (fadeTarget - fadeRes.from) * k; if (k >= 1) { const r = fadeRes.r; fadeRes = null; r(); } }
