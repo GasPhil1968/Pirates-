@@ -171,7 +171,7 @@ ACT4.maskeGalerie = async function (A) {
 
 // ================================================================== Tadas Laden bei Nacht
 ACT4.ladenEnter = async function (A) {
-  await A.erz('Gegenwart. Nacht. Herrn Tadas Laden, dunkel bis auf die Leuchtreklame draußen. Ich stehe genau dort, wo die Hinterbühne war.');
+  await A.erz('Gegenwart. Nacht. Tada-sans Laden, dunkel bis auf die Leuchtreklame draußen. Ich stehe genau dort, wo die Hinterbühne war.');
   await A.sag('Und auf dem Tresen liegt die alte Maske. Daneben ein Zettel.');
   const c = A.npc('katze'); if (c) c.catLook = 'me';
 };
@@ -184,7 +184,7 @@ ACT4.ladenMaske = async function (A) {
 };
 ACT4.katzeSchau = async function (A) { if (A.f('p4.katzeWeg')) return A.sag('Die Katze ist mit der Wolle beschäftigt und hat mir den Rücken zugedreht. Vorbildlich.'); await A.sag('Die Katze sitzt vor dem Durchgang zum Hinterzimmer und sieht mich an. Mit beiden Augen. Ein Auge ist ein Auge, hat Kiri gesagt.'); };
 ACT4.katzeRede = async function (A) { if (A.f('p4.katzeWeg')) return A.sag('Sie hört nicht zu. Sie hat Wichtigeres.'); await A.sag('„Dreh dich um. Zähl bis zehn.“ Die Katze blinzelt. Langsam. Mit Verachtung.'); A.sfx('miau'); };
-ACT4.nimmWolle = async function (A) { await A.greif('mittel'); A.gib('wolle'); A.set('p4.wolle'); A.neu(); await A.sag('Rosa Wolle. Entschuldigung, Herr Tada.'); };
+ACT4.nimmWolle = async function (A) { await A.greif('mittel'); A.gib('wolle'); A.set('p4.wolle'); A.neu(); await A.sag('Rosa Wolle. Entschuldigung, Tada-san.'); };
 ACT4.hinterzimmer = async function (A) {
   if (!A.hat('maske_alt')) return A.sag('Ohne die Maske komme ich nicht zurück. Sie liegt auf dem Tresen.');
   if (!A.f('p4.katzeWeg')) { await A.sag('Die Katze sitzt vor dem Durchgang und starrt mich an. Wenn ich hinter dem Vorhang die Maske aufsetze, sieht sie es.'); A.sfx('miau'); return; }

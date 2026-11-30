@@ -80,9 +80,9 @@ FS.showEnding = async function (id) {
     await A.erz('Holz fällt ins Wasser des Grabens. Die Maske treibt im Morgenlicht, wo sie vor drei Jahren trieb. Jemand wird sie finden. In vierhundert Jahren findet sie wieder jemand.');
     await A.gehZu('laden', 'epi');
     await folge(A, [
-      ['#', 'Gegenwart. Der nächste Morgen. Herrn Tadas Laden riecht nach Tee.'],
+      ['#', 'Gegenwart. Der nächste Morgen. Tada-sans Laden riecht nach Tee.'],
       ['tada', 'Sie sind zurück. Ich habe zwei Tassen hingestellt. Ich stelle seit drei Jahren jeden Morgen zwei Tassen hin.'],
-      ['ren', 'Herr Tada.']
+      ['ren', 'Tada-san.']
     ]);
     A.npcGeste('tada', 'bowDeep', 2200);
     await folge(A, [
