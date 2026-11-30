@@ -169,6 +169,7 @@ K.toenen = function (cv, art) {
     let r = a[i], g = a[i + 1], b = a[i + 2]; const L = r * 0.3 + g * 0.59 + b * 0.11;
     if (art === 'nacht') { r = L * 0.32 + r * 0.08; g = L * 0.38 + g * 0.08; b = L * 0.62 + b * 0.12 + 6; }
     else if (art === 'nachtFigur') { r = L * 0.42 + r * 0.22; g = L * 0.46 + g * 0.2; b = L * 0.6 + b * 0.24 + 8; }
+    else if (art === 'mond') { r = L * 0.5 + r * 0.3; g = L * 0.56 + g * 0.3; b = L * 0.7 + b * 0.36 + 14; }
     else if (art === 'laterne') { r = r * 0.75 + L * 0.2 + 20; g = g * 0.6 + L * 0.15 + 6; b = b * 0.4 + L * 0.1; }
     else if (art === 'regen') { r = r * 0.62 + L * 0.18; g = g * 0.66 + L * 0.2; b = b * 0.7 + L * 0.26 + 6; }
     else if (art === 'abend') { r = r * 0.82 + 22; g = g * 0.66 + 8; b = b * 0.55 + 6; }

@@ -167,6 +167,26 @@ function pose(sp, name, fr) {
   else if (name === 'k_ziehen') { P.fn = [6, 0]; P.ff = [-5, 0]; P.drop = 2; P.hn = [6, shY + 20]; P.hf = [4, shY + 22]; P.lean = 2; P.waffe = 'griff'; }
   else if (name === 'k_abwehr') { P.fn = [3, 0]; P.ff = [-7, 0]; P.drop = 2; P.hn = [10, shY + 6]; P.hf = [8, shY + 3]; P.lean = -3; }
   else if (name === 'k_fangen') { P.fn = [8, 0]; P.ff = [-6, 0]; P.drop = 6; P.hn = [12, shY + 14]; P.hf = [10, shY + 15]; P.lean = 4; }
+  // erweiterte Kampfposen (werden in den Kampfszenen ineinander überblendet)
+  else if (name === 'k_bereit') { P.fn = [8, 0]; P.ff = [-8, 0]; P.drop = 6; P.lean = 3; P.hn = [5, shY + 19]; P.hf = [2, shY + 19]; P.waffe = 'griff'; }
+  else if (name === 'k_iai') { P.fn = [14, 0]; P.ff = [-10, 0]; P.drop = 8; P.lean = 6; P.hn = [17, shY + 11]; P.hf = [5, shY + 19]; P.waffe = sp.waffe || 'saya'; P.wWinkel = -0.08; }
+  else if (name === 'k_ausfall') { P.fn = [17, 0]; P.ff = [-11, 0]; P.drop = 10; P.lean = 9; P.hn = [19, shY + 14]; P.hf = [16, shY + 15]; P.waffe = sp.waffe || 'saya'; P.wWinkel = 0.02; }
+  else if (name === 'k_schlagTief') { P.fn = [11, 0]; P.ff = [-8, 0]; P.drop = 8; P.lean = 7; P.hn = [12, shY + 17]; P.hf = [10, shY + 18]; P.waffe = sp.waffe || 'saya'; P.wWinkel = 0.95; }
+  else if (name === 'k_rueckhand') { P.fn = [4, 0]; P.ff = [-9, 0]; P.drop = 3; P.lean = -2; P.hn = [-5, shY + 7]; P.hf = [-3, shY + 9]; P.waffe = sp.waffe || 'saya'; P.wWinkel = -2.7; }
+  else if (name === 'k_ducken') { P.fn = [8, 0]; P.ff = [-7, 0]; P.drop = 15; P.lean = 10; P.hn = [9, shY + 27]; P.hf = [5, shY + 25]; P.waffe = sp.waffe || 'saya'; P.wWinkel = -0.35; }
+  else if (name === 'k_sprung') { P.fn = [6, -8]; P.ff = [-5, -11]; P.drop = 7; P.lean = 3; P.hn = [7, shY + 5]; P.hf = [2, shY + 3]; P.waffe = sp.waffe || null; P.wWinkel = -1.3; }
+  else if (name === 'k_tritt') { P.fn = [15, -15]; P.ff = [-3, 0]; P.drop = 1; P.lean = -5; P.hn = [-3, shY + 9]; P.hf = [5, shY + 5]; }
+  else if (name === 'k_fegen') { P.fn = [17, -1]; P.ff = [-4, 0]; P.drop = 15; P.lean = -3; P.hn = [-7, shY + 24]; P.hf = [4, shY + 22]; }
+  else if (name === 'k_blockHoch') { P.fn = [6, 0]; P.ff = [-7, 0]; P.drop = 5; P.lean = -1; P.hn = [5, shY - 5]; P.hf = [9, shY - 6]; P.waffe = sp.waffe || 'saya'; P.wWinkel = -0.12; }
+  else if (name === 'k_getroffen') { P.fn = [2, 0]; P.ff = [-6, 0]; P.drop = 5; P.lean = 11; P.hn = [6, shY + 22]; P.hf = [3, shY + 20]; P.mund = 1; }
+  else if (name === 'k_knie') { P.fn = [6, 0]; P.ff = [-6, 0]; P.drop = 16; P.lean = 6; P.knieBoden = true; P.hn = [12, -2]; P.hf = [8, -2]; P.mund = 1; }
+  else if (name === 'k_fertig') { P.fn = [5, 0]; P.ff = [-6, 0]; P.drop = 2; P.lean = 0; P.hn = [8, shY + 18]; P.hf = [6, shY + 18]; P.waffe = sp.waffe || 'saya'; P.wWinkel = 2.5; }
+  else if (name === 'k_laufen') {
+    const ph = (fr % 8) / 8 * Math.PI * 2, s = Math.sin(ph), c = Math.cos(ph);
+    P.fn = [s * 10, c > 0 ? -Math.round(c * 5) : 0]; P.ff = [-s * 10, c < 0 ? -Math.round(-c * 5) : 0];
+    P.drop = 2 + Math.round(Math.abs(c) * 1.5); P.lean = 5; P.hn = [4 - s * 7, shY + 13]; P.hf = [s * 7 + 1, shY + 13];
+  }
+  else if (name === 'k_atmen') { const b = Math.sin(fr * 0.8); P.fn = [7, 0]; P.ff = [-6, 0]; P.drop = 3 + b * 0.6; P.hn = [8, shY + 11 + b * 0.5]; P.hf = [6, shY + 12 + b * 0.5]; P.waffe = sp.waffe || 'saya'; P.wWinkel = -0.9; }
   return P;
 }
 
@@ -383,6 +403,21 @@ function front(g, sp, P, rueck) {
   kopf(g, sp, rueck ? 'b' : 'f', -5, Math.round(neckY - 9), P.mund, P.augenZu);
 }
 
+// ------------------------------------------------------------ Freie Posen (Kampfszenen): überblendet, ungecacht
+K.figurPose = function (sp, name, fr) { return pose(sp, name, fr); };
+function mix(a, b, t) { if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * t; if (Array.isArray(a) && Array.isArray(b)) return a.map(function (v, i) { return v + (b[i] - v) * t; }); return t < 0.5 ? a : b; }
+K.posenMix = function (A, B, t) {
+  if (!A) return B; if (t >= 1) return B; const P = {};
+  Object.keys(B).forEach(function (k) { P[k] = (k in A) ? mix(A[k], B[k], t) : B[k]; });
+  if (A.waffe && B.waffe && A.waffe === B.waffe && typeof A.wWinkel === 'number' && typeof B.wWinkel === 'number') P.wWinkel = A.wWinkel + (B.wWinkel - A.wWinkel) * t;
+  P.knieBoden = t < 0.5 ? A.knieBoden : B.knieBoden; P.seiza = t < 0.5 ? A.seiza : B.seiza;
+  return P;
+};
+K.figurFrei = function (puffer, sp, P) {
+  const cv = puffer || K.leinwand(BW, BH); const x = cv.getContext('2d'); x.clearRect(0, 0, BW, BH);
+  const g = K.maler(cv); g.ox = OX; g.oy = OY; seite(g, sp, P); K.kontur(cv, sp.kontur || 'i0');
+  return cv;
+};
 // ------------------------------------------------------------ Bild erzeugen (gecacht)
 const CACHE = new Map();
 K.figurBild = function (sp, name, fr, ansicht, ton) {

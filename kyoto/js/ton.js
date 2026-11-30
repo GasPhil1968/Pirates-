@@ -117,6 +117,12 @@ T.effekt = function (art) {
   else if (art === 'zisch') { rausch(0.25, 'bandpass', 2500, 0.8, 0.06, t); }
   else if (art === 'fall') { rausch(0.35, 'lowpass', 300, 1, 0.3, t); ton(70, 0.3, 'sine', 0.25, t, null, 40); }
   else if (art === 'trommel') { ton(80, 0.4, 'sine', 0.3, t, null, 50); rausch(0.08, 'lowpass', 600, 1, 0.1, t); }
+  else if (art === 'whoosh') { const f = rausch(0.28, 'bandpass', 900, 1.4, 0.1, t); f.frequency.exponentialRampToValueAtTime(3800, t + 0.22); }
+  else if (art === 'herz') { ton(55, 0.18, 'sine', 0.35, t, null, 40); ton(52, 0.18, 'sine', 0.28, t + 0.26, null, 38); }
+  else if (art === 'platsch') { rausch(0.6, 'lowpass', 1200, 0.8, 0.25, t); rausch(0.3, 'bandpass', 3000, 1, 0.08, t + 0.05); }
+  else if (art === 'holz') { rausch(0.1, 'bandpass', 700, 3, 0.3, t); ton(180, 0.12, 'square', 0.06, t, null, 90); }
+  else if (art === 'klirr') { ton(3100, 0.5, 'triangle', 0.07, t, null, 2900); ton(4700, 0.3, 'sine', 0.05, t + 0.02); rausch(0.08, 'highpass', 5000, 1, 0.12, t); }
+  else if (art === 'stille') { }
   else if (art === 'falsch') { ton(330, 0.15, 'triangle', 0.06, t); ton(262, 0.25, 'triangle', 0.06, t + 0.12); }
   else if (art === 'richtig') { ton(523, 0.2, 'sine', 0.05, t); ton(784, 0.4, 'sine', 0.05, t + 0.1); }
   else if (art === 'papier') { rausch(0.25, 'bandpass', 4000, 0.7, 0.04, t); }

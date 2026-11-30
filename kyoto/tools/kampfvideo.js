@@ -1,7 +1,7 @@
 /* kampfvideo.js — nimmt die vier Kampfszenen als Video auf (Bild ohne Ton). node tools/kampfvideo.js <ordner> */
 const { chromium } = require('playwright');
 const out = process.argv[2] || '/tmp/kampfvideo';
-const KAEMPFE = ['k1', 'k2', 'k3', 'k4'];
+const KAEMPFE = (process.argv[3] || 'k1,k2,k3,k4').split(',');
 (async () => {
   const b = await chromium.launch();
   for (const id of KAEMPFE) {
@@ -17,7 +17,7 @@ const KAEMPFE = ['k1', 'k2', 'k3', 'k4'];
       K.Kampf.spielen(id);
       return K.KAEMPFE[id].dauer;
     }, id);
-    await p.waitForTimeout(dauer + 700);
+    const t0 = Date.now(); await p.waitForFunction(() => !K.Kampf.aktiv, null, { timeout: 120000, polling: 200 }); await p.waitForTimeout(500); console.log('  echte Dauer', Math.round((Date.now() - t0) / 100) / 10, 's');
     const v = p.video(); await ctx.close();
     await v.saveAs(out + '/' + id + '.webm');
     console.log(id, dauer, 'ms');
