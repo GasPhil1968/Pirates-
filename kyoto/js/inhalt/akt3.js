@@ -202,10 +202,11 @@ K.nachtweg = async function () {
   await sag('jubei', 'Ihr wart zufällig hier, Kanbei?');
   await sag('kanbei', 'Nein. Sōan bat mich, Euch zu folgen. Er sagte nicht, dass ich zusehen soll, wie man einen Blinden in den Fluss stößt. Also habe ich es nicht getan.', { stimmung: 'ernst' });
   await sag('kanbei', 'Wenn das, was dieser Mann gehört hat, meinem Herrn schadet, dann soll es ihm schaden. Ein Haus, das Zeugen ertränkt, ist kein Haus mehr. Nur noch Mauern.');
+  await sag('kanbei', 'Und das waren keine Strauchdiebe. Shinobi, gemietet, aus Kōka – man erkennt sie an den Knoten an den Ärmeln. Tōta allein hätte die nicht bezahlen können.', { stimmung: 'ernst' });
   K.GS.flags.chiyoNacht = true; K.figurenNeu();
   await sag(null, 'Aus dem Dunkel zwischen den Holzbündeln tritt eine Botin.');
 };
-async function redeKanbeiNacht() { await sag('kanbei', 'Geht nach Hause, Herr Mizuno. Morgen sehe ich mir an, mit wem Tōta trinkt. Und wer ihm das Trinken bezahlt.'); }
+async function redeKanbeiNacht() { await sag('kanbei', 'Geht nach Hause, Herr Mizuno. Morgen sehe ich mir an, wer in Kamigyō Shinobi aus Kōka bezahlt. Viele sind es nicht.'); }
 async function redeChiyoNacht() {
   const S = K.GS;
   await sag('chiyo', 'Ihr habt nach dem Abend gefragt. Jetzt reden wir über Schalen.');

@@ -16,7 +16,7 @@ K.dinge = function (o) { Object.keys(o).forEach(function (k) { o[k].id = k; K.DI
 K.kombis = function (o) { Object.assign(K.KOMBIS, o); };
 
 // ------------------------------------------------------------ Einstellungen
-const EINST = { tempo: 1, musik: 0.6, ton: 0.8, textgroesse: 1, kampfAuto: false };
+const EINST = { tempo: 1, musik: 0.6, ton: 0.8, textgroesse: 1, kampfAuto: false, blut: true };
 function lies(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
 function schreib(k, v) { try { localStorage.setItem(k, v); return true; } catch (e) { return false; } }
 try { Object.assign(EINST, JSON.parse(lies('kyoto.einst') || '{}')); } catch (e) { /* Standard */ }

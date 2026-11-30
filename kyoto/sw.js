@@ -1,5 +1,5 @@
 // Offline-Speicher für „Die achte Schale von Kyōto“. tools/build.py setzt Version und Dateiliste.
-var VERSION = 'kyoto-1.1.0-3132a5c0';
+var VERSION = 'kyoto-1.2.0-85271508';
 var DATEIEN = ["./", "./index.html", "./manifest.webmanifest", "./icon-180.png", "./icon-192.png", "./icon-512.png", "./css/spiel.css", "./js/besetzung.js", "./js/beweisbuch.js", "./js/bildnisse.js", "./js/dinge_bild.js", "./js/fassung.js", "./js/figuren.js", "./js/kampf.js", "./js/kern.js", "./js/motor.js", "./js/nahansicht.js", "./js/oberflaeche.js", "./js/orte_bau.js", "./js/orte_kamigyo.js", "./js/orte_shimogyo.js", "./js/orte_ufer_masuya.js", "./js/start.js", "./js/ton.js", "./js/inhalt/ablauf.js", "./js/inhalt/akt1.js", "./js/inhalt/akt2.js", "./js/inhalt/akt3.js", "./js/inhalt/akt4.js", "./js/inhalt/akt5.js", "./js/inhalt/beweise.js", "./js/inhalt/dinge.js", "./js/inhalt/kaempfe.js", "./js/inhalt/raetsel.js", "./fonts/atkinson-400-latin.woff2", "./fonts/atkinson-400-latinext.woff2", "./fonts/atkinson-700-latin.woff2", "./fonts/atkinson-700-latinext.woff2"];
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(VERSION).then(function (c) { return c.addAll(DATEIEN.map(function (u) { return new Request(u, { cache: 'reload' }); })); }).then(function () { return self.skipWaiting(); }));

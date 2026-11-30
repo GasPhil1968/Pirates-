@@ -26,14 +26,16 @@ Kampf.spielen = function (id) {
       akteure[k] = { id: k, sp: sp, x: a.x, y: a.y, h: 0, dir: a.dir || 'r', pose: a.pose || 'k_atmen', P: null, P0: null, blendT: 0, blendD: 1, von: null, sprung: null, alpha: 1, sicht: a.sicht !== false, nachbild: false, spur: [], puffer: K.leinwand(K.FIG.w, K.FIG.h), puffer2: K.leinwand(K.FIG.w, K.FIG.h) };
     });
     (def.dinge || []).forEach(function (d) { dinge[d.id] = Object.assign({ rot: 0, sicht: true, h: 0 }, d); });
-    schritte = absolut(def.schritte);
+    const hart = K.EINST.blut !== false;
+    schritte = absolut(def.schritte.filter(function (s) { return hart ? !s.ohneBlut : !s.nurBlut; }));
+    def._dauer = schritte.length ? schritte[schritte.length - 1].t + 300 : def.dauer;
     kam = { x: def.kamera || 0, y: 0, s: 1 }; kamVon = null;
     Kampf.aktiv = true; K.pause = true; document.getElementById('ortsname').classList.remove('da');
     const r = document.getElementById('szeneRahmen');
     textEl = document.createElement('div'); textEl.id = 'kampfText'; textEl.style.cssText = 'position:absolute;left:50%;bottom:9%;transform:translateX(-50%);max-width:86%;text-align:center;color:#ece6da;background:rgba(11,10,13,.74);padding:6px 14px;border-radius:3px;font-size:calc(var(--fs)*.92);pointer-events:none;opacity:0;transition:opacity .35s';
     titelEl = document.createElement('div'); titelEl.style.cssText = 'position:absolute;left:0;right:0;top:38%;text-align:center;color:#ece6da;font-size:calc(var(--fs)*1.9);letter-spacing:.08em;text-shadow:0 3px 0 #0b0a0d,0 0 24px #0b0a0d;pointer-events:none;opacity:0;transition:opacity .6s';
     r.appendChild(textEl); r.appendChild(titelEl);
-    skipEl = document.createElement('button'); skipEl.id = 'kampfSkip'; skipEl.className = 'knopf'; skipEl.textContent = 'Kampf überspringen ▸▸';
+    skipEl = document.createElement('button'); skipEl.id = 'kampfSkip'; skipEl.className = 'knopf'; skipEl.textContent = def.skipText || 'Kampf überspringen ▸▸';
     skipEl.onclick = function () { ende('übersprungen'); };
     document.body.appendChild(skipEl);
     K.Ton && K.Ton.kampfMusik(true);
@@ -57,14 +59,14 @@ Kampf.takt = function (dtReal) {
   Object.keys(dinge).forEach(function (k) { const d = dinge[k]; if (d.folgt && akteure[d.folgt]) { const f = akteure[d.folgt]; d.x = f.x + (f.dir === 'l' ? -d.fx : d.fx); d.y = f.y + 0.5; d.h = f.h - d.fy; } if (d.flug) { const p = K.clamp((zeit - d.flug.t) / d.flug.d, 0, 1); d.x = d.flug.x0 + (d.flug.x1 - d.flug.x0) * p; d.y = d.flug.y0 + (d.flug.y1 - d.flug.y0) * p; d.h = Math.sin(p * Math.PI) * d.flug.h; d.rot = d.flug.r0 + d.flug.dreh * p; if (p >= 1) { if (d.flug.staub) staub(d.x, d.y, 10); if (d.flug.spritzer) spritzer(d.x, d.y, 18); d.flug = null; } } });
   if (kamVon) { const p = K.clamp((zeit - kamVon.t) / kamVon.d, 0, 1), e = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2; kam.x = kamVon.x0 + (kamVon.x1 - kamVon.x0) * e; kam.s = kamVon.s0 + (kamVon.s1 - kamVon.s0) * e; kam.y = kamVon.y0 + (kamVon.y1 - kamVon.y0) * e; if (p >= 1) kamVon = null; }
   dunkel += (dunkelZiel - dunkel) * Math.min(1, dt / 400);
-  teile.forEach(function (f) { f.x += f.vx * dt / 1000; f.y += f.vy * dt / 1000; f.vy += (f.g || 0) * dt / 1000; f.vx *= f.reib || 1; f.l -= dt; });
+  teile.forEach(function (f) { f.x += f.vx * dt / 1000; f.y += f.vy * dt / 1000; f.vy += (f.g || 0) * dt / 1000; f.vx *= f.reib || 1; f.l -= dt; if (f.rauch) f.w = Math.min(7, f.w + dt / 220); if (f.boden !== undefined && f.y >= f.boden && f.vy > 0) { const hx = hg.getContext('2d'); hx.fillStyle = Math.random() < 0.6 ? '#5e2416' : '#3b1610'; hx.fillRect(Math.round(f.x), Math.round(f.boden), Math.random() < 0.3 ? 2 : 1, 1); f.l = 0; } });
   teile = teile.filter(function (f) { return f.l > 0; });
   boegen.forEach(function (b) { b.l -= dt; }); boegen = boegen.filter(function (b) { return b.l > 0; });
   if (linien > 0) linien -= dt;
   if (einblendung && real > einblendung.bis) einblendung = null;
   if (def.umgebung) def.umgebung(dt, zeit, teile);
   zeichnen();
-  if (zeit >= def.dauer) ende('gesehen');
+  if (zeit >= (def._dauer || def.dauer)) ende('gesehen');
 };
 function bewegen(a, dt) {
   if (a.von) { const p = K.clamp((zeit - a.von.t) / a.von.d, 0, 1), e = a.von.linear ? p : (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); const ox = a.x; a.x = a.von.x0 + (a.von.x1 - a.von.x0) * e; a.y = a.von.y0 + (a.von.y1 - a.von.y0) * e; if (a.von.staub && Math.abs(a.x - ox) > 0.2 && Math.random() < 0.5) staub(a.x - (a.x > ox ? 4 : -4), a.y, 1); if (p >= 1) a.von = null; }
@@ -75,6 +77,8 @@ function staub(x, y, n) { const farbe = def.staubFarben || ['#a28a72', '#826a56'
 function spritzer(x, y, n) { for (let i = 0; i < n; i++) teile.push({ x: x, y: y, vx: (Math.random() - 0.5) * 90, vy: -50 - Math.random() * 90, g: 260, l: 700, c: Math.random() < 0.5 ? '#c3d6d0' : '#8eaaa9', w: 1 }); }
 function funken(x, y, n) { for (let i = 0; i < n; i++) teile.push({ x: x, y: y, vx: (Math.random() - 0.5) * 220, vy: -Math.random() * 160, g: 320, l: 250 + Math.random() * 300, c: Math.random() < 0.5 ? '#fff1c2' : '#ffd27a', w: 1 }); }
 function splitter(x, y, n) { for (let i = 0; i < n; i++) teile.push({ x: x, y: y, vx: (Math.random() - 0.5) * 160, vy: -40 - Math.random() * 120, g: 300, l: 800, c: Math.random() < 0.5 ? '#a28a72' : '#4d3b2f', w: 2 }); }
+function blut(x, y, n, richtung, boden) { if (K.EINST.blut === false) return; for (let i = 0; i < n; i++) teile.push({ x: x + (Math.random() - 0.5) * 3, y: y + (Math.random() - 0.5) * 3, vx: (richtung || 0) * (40 + Math.random() * 110) + (Math.random() - 0.5) * 60, vy: -30 - Math.random() * 110, g: 340, l: 1600, c: Math.random() < 0.55 ? '#86361d' : (Math.random() < 0.5 ? '#5e2416' : '#b8412a'), w: Math.random() < 0.35 ? 2 : 1, boden: boden }); }
+function rauch(x, y, n) { for (let i = 0; i < n; i++) teile.push({ x: x + (Math.random() - 0.5) * 16, y: y - Math.random() * 30, vx: (Math.random() - 0.5) * 30, vy: -8 - Math.random() * 12, l: 1800 + Math.random() * 900, c: Math.random() < 0.5 ? '#8d8a8e' : '#aeaaa8', w: 3 + Math.random() * 3, rauch: true }); }
 function blaetter(x, y, n) { const f = ['#ad4f25', '#cc6f34', '#b8412a', '#c49f3a']; for (let i = 0; i < n; i++) teile.push({ x: x, y: y, vx: (Math.random() - 0.5) * 120, vy: -30 - Math.random() * 80, g: 40, reib: 0.995, l: 2000, c: f[i % 4], w: 2 }); }
 function ausfuehren(s) {
   const a = s.a ? akteure[s.a] : null;
@@ -99,6 +103,10 @@ function ausfuehren(s) {
   if (s.staub) staub(s.staub[0], s.staub[1], s.staub[2] || 10);
   if (s.spritzer) spritzer(s.spritzer[0], s.spritzer[1], s.spritzer[2] || 20);
   if (s.splitter) splitter(s.splitter[0], s.splitter[1], s.splitter[2] || 12);
+  if (s.blut) blut(s.blut[0], s.blut[1], s.blut[2] || 20, s.blut[3] || 0, s.blut[4]);
+  if (s.rauch) rauch(s.rauch[0], s.rauch[1], s.rauch[2] || 24);
+  if (s.blutig) { const z = akteure[s.blutig]; if (z) z.sp.blutig = K.EINST.blut !== false; }
+  if (s.kopflos) { const z = akteure[s.kopflos]; if (z) z.sp.ohneKopf = true; }
   if (s.blaetter) blaetter(s.blaetter[0], s.blaetter[1], s.blaetter[2] || 20);
   if (s.bogen) boegen.push({ x: s.bogen[0], y: s.bogen[1], r: s.bogen[2], a0: s.bogen[3], a1: s.bogen[4], l: 220, L: 220, c: s.bogenFarbe || '#fff1c2' });
   if (s.linien) linien = s.linien;
@@ -122,6 +130,9 @@ function dingZeichnen(ctx, d) {
   else if (d.art === 'laterne') { f('#382a21', 0, -12, 1, 4); f('#ffd27a', -3, -8, 7, 9); f('#fff1c2', -1, -6, 3, 5); f('#17151a', -3, -8, 7, 1); f('#17151a', -3, 0, 7, 1); }
   else if (d.art === 'blatt') { f('#ece6da', -6, -4, 12, 8); f('#24212a', -4, -2, 6, 1); f('#24212a', -4, 0, 8, 1); }
   else if (d.art === 'balken') { f('#17151a', -26, -3, 52, 6); f('#24212a', -26, -3, 52, 2); }
+  else if (d.art === 'shuriken') { ctx.fillStyle = '#aeaaa8'; ctx.fillRect(-3, 0, 7, 1); ctx.fillRect(0, -3, 1, 7); ctx.fillStyle = '#54525a'; ctx.fillRect(-1, -1, 3, 3); }
+  else if (d.art === 'tablett') { f('#ece6da', -14, -1, 28, 2); f('#c2ab8f', -8, -6, 16, 5); f('#a28a72', -8, -6, 16, 1); f('#cfcac2', -6, -8, 12, 2); f('#24212a', -3, -9, 7, 1); }
+  else if (d.art === 'kopf') { if (!d.bild) d.bild = K.kopfBild(K.BES[d.sp || 'soanWeiss']); ctx.drawImage(d.bild, -6, -14); }
   else if (d.art === 'buendel') { f('#4a6290', -5, -6, 10, 7); f('#6d84aa', -5, -6, 10, 1); }
   ctx.restore();
   if (d.leuchtet) glow(ctx, d.x, d.y - d.h - 4, 30);
@@ -169,7 +180,7 @@ function zeichnen() {
     figurMalen(ctx, cv, a.x, a.y - a.h, a.dir, a.alpha);
   });
   // Teilchen
-  teile.forEach(function (f) { ctx.globalAlpha = Math.min(1, f.l / 200); ctx.fillStyle = f.c; ctx.fillRect(Math.round(f.x), Math.round(f.y), f.w || 1, f.w || 1); });
+  teile.forEach(function (f) { ctx.globalAlpha = f.rauch ? Math.min(0.55, f.l / 1500) : Math.min(1, f.l / 200); ctx.fillStyle = f.c; const w = Math.round(f.w || 1); ctx.fillRect(Math.round(f.x - (f.rauch ? w / 2 : 0)), Math.round(f.y - (f.rauch ? w / 2 : 0)), w, w); });
   ctx.globalAlpha = 1;
   // Hiebbögen
   boegen.forEach(function (b) {

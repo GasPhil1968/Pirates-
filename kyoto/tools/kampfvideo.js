@@ -1,7 +1,7 @@
 /* kampfvideo.js — nimmt die vier Kampfszenen als Video auf (Bild ohne Ton). node tools/kampfvideo.js <ordner> */
 const { chromium } = require('playwright');
 const out = process.argv[2] || '/tmp/kampfvideo';
-const KAEMPFE = (process.argv[3] || 'k1,k2,k3,k4').split(',');
+const KAEMPFE = (process.argv[3] || 'k1,k2,k3,k4,k5').split(',');
 (async () => {
   const b = await chromium.launch();
   for (const id of KAEMPFE) {

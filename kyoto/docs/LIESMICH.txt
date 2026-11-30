@@ -47,8 +47,12 @@ HILFE, AUFGABEN, SPEICHERN
   • Automatisch gesichert wird bei jedem Ortswechsel. Im Menü gibt es drei weitere Speicherplätze.
   • Menü → Einstellungen: Textgröße (bis „sehr groß“), Texttempo, Musik, Geräusche, Kampfszenen.
 
+HINWEIS ZUM INHALT
+  Das Spiel zeigt Schwertkämpfe mit Blut, Tote und am Ende eine Seppuku-Szene mit Enthauptung durch den Sekundanten.
+  Menü → Einstellungen → „Blut und Härte: aus“ entfernt Blut und blendet die Seppuku-Szene vor dem Schnitt ab.
+
 KÄMPFE
-  Vier kurze Kampfszenen laufen als Animation ab, mit Untertiteln zu Ursache und Folge. Jede lässt sich mit
+  Vier Kampfszenen (je 30–40 Sekunden) und Sōans Ende laufen als inszenierte Animation ab, mit Untertiteln zu Ursache und Folge. Jede lässt sich mit
   „Kampf überspringen“ abbrechen; danach geht es genauso weiter. Keine Reflexprüfung, kein Tod, keine
   Sackgassen, kein Zeitdruck. Im Menü lassen sich alle Kämpfe dauerhaft überspringen.
 

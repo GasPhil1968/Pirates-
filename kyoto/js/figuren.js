@@ -69,6 +69,11 @@ const HAAR = {
     s: [-3, '..hhhh.....', '.hhhhhhh...', '.hhhhhhhh..', 'kkkkkkkkk..', 'khhhh......', '.hhh.......'],
     b: [-3, '...hhhhh...', '..hhhhhhh..', '.hhhhhhhhh.', '.kkkkkkkkk.', '.hhhhKhhhh.', '.hhhhhhhhh.', '..hhhhhhh..', '...hhhhh...']
   },
+  vermummt: {
+    f: [-3, '...kkkkk...', '..kkkkkkk..', '.kkkkkkkkk.', '.kkkkkkkkk.', '.kkkkkkkkk.', '.kkkkkkkkk.', '.kk.....kk.', '.kk.....kk.', '.kkkkkkkkk.', '.kkkkkkkkk.', '..kkkkkkk..', '...kkkkk...', '....kkk....'],
+    s: [-3, '..kkkk.....', '.kkkkkkk...', '.kkkkkkkk..', '.kkkkkkkkk.', 'kkkkkkkkk..', '.kkkkkkkkk.', '.kkkkkk....', '.kkkkkk....', '.kkkkkkkkkk', '.kkkkkkkkk.', '..kkkkkkk..', '...kkkkk...', '....kkkk...'],
+    b: [-3, '...kkkkk...', '..kkkkkkk..', '.kkkkkkkkk.', '.kkkkkkkkk.', '.kkkkKkkkk.', '.kkkkKkkkk.', '.kkkkkkkkk.', '.kkkkkkkkk.', '.kkkkkkkkk.', '.kkkkkkkkk.', '..kkkkkkk..', '...kkkkk...', '....kkk....']
+  },
   kasa: {
     f: [-6, '.....k.....', '....kkk....', '...kkKkk...', '..kkkkkkk..', '.kkkkKkkkk.', 'kkkkkkkkkkk', 'KKKKKKKKKKK', '.h.......h.'],
     s: [-6, '....k......', '...kkk.....', '..kkKkk....', '.kkkkkkk...', 'kkkkkKkkkk.', 'kkkkkkkkkkk', 'KKKKKKKKKKK', '.hhh.......'],
@@ -186,6 +191,10 @@ function pose(sp, name, fr) {
     P.fn = [s * 10, c > 0 ? -Math.round(c * 5) : 0]; P.ff = [-s * 10, c < 0 ? -Math.round(-c * 5) : 0];
     P.drop = 2 + Math.round(Math.abs(c) * 1.5); P.lean = 5; P.hn = [4 - s * 7, shY + 13]; P.hf = [s * 7 + 1, shY + 13];
   }
+  else if (name === 'k_seppuku') { P.drop = 20; P.lean = 6; P.fn = [3, 0]; P.ff = [-4, 0]; P.seiza = true; P.hn = [5, shY + 30]; P.hf = [3, shY + 31]; P.waffe = 'tanto'; P.wWinkel = 2.9; P.augenZu = true; }
+  else if (name === 'k_tot') { P.drop = 22; P.lean = 15; P.fn = [3, 0]; P.ff = [-4, 0]; P.seiza = true; P.hn = [14, -2]; P.hf = [10, -2]; P.augenZu = true; }
+  else if (name === 'k_chiburi') { P.fn = [6, 0]; P.ff = [-7, 0]; P.drop = 4; P.lean = 2; P.hn = [12, shY + 14]; P.hf = [4, shY + 18]; P.waffe = sp.waffe || 'katana'; P.wWinkel = 0.75; }
+  else if (name === 'k_werfen') { P.fn = [9, 0]; P.ff = [-7, 0]; P.drop = 4; P.lean = 5; P.hn = [15, shY + 6]; P.hf = [-4, shY + 12]; }
   else if (name === 'k_atmen') { const b = Math.sin(fr * 0.8); P.fn = [7, 0]; P.ff = [-6, 0]; P.drop = 3 + b * 0.6; P.hn = [8, shY + 11 + b * 0.5]; P.hf = [6, shY + 12 + b * 0.5]; P.waffe = sp.waffe || 'saya'; P.wWinkel = -0.9; }
   return P;
 }
@@ -237,7 +246,7 @@ function seite(g, sp, P) {
     const x1 = x0 + Math.cos(a) * len, y1 = y0 + Math.sin(a) * len;
     const xg = x0 - Math.cos(a) * 4, yg = y0 - Math.sin(a) * 4;
     g.line(xg, yg, x0, y0, P.waffe === 'stock' ? 'w4' : 'i2', 2);
-    if (P.waffe === 'katana' || P.waffe === 'tanto') { g.line(x0, y0, x1, y1, 'g5'); g.line(x0 + 1, y0, x1 + 1, y1, 'g3'); g.rect(x0 - 1, y0 - 1, 2, 2, 'y2'); }
+    if (P.waffe === 'katana' || P.waffe === 'tanto') { g.line(x0, y0, x1, y1, 'g5'); g.line(x0 + 1, y0, x1 + 1, y1, 'g3'); g.rect(x0 - 1, y0 - 1, 2, 2, 'y2'); if (sp.blutig) { for (let k = 0.45; k < 1; k += 0.18) g.px(x0 + (x1 - x0) * k, y0 + (y1 - y0) * k, 'v1'); g.px(x1, y1, 'v0'); } }
     else if (P.waffe === 'saya') { g.line(x0, y0, x1, y1, 'i2', 2); g.px(x1, y1, 'y1'); g.rect(x0 - 1, y0 - 1, 2, 2, 'y2'); }
     else if (P.waffe === 'stock') g.line(x0, y0, x1, y1, 'w5', 2);
   }
@@ -317,7 +326,8 @@ function seite(g, sp, P) {
   }
   if (sp.messer) g.line(2.2 * b + lean * 0.45, waistY - 1, 5 * b + lean * 0.45, waistY - 3, 'w1', 2);
   // Kopf
-  kopf(g, sp, 's', Math.round(lean + P.kopfX) - 5, Math.round(neckY - 9), P.mund, P.augenZu);
+  if (!sp.ohneKopf) kopf(g, sp, 's', Math.round(lean + P.kopfX) - 5, Math.round(neckY - 9), P.mund, P.augenZu);
+  else { g.rect(Math.round(lean) - 2, Math.round(neckY) - 1, 4, 2, 'v0'); g.rect(Math.round(lean) - 1, Math.round(neckY) - 2, 2, 1, 'v1'); }
   // naher Arm + Dinge in der Hand
   const hand = arm(P.hn, rc, rs, true);
   if (P.waffe === 'griff') { g.line(hand[0], hand[1], hand[0] + 5, hand[1] - 3, 'g1', 2); }
@@ -405,6 +415,7 @@ function front(g, sp, P, rueck) {
 
 // ------------------------------------------------------------ Freie Posen (Kampfszenen): überblendet, ungecacht
 K.figurPose = function (sp, name, fr) { return pose(sp, name, fr); };
+K.kopfBild = function (sp) { const c = K.leinwand(13, 16), g = K.maler(c); kopf(g, sp, 's', 1, 4, 0, true); K.kontur(c, 'i0'); return c; };
 function mix(a, b, t) { if (typeof a === 'number' && typeof b === 'number') return a + (b - a) * t; if (Array.isArray(a) && Array.isArray(b)) return a.map(function (v, i) { return v + (b[i] - v) * t; }); return t < 0.5 ? a : b; }
 K.posenMix = function (A, B, t) {
   if (!A) return B; if (t >= 1) return B; const P = {};

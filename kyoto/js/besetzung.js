@@ -50,6 +50,10 @@ const B = {
   wache: { name: 'Wache', haut: 's3', haar: 'i1', frisur: 'sakayaki', kleid: 'hakama', farbe: 'n4', hakama: 'g1', obi: 'i2', schwerter: 2, schuh: 'waraji' },
   helfer: { name: 'Gehilfe', haut: 's3', haar: 'i1', frisur: 'zottel', kleid: 'kurz', farbe: 'g1', obi: 'w2', bein: 'g2', schuh: 'waraji', waffe: 'stock' },
   gast: { name: 'Gast', haut: 's4', haar: 'g4', frisur: 'kahl', kleid: 'lang', farbe: 'g1', ueber: 'dobuku', ueberFarbe: 'p0', obi: 'i2', schuh: 'tabi', alt: true },
+  shinobi1: { name: 'Shinobi', haut: 's2', haar: 'i1', frisur: 'vermummt', kappe: 'n1', kleid: 'kurz', farbe: 'n1', obi: 'i2', bein: 'n1', schuh: 'tabi', gross: 0.98, breite: 0.95, waffe: 'katana', schwerter: 1 },
+  shinobi2: { name: 'Shinobi', haut: 's2', haar: 'i1', frisur: 'vermummt', kappe: 'g0', kleid: 'kurz', farbe: 'g0', obi: 'i1', bein: 'g0', schuh: 'tabi', gross: 0.95, breite: 0.92, waffe: 'tanto' },
+  shinobi3: { name: 'Shinobi', haut: 's3', haar: 'i1', frisur: 'vermummt', kappe: 't0', kleid: 'kurz', farbe: 't0', obi: 'i2', bein: 't0', schuh: 'tabi', gross: 1.0, breite: 1.0, waffe: 'katana', schwerter: 1 },
+  soanWeiss: { name: 'Sōan', haut: 's4', haar: 'g4', frisur: 'chasen', kleid: 'lang', farbe: 'g6', obi: 'g5', kragen: 'g6', schuh: 'tabi', alt: true },
   beamter: { name: 'Beamter', haut: 's4', haar: 'i2', frisur: 'eboshi', kappe: 'i1', kleid: 'hakama', farbe: 'g5', hakama: 'p1', ueber: 'kataginu', ueberFarbe: 'p0', obi: 'i2', schwerter: 2, schuh: 'tabi' },
   fuyuno: { name: 'Herr Fuyuno', haut: 's5', haar: 'i1', frisur: 'eboshi', kappe: 'i0', kleid: 'hakama', farbe: 'g6', hakama: 'v1', ueber: 'dobuku', ueberFarbe: 'n1', obi: 'g6', schuh: 'tabi', gross: 0.98 }
 };

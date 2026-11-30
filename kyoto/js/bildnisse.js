@@ -152,6 +152,7 @@ function haarMalen(g, sp, ex, fx, fy, rx, ry, haar, haarL, haut) {
     g.ell(fx, top + 3, rx + 2, 7, haar); for (let i = -rx - 2; i <= rx + 2; i += 2) g.vl(fx + i, top - 2 + ((i * 7) & 3), top + 3, haar);
     g.rect(fx - rx - 2, top + 3, 4, 15, haar); g.rect(fx + rx - 1, top + 3, 4, 13, haar); for (let i = -6; i < 6; i += 3) g.vl(fx + i, top + 6, top + 9 + (i & 1), haar);
   }
+  if (st === 'vermummt') { g.ell(fx, fy, rx + 2, ry + 2, kap); g.rect(fx - rx - 2, top + 2, rx * 2 + 5, ry * 2 + 2, kap); g.rect(fx - rx + 1, fy - 4, rx * 2 - 1, 5, haut); g.rect(fx - 5, fy - 2, 3, 2, 'i0'); g.rect(fx + 3, fy - 2, 3, 2, 'i0'); g.hl(fx - 6, fx - 2, fy - 4, K.stufe(haut, -2)); g.hl(fx + 2, fx + 6, fy - 4, K.stufe(haut, -2)); g.line(fx - rx, top + 3, fx + 3, top - 1, kapL); g.rect(fx + rx + 2, top + 4, 4, 2, kap); g.rect(fx + rx + 4, top + 6, 3, 5, kap); }
   if (sp.hut === 'kasa') { g.poly([[fx - 18, top + 6], [fx + 18, top + 6], [fx + 2, top - 10], [fx - 2, top - 10]], sp.kasaFarbe || 'c4'); g.hl(fx - 18, fx + 18, top + 6, K.stufe(sp.kasaFarbe || 'c4', -1)); }
 }
 })(K);

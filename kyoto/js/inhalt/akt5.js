@@ -192,13 +192,18 @@ async function anhoerung() {
   await sag('soan', 'Er sagte: „Ich ziehe mein Siegel zurück.“ Und ich sah dieses Haus vor mir. Die Köchin, den Jungen mit dem Holz, Kanbeis Vater, der hier gestorben ist. Alle Namen. Ich kenne sie alle.');
   await sag('soan', 'Seinen Namen hätte ich auch kennen sollen.');
   await sag('fuyuno', 'Sōan.', { stimmung: 'ernst' });
-  await sag('beamter', 'Der Verwalter Sōan gesteht, Tsuji Ryōsai im Lager des Hauses Izutsuya erschlagen und das Feuer gelegt zu haben. Er wird dem Stadtverwalter übergeben. Der Lagerhalter Kihei wird für die Pfandvermittlung belangt.');
+  await sag('beamter', 'Der Verwalter Sōan gesteht, Tsuji Ryōsai im Lager des Hauses Izutsuya erschlagen und das Feuer gelegt zu haben. Darauf steht der Tod.');
+  await sag('fuyuno', 'Er hat meinem Haus dreißig Jahre gedient. Er hat aus eigener Tasche Löhne gezahlt, als ich es nicht konnte. Gewährt ihm, dass er es selbst tut.', { stimmung: 'ernst' });
+  await sag('beamter', 'Morgen früh, in diesem Hof. Der Lagerhalter Kihei wird für die Pfandvermittlung belangt. Und wer die Shinobi am Fluss bezahlt hat, steht wohl auch fest.');
+  await sag('soan', 'Ich danke Euch, Herr. Kanbei – wenn du es tust, zittert die Klinge nicht.', { stimmung: 'ernst' });
+  await sag('kanbei', 'Sie wird nicht zittern.');
   await sag('jubei', 'Und der Träger Gonroku?');
   await sag('beamter', 'Er hat zwei Pfänder unterschlagen.');
   await sag('jubei', 'Und kam in der Nacht zurück, um eines davon wiederzubringen. Ich sage für ihn aus. Die Marken liegen hier; die Eigentümer bekommen ihre Pfänder von ihm selbst zurück.');
   await sag('beamter', '… Das Wort eines Rōnin wiegt nicht viel. Aber es wiegt. Er wird die Pfänder zurückbringen und die Gebühren abarbeiten. Bei Sumiya, scheint mir.');
   await sag('gonroku', 'Holzkohle. Natürlich Holzkohle.');
   setF('gestaendnis');
+  await K.Kampf.spielen('k5');
   await epilog();
 }
 K.KAEMPFE.k4 = {

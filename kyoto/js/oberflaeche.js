@@ -317,6 +317,7 @@ function einstellungen() {
   zeile('Musik', [['aus', 0], ['leise', 0.35], ['normal', 0.6]], function () { return K.EINST.musik; }, function (v) { K.EINST.musik = v; K.Ton && K.Ton.lautstaerke(); });
   zeile('Geräusche', [['aus', 0], ['leise', 0.45], ['normal', 0.8]], function () { return K.EINST.ton; }, function (v) { K.EINST.ton = v; K.Ton && K.Ton.lautstaerke(); });
   zeile('Kampfszenen', [['ansehen', false], ['immer überspringen', true]], function () { return K.EINST.kampfAuto; }, function (v) { K.EINST.kampfAuto = v; });
+  zeile('Blut und Härte', [['an', true], ['aus', false]], function () { return K.EINST.blut !== false; }, function (v) { K.EINST.blut = v; });
   return d;
 }
 UI.anleitung = function () {

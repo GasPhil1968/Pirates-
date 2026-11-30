@@ -44,3 +44,8 @@ Zusätzlich:
 14 Räume (Brandhof, Geschäftsstraße, Kontor, Arbeitszimmer, Yanagiya, Aburaya, Kamo-Ufer morgens und nachts, Kamigyō-Straße, Vordach, Küchenhof, Innerer Hof, Masuyas Hof, Teeraum, Vorbereitungsraum), 15 Haupträtsel, 3 Nebenfälle, 49 Beweisbuch-Einträge, rund 470 Gesprächszeilen plus Antworttexte, rund 5 300 Zeilen Programm.
 
 **Geschätzt**, nicht gemessen: erster Durchlauf ohne Hilfen etwa **2½ bis 4 Stunden**; gründlich mit allen Gesprächen, Nebenfällen und beiden Wegen in Akt IV **4 bis 6 Stunden**. Der Auftrag nennt mindestens drei Stunden für einen normalen ersten Durchlauf; ob das untere Ende der Schätzung erreicht wird, hängt stark vom Lesetempo ab und sollte mit Testspielern geprüft werden.
+
+## Nachtrag Fassung 1.2.0 – Shinobi, Blut, Seppuku
+- Kämpfe mit Blut (Spritzer, Flecken am Boden, Blut an der Klinge, Chiburi), Shinobi am Kamo und bei Masuya (Wurfeisen, Blendpulver), neue Szene „Sōans Ende“ (Seppuku, Enthauptung durch den Sekundanten Kanbei) nach dem Geständnis.
+- Menü → „Blut und Härte“: an (Standard) / aus. Aus: keine Blutteilchen, die Seppuku-Szene blendet vor dem Schnitt ab (geprüft: läuft 37 s, 0 Fehler).
+- Vollständiger Durchlauf (Desktop, Nui-Weg, alle Kämpfe und die Seppuku-Szene angesehen): 28/28 Prüfpunkte, 0 Seitenfehler, 301 s.
