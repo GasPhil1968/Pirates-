@@ -23,6 +23,7 @@ const P = {
   tada: { bg: 'b1 b2 b3', skin: 'h1 h2 h3 h4', hair: 'g2 g3 g4 g5', cloth: 'b2 b3 b4', collar: 'w3 w4', fw: 11, jaw: 0.9, eye: 'narrow', brow: 1, mouth: 'smile', glasses: true, wrinkles: true, hs: 'modern', scarNeck: true },
   ochika: { bg: 'm0 m1 i0', skin: 's2 s3 s4 s5', hair: 'k0 k1 k2', cloth: 'm1 m2 m3', collar: 'w1', fw: 10.5, jaw: 0.8, eye: 'almond', brow: 1, mouth: 'thin', hs: 'pony', female: true }
 };
+P.ayameN = Object.assign({}, P.ayame, { hs: 'wrap', wrap: 'k1 k2 n1', cloth: 'n0 n1 n2' });
 const cache = {};
 function draw(id, expr) {
   const d = P[id]; if (!d) return null;

@@ -50,11 +50,11 @@ FS.room({
   npcs: function (S, G) {
     const f = G.flags, l = [];
     if (G.act !== 4) return l;
-    if (!f['a4.ayameDrin']) l.push({ id: 'ayame', x: 80, y: 124, dir: 'R' });
-    else if (!f['a4.archivFertig']) l.push({ key: 'ayameS', id: 'ayame', x: f['a4.licht'] ? 300 : 230, y: 104, dir: 'L', name: 'Ayames Schatten', hot: true, z: -50 });
-    if (f['a4.archivFertig'] && !f['a4.kampf']) l.push({ id: 'ayame', x: 360, y: 126, dir: 'L' });
+    if (!f['a4.ayameDrin']) l.push({ id: 'ayame', cast: 'ayameN', x: 80, y: 124, dir: 'R' });
+    else if (!f['a4.archivFertig']) l.push({ key: 'ayameS', id: 'ayame', cast: 'ayameN', x: f['a4.licht'] ? 300 : 230, y: 104, dir: 'L', name: 'Ayames Schatten', hot: true, z: -50 });
+    if (f['a4.archivFertig'] && !f['a4.kampf']) l.push({ id: 'ayame', cast: 'ayameN', x: 360, y: 126, dir: 'L' });
     if (f['a4.wacheKommt'] && !f['a4.wacheWeg']) l.push({ key: 'wache1', id: 'wache', x: 420, y: 126, dir: 'L', name: 'Wache' });
-    if (f['a4.kampf']) { l.push({ id: 'ayame', x: 300, y: 126, dir: 'L' }); if (G.wahl4 === 'zeugen') { l.push({ id: 'kotaro', x: 330, y: 128, dir: 'L' }); l.push({ id: 'bunzo', x: 352, y: 126, dir: 'L' }); } else l.push({ id: 'kotaro', x: 330, y: 128, dir: 'L' }); l.push({ id: 'daigo', x: 420, y: 126, dir: 'L' }); }
+    if (f['a4.kampf']) { l.push({ id: 'ayame', cast: 'ayameN', x: 300, y: 126, dir: 'L' }); if (G.wahl4 === 'zeugen') { l.push({ id: 'kotaro', x: 330, y: 128, dir: 'L' }); l.push({ id: 'bunzo', x: 352, y: 126, dir: 'L' }); } else l.push({ id: 'kotaro', x: 330, y: 128, dir: 'L' }); l.push({ id: 'daigo', x: 420, y: 126, dir: 'L' }); }
     return l;
   },
   enter: async function (A, entry) {
@@ -85,6 +85,9 @@ FS.room({
 });
 ACT4.start = async function (A) {
   await A.erz('Über die Dächer, an Regenrinnen entlang, durch ein Fenster, das Ayame kennt. Die Galerie im Ostflügel liegt im Mondlicht.');
+  await A.erz('Ayame trägt kein Papierhändlerinnen-Kimono mehr. Dunkles Tuch, eng gewickelte Ärmel, ein Kopftuch, das nur die Augen frei lässt, an der Hüfte ein kurzes Schwert und ein Beutel, der leise klirrt.');
+  await A.sag('Shinobi.');
+  await A.sagt('ayame', 'Papier verkaufe ich am Tag. Nachts verkaufe ich nichts. Und Sugino hat Schattenkrieger aus den Iga-Bergen angeheuert. Wenn wir einen davon sehen, ist es meistens zu spät.');
   await A.sagt('ayame', 'Daigo ist meine Quelle. Seit drei Jahren. Er wollte, dass du es von mir erfährst und nicht von ihm. Er glaubt, du würdest ihm nicht zuhören.');
   await A.sag('Daigo. Der Mann, der mich vor Gericht verraten hat.');
   await A.sagt('ayame', 'Der Mann, der jeden Abend in meinem Laden Papier kauft, das er nicht braucht, um mir zu sagen, was Sugino tut. Rede später mit ihm. Jetzt arbeiten wir.');
@@ -293,7 +296,7 @@ ACT4.zurueck = async function (A) {
   await A.erz('Zurück in der Galerie – Daigo zieht mich durch die eiserne Tür. Ayame wartet. In ihrer Hand: die Maske, die sie aufgehoben hat.');
   await A.sagt('ayame', 'Du warst weg. Einfach weg. Und dann kommst du durch eine Tür, die keiner öffnen kann. Du schuldest mir eine Erklärung und ein Abendessen.');
   await A.erz('Hinter der Papierwand: Kotarō und Bunzō, die Ayame hierher gebracht hat, damit sie morgen aussagen. Und von beiden Seiten der Galerie: Schritte. Viele.');
-  await A.erz('Links schütten Suginos Männer Lampenöl in das offene Archiv. Rechts kommen drei Bewaffnete auf Kotarō und Bunzō zu.');
+  await A.erz('Links schütten Suginos Männer Lampenöl in das offene Archiv. Rechts lassen sich drei schwarz Vermummte von den Dachbalken fallen – Suginos Schattenkrieger – und gehen auf Kotarō und Bunzō zu.');
   const k = await A.entscheidung('Was tut Ren?', [
     { k: 'zeugen', t: 'Sich vor die Zeugen stellen', d: 'Kotarō sah die Männer unter der Bühne, Bunzō schrieb die Zettel auf Diktat. Lebende Zeugen können morgen vor dem Hof sprechen – aber ihr Wort ist das Wort eines Kindes und eines Schreibers. Ayame versucht, die Urkunde aus dem Feuer zu holen.' },
     { k: 'urkunde', t: 'Die Originalurkunde sichern', d: 'Der Erlass des alten Fürsten trägt sein Siegel: Er beweist Rens Befehl und Suginos Verrat, gegen jedes Wort. Aber Ren muss ins brennende Archiv. Die Zeugen schützt Ayame allein.' }
@@ -318,7 +321,7 @@ ACT4.zurueck = async function (A) {
     await A.sagt('ayame', 'Dann war es den Kratzer wert. Den Schreiber holen wir uns morgen zurück. Er sitzt bestimmt auf einem Reiswagen. Sugino verschwendet nichts, nicht mal Geiseln.');
     A.notiz('Wahl in Akt IV: Ich habe die Urkunde gerettet – mit Siegel. Bunzō wurde verschleppt (vermutlich auf einen Reiswagen). Ayame ist am Arm verletzt.');
   }
-  await A.sagt('ayame', 'Und noch etwas. Als ich mit dem Feuer beschäftigt war, hat einer mir die Maske vom Gürtel gerissen. Er rief: „Der Kanzler will sie! Sie gehört auf die Bahre!“');
+  await A.sagt('ayame', 'Und noch etwas. Als ich mit dem Feuer beschäftigt war, hat einer mir die Maske vom Gürtel gerissen. Ein Schattenkrieger. Er rief: „Der Kanzler will sie! Sie gehört auf die Bahre!“ Dann war er über das Dach verschwunden, wie sie es eben tun.');
   await A.sag('Sugino hat die Maske. Er weiß, was sie kann.');
   await A.sagt('daigo', 'Er hat es gesehen, in der Flutnacht, genau wie ich. Er will nicht nur herrschen. Er will verschwinden können, wenn es schiefgeht.');
   await A.sagt('daigo', 'Morgen bei Sonnenaufgang, am Tor. Ich muss dort sein, als Hauptmann. Sugino wird mir befehlen, dich aufzuhalten.');

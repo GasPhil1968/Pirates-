@@ -1,7 +1,7 @@
 DER FÜRST STIRBT ERST MORGEN
 Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 1.0
-Für Erwachsene: Intrige, Schwertkämpfe, erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“
-stellbar). Ren kann nicht sterben und nicht steckenbleiben.
+Für Erwachsene: Intrige, blutige Schwertkämpfe, Shinobi, Seppuku und Enthauptung (als Schattenspiel hinter einem
+Papierschirm), erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“ stellbar). Ren kann nicht sterben und nicht steckenbleiben.
 
 SPIELEN
   • Netlify: Den Inhalt dieses ZIPs (index.html liegt in der Wurzel) bei app.netlify.com → „Add new site“ →

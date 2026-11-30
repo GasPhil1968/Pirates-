@@ -17,7 +17,7 @@ const npcs0 = { tor: FS.ROOMS.tor.npcs, faehre: FS.ROOMS.faehre.npcs };
 FS.ROOMS.tor.npcs = function (S, G) {
   if (G.act !== 6) return npcs0.tor(S, G);
   const l = [{ id: 'shinkichi', x: 300, y: 126, dir: 'L' }];
-  if (G.zeugnis !== 'still') l.push({ id: 'daigo', x: 250, y: 126, dir: 'L' });
+  if (G.zeugnis !== 'still' && !G.flags.daigoTot) l.push({ id: 'daigo', x: 250, y: 126, dir: 'L' });
   if (G.reis === 'kaede' || G.zeugnis === 'ganz') l.push({ id: 'kaede', x: 120, y: 124, dir: 'R' });
   if (G.reis === 'tadamasa') l.push({ id: 'tadamasa', x: 160, y: 122, dir: 'R' });
   if (G.reis === 'familien') { l.push({ id: 'tome', x: 140, y: 124, dir: 'R' }); l.push({ id: 'ochika', x: 100, y: 126, dir: 'R' }); }
@@ -98,6 +98,7 @@ FS.showEnding = async function (id) {
     ]);
     if (G.zeugnis === 'ganz') await zeile(A, 'ren', 'Daigo hat öffentlich gestanden. Kaede auch. Die Familien vom Fluss sind für sie eingetreten.');
     else if (G.zeugnis === 'still') await zeile(A, 'ren', 'Ich habe nur Sugino genannt. Die anderen tragen ihre Schuld still. Ich weiß nicht, ob das richtig war.');
+    if (G.flags.daigoTot) await folge(A, [['ren', 'Daigo ist tot. Er hat Seppuku begangen, am Tor. Ich war sein Kaishakunin.'], ['#', 'Tada-san schließt die Augen. Lange.'], ['tada', 'Dann hatte er den Mut, den ich nicht hatte. Und einen Bruder, den ich nicht verdient habe.']]);
     await zeile(A, 'tada', G.wahl4 === 'urkunde' ? 'Im Stadtmuseum hängt übrigens ein Erlass mit meinem Siegel. Ich gehe jede Woche hin und lese, dass ich nicht geflohen bin.' : 'Ich habe in den Chroniken gelesen, dass ein Kind und ein Schreiber vor dem Hof ausgesagt haben. Ich habe es nicht verstanden. Jetzt verstehe ich es.');
     await folge(A, geschenk(G));
     await folge(A, [['tada', 'Das Theater sucht übrigens noch jemanden, der weiß, wie man Licht setzt, damit ein Publikum das Richtige sieht.'], ['ren', 'Ich glaube, das kann ich jetzt.']]);
@@ -111,7 +112,12 @@ FS.showEnding = async function (id) {
       ['#', 'Einen Monat später. Das Flusstor steht offen. Ich trage wieder das Abzeichen der Wache. Außen.'],
       ['shinkichi', 'Hayami-taichō! Mein Vater hat einen neuen Satz gelernt: Wer ein Tor auf Befehl verlässt, kommt als Hauptmann zurück. Er sagt ihn jeden Abend. Meine Mutter sagt, er irrt sich nie.']
     ]);
-    if (G.zeugnis !== 'still') await folge(A, [
+    if (G.flags.daigoTot) await folge(A, [
+      ['#', 'Neben dem Tor steht ein neuer Stein. Darauf: „Sōma Daigo. Er log, damit sein Bruder lebte, und starb, als die Wahrheit frei war.“ Am Stein hängt ein Stück nachtblaues Futter, Mond über drei Wellen, außen.'],
+      ['ren', 'Der Ochse, Daigo. Er hat uns beide getragen. Jetzt trage ich allein.'],
+      ['#', 'Jeden Morgen stellt jemand eine Schale Reis vor den Stein. Ich weiß nicht, wer. Ich frage nicht.']
+    ]);
+    else if (G.zeugnis !== 'still') await folge(A, [
       ['daigo', 'Tadamasa-sama hat mich nicht zum Tod verurteilt. Nur zum Gehen. Drei Jahre Verbannung, für drei Jahre Lüge. Gerecht.'],
       G.flags['a5.futterZurueck'] ? ['#', 'Am Ärmel seines Reisemantels, außen, ein Stück nachtblaues Futter mit einem goldenen Mond über drei Wellen.'] : null,
       ['ren', 'Pass auf Ochsen auf.'], ['daigo', 'Und du auf Flüsse.'],
@@ -145,6 +151,8 @@ async function endKarte(A, titel, text) {
   extra.push(G.wahl4 === 'urkunde' ? 'In der Nacht der zwei Brüder rettete Ren die Urkunde.' : 'In der Nacht der zwei Brüder stellte sich Ren vor die Zeugen.');
   extra.push({ ganz: 'Er legte das ganze Zeugnis ab.', daigo: 'Er nannte Sugino und Daigos Schweigen, aber nicht Kaede.', still: 'Er nannte nur Sugino.' }[G.zeugnis] || '');
   extra.push({ kaede: 'Den Reis vertraute er Kaede an.', tadamasa: 'Den Reis vertraute er dem Fürsten an.', familien: 'Den Reis gab er den Familien am Fluss.' }[G.reis] || '');
+  extra.push('Sugino Ukon starb am Abend durch Seppuku; sein Kaishakunin war ' + ({ ren: 'Ren', daigo: 'Daigo', hoefling: 'ein Wächter des Fürsten' }[G.kaishaku] || 'ein Wächter des Fürsten') + '.');
+  if (G.flags.daigoTot) extra.push('Daigo starb durch eigene Hand, mit Ren als Kaishakunin.'); else if (G.flags.daigoGerettet) extra.push('Ren hielt Daigo vom Seppuku ab.');
   extra.push(p ? (p.nacht ? NAMEN[p.id] + ' und Ren gehören zueinander, über jede Zeit hinweg.' : 'Ren und ' + NAMEN[p.id] + ' sind einander nahegekommen.') : 'Ren blieb ein Freund – Daigos, Kotarōs, der Stadt.');
   await A.karte(titel, text + '\n\n' + extra.join(' '), 9000);
   await A.karte('Der Fürst stirbt erst morgen', 'Ende.\n\nSpielzeit: ' + Math.round(G.ms / 60000) + ' Minuten · Tipps genutzt: ' + G.hintsUsed + '\nDanke fürs Spielen. Im Menü lassen sich alle Kämpfe noch einmal ansehen.', 7000);

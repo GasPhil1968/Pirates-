@@ -58,9 +58,15 @@ async function act5(D) {
   await D.hot('gong', 'benutze');
   await D.hot('gonsuke', 'rede');
   await D.idle(); if (!(await D.flag('a5.entlarvt'))) { await D.hot('suzu', 'rede'); await D.say('herold'); }
+  if ((await D.st()).mode === 'fight') await D.fight(!!process.env.SKIP);
+  await D.idle(); console.log('Anschlag', await D.flag('a5.anschlag'));
   await D.useOn('staebchen', 'bahre');
   const [z, r, t] = ENDE.split(',');
-  await D.idle(); await D.choice(z); await D.choice(r); await D.shot('a5_vorzeit');
+  await D.idle(); await D.choice(z);
+  if (z !== 'still') { await D.choice(process.env.DAIGO || 'halten'); if ((await D.st()).mode === 'fight') { await D.fight(!!process.env.SKIP); await D.idle(); } }
+  await D.choice(r);
+  await D.choice(process.env.KAI || 'ren'); if ((await D.st()).mode === 'fight') { await D.fight(!!process.env.SKIP); await D.idle(); }
+  await D.shot('a5_vorzeit');
   if (process.env.EPISHOT) { await D.p.locator('#modal .opt[data-k="' + t + '"]').click(); for (let i = 0; i < 70; i++) { await D.p.waitForTimeout(700); if (i % 3 === 0) await D.shot('epi_' + String(i).padStart(2, '0')); const c = D.p.locator('.card'); if (i % 3 === 2 && await c.count()) await c.first().click({ force: true }).catch(() => {}); if ((await D.st()).mode === 'title') break; } }
   else await D.choice(t);
   for (let i = 0; i < 400; i++) { const st = await D.st(); if (st.mode === 'title') break; if (st.dlg) { const o = await D.opts(); await D.say(o[0]); } if (i % 12 === 0) await D.shot('epi_' + i); await D.p.keyboard.press('Space'); const c = D.p.locator('.card'); if (await c.count()) { if (i % 10 === 0) await D.shot('ende_' + i); await c.first().click({ force: true }).catch(() => {}); } await D.p.waitForTimeout(150); }
@@ -74,7 +80,7 @@ if (require.main === module) (async () => {
     if (from <= 3) { await act3(D); console.log('-> Akt', (await D.st()).act); }
     if (from <= 4) { await act4(D); console.log('-> Akt', (await D.st()).act, 'wahl4', WAHL4); }
     await act5(D);
-    const st = await D.st(); console.log('Ende erreicht, Modus', st.mode, 'Ende', st.ending, 'Nächte', JSON.stringify(st.night), 'Herzen', JSON.stringify(st.heart), 'Zeugnis', st.zeugnis, 'Reis', st.reis, 'Zeit', st.zeit);
+    const st = await D.st(); console.log('Ende erreicht, Modus', st.mode, 'Ende', st.ending, 'Nächte', JSON.stringify(st.night), 'Herzen', JSON.stringify(st.heart), 'Zeugnis', st.zeugnis, 'Daigo tot', !!st.flags.daigoTot, 'Urteil', !!st.flags['a5.urteil'], 'Reis', st.reis, 'Zeit', st.zeit);
   } catch (e) { console.log('FEHLER', e.message.slice(0, 700)); await D.shot('fehler'); }
   console.log(D.errs.join('\n') || 'keine Konsolenfehler');
   await D.b.close();

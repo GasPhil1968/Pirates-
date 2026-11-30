@@ -241,7 +241,7 @@ UI.settings = function () {
 };
 UI.gallery = function () {
   const p = panel('Kämpfe ansehen'); let g = {}; try { g = JSON.parse(FS.rd('fsm.galerie') || '{}'); } catch (e) { }
-  const names = { k1: 'I · Schatten auf dem Wandschirm', k2: 'III · Der falsche Sieger', k3a: 'IV · Vor den Zeugen', k3b: 'IV · Durch den Rauch', k4: 'V · Am offenen Tor' };
+  const names = { k1: 'I · Schatten auf dem Wandschirm', k2: 'III · Der falsche Sieger', k3a: 'IV · Vor den Zeugen', k3b: 'IV · Durch den Rauch', k4: 'V · Am offenen Tor', k5: 'V · Schatten vom Dach', k6: 'V · Das Urteil', k7: 'V · Daigos letzter Gang' };
   Object.keys(names).forEach(function (k) { const b = el('button', 'slotrow', esc(names[k]) + (g[k] ? '' : ' <small>(noch nicht gesehen)</small>')); b.disabled = !g[k]; b.addEventListener('click', function () { if (!g[k]) return; closeModal(); $('title').classList.remove('on'); G.playFightGallery(k); }); p.appendChild(b); });
   btnRow(p, [['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]); openModal(p);
 };
@@ -264,7 +264,7 @@ UI.title = function () {
   const m = el('div', 'tm');
   const add = function (label, fn, hot) { const b = el('button', 'bbtn' + (hot ? ' hot' : ''), esc(label)); b.addEventListener('click', function () { FS.audio.unlock(); fn(); }); m.appendChild(b); };
   if (!FS.SET.ageOk) {
-    const p = panel('Für Erwachsene'); p.appendChild(el('p', '', 'Dieses Abenteuer erzählt von Intrige, Schwertkämpfen und Begehren. Es gibt erwachsenen Humor, Flirts und intime Szenen, die das Spiel über Nähe, Licht und Ausblende erzählt – im Menü lassen sie sich auf „nur andeuten“ stellen. Ren kann nicht sterben und nicht steckenbleiben.'));
+    const p = panel('Für Erwachsene'); p.appendChild(el('p', '', 'Dieses Abenteuer erzählt von Intrige, blutigen Schwertkämpfen, Shinobi, Seppuku und Begehren. Es gibt erwachsenen Humor, Flirts und intime Szenen, die das Spiel über Nähe, Licht und Ausblende erzählt – im Menü lassen sie sich auf „nur andeuten“ stellen. Ren kann nicht sterben und nicht steckenbleiben.'));
     btnRow(p, [['Ich bin volljährig. Weiter', function () { FS.SET.ageOk = true; FS.saveSettings(); modal._sticky = false; closeModal(); FS.audio.unlock(); FS.audio.music('titel'); }, true]]); openModal(p); modal._sticky = true;
   }
   if (G.slotInfo('auto')) add('Fortsetzen', function () { t.classList.remove('on'); G.load('auto'); }, true);

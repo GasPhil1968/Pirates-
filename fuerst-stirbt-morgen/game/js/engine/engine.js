@@ -464,7 +464,8 @@ function drawFight() {
     const c = FS.CAST[e.d.cast], view = (e.dir === 'F' || e.dir === 'B') ? e.dir : 'R';
     const r = FS.drawFigure(c, e.pose, view, e.d.scale || 1, t);
     const lut = f.def.lut ? f.def.lut(e, t) : null;
-    fb.blit(r.img, Math.round(e.x - (e.dir === 'L' ? r.img.w - r.ox : r.ox)), Math.round(e.y - r.oy), e.dir === 'L', lut, f.def.mask || null);
+    const dm = e.d.mask ? function (x, y) { return e.d.mask(x, y, t) && (!f.def.mask || f.def.mask(x, y)); } : (f.def.mask || null);
+    fb.blit(r.img, Math.round(e.x - (e.dir === 'L' ? r.img.w - r.ox : r.ox)), Math.round(e.y - r.oy), e.dir === 'L', lut, dm);
     f.pos[e.k] = [e.x, e.y];
   });
   (f.def.fx || []).forEach(function (q) { const dt = t - q[0]; if (dt < 0 || dt > (q[3] || 0.35)) return; fxDraw(q[1], q[2], dt, q[3] || 0.35, f); });
@@ -478,6 +479,9 @@ function fxDraw(type, p, dt, dur, f) {
   else if (type === 'dust') { for (let i = 0; i < 8; i++) { const x = p.x + (FS.hash(i, 1) - 0.5) * 20 * (0.4 + k), y = p.y - k * 6 * FS.hash(i, 2); if (FS.bayer(Math.round(x), Math.round(y)) < 1 - k) fb.px(Math.round(x), Math.round(y), p.c || F.c3); } }
   else if (type === 'mark') { const s = '!'; fb.rect(p.x - 1, p.y - 7, 2, 5, F.l0); fb.rect(p.x - 1, p.y - 1, 2, 2, F.l0); }
   else if (type === 'lines') { for (let i = 0; i < 6; i++) { const y = p.y + i * 5 - 12; fb.hl(p.x - 20 + Math.round(k * 10), p.x - 6 + Math.round(k * 10), y, F.g4); } }
+  else if (type === 'shuriken') { const x = p.x0 + (p.x1 - p.x0) * k, y = p.y0 + (p.y1 - p.y0) * k, a = dt * 30; for (let i = 0; i < 4; i++) { const aa = a + i * Math.PI / 2; fb.line(x, y, x + Math.cos(aa) * 3, y + Math.sin(aa) * 3, F.g5); } fb.px(Math.round(x), Math.round(y), F.k1); }
+  else if (type === 'smoke') { const r = 6 + k * (p.r || 40); for (let y = Math.floor(p.y - r); y < p.y + r; y++) for (let x = Math.floor(p.x - r * 1.3); x < p.x + r * 1.3; x++) { const d = Math.hypot((x - p.x) / 1.3, y - p.y) / r; if (d < 1 && FS.bayer(x, y) < (1 - d) * (1.2 - k * 0.8) + FS.noise(x * 0.15 + dt * 2, y * 0.15) * 0.3 - 0.2) fb.px(x, y, d < 0.5 ? F.g4 : F.g3); } }
+  else if (type === 'spray') { for (let i = 0; i < 18; i++) { const a = (p.a || -1.2) + (FS.hash(i, 7) - 0.5) * 1.4, v = 6 + FS.hash(i, 8) * 22; const x = p.x + Math.cos(a) * v * k, y = p.y + Math.sin(a) * v * k + k * k * 18; fb.px(Math.round(x), Math.round(y), i % 3 ? F.r3 : F.r2); if (i % 2) fb.px(Math.round(x) + 1, Math.round(y), F.r2); } }
   else if (type === 'blood') { for (let i = 0; i < 5; i++) fb.px(Math.round(p.x + i * (p.dx || 1)), Math.round(p.y + k * 8 * FS.hash(i, 4)), F.r3); }
 }
 G.fightPos = function () { return fight ? fight.pos : null; };

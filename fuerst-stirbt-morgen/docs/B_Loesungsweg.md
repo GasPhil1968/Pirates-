@@ -40,7 +40,8 @@ Die Kurzlösung zeigt einen vollständigen Weg. Alternativen stehen in Klammern,
 2. Daigo: „Dann kämpfe.“ **Kampf 4** in derselben Komposition wie Kampf 2, aber er hält das Schwert fest. Lösen mit „Der Ochse“, „Lass los“ oder indem Ren ihm das Ärmelfutter gibt.
 3. **Alle Augen:** Sugino will im Torschatten ungesehen verschwinden. Spiegel (falls nicht dabei: von Suzu) auf Sugino oder den Torschatten richten, den Gong schlagen und Gonsuke rufen lassen (ohne Jubel aus Akt III ahmt Suzu den Kanzler nach). Danach ist Sugino entlarvt, und Ren hat die Maske wieder.
 4. Bahre: Totenstäbchen an den Pflöcken benutzen (falls Ren sie nicht hat: Kotarō hat sie aufbewahrt). Tadamasa steht auf.
-5. Entscheidungen: Zeugnis (ganz / Sugino + Daigo / nur Sugino), Reis (Kaede / Fürst / Familien), Zeit (bleiben / gehen).
+Nach der Entlarvung springt ein Shinobi Suginos vom Torbau, um ihn zum Schweigen zu bringen; Ayame fängt ihn ab (**Szene „Schatten vom Dach“**).
+5. Entscheidungen: Zeugnis (ganz / Sugino + Daigo / nur Sugino). Bei „ganz“ oder „Sugino + Daigo“ bittet Daigo um Seppuku: aufhalten (Verbannung) oder sein Kaishakunin sein (**Szene „Daigos letzter Gang“**, Daigo stirbt). Reis (Kaede / Fürst / Familien). Urteil: Sugino begeht Seppuku; Kaishakunin wählen (Ren / Daigo / ein Wächter) (**Szene „Das Urteil“**). Zeit (bleiben / gehen).
 
 ## Enden
 | Ende | Bedingung | Epilog |
