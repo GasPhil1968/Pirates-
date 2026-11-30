@@ -13,14 +13,14 @@ K.ANLEITUNG_HTML = [
   '<h3>Das Beweisbuch</h3><p>Alles Wichtige landet im Beweisbuch, getrennt nach <b>selbst gesehen</b>, <b>von jemandem gehört</b> und <b>daraus geschlossen</b>. Wähle einen Eintrag und tippe „Gegenüberstellen …“, dann einen zweiten: Passen beide zusammen, entsteht ein Schluss. Passen sie nicht, sagt Jūbei, warum. Falsche Schlüsse kosten nichts.</p>',
   '<p>Die <b>Tagesuhr</b>: Niemand in diesem Kyōto nennt eine Uhrzeit. Zeit erschließt sich aus Alltagshandlungen – Reis wartet, Lampen werden angezündet, Brei wird gegessen, Schalen werden gespült. Lege sie in die richtige Reihenfolge, und Widersprüche werden sichtbar.</p>',
   '<h3>Hilfe und Aufgaben</h3><p>„Aufgaben“ zeigt, was ansteht. „Hilfe“ gibt zu jeder offenen Aufgabe drei Stufen: einen Schubs, einen deutlichen Hinweis, zuletzt die Lösung.</p>',
-  '<h3>Kämpfe</h3><p>Vier kurze Kampfszenen laufen als Animation ab. Du kannst jede überspringen; danach geht es genauso weiter. Es gibt keine Reflexprüfungen, keinen Tod, keine Sackgassen und keinen Zeitdruck.</p>',
-  '<h3>Speichern</h3><p>Bei jedem Ortswechsel wird automatisch gesichert. Im Menü gibt es drei weitere Speicherplätze. Nach dem ersten vollständigen Laden läuft das Spiel auch ohne Netz.</p>',
+  '<h3>Kämpfe</h3><p>Vier Kampfszenen und am Ende Sōans Seppuku laufen als inszenierte Animation ab. Du kannst jede überspringen; danach geht es genauso weiter. Keine Reflexprüfungen, keine Sackgassen, kein Zeitdruck.</p><p><b>Hinweis:</b> Das Spiel zeigt Blut, Tote und eine Enthauptung. Menü → „Blut und Härte: aus“ entfernt Blut und blendet die Seppuku-Szene vor dem Schnitt ab.</p>',
+  '<h3>Speichern</h3><p>Bei jedem Ortswechsel wird automatisch gesichert. Im Menü gibt es drei weitere Speicherplätze. Nach dem ersten vollständigen Laden läuft die Netlify-Fassung auch ohne Netz.</p>',
   '<h3>Ton</h3><p>Jedes Viertel klingt anders. Alles Hörbare, auch das Lied des Lautenspielers, steht zusätzlich als Text im Bild – das Spiel ist ohne Ton vollständig lösbar.</p>'
 ].join('');
 function start() {
   K.init(); K.UI.init();
   K.UI.titel();
-  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0 && !window.KYO_ARTEFAKT) {
     navigator.serviceWorker.register('sw.js').then(function () {
       navigator.serviceWorker.addEventListener('message', function (e) { if (e.data === 'offline-bereit') document.getElementById('offline').textContent = 'Offline bereit ✓'; });
       if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('pruefen');
