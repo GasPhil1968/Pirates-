@@ -1,3 +1,5 @@
+> **Neu in diesem Repository:** [`fuerst-stirbt-morgen/`](fuerst-stirbt-morgen/README.md) – „Der Fürst stirbt erst morgen“, ein eigenständiges Adventure in fünf Akten (Sengoku-Japan). Netlify-ZIP unter `fuerst-stirbt-morgen/dist/`.
+
 # M. Adventure – Kapitel Mostar 1955 „Der Genosse kommt!“
 
 Point-and-Click-Adventure im Browser, deutsch. Erste spielbare Umsetzung aus dem Spielkonzept „M. Adventure“: das Kapitel **Mostar 1955** (Fassung 1.1 mit erweiterten Rätseln) als abgeschlossener Abschnitt mit Einstieg, drei verbundenen Rätselketten, Finale und Abschlussbild. Grafik, Bedienung und Technik folgen der untersuchten MALA-Fassung („Die Stillen“); Inhalte, Figuren und Orte stammen aus dem PDF bzw. sind als eigene Ergänzungen gekennzeichnet.

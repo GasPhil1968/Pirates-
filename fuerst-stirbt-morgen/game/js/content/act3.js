@@ -33,13 +33,16 @@ FS.drawNacht = function (who, phase) {
     // Papierschiebetür im Hintergrund, Schatten darauf
     for (let x = 60; x < 260; x += 20) fb.vl(x, 10, 110, ramp(Rr, 0.35 * lamp + 0.05, x, 10));
     for (let y = 30; y < 110; y += 26) fb.hl(60, 259, y, ramp(Rr, 0.3 * lamp + 0.05, 60, y));
-    // zwei Figuren, nah, die Stirn fast aneinander
-    const lut = FS.toneLut(Rr, 1.0, lamp > 0.3 ? 10 : -10);
-    const ren = FS.drawFigure(FS.CAST.ren, FS.lerpPose(FS.POSES.stand, FS.POSES.embrace, Math.min(1, t / 3)), 'R', 1.9, t);
-    const her = FS.drawFigure(FS.CAST[who], FS.lerpPose(FS.POSES.stand, FS.POSES.embrace, Math.min(1, t / 3.4)), 'R', 1.9 * (FS.CAST[who].H / 56) / (FS.CAST[who].H / 56), t);
-    const gap = 30 - Math.min(18, t * 6);
+    // zwei Figuren, nah, im Lampenlicht – ohne Schwerter, die Stirn fast aneinander
+    const lut = FS.stepLut(lamp > 0.3 ? -1 : -4), k2 = Math.min(1, t / 3);
+    const rc = Object.assign({}, FS.CAST.ren, { extras: [] }), hc = FS.CAST[who];
+    const lean = FS.P({ lean: 0.12 * k2, head: 0.18 * k2, aF: [0.9 + 0.5 * k2, 1.2], aB: [0.6 + 0.6 * k2, 1.4] });
+    const ren = FS.drawFigure(rc, lean, 'R', 1.9, t);
+    const her = FS.drawFigure(hc, FS.P({ lean: 0.1 * k2, head: 0.25 * k2, aF: [1.0 + 0.6 * k2, 1.5], aB: [0.4 + 0.5 * k2, 1.6] }), 'R', 1.9 * 56 / hc.H * (hc.H / 56), t);
+    const gap = 30 - Math.min(16, t * 5);
     fb.blit(ren.img, 160 - gap - ren.ox, 140 - ren.oy, false, lut);
     fb.blit(her.img, 160 + gap - (her.img.w - her.ox), 140 - her.oy, true, lut);
+    sc.warm(fb, FS.lf.circle(L.lamp[0], L.lamp[1] + 10, 200, 160, 0.5 * lamp));
     // Lampe
     fb.rect(L.lamp[0] - 4, L.lamp[1], 8, 12, lamp > 0.1 ? F.o4 : F.k2); if (lamp > 0.1) FS.glow(fb, L.lamp[0], L.lamp[1] + 6, 30 * lamp, t, 1.2 * lamp, 144);
     if (phase === 'aus' && lamp < 0.1) for (let i = 0; i < 6; i++) { const y = L.lamp[1] - (t - 3) * 8 - i * 4; fb.px(L.lamp[0] + Math.round(Math.sin(t * 3 + i) * 2), Math.round(y), F.g1); }
@@ -75,6 +78,7 @@ FS.room({
     FS.light(b, FS.lf.sum(FS.lf.circle(30, 50, 120, 90, 1.2), FS.lf.vignette(320, 144, 1.3)));
     return b;
   },
+  anim: function (fb, v) { const k = (Math.sin(v.t * 1.3) + 1) / 2; fb.poly([[130, 89], [149, 89 - Math.round(k * 3)], [149, 93], [130, 93]], F.w4); if (Math.sin(v.t * 0.7) > 0.97) { fb.px(140, 94, F.k1); } },
   npcs: function (S, G) { const l = []; if (G.act === 3 && !G.flags['a3.duell']) { l.push({ id: 'bunzo', x: 154, y: 122, dir: 'R', pose: 'seiza' }); if (!G.flags['a3.heroldWeg']) l.push({ id: 'gonsuke', x: 250, y: 126, dir: 'L' }); } if (G.act === 3 && G.flags['a3.duell']) l.push({ id: 'bunzo', x: 154, y: 122, dir: 'R', pose: 'seiza' }); if (G.act === 3 && G.flags['a3.suzuHilft'] && !G.flags['a3.duell']) l.push({ id: 'suzu', x: 34, y: 120, dir: 'R', hot: true }); return l; },
   enter: async function (A) { if (A.G.act === 3 && A.erstmals('a3.schreib')) { await A.erz('Bunzō schreibt. Der Herold Gonsuke steht in der Ecke und macht Stimmübungen. „Ma-me-mi-mo-MU!“'); await A.sagt('gonsuke', 'Der Deserteur! Kommst du, um dir anzuhören, wie ich deinen Fall ankündige? Ich habe eine sehr tragische Stimme heute.'); } },
   hotspots: [
@@ -150,6 +154,7 @@ FS.room({
   id: 'duellhof', name: 'Duellhof vor dem Hof', width: DW, floor: 'stein', music: function (S, G) { return G.flags['a3.duell'] ? 'nacht' : 'duell'; }, amb: 'menge', start: [40, 128, 'R'], entries: { plan: [30, 128, 'R'] },
   walk: [[[10, 108], [300, 108], [300, 140], [10, 140]]], blocked: function () { return [[196, 96, 124, 12]]; }, scale: function (y) { return 0.92 + (y - 110) * 0.004; },
   paint: paintDuellhof,
+  anim: function (fb, v) { for (let i = 0; i < 9; i++) { const x = (hash(i, 1) * 200 + v.t * (6 + hash(i, 2) * 6)) % 220, y = (hash(i, 3) * 60 + v.t * (9 + hash(i, 4) * 5)) % 120 + 20; fb.px(Math.round(x + Math.sin(v.t * 2 + i) * 3), Math.round(y), i % 2 ? F.r4 : F.o3); } },
   npcs: function (S, G) {
     const f = G.flags, l = [];
     if (G.act !== 3) return l;

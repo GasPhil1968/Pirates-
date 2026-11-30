@@ -76,12 +76,17 @@ FS.showEnding = async function (id) {
   if (id === 'zeit') {
     await A.erz('Niemand sieht hin. Ich setze die Maske auf.');
     A.sfx('zeit'); await A.blitz(400); await A.wait(300);
+    A.weg('maske');
     await A.erz('Holz fällt ins Wasser des Grabens. Die Maske treibt im Morgenlicht, wo sie vor drei Jahren trieb. Jemand wird sie finden. In vierhundert Jahren findet sie wieder jemand.');
     await A.gehZu('laden', 'epi');
     await folge(A, [
       ['#', 'Gegenwart. Der nächste Morgen. Herrn Tadas Laden riecht nach Tee.'],
       ['tada', 'Sie sind zurück. Ich habe zwei Tassen hingestellt. Ich stelle seit drei Jahren jeden Morgen zwei Tassen hin.'],
-      ['ren', 'Herr Tada.'], ['#', 'Er verbeugt sich. Nicht wie ein Ladenbesitzer. Wie ein Fürst vor einem Wächter, den er einmal fortgeschickt hat. Am Schlüsselbein, über dem Kragen, eine alte Narbe.'],
+      ['ren', 'Herr Tada.']
+    ]);
+    A.npcGeste('tada', 'bowDeep', 2200);
+    await folge(A, [
+      ['#', 'Er verbeugt sich. Nicht wie ein Ladenbesitzer. Wie ein Fürst vor einem Wächter, den er einmal fortgeschickt hat. Am Schlüsselbein, über dem Kragen, eine alte Narbe.'],
       ['ren', 'Tadaoki-sama.'],
       ['tada', 'Seit drei Jahren hat mich niemand so genannt. Ich hatte gehofft, es nie wieder zu hören. Und ich habe auf nichts anderes gewartet.'],
       ['tada', 'Ich bin geflohen, Ren. Ich lag im Wasser, und als der Junge auf dem Turm wegsah, setzte ich die Maske auf. Ich habe mein Haus im Stich gelassen.'],

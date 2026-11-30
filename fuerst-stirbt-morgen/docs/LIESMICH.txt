@@ -1,0 +1,47 @@
+DER FÜRST STIRBT ERST MORGEN
+Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 1.0
+Für Erwachsene: Intrige, Schwertkämpfe, erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“
+stellbar). Ren kann nicht sterben und nicht steckenbleiben.
+
+SPIELEN
+  • Netlify: Den Inhalt dieses ZIPs (index.html liegt in der Wurzel) bei app.netlify.com → „Add new site“ →
+    „Deploy manually“ hochladen oder den entpackten Ordner auf app.netlify.com/drop ziehen.
+  • Auf dem iPad die Adresse in Safari öffnen und warten, bis auf dem Titelbild unten rechts „Offline bereit ✓“ steht.
+    Dann Teilen → „Zum Home-Bildschirm“: Das Spiel startet im Vollbild und läuft danach auch ohne Internet.
+  • Am Computer genügt ein moderner Browser (Chrome, Edge, Firefox, Safari). Querformat. Ton an lohnt sich.
+  • Direkt per Doppelklick auf index.html geht auch – nur die Offline-Installation braucht einen Webserver.
+
+BEDIENUNG
+  • Tippen/Klicken auf den Boden: Ren geht hin.
+  • Tippen auf ein Ding oder eine Person: ein Menü mit dem, was dort gerade Sinn ergibt (Ansehen, Nehmen, Reden,
+    Benutzen, Schieben, Öffnen, Setzen …). Gibt es nur „Ansehen“, schaut Ren direkt hin. Ausgänge: einmal tippen.
+  • Liegen zwei Ziele dicht beieinander, fragt das Spiel „Welches?“.
+  • Inventar unten: Gegenstand antippen → Ansehen / Benutzen mit … (dann Ziel antippen) / Benutzen.
+    Oder den Gegenstand auf ein Ziel im Bild bzw. auf einen anderen Gegenstand ziehen.
+  • Gespräche: Antwort antippen. Ein ♥ markiert einen Flirt. Freundlich bleiben oder ablehnen geht immer.
+  • Reden überspringen: irgendwo hintippen (am Computer auch Leertaste).
+  • Tipp: gestufte Hilfe zur aktuellen Aufgabe – erst ein Schubs, dann deutlicher, zuletzt die Lösung.
+  • Aufgaben: was gerade ansteht und was erledigt ist; dort auch das Notizbuch mit allen Hinweisen.
+  • Zeigen: alle anklickbaren Stellen kurz markieren (am Computer: Taste H).
+  • Kämpfe sind Teil der Geschichte: ansehen, „Überspringen“ oder „Nochmal ansehen“. Überspringen führt zum selben
+    Ergebnis. Im Menü und auf dem Titelbild lassen sich gesehene Kämpfe jederzeit wieder abspielen.
+  • Menü (oder Esc): Speichern (3 Plätze), Laden, Einstellungen (Texttempo, Musik, Geräusche, intime Szenen),
+    Kämpfe ansehen, Anleitung, Vollbild, zurück zum Titelbild.
+
+SPIELSTÄNDE
+  • Automatisch gespeichert wird bei jedem Ortswechsel und nach jeder großen Entscheidung („Fortsetzen“ auf dem
+    Titelbild). Dazu drei manuelle Plätze mit Vorschaubild, Akt, Ort und Spielzeit.
+  • „Akt wählen“ auf dem Titelbild startet jeden Akt mit einem vorbereiteten Stand.
+  • Spielstände liegen im Browser (localStorage). Safari löscht Daten von Seiten, die lange nicht geöffnet wurden;
+    die App auf dem Home-Bildschirm ist davon nicht betroffen.
+
+SPIELDAUER (Schätzung)
+  Erster Durchgang etwa 2½ bis 3½ Stunden, gründlich mit allen Nebengesprächen, Beziehungsszenen und
+  Fehlversuchen etwa 4 Stunden. Drei Enden, dazu Varianten nach der Wahl in Akt IV, nach Rens Zeugnis, nach dem,
+  dem er den Reis anvertraut, und nach der Frau, der er nahegekommen ist – oder der Freundschaft.
+
+DATEIEN
+  index.html, css/, js/   das ganze Spiel (Grafik, Musik und Geräusche werden im Browser erzeugt)
+  sw.js                   Offline-Speicher (jede neue Fassung bekommt eine neue Prüfsumme)
+  manifest.webmanifest    App-Angaben für „Zum Home-Bildschirm“
+  icon-*.png              App-Symbole

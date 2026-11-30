@@ -122,6 +122,11 @@ function updActor(a, dt) {
     if (a.dir === 'L' || a.dir === 'R') a.lastSide = a.dir;
   }
   if (a.gest && gt - a.gest.t0 > a.gest.ms) { const r = a.gest.res; a.gest = null; if (r) r(); }
+  // persönliche Geste im Leerlauf: man erkennt die Figur auch ohne Porträt
+  if (a.id !== 'ren' && !a.path && !a.pose && !a.gest && !a.talking && !a.silhouette && a.cast.gesture && mode === 'play') {
+    a.idleT = (a.idleT || (4000 + (a.cast.H * 131) % 5000)) - dt;
+    if (a.idleT <= 0) { a.idleT = 7000 + Math.random() * 7000; gesture(a, a.cast.gesture, 1500); }
+  }
 }
 function poseOf(a) {
   if (a.gest) return a.gest.fn((gt - a.gest.t0) / a.gest.ms);
@@ -492,7 +497,7 @@ G.fightSkip = function () { if (!fight) return; fight.t0 = gt - fight.def.dur * 
 G.fightDone = function () { if (!fight) return false; return fight.t >= fight.def.dur; };
 G.fightReplay = function () { if (!fight) return; fight.t0 = gt; fight.fired = {}; };
 G.fightFinish = function (how) { if (fight && fight.res) { const r = fight.res; fight.res = null; r(how || 'ok'); } };
-G.playFightGallery = function (id) { if (mode !== 'play' && mode !== 'title') return; const was = mode; playFight(id, true).then(function () { mode = was; }); };
+G.playFightGallery = function (id) { if (mode !== 'play' && mode !== 'title') return; const was = mode; playFight(id, true).then(function () { mode = was; if (was === 'title') FS.UI.title(); }); };
 G.fightTime = function () { return fight ? fight.t : -1; };
 
 // ------------------------------------------------------------------ Akte, Aufgaben, Tipps

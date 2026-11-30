@@ -8,7 +8,10 @@ function B(G) { return G.wahl4 === 'urkunde'; }
 
 // ---- Zeichnen: Reiswagen, Bahre, Holzstoß, Menge
 FS.animTor = function (fb, v) {
-  const G = v.G; if (G.act !== 5 && G.act !== 6) return;
+  const G = v.G;
+  // Die Noren der Häuser wehen im Wind vom Fluss
+  for (let i = 0; i < 4; i++) { const x = i * 66 + 18 - v.kx; if (x < -30 || x > 330) continue; for (let k = 0; k < 22; k++) { const sw = Math.round(Math.sin(v.t * 2 + i + k * 0.2) * 1.5); fb.px(x + k + sw, 78, fb.get(x + k, 77)); } }
+  if (G.act !== 5 && G.act !== 6) { const kr = (v.t * 18) % 520 - 60 - v.kx * 0.5; fb.px(Math.round(kr), 20 + Math.round(Math.sin(v.t * 3) * 2), F.k1); fb.px(Math.round(kr) + 1, 19 + Math.round(Math.sin(v.t * 3 + 1) * 2), F.k1); fb.px(Math.round(kr) - 1, 19 + Math.round(Math.sin(v.t * 3 + 1) * 2), F.k1); return; }
   const kx = v.kx, f = G.flags;
   // Reiswagen vor und hinter dem Tor
   const carts = f['a5.reisZurueck'] ? [[60], [104]] : [[96], [452]];

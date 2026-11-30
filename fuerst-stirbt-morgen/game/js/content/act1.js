@@ -284,7 +284,7 @@ FS.room({
   scale: function (y) { return 0.9 + (y - 110) * 0.004; },
   paint: paintBuehne, layers: screenLayer,
   figLut: function (x, y, S, G) { if (x < 150) return G.act === 1 ? -2 : -1; return null; },
-  anim: function (fb, v) { [[380, 98], [466, 98]].forEach(function (p) { FS.glow(fb, p[0] - v.kx, p[1], 10, v.t, 0.8); }); FS.glow(fb, 334 - v.kx, 91, 4, v.t * 3, 0.9); if (v.G.act === 1) { FS.glow(fb, 201 - v.kx, 36, 14, v.t, 0.6); FS.glow(fb, 349 - v.kx, 36, 14, v.t, 0.6); } },
+  anim: function (fb, v) { [[380, 98], [466, 98]].forEach(function (p) { FS.glow(fb, p[0] - v.kx, p[1], 10, v.t, 0.8); }); FS.glow(fb, 334 - v.kx, 91, 4, v.t * 3, 0.9); for (let i = 0; i < 10; i++) { const k = ((v.t * 0.4 + i / 10) % 1), y = 90 - k * 40, x = 334 + Math.sin(k * 9 + v.t) * (2 + k * 5) - v.kx; if (FS.bayer(Math.round(x), Math.round(y)) < 0.6 - k * 0.5) fb.px(Math.round(x), Math.round(y), F.g4); } if (v.G.act === 1) { FS.glow(fb, 201 - v.kx, 36, 14, v.t, 0.6); FS.glow(fb, 349 - v.kx, 36, 14, v.t, 0.6); } },
   npcs: function (S, G) {
     const f = G.flags, l = [];
     if (G.act === 1) {

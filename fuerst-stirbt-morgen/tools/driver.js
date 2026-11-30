@@ -26,6 +26,7 @@ async function open(opts = {}) {
         if (s.errors.length) throw new Error('Spielfehler: ' + s.errors[0]);
         const card = await p.locator('.card').count();
         if (card) { await p.locator('.card').first().click({ force: true }).catch(() => {}); await p.waitForTimeout(150); continue; }
+        if (s.modal && !s.dlg && (await p.locator('#modal .panel.doc').count())) { await p.locator('#modal .panel.doc .bbtn').first().click(); await p.waitForTimeout(120); continue; }
         if (s.dlg || s.modal) return s;
         if (s.mode === 'fight') return s;
         if (!s.busy && !s.speaking) { await p.waitForTimeout(120); const s2 = await D.st(); if (!s2.busy && !s2.speaking && !(await p.locator('.card').count())) return s2; continue; }
@@ -52,10 +53,7 @@ async function open(opts = {}) {
     async useOn(item, id, drag) {
       if (process.env.LOG) console.log('  use', item, '->', id, drag ? '(ziehen)' : '');
       await D.idle(); if (!id.startsWith('item:')) await D.vis(id);
-      const slot = p.locator('.slot[data-item="' + item + '"]');
-      if (!(await slot.count())) { await p.locator('#inv-l').click().catch(() => {}); await p.locator('#inv-r').click().catch(() => {}); }
-      for (let i = 0; i < 4 && !(await slot.count()); i++) { await p.locator('#inv-l').click().catch(() => {}); }
-      for (let i = 0; i < 4 && !(await slot.isVisible().catch(() => false)); i++) { await p.locator('#inv-r').click().catch(() => {}); }
+      const slot = await D.findSlot(item);
       const bb = await slot.boundingBox(); if (!bb) throw new Error('Gegenstand fehlt: ' + item);
       if (drag) {
         const h = id.startsWith('item:') ? null : await p.evaluate(i => FSDBG.hot(i), id);
@@ -78,7 +76,8 @@ async function open(opts = {}) {
       const which = p.locator('.menu button[data-h="' + id + '"]'); if (await which.count()) await which.first().click();
       return D.idle();
     },
-    async itemAction(item, label) { await D.idle(); const slot = p.locator('.slot[data-item="' + item + '"]'); const bb = await slot.boundingBox(); await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150); await p.locator('.menu button[data-v="' + label + '"]').click(); await p.waitForTimeout(150); return D.idle(); },
+    async findSlot(item) { const slot = p.locator('.slot[data-item="' + item + '"]'); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-l').click().catch(() => {}); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-r').click().catch(() => {}); return slot; },
+    async itemAction(item, label) { await D.idle(); const slot = await D.findSlot(item); const bb = await slot.boundingBox(); await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150); await p.locator('.menu button[data-v="' + label + '"]').click(); await p.waitForTimeout(150); return D.idle(); },
     async fight(skip) { for (let i = 0; i < 200; i++) { const s = await D.st(); if (s.mode === 'fight') break; await p.waitForTimeout(100); } if (skip) await p.locator('#f-skip').click(); await p.locator('#f-go').waitFor({ state: 'visible', timeout: 30000 }); await D.shot('kampf_' + Date.now() % 100000); await p.locator('#f-go').click(); await p.waitForTimeout(200); return D.idle(); },
     async closeNah() { await D.idle(); if (await p.locator('#nahzu').isVisible()) { await p.locator('#nahzu').click(); await p.waitForTimeout(600); } return D.idle(); },
     async closeModal() { const b = p.locator('#modal .bbtn', { hasText: /Schließen|Weiterspielen/ }); if (await b.count()) await b.first().click(); await p.waitForTimeout(150); },

@@ -13,7 +13,7 @@ async function act3(D) {
   await plan(D, 'schreibstube'); await D.hot('suzu', 'rede'); await D.say('jetzt');
   await D.hot('gedichtHot', 'nimm'); await D.useOn('gedicht', 'ueberwurf');
   await plan(D, 'duellhof'); await D.hot('daigo', 'rede'); await D.say('los');
-  await D.fight(false); await D.idle(); await D.say('ja');
+  await D.fight(!!process.env.SKIP); await D.idle(); await D.say('ja');
   await D.hot('daigo', 'rede'); await D.say('los');
   await plan(D, 'garderobe'); await D.idle(); const o = await D.opts(); if (o.includes('jetzt')) await D.say('jetzt'); await D.idle(); const o2 = await D.opts(); if (o2.includes('nein')) await D.say(process.env.NACHT ? 'ja' : 'nein');
   await D.hot('plan'); await D.hot('ort_nacht', 'benutze');
@@ -24,6 +24,7 @@ async function act4(D) {
   await D.hot('lampe', 'benutze'); await D.say('fuchs');
   await D.hot('lampe', 'schiebe');
   await D.hot('tuer', 'oeffne');
+  if (process.env.FLIRT) { await D.hot('ayame', 'rede'); await D.say('flirt'); await D.say('ende'); }
   await D.itemAction('maske', 'Benutzen');
   await D.hot('ayame', 'rede'); await D.say('umdrehen');
   await D.itemAction('maske', 'Benutzen');
@@ -59,8 +60,10 @@ async function act5(D) {
   await D.idle(); if (!(await D.flag('a5.entlarvt'))) { await D.hot('suzu', 'rede'); await D.say('herold'); }
   await D.useOn('staebchen', 'bahre');
   const [z, r, t] = ENDE.split(',');
-  await D.idle(); await D.choice(z); await D.choice(r); await D.shot('a5_vorzeit'); await D.choice(t);
-  for (let i = 0; i < 400; i++) { const st = await D.st(); if (st.mode === 'title') break; if (st.dlg) { const o = await D.opts(); await D.say(o[0]); } await D.p.keyboard.press('Space'); const c = D.p.locator('.card'); if (await c.count()) { if (i % 10 === 0) await D.shot('ende_' + i); await c.first().click({ force: true }).catch(() => {}); } await D.p.waitForTimeout(150); }
+  await D.idle(); await D.choice(z); await D.choice(r); await D.shot('a5_vorzeit');
+  if (process.env.EPISHOT) { await D.p.locator('#modal .opt[data-k="' + t + '"]').click(); for (let i = 0; i < 70; i++) { await D.p.waitForTimeout(700); if (i % 3 === 0) await D.shot('epi_' + String(i).padStart(2, '0')); const c = D.p.locator('.card'); if (i % 3 === 2 && await c.count()) await c.first().click({ force: true }).catch(() => {}); if ((await D.st()).mode === 'title') break; } }
+  else await D.choice(t);
+  for (let i = 0; i < 400; i++) { const st = await D.st(); if (st.mode === 'title') break; if (st.dlg) { const o = await D.opts(); await D.say(o[0]); } if (i % 12 === 0) await D.shot('epi_' + i); await D.p.keyboard.press('Space'); const c = D.p.locator('.card'); if (await c.count()) { if (i % 10 === 0) await D.shot('ende_' + i); await c.first().click({ force: true }).catch(() => {}); } await D.p.waitForTimeout(150); }
 }
 module.exports = { act3, act4, act5 };
 if (require.main === module) (async () => {
@@ -71,7 +74,7 @@ if (require.main === module) (async () => {
     if (from <= 3) { await act3(D); console.log('-> Akt', (await D.st()).act); }
     if (from <= 4) { await act4(D); console.log('-> Akt', (await D.st()).act, 'wahl4', WAHL4); }
     await act5(D);
-    const st = await D.st(); console.log('Ende erreicht, Modus', st.mode);
+    const st = await D.st(); console.log('Ende erreicht, Modus', st.mode, 'Ende', st.ending, 'Nächte', JSON.stringify(st.night), 'Herzen', JSON.stringify(st.heart), 'Zeugnis', st.zeugnis, 'Reis', st.reis, 'Zeit', st.zeit);
   } catch (e) { console.log('FEHLER', e.message.slice(0, 700)); await D.shot('fehler'); }
   console.log(D.errs.join('\n') || 'keine Konsolenfehler');
   await D.b.close();
