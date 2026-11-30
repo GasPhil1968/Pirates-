@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0a0a10">
+<title>Der Fürst stirbt erst morgen</title>
+<meta name="description" content="Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit. Für Erwachsene.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Der Fürst">
+<link rel="stylesheet" href="css/game.css">
+</head><body>
+<div id="wrap">
+  <div id="stage">
+    <canvas id="world" width="320" height="144" aria-label="Spielwelt"></canvas>
+    <div id="fx"></div>
+    <div id="hover"></div>
+    <div id="bar">
+      <div class="bcol"><button id="b-tipp" class="bbtn">Tipp</button><button id="b-aufg" class="bbtn">Aufgaben</button></div>
+      <button id="inv-l" class="iarr" aria-label="Inventar zurück">‹</button>
+      <div id="inv"></div>
+      <button id="inv-r" class="iarr" aria-label="Inventar weiter">›</button>
+      <div class="bcol"><button id="b-zeig" class="bbtn">Zeigen</button><button id="b-menu" class="bbtn">Menü</button></div>
+    </div>
+    <div id="nahbar"><span id="nahname"></span><button id="nahzu" class="bbtn">Zurück</button></div>
+    <div id="fightbar"><button id="f-skip" class="bbtn">Überspringen ▸▸</button><button id="f-again" class="bbtn">Nochmal ansehen</button><button id="f-go" class="bbtn hot">Weiter</button></div>
+    <div id="layer"></div>
+    <div id="toast"></div>
+    <div id="title"></div>
+    <div id="modal"></div>
+    <div id="rot"><p>Dieses Spiel wird quer gespielt.<br>Bitte das Gerät drehen.</p></div>
+  </div>
+</div>
+<script src="js/engine/pix.js"></script>
+<script src="js/engine/figure.js"></script>
+<script src="js/engine/audio.js"></script>
+<script src="js/engine/engine.js"></script>
+<script src="js/engine/ui.js"></script>
+<script src="js/art/cast.js"></script>
+<script src="js/art/portraits.js"></script>
+<script src="js/art/icons.js"></script>
+<script src="js/art/scenery.js"></script>
+<script src="js/content/items.js"></script>
+<script src="js/content/act1.js"></script>
+<script src="js/content/act2.js"></script>
+<script src="js/content/act3.js"></script>
+<script src="js/content/act4.js"></script>
+<script src="js/content/act5.js"></script>
+<script src="js/content/fights.js"></script>
+<script src="js/content/endings.js"></script>
+<script src="js/engine/main.js"></script>
+</body></html>
