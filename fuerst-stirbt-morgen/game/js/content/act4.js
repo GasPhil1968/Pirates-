@@ -225,7 +225,7 @@ FS.room({
     if (entry === 'zeit' && A.erstmals('a4.archiv')) {
       await A.erz('Ich stehe im Archivgewölbe. Eine Öllampe, Regale voller Rollen. An einem Pfeiler kniet ein Mann in einem zerknitterten Untergewand, an den Fuß gekettet.');
       await A.sagt('tadamasa', 'Wer … Wie bist du hier hereingekommen? Die Tür ist zu. Bist du ein Geist? Bist du der Geist meines Bruders? Du bist zu jung für meinen Bruder.');
-      await A.sag('Herr. Ich bin Hayami Ren. Wächter am Flusstor.');
+      await A.sag('Tono. Ich bin Hayami Ren. Wächter am Flusstor.');
       await A.sagt('tadamasa', 'Der Feigling? Wunderbar. Ein Feigling rettet mich. Das wird eine Geschichte für die Chronik. Wenn ich die Chronik überlebe.');
     }
   },
@@ -240,7 +240,7 @@ FS.room({
 async function dlgTadamasa4(A) {
   for (;;) {
     const k = await A.wahl([
-      { t: 'Wie seid Ihr hierhergekommen, Herr?', k: 'wie' },
+      { t: 'Wie seid Ihr hierhergekommen, Tono?', k: 'wie' },
       { t: 'Warum habt Ihr Eure eigene Beerdigung geprobt?', k: 'warum' },
       { t: 'Euer Bruder ist nicht geflohen.', k: 'bruder', when: A.f('a4.erlassGesehen') && !A.f('a4.brueder') },
       { t: 'Wartet hier. Ich hole Hilfe.', k: 'ende' }
@@ -262,7 +262,7 @@ ACT4.brueder = async function (A) {
   await A.sag('Du hast einen Schlüssel.');
   await A.sagt('daigo', 'Ich bin Hauptmann der Torwache. Ich habe zu allem einen Schlüssel. Nur zu dieser Kette nicht.');
   await A.npcGeste('daigo', 'jaw', 900);
-  await A.sagt('daigo', 'Hör zu. Beide. Ich war auf dem Turm, in der Flutnacht. Ich habe gesehen, wie Sugino Euren Bruder niedergestochen hat, Herr. Und Hauptmann Yasuda, als der dazwischenging.');
+  await A.sagt('daigo', 'Hör zu. Beide. Ich war auf dem Turm, in der Flutnacht. Ich habe gesehen, wie Sugino Euren Bruder niedergestochen hat, Tono. Und Yasuda-taichō, als der dazwischenging.');
   await A.sagt('daigo', 'Euer Bruder lag im Wasser, verwundet. Er hatte die Maske in der Hand. Ich habe mich abgewandt, eine Herzschlaglänge, weil ich es nicht mehr ansehen konnte. Als ich wieder hinsah, war er fort. Nur die Maske trieb im Wasser.');
   await A.sagt('daigo', 'Eine Stunde später kamst du, Ren. Du hast die Maske aus dem Wasser gefischt. Und dann warst auch du fort.');
   await A.sag('Und vor Gericht hast du gesagt, ich hätte meinen Posten verlassen. Ohne den Befehl.');
@@ -274,12 +274,12 @@ ACT4.brueder = async function (A) {
   if (k === 'bitter') await A.sagt('daigo', 'Nicht für mich. Für Sugino. Ich wollte, dass du es mir eines Tages ins Gesicht sagst. Das hier ist der Tag.');
   if (k === 'hand') { await A.erz('Er erstarrt unter meiner Hand. Dann lässt er den Kopf sinken.'); await A.sagt('daigo', 'Der Ochse von Hanazawa hat uns beide getragen. Weißt du noch?'); }
   await A.sagt('tadamasa', 'Mein Bruder ist nicht geflohen. Er wurde niedergestochen. Von meinem Schwager. Und ich habe drei Jahre lang seine Beerdigung nicht einmal geprobt.');
-  A.notiz('Daigo gesteht: Er sah Sugino Tadaoki und Hauptmann Yasuda niederstechen. Tadaoki verschwand mit der Maske. Daigo verschwieg den Befehl, damit Sugino mich nicht als Mitwisser tötet.');
+  A.notiz('Daigo gesteht: Er sah Sugino Tadaoki-sama und Yasuda-taichō niederstechen. Tadaoki verschwand mit der Maske. Daigo verschwieg den Befehl, damit Sugino mich nicht als Mitwisser tötet.');
   // Der Kanzler vor der Tür
   await A.erz('Draußen, vor der Galerie, Stimmen. Eine davon weint nicht.');
   await A.sagt('sugino', '(gedämpft) Morgen früh legt ihr ihn auf die Bahre. Betäubt, aber atmend – der Hof soll ihn atmen sehen, wenn wir ihn hinaustragen. Der Fürst stirbt erst morgen. Am Tor, auf dem Holzstoß.', { pos: null, name: 'Sugino (vor der Tür)' });
   await A.sagt('sugino', '(gedämpft) Und schüttet Öl in das Archiv. Ich will nicht, dass irgendetwas von damals den Morgen erlebt.', { pos: null, name: 'Sugino (vor der Tür)' });
-  await A.sagt('daigo', 'Raus. Sofort. Die Kette kriegen wir nicht auf. Herr, wir holen Euch morgen von der Bahre.');
+  await A.sagt('daigo', 'Raus. Sofort. Die Kette kriegen wir nicht auf. Tono, wir holen Euch morgen von der Bahre.');
   await A.sagt('tadamasa', 'Geht. Und wenn ich morgen von meiner Bahre aufstehe – dann richtig.');
   A.notiz('Sugino: „Der Fürst stirbt erst morgen. Am Tor, auf dem Holzstoß.“ Er lässt Öl ins Archiv schütten.');
   await A.gehZu('galerie', 'zurueck');

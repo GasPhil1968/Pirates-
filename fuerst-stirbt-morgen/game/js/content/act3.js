@@ -104,7 +104,7 @@ FS.room({
 ACT3.heroldWeg = async function (A) {
   await A.npcGeste('suzu', 'fanFlip', 600);
   await A.sagt('suzu', '„GONSUKE! Zu mir! Sofort! Und bring deine tragische Stimme mit!“', { color: '#a9d4a0', name: 'eine Stimme wie Sugino' });
-  await A.sagt('gonsuke', 'Der Herr Kanzler! Ich komme, Herr!');
+  await A.sagt('gonsuke', 'Sugino-sama! Ich komme, Sugino-sama!');
   await A.npcGeh('gonsuke', -20, 126, true); A.npcWeg('gonsuke'); A.set('a3.heroldWeg');
   await A.sagt('suzu', 'Er wird dreimal um den Hof rennen, bevor er merkt, dass der Kanzler gar nicht da ist. Du hast Zeit für eine Tasse Tee. Oder für ein Verbrechen.');
   await A.npcGeste('bunzo', 'wipe', 600);

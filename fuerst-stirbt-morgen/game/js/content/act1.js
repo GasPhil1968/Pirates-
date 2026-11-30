@@ -75,7 +75,7 @@ FS.room({
     { id: 'rolle', name: 'Hängerolle', r: [104, 6, 34, 52], st: [122, 112, 'B'], schau: async function (A) { await A.doku('Hängerolle', 'Drei Zeilen in alter Schrift, von rechts nach links zu lesen:\n\n„Erst steigt die Welle,\ndann der Mond –\ndie Kiefer bleibt am Ufer.“'); A.set('p0.rolleGelesen'); if (A.erstmals('rolle1')) await A.sag('Man liest es von rechts nach links. Das hat mir im Theater keiner glauben wollen, als ich die alten Programmzettel richtig herum aufgehängt habe.'); } },
     { id: 'druck', name: 'Holzschnitt', r: [148, 16, 44, 34], st: [170, 112, 'B'], schau: async function (A) { await A.sag('Ein Holzschnitt: „Die Bühne im Burghof von Mizuhara, um 1590.“ Ich kenne sie. Ich habe vor ihr Wache gestanden.'); if (A.G.act < 4) await A.sagt('tada', 'Hier stand früher die Hinterbühne der Burg. Genau hier, wo Sie stehen. Sagt man.'); } },
     { id: 'fenster', name: 'Fenster', r: [12, 14, 58, 46], st: [40, 112, 'B'], schau: function (A) { return A.G.act >= 4 ? A.sag('Nachts, Regen, Leuchtschrift. Eine Stadt, die nie schläft, aber auch nie richtig wach ist.') : A.sag('Regen, Ampeln, eine Leuchtreklame für Ramen. Drei Jahre, und ich muss immer noch zweimal hinsehen.'); } },
-    { id: 'regal', name: 'Regal mit Antiquitäten', r: [212, 8, 76, 66], st: [250, 112, 'B'], schau: ['Teekannen, Helme, Fächer. Alles aus meiner Zeit, alles mit Preisschild. Ein Helm wie der von Hauptmann Yasuda kostet so viel wie ein Fahrrad.', 'Auf einer Lackdose klebt ein Zettel: „Nicht anfassen. Sie fasst zurück.“ Tada-san hat Humor. Oder Erfahrung.'] },
+    { id: 'regal', name: 'Regal mit Antiquitäten', r: [212, 8, 76, 66], st: [250, 112, 'B'], schau: ['Teekannen, Helme, Fächer. Alles aus meiner Zeit, alles mit Preisschild. Ein Helm wie der von Yasuda-taichō kostet so viel wie ein Fahrrad.', 'Auf einer Lackdose klebt ein Zettel: „Nicht anfassen. Sie fasst zurück.“ Tada-san hat Humor. Oder Erfahrung.'] },
     { id: 'tuer', name: 'Ladentür', r: [0, 60, 12, 48], st: [16, 124, 'L'], schau: 'Die Tür nach draußen.', benutze: function (A) { return A.G.act >= 4 ? A.sag('Draußen ist nicht mein Weg. Mein Weg ist das Hinterzimmer.') : A.sag('Ich gehe nicht ohne diese Maske. Und kaufen kann ich sie nicht. Ein Requisiteur verdient so viel wie ein Requisit.'); } },
     { id: 'hinten', name: 'Durchgang zum Hinterzimmer', r: [288, 28, 32, 72], st: [298, 118, 'R'], schau: 'Ein Noren mit Wellenmuster. Dahinter das Hinterzimmer.', benutze: function (A) { return A.G.act >= 4 ? FS.ACT4.hinterzimmer(A) : A.sag('Das Hinterzimmer ist privat. Tada-san hat das mit einem Lächeln gesagt, das keine Widerrede erlaubt.'); } },
     { id: 'maske', name: 'Maske', r: [132, 70, 18, 12], st: [140, 112, 'B'], when: function (S, G) { return (G.act < 4 && !G.flags['p0.maskeGenommen']) || (G.act >= 4 && !G.flags['a4.maskeGenommen']); },
@@ -111,7 +111,7 @@ async function dlgTada(A) {
     if (k === 'woher') { await A.sagt('tada', 'Versteigerung in Kyōto. Die Händler wollten sie nicht. Der Riss, sagten sie. Ich fand, die Reparatur ist das Schönste daran.'); await A.sagt('tada', 'Sie dürfen sie ansehen. Nur aufsetzen sollten Sie sie nicht, solange jemand hinsieht. Sagt man.'); A.set('p0.sagtman'); A.notiz('Tada-san: „Aufsetzen nur, wenn keiner hinsieht. Sagt man.“'); }
     if (k === 'zeichen') { if (!A.f('p0.geloest')) await A.sagt('tada', 'Die drei Pflöcke kann man drehen. Wenn sie in der richtigen Reihenfolge stehen, ergibt die Maserung ein Wappen. In meinem Laden liest man übrigens von rechts nach links. Wie die Rolle dort.'); else await A.sagt('tada', 'Mond über drei Wellen. Ein kleines Haus am Fluss, längst vergessen. Ein Fürst, der Prunk nicht leiden konnte.'); }
     if (k === 'sagtman') { await A.sagt('tada', 'Weil ich alt genug bin, um zu wissen, dass das meiste, was man weiß, nur gesagt wurde.'); await A.sagt('tada', 'Und weil man über manche Dinge nicht sagen kann: „Ich habe es selbst erlebt.“'); }
-    if (k === 'kennen') { await A.sagt('tada', 'Sie sind der Requisiteur vom Flusstheater. Ren, nicht wahr? Sie tragen Ihr Schwert, als hätten Sie es nicht vom Fundus.'); await A.sag('Ich habe ihm meinen Namen nicht gesagt.'); await A.sagt('tada', 'Die Stadt ist klein. Und Sie haben Hände wie jemand, der einmal etwas Schweres getragen hat. Kinder vielleicht.'); }
+    if (k === 'kennen') { await A.sagt('tada', 'Sie sind der Requisiteur vom Flusstheater. Ren-san, nicht wahr? Sie tragen Ihr Schwert, als hätten Sie es nicht vom Fundus.'); await A.sag('Ich habe ihm meinen Namen nicht gesagt.'); await A.sagt('tada', 'Die Stadt ist klein. Und Sie haben Hände wie jemand, der einmal etwas Schweres getragen hat. Kinder vielleicht.'); }
   }
 }
 
@@ -144,7 +144,7 @@ FS.room({
         if (A.f('p0.geloest')) return A.sag('Die Pflöcke sitzen jetzt fest. Als hätten sie nur darauf gewartet.');
         A.S.p[i] = (A.S.p[i] + 1) % 3; A.sfx('holz'); A.neu();
         const p = A.S.p;
-        if (p[2] === 0 && p[1] === 1 && p[0] === 2) { A.set('p0.geloest'); A.neu(); A.sfx('hinweis'); await A.wait(500); await A.sag('Die Maserung schließt sich. Ein Mond. Darunter drei Wellen.'); await A.sag('Das Zeichen meines Herrn. Fürst Mizuhara Tadaoki. Der Mann, den ich in der Flutnacht im Stich gelassen haben soll.'); A.notiz('Maske: Pflöcke von rechts nach links – Welle, Mond, Kiefer. Darunter erscheint das Zeichen meines Herrn: Mond über drei Wellen.'); A.aufgabe(); }
+        if (p[2] === 0 && p[1] === 1 && p[0] === 2) { A.set('p0.geloest'); A.neu(); A.sfx('hinweis'); await A.wait(500); await A.sag('Die Maserung schließt sich. Ein Mond. Darunter drei Wellen.'); await A.sag('Das Zeichen meines Herrn. Mizuhara Tadaoki-sama. Der Mann, den ich in der Flutnacht im Stich gelassen haben soll.'); A.notiz('Maske: Pflöcke von rechts nach links – Welle, Mond, Kiefer. Darunter erscheint das Zeichen meines Herrn: Mond über drei Wellen.'); A.aufgabe(); }
         else if (p[0] === 0 && p[1] === 1 && p[2] === 2) { await A.sag('Welle, Mond, Kiefer – von links gelesen. Die Pflöcke rasten nicht ein. Die Maserung läuft gegen die Schrift.'); }
       }
     };
@@ -323,7 +323,7 @@ FS.room({
       schiebe: 'Mit bloßen Händen? Der Schirm wiegt so viel wie ein Ochse und ist doppelt so empfindlich.', oeffne: 'Wenn ich jetzt um den Schirm herumgehe, stehe ich mitten in der Beerdigung. Ungünstig.' },
     { id: 'wagen', name: 'Requisitenwagen', r: function (S, G) { return [G.flags['a1.wagen'] ? 136 : 100, 80, 36, 40]; }, st: function (S, G) { return G.flags['a1.wagen'] ? [126, 126, 'R'] : [90, 126, 'R']; },
       schau: function (A) { return A.f('a1.wagen') ? A.sag('Der Wagen steht jetzt am Schirm. Das untere Scharnier hat sich gedreht.') : A.sag('Ein Requisitenwagen: Fächer, eine Lackkiste, ein Pappmond. Auf Rädern. Er steht einen Schritt vom Schirm entfernt.'); },
-      schiebe: async function (A) { if (A.f('a1.wagen')) return A.sag('Weiter geht es nicht, sonst kippt der Schirm auf den Kanzler.'); if (!A.f('a1.probe1')) return A.sag('Warum sollte ich? Ich weiß noch nicht einmal, was ich sehen will.'); await A.pose('push', 300); A.sfx('holz'); A.set('a1.wagen'); A.refresh(); await A.wait(300); A.pose(null); await A.sag('Der Wagen stößt gegen das untere Scharnier. Die beiden linken Blätter drehen sich ein Stück.'); await A.sagt('suzu', 'Bist du wahnsinnig? Meister Sugino hat gesagt: Nie den Wagen an den Schirm!'); await A.sag('Meister Sugino ist gerade mit Weinen beschäftigt.'); A.aufgabe(); },
+      schiebe: async function (A) { if (A.f('a1.wagen')) return A.sag('Weiter geht es nicht, sonst kippt der Schirm auf den Kanzler.'); if (!A.f('a1.probe1')) return A.sag('Warum sollte ich? Ich weiß noch nicht einmal, was ich sehen will.'); await A.pose('push', 300); A.sfx('holz'); A.set('a1.wagen'); A.refresh(); await A.wait(300); A.pose(null); await A.sag('Der Wagen stößt gegen das untere Scharnier. Die beiden linken Blätter drehen sich ein Stück.'); await A.sagt('suzu', 'Bist du wahnsinnig? Sugino-sama hat gesagt: Nie den Wagen an den Schirm!'); await A.sag('Sugino-sama ist gerade mit Weinen beschäftigt.'); A.aufgabe(); },
       nimm: 'Den ganzen Wagen? Mein Rücken hat schon in der Gegenwart protestiert.', ziehe: function (A) { return A.f('a1.wagen') ? A.sag('Er bleibt, wo er ist. Jetzt sehe ich, was ich sehen will.') : A.sag('Weiter weg vom Schirm bringt nichts.'); } },
     { id: 'kostueme', name: 'Kostümstange', r: [14, 26, 64, 50], st: [44, 124, 'B'], schau: ['Kostüme für das Trauerspiel. Weiß für die Toten, grau für die Trauernden, rosa für Suzu, weil Suzu rosa trägt.', 'Ein Kostüm hat einen eingenähten Bauch. Für die Rolle des Fürsten in der Parodie, vermute ich. Es ist verdächtig gut gepolstert.'] },
     { id: 'ritze', name: 'Dielenritze', r: [114, 128, 24, 8], st: [126, 136, 'B'], when: function (S, G) { return G.flags['a1.futterImSpalt'] && !G.flags['a1.futter']; },
@@ -342,7 +342,7 @@ FS.room({
       benutze: 'Ich lege mich da nicht drauf. In dieser Burg verschwindet man davon.' },
     { id: 'altar', name: 'Totenaltar', r: [316, 86, 26, 18], st: [326, 126, 'B'], when: function (S, G) { return G.flags['a1.kampf'] || G.act >= 2; },
       schau: function (A) { return A.f('a1.staebchen') ? A.sag('Die Schale mit dem Totenreis. Ohne Stäbchen. Der Verstorbene muss jetzt mit den Fingern essen.') : A.sag('Eine Schale Totenreis, zwei Stäbchen senkrecht hineingesteckt, wie es sich für einen Verstorbenen gehört. Daneben Räucherwerk.'); },
-      nimm: async function (A) { if (A.f('a1.staebchen')) return A.sag('Den Reis lasse ich. Auch Tote wollen essen, sagt meine Mutter.'); await A.greif('mittel'); A.set('a1.staebchen'); A.gib('staebchen'); A.neu(); await A.sag('Verzeiht, Herr. Ihr seid ohnehin gerade nicht hier.'); } },
+      nimm: async function (A) { if (A.f('a1.staebchen')) return A.sag('Den Reis lasse ich. Auch Tote wollen essen, sagt meine Mutter.'); await A.greif('mittel'); A.set('a1.staebchen'); A.gib('staebchen'); A.neu(); await A.sag('Verzeiht, Tono. Ihr seid ohnehin gerade nicht hier.'); } },
     { id: 'ausgangL', name: 'Gang zur Garderobe', r: [0, 60, 10, 66], st: [10, 124, 'L'], schau: 'Der Gang hinter der Bühne.', exit: function (S, G) { return G.act >= 2 ? { to: 'karte' } : null; },
       canLeave: async function (A) { if (A.G.act === 1) { await A.sag('Erst muss ich wissen, was hier gespielt wird.'); return false; } return true; } },
     { id: 'ausgangR', name: 'Zum Burghof', r: [470, 60, 10, 80], st: [470, 128, 'R'], schau: 'Hinaus in den Burghof.', when: function (S, G) { return G.act >= 2 || G.flags['a1.kampf']; }, exit: function (S, G) { return G.act >= 2 ? { to: 'karte' } : null; },
@@ -353,7 +353,7 @@ FS.room({
     suzu: { rede: function (A) { return dlgSuzu1(A); }, with: { maske: 'Suzu: „Die gehört jetzt dir. Ich spiele mit meinem eigenen Gesicht, danke.“' } },
     kotaro: { rede: function (A) { return dlgKotaro1(A); }, with: { staebchen: async function (A) { await A.sagt('kotaro', 'Die Totenstäbchen! Das bringt Unglück!'); await A.sag('Mehr als heute?'); await A.sagt('kotaro', '… Nein, wahrscheinlich nicht.'); } } },
     sugino: { rede: function (A) { return dlgSugino1(A); } },
-    tadamasa: { rede: async function (A) { await A.sag('Ich spreche nicht mit Leichen, die gleich aufstehen. Aus Prinzip.'); } , schau: 'Fürst Tadamasa, jüngerer Bruder meines Herrn. Er liegt auf der Bahre und hat die Augen geschlossen. Ab und zu blinzelt er, um zu sehen, wer weint.' },
+    tadamasa: { rede: async function (A) { await A.sag('Ich spreche nicht mit Leichen, die gleich aufstehen. Aus Prinzip.'); } , schau: 'Tadamasa-sama, der jetzige Fürst, jüngerer Bruder meines Herrn. Er liegt auf der Bahre und hat die Augen geschlossen. Ab und zu blinzelt er, um zu sehen, wer weint.' },
     gonsuke: { rede: function (A) { return dlgGonsuke1(A); } },
     matsuzo: { rede: function (A) { return dlgMatsuzo1(A); } }
   },
@@ -391,20 +391,20 @@ FS.room({ id: 'spalt1', name: 'Blick durch den Spalt', noRen: true, noSave: true
   npcs: function (S, G) { return [{ id: 'tadamasa', x: 190, y: 92, dir: 'R', pose: G.flags['a1.aufgesetzt'] ? 'sitBier' : 'lyingUp', scale: 1.8 }, { id: 'sugino', x: 90, y: 140, dir: 'R', pose: 'seiza', scale: 1.8 }]; },
   enter: async function (A) {
     if (A.f('a1.probe1')) return;
-    await A.erz('Durch den Spalt: das Fußende der Bahre, zwei weiße Socken, der Kanzler Sugino auf den Knien. Er weint. Laut. Professionell.');
+    await A.erz('Durch den Spalt: das Fußende der Bahre, zwei weiße Socken, Sugino-sama, der Kanzler, auf den Knien. Er weint. Laut. Professionell.');
     await A.npcGeste('sugino', 'dab', 2000);
     await A.erz('Eine Minute vergeht. Dann setzt sich der Tote auf.');
     A.set('a1.aufgesetzt'); A.refresh(); A.sfx('holz');
-    await A.sagt('tadamasa', 'Schwager. Hör auf zu weinen.');
-    await A.sagt('sugino', 'Herr, ich kann nicht anders, der Schmerz –');
+    await A.sagt('tadamasa', 'Ukon. Hör auf zu weinen.');
+    await A.sagt('sugino', 'Tono, ich kann nicht anders, der Schmerz –');
     await A.sagt('tadamasa', 'Du hast bei meiner Hochzeit genauso geklungen.');
-    await A.sagt('sugino', 'Da war der Schmerz auch echt, Herr.');
+    await A.sagt('sugino', 'Da war der Schmerz auch echt, Tono.');
     await A.sagt('gonsuke', 'UND WEITER! Wer eine Maske hat: TRAUER!');
     A.nahZu(); await A.wait(500);
     await A.sag('Wer eine Maske hat. Das bin wohl ich. „Spiel einfach weiter.“');
     const k = await A.wahl([{ t: '(Tief verneigen und stumm bleiben.)', k: 'verneig' }, { t: '(Laut klagen, wie Sugino.)', k: 'klagen' }, { t: '(Die Maske aufsetzen und dramatisch die Arme heben.)', k: 'arme' }]);
     if (k === 'verneig') { await A.pose('bowDeep', 1400); await A.sagt('gonsuke', 'Gut! Ein Statist mit Würde! Endlich!'); }
-    if (k === 'klagen') { await A.sag('Ooooh! Herr! Wie konntet Ihr nur!'); await A.sagt('tadamasa', 'Wer ist das? Der klingt ja noch falscher als mein Schwager.'); await A.sagt('suzu', '(flüsternd) Zu viel. Viel zu viel.'); }
+    if (k === 'klagen') { await A.sag('Ooooh! Tono! Wie konntet Ihr nur!'); await A.sagt('tadamasa', 'Wer ist das? Der klingt ja noch falscher als mein Schwager.'); await A.sagt('suzu', '(flüsternd) Zu viel. Viel zu viel.'); }
     if (k === 'arme') { await A.pose('cheer', 1000); await A.sag('Ich hebe die Maske – und lasse sie. Nicht hier. Nicht, solange mich jemand sieht. Ich hebe nur die Arme.'); await A.sagt('suzu', '(flüsternd) Was soll das sein? Ein Kranich mit Zahnweh?'); }
     A.set('a1.probe1'); A.set('a1.haengeschirm'); A.refresh();
     await A.sagt('gonsuke', 'UMBAU! Hängeschirm runter! Zweiter Durchgang in Kürze!');
@@ -506,7 +506,7 @@ async function dlgKotaro1(A) {
     if (k === 'ende') return;
     if (k === 'wer') { await A.sagt('kotaro', 'Kotarō! Page des Fürsten. Ich trage seine Sandalen. Heute trage ich gar nichts, weil er tot ist. Übungsweise.'); }
     if (k === 'sicht') { A.set('a1.sicht'); await A.sagt('kotaro', 'Das weiß ich genau, ich hab die Kissen gelegt! Vom Spalt sieht man nur die Füße. Von Platz eins im Zuschauerraum nur den Ärmel, weil der Schirm davor steht. Von Platz drei sieht man den Kopf.'); A.notiz('Kotarō: Vom Spalt sieht man nur das Fußende. Von Zuschauerplatz 1 nur den Ärmel des Fürsten, von Platz 3 den Kopf.'); }
-    if (k === 'drehen') { await A.sagt('kotaro', 'Der Schirm hängt an Scharnieren. Meister Sugino sagt: Nie den Wagen an den Schirm, sonst dreht sich alles. Er sagt das immer zweimal. Dann wird er rot.'); }
+    if (k === 'drehen') { await A.sagt('kotaro', 'Der Schirm hängt an Scharnieren. Sugino-sama sagt: Nie den Wagen an den Schirm, sonst dreht sich alles. Er sagt das immer zweimal. Dann wird er rot.'); }
     if (k === 'umbau') { await A.sagt('kotaro', 'Ich durfte nicht gucken. Der Kanzler hat dem Fürsten den Prunkmantel abgenommen. „Damit er nicht knittert.“ Dann kam der Hängeschirm runter.'); A.notiz('Kotarō: Beim Umbau nahm Sugino dem Fürsten den Prunkmantel ab, „damit er nicht knittert“.'); }
   }
 }

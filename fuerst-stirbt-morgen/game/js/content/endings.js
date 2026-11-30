@@ -109,10 +109,10 @@ FS.showEnding = async function (id) {
     await A.gehZu('tor', [40, 128, 'R']);
     await folge(A, [
       ['#', 'Einen Monat später. Das Flusstor steht offen. Ich trage wieder das Abzeichen der Wache. Außen.'],
-      ['shinkichi', 'Hauptmann Hayami! Mein Vater hat einen neuen Satz gelernt: Wer ein Tor auf Befehl verlässt, kommt als Hauptmann zurück. Er sagt ihn jeden Abend. Meine Mutter sagt, er irrt sich nie.']
+      ['shinkichi', 'Hayami-taichō! Mein Vater hat einen neuen Satz gelernt: Wer ein Tor auf Befehl verlässt, kommt als Hauptmann zurück. Er sagt ihn jeden Abend. Meine Mutter sagt, er irrt sich nie.']
     ]);
     if (G.zeugnis !== 'still') await folge(A, [
-      ['daigo', 'Fürst Tadamasa hat mich nicht zum Tod verurteilt. Nur zum Gehen. Drei Jahre Verbannung, für drei Jahre Lüge. Gerecht.'],
+      ['daigo', 'Tadamasa-sama hat mich nicht zum Tod verurteilt. Nur zum Gehen. Drei Jahre Verbannung, für drei Jahre Lüge. Gerecht.'],
       G.flags['a5.futterZurueck'] ? ['#', 'Am Ärmel seines Reisemantels, außen, ein Stück nachtblaues Futter mit einem goldenen Mond über drei Wellen.'] : null,
       ['ren', 'Pass auf Ochsen auf.'], ['daigo', 'Und du auf Flüsse.'],
       ['#', 'Wir lachen. Dann geht Daigo durch das Tor, das ich bewache, und dreht sich nicht um. Er weiß, dass ich hinsehe.']

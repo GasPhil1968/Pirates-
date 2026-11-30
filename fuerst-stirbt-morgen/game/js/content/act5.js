@@ -75,7 +75,7 @@ FS.ROOMS.tor.talk.kaede = { rede: function (A) { return dlgKaede5(A); }, with: {
 FS.ROOMS.tor.talk.suzu = { rede: function (A) { return dlgSuzu5(A); } };
 FS.ROOMS.tor.talk.gonsuke = { rede: function (A) { return dlgGonsuke5(A); } };
 FS.ROOMS.tor.talk.tome = { rede: function (A) { return dlgTome5(A); } };
-FS.ROOMS.tor.talk.kotaro = { rede: async function (A) { if (!A.hat('staebchen') && !A.f('a5.bahreOffen')) { await A.sagt('kotaro', 'Ren! Die Totenstäbchen vom Altar – ich hab sie nach dem Kampf eingesteckt. Für dich. Damit sie keiner wegwirft.'); A.gib('staebchen'); return; } await A.sagt('kotaro', 'Ich hab mich hinter Frau Kaede versteckt. Sie ist sehr gerade. Man kann sich gut hinter ihr verstecken.'); } };
+FS.ROOMS.tor.talk.kotaro = { rede: async function (A) { if (!A.hat('staebchen') && !A.f('a5.bahreOffen')) { await A.sagt('kotaro', 'Ren-sama! Die Totenstäbchen vom Altar – ich hab sie nach dem Kampf eingesteckt. Für dich. Damit sie keiner wegwirft.'); A.gib('staebchen'); return; } await A.sagt('kotaro', 'Ich hab mich hinter Kaede-sama versteckt. Sie ist sehr gerade. Man kann sich gut hinter ihr verstecken.'); } };
 FS.ROOMS.tor.talk.bunzo = { name: 'Bunzō', rede: function (A) { return dlgBunzo5(A); }, with: { sackfaden: async function (A) { return befreien(A); }, staebchen: 'Mit Stäbchen löse ich keinen Knoten. Ich kenne einen besseren Trick.' } };
 FS.ROOMS.tor.talk.daigo = { rede: function (A) { return dlgDaigo5(A); }, with: { futter: function (A) { return daigoFutter(A); } } };
 FS.ROOMS.tor.talk.sugino = { rede: function (A) { return dlgSugino5(A); }, with: { spiegel: async function (A) { return spiegelAuf(A); } } };
@@ -87,7 +87,7 @@ async function befreien(A) {
   if (!(A.f('a2.faden') || A.f('a2.sackGesehen') || A.hat('sackfaden'))) { await A.sag('Ein kunstvoller Knoten. Ich zerre daran – er zieht sich fester. Wer hat so etwas erfunden?'); await A.sagt('kaede', '(von hinten) Ich. Zieh am kurzen Ende, Ren. Am kurzen.'); }
   else await A.sag('Zweimal umschlungen, durch sich selbst gesteckt. Kaedes Knoten – Suginos Männer benutzen ihre Säcke. Ein Zug am kurzen Ende …');
   await A.greif('mittel'); A.sfx('nimm'); A.set('a5.bunzoFrei'); A.refresh();
-  await A.sagt('bunzo', 'Luft! Licht! Ein Kanzler weniger in meinem Leben, hoffentlich! Ich sage aus, Ren. Alles. In einer Fassung.');
+  await A.sagt('bunzo', 'Luft! Licht! Ein Kanzler weniger in meinem Leben, hoffentlich! Ich sage aus, Hayami-sama. Alles. In einer Fassung.');
   A.notiz('Bunzō ist frei und will aussagen.'); A.aufgabe();
 }
 async function dlgBunzo5(A) { if (!A.f('a5.bunzoFrei')) { await A.sagt('bunzo', '(unter dem Sack) Mmmf! Mmmmf-mmf!'); const k = await A.wahl([{ t: '(Den Knoten am Wagen lösen.)', k: 'los' }, { t: 'Gleich, Bunzō.', k: 'nein' }]); if (k === 'los') return befreien(A); return; } await A.sagt('bunzo', 'Wenn der Hof fragt, wer die Zettel geschrieben hat: ich. Wer sie diktiert hat: er.'); }
@@ -101,12 +101,12 @@ async function shinkichiFrage(A) {
   if (k === 'hart') { await A.sagt('shinkichi', '…Das stimmt. Er erzählt jeden Abend, was er gesehen hätte.'); await A.sag('Dann erzähl ihm heute Abend, was du gesehen hast.'); }
   else await A.sagt('shinkichi', '„Als Wächter zurück.“ …Das klingt besser. Das sage ich ihm.');
   await A.npcPose('shinkichi', 'bow', 900);
-  await A.sagt('shinkichi', 'Geh durch, Hayami Ren. Wächter.');
+  await A.sagt('shinkichi', 'Geh durch, Hayami-dono. Wächter.');
   A.set('a5.durch'); A.set('a5.torOffen'); A.neu(); A.refresh();
   A.notiz('Shinkichi hat mich durchgelassen.'); A.aufgabe();
   await A.wait(300);
-  await A.sagt('sugino', 'Hauptmann Sōma! Halte den Deserteur auf! Das ist ein Befehl!');
-  await A.sagt('daigo', '…Ja, Herr Kanzler.');
+  await A.sagt('sugino', 'Sōma-taichō! Halte den Deserteur auf! Das ist ein Befehl!');
+  await A.sagt('daigo', '…Ja, Sugino-sama.');
 }
 FS.ROOMS.tor.talk.shinkichi.rede = function (A) { return ACT5.dlgShinkichi(A); };
 ACT5.dlgShinkichi = async function (A) {
@@ -124,7 +124,7 @@ ACT5.dlgShinkichi = async function (A) {
 };
 async function dlgTome5(A) {
   if (A.f('a5.tomeBereit')) return A.sagt('tome', 'Mm.');
-  await A.sag('Tome. Du warst in jener Nacht am Fluss. Hast du gehört, was der Fürst mir zurief?');
+  await A.sag('Tome-san. Du warst in jener Nacht am Fluss. Hast du gehört, was der Fürst mir zurief?');
   await A.erz('Tome sieht mich lange an. Dann nickt sie. Einmal.');
   await A.sagt('tome', 'Ich sag’s ihm.');
   A.set('a5.tomeBereit'); A.aufgabe();
@@ -176,7 +176,7 @@ ACT5.augen = async function (A) {
     await A.sag('Weil dich alle ansehen, Ukon. Sie wirkt nur, wenn keiner hinsieht. Du hast drei Jahre dafür gesorgt, dass keiner hinsieht. Heute sehen alle hin.');
     await A.erz('Das Lachen fängt bei Suzu an. Dann lacht der Herold, dann ein Wasserträger, dann die halbe Menge. Ein Kanzler mit einer Maske im Lichtfleck.');
     A.refresh(); A.gib('maske');
-    await A.sagt('shinkichi', 'Im Namen des Tores: Kanzler, Ihr seid festgenommen. Glaube ich. Darf ich das?');
+    await A.sagt('shinkichi', 'Im Namen des Tores: Sugino-sama, Ihr seid festgenommen. Glaube ich. Darf ich das?');
     await A.sagt('kaede', 'Du darfst.');
     A.notiz('Sugino ist entlarvt: Unter allen Blicken blieb die Maske nur Holz. Ich habe sie zurück.');
     A.aufgabe(); A.sichern();
@@ -229,7 +229,7 @@ async function daigoLos(A) {
 ACT5.aufstehen = async function (A) {
   await A.erz('Mit den Totenstäbchen hebele ich die Pflöcke heraus. Die Stäbchen, die ich einem Toten gestohlen habe, der keiner war. Der Deckel hebt sich.');
   await A.erz('Der Fürst blinzelt ins Morgenlicht. Er setzt sich auf. Langsam. Würdevoll. Wie geprobt.');
-  await A.sagt('tadamasa', 'Schwager. Hör auf zu weinen.');
+  await A.sagt('tadamasa', 'Ukon. Hör auf zu weinen.');
   await A.erz('Der ganze Hof hält den Atem an. Dann fällt die Menge auf die Knie.');
   await A.sagt('suzu', '(leise, zu mir) Wenn er gleich wieder aufsteht, spiel einfach weiter.');
   await A.sagt('tadamasa', 'Ich habe drei Jahre lang um einen Bruder getrauert, der ermordet wurde, und eine Beerdigung geprobt, die mein Schwager ernst meinte. Ich bin fertig mit Proben. Hayami Ren. Tritt vor. Und sag dem Hof, was du weißt.');
@@ -250,7 +250,7 @@ ACT5.entscheiden = async function (A) {
   if (z === 'still') { await A.erz('Ich nenne den Kanzler, seine Zettel, seine Toten, seine Boote. Daigo steht neben mir und schweigt. Kaede auch. Ihr Schweigen ist lauter als der Herold.'); }
   const r = await A.entscheidung('Wem vertraut Ren den Reis und die Beweise an?', [
     { k: 'kaede', t: 'Kaede', d: 'Sie kennt jeden Ballen und jede Familie. Sie wird gerecht verteilen – und nachrechnen, bis niemand mehr hungert.' },
-    { k: 'tadamasa', t: 'Fürst Tadamasa', d: 'Der Fürst muss zeigen, dass er regieren kann, nicht nur proben. Öffnet er die Speicher selbst, glaubt ihm die Stadt vielleicht wieder.' },
+    { k: 'tadamasa', t: 'Tadamasa-sama', d: 'Der Fürst muss zeigen, dass er regieren kann, nicht nur proben. Öffnet er die Speicher selbst, glaubt ihm die Stadt vielleicht wieder.' },
     { k: 'familien', t: 'Die Familien am Fluss (über Tome)', d: 'Direkt zu denen, die hungern, ohne Siegel und Listen. Schnell, laut, ungeordnet – und niemand kann es wieder verschwinden lassen.' }
   ]);
   G.reis = r; A.set('a5.reisZurueck'); A.refresh(); A.sichern();
