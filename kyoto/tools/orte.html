@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#222">
+<div id="o"></div>
+<script src="../js/kern.js"></script><script src="../js/figuren.js"></script><script src="../js/besetzung.js"></script>
+<script src="../js/orte_bau.js"></script><script src="../js/orte_shimogyo.js"></script>
+<script>try{document.write('<script src="../js/orte_kamigyo.js"><\/script><script src="../js/orte_ufer_masuya.js"><\/script>')}catch(e){}</script>
+<script>
+window.onload=function(){
+const q=new URLSearchParams(location.search);const list=(q.get('r')||'gasse,brandhof').split(',');const sc=+(q.get('s')||2);
+list.forEach(n=>{const [name,licht,b]=n.split(':');const w=+(b||(name==='gasse'?640:name==='brandhof'||name==='yanagiya'?512:384));
+ const c=K.leinwand(w,216);const g=K.maler(c);const S={flags:{}};K.MALEN[name](g,S);if(K.MALEN[name+'Vorne'])K.MALEN[name+'Vorne'](g,S);
+ if(licht&&licht!=='tag')K.toenen(c,licht);
+ const x=c.getContext('2d');
+ if(q.get('fig')){K.figurZeichnen(x,K.BES.jubei,'stehen',0,'r',180,190);K.figurZeichnen(x,K.BES.ofumi,'stehen',0,'l',360,170);K.figurZeichnen(x,K.BES.nui,'stehen',0,'f',240,200);}
+ c.style.width=(w*sc)+'px';c.style.imageRendering='pixelated';c.style.display='block';c.style.marginBottom='6px';document.getElementById('o').appendChild(c);});
+};
+</script>

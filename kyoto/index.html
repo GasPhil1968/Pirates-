@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#0b0a0d">
+<title>Die achte Schale von Kyōto</title>
+<meta name="description" content="Ein Detektivadventure im Kyōto des Jahres 1586.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="Achte Schale">
+<link rel="stylesheet" href="css/spiel.css">
+</head>
+<body>
+<div id="szeneRahmen">
+  <canvas id="szene" width="384" height="216" aria-label="Spielszene"></canvas>
+  <div id="marken"></div>
+  <div id="ortsname"></div>
+  <div id="mitHinweis"></div>
+</div>
+<div id="leiste">
+  <button id="tuchL" class="tuchPfeil" aria-label="Tragetuch nach links">◀</button><div id="tuch" aria-label="Tragetuch"><div id="tuchDinge"></div><div id="tuchLeer">Das Tragetuch ist leer.</div></div><button id="tuchR" class="tuchPfeil" aria-label="Tragetuch nach rechts">▶</button>
+  <div id="knoepfe">
+    <button id="knBuch" class="lk" aria-label="Beweisbuch"><span class="lkI">帳</span><span class="lkT">Beweisbuch</span></button>
+    <button id="knAufgaben" class="lk" aria-label="Aufgaben"><span class="lkI">◇</span><span class="lkT">Aufgaben</span></button>
+    <button id="knHilfe" class="lk" aria-label="Hilfe"><span class="lkI">?</span><span class="lkT">Hilfe</span></button>
+    <button id="knZeigen" class="lk" aria-label="Stellen zeigen"><span class="lkI">✧</span><span class="lkT">Zeigen</span></button>
+    <button id="knKarte" class="lk" aria-label="Stadtplan"><span class="lkI">⌖</span><span class="lkT">Stadtplan</span></button>
+    <button id="knMenue" class="lk" aria-label="Menü"><span class="lkI">≡</span><span class="lkT">Menü</span></button>
+  </div>
+</div>
+<div id="gespraech" role="dialog" aria-live="polite">
+  <div id="gBild"></div>
+  <div id="gRechts"><div id="gName"></div><div id="gText"></div><div id="gWahl"></div><div id="gWeiter">▼</div></div>
+</div>
+<div id="kontext" class="popup"></div>
+<div id="dingMenue" class="popup"></div>
+<div id="schwebe"></div>
+<div id="toasts"></div>
+<div id="modals"></div>
+<div id="titel" class="offen">
+  <div id="titelBild"></div>
+  <div id="titelSchrift"><h1>Die achte Schale<br><small>von Kyōto</small></h1><p>Herbst 1586</p></div>
+  <div id="titelKnoepfe"></div>
+  <div id="titelFassung"></div>
+  <div id="offline"></div>
+</div>
+<div id="hochkant"><p>Die achte Schale wird quer gespielt.<br>Bitte das Gerät drehen.</p></div>
+<script src="js/fassung.js"></script>
+<script src="js/kern.js"></script>
+<script src="js/figuren.js"></script>
+<script src="js/besetzung.js"></script>
+<script src="js/bildnisse.js"></script>
+<script src="js/orte_bau.js"></script>
+<script src="js/dinge_bild.js"></script>
+<script src="js/orte_shimogyo.js"></script>
+<script src="js/orte_kamigyo.js"></script>
+<script src="js/orte_ufer_masuya.js"></script>
+<script src="js/ton.js"></script>
+<script src="js/motor.js"></script>
+<script src="js/oberflaeche.js"></script>
+<script src="js/nahansicht.js"></script>
+<script src="js/beweisbuch.js"></script>
+<script src="js/kampf.js"></script>
+<script src="js/inhalt/dinge.js"></script>
+<script src="js/inhalt/beweise.js"></script>
+<script src="js/inhalt/raetsel.js"></script>
+<script src="js/inhalt/akt1.js"></script>
+<script src="js/inhalt/akt2.js"></script>
+<script src="js/inhalt/akt3.js"></script>
+<script src="js/inhalt/akt4.js"></script>
+<script src="js/inhalt/akt5.js"></script>
+<script src="js/inhalt/ablauf.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>

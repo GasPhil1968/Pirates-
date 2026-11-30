@@ -1,3 +1,5 @@
+> **Neu in diesem Zweig:** „Die achte Schale von Kyōto“ – Detektivadventure, Kyōto 1586. Quellstand in `kyoto/` (siehe `kyoto/README.md`), Netlify-ZIP in `dist/Achte_Schale_Kyoto_netlify.zip`.
+
 # M. Adventure – Kapitel Mostar 1955 „Der Genosse kommt!“
 
 Point-and-Click-Adventure im Browser, deutsch. Erste spielbare Umsetzung aus dem Spielkonzept „M. Adventure“: das Kapitel **Mostar 1955** (Fassung 1.1 mit erweiterten Rätseln) als abgeschlossener Abschnitt mit Einstieg, drei verbundenen Rätselketten, Finale und Abschlussbild. Grafik, Bedienung und Technik folgen der untersuchten MALA-Fassung („Die Stillen“); Inhalte, Figuren und Orte stammen aus dem PDF bzw. sind als eigene Ergänzungen gekennzeichnet.

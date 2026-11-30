@@ -1,0 +1,41 @@
+/* start.js — Start, Offline-Speicher, Spielanleitung. */
+(function (K) {
+'use strict';
+K.VERSION = K.VERSION || '1.0.0';
+K.ANLEITUNG_HTML = [
+  '<h3>Worum es geht</h3><p>Kyōto, Herbst 1586. Ein Lager in Shimogyō ist abgebrannt, acht schwarze Teeschalen sollen verbrannt sein, und der Schätzer, der sie prüfen sollte, ist tot. Du bist Mizuno Jūbei, Rōnin und früherer Bestandsverwalter. Der Tote war dein Lehrer.</p>',
+  '<h3>Bedienung</h3><ul>',
+  '<li><b>Tippen/Klicken auf den Boden:</b> Jūbei geht hin.</li>',
+  '<li><b>Tippen auf eine Person oder ein Ding:</b> ein Menü mit dem, was dort möglich ist – Ansehen, Sprechen, Nehmen, Genau untersuchen. Jūbei geht hin, wendet sich zu und handelt.</li>',
+  '<li><b>Tragetuch (unten):</b> Gegenstand antippen → Ansehen oder „Benutzen mit …“ und dann das Ziel antippen. Oder den Gegenstand auf eine Person, ein Ding oder einen anderen Gegenstand ziehen. Jede Ziehbewegung hat diese Tipp-Alternative.</li>',
+  '<li><b>Gespräche:</b> Antwort antippen. Ein roter Punkt markiert neue, wichtige Fragen. Weiter mit einem Tipp irgendwo in die Leiste.</li>',
+  '<li><b>Zeigen:</b> markiert kurz alle anklickbaren Stellen (auch mit der Tab-Taste).</li></ul>',
+  '<h3>Das Beweisbuch</h3><p>Alles Wichtige landet im Beweisbuch, getrennt nach <b>selbst gesehen</b>, <b>von jemandem gehört</b> und <b>daraus geschlossen</b>. Wähle einen Eintrag und tippe „Gegenüberstellen …“, dann einen zweiten: Passen beide zusammen, entsteht ein Schluss. Passen sie nicht, sagt Jūbei, warum. Falsche Schlüsse kosten nichts.</p>',
+  '<p>Die <b>Tagesuhr</b>: Niemand in diesem Kyōto nennt eine Uhrzeit. Zeit erschließt sich aus Alltagshandlungen – Reis wartet, Lampen werden angezündet, Brei wird gegessen, Schalen werden gespült. Lege sie in die richtige Reihenfolge, und Widersprüche werden sichtbar.</p>',
+  '<h3>Hilfe und Aufgaben</h3><p>„Aufgaben“ zeigt, was ansteht. „Hilfe“ gibt zu jeder offenen Aufgabe drei Stufen: einen Schubs, einen deutlichen Hinweis, zuletzt die Lösung.</p>',
+  '<h3>Kämpfe</h3><p>Vier kurze Kampfszenen laufen als Animation ab. Du kannst jede überspringen; danach geht es genauso weiter. Es gibt keine Reflexprüfungen, keinen Tod, keine Sackgassen und keinen Zeitdruck.</p>',
+  '<h3>Speichern</h3><p>Bei jedem Ortswechsel wird automatisch gesichert. Im Menü gibt es drei weitere Speicherplätze. Nach dem ersten vollständigen Laden läuft das Spiel auch ohne Netz.</p>',
+  '<h3>Ton</h3><p>Jedes Viertel klingt anders. Alles Hörbare, auch das Lied des Lautenspielers, steht zusätzlich als Text im Bild – das Spiel ist ohne Ton vollständig lösbar.</p>'
+].join('');
+function start() {
+  K.init(); K.UI.init();
+  K.UI.titel();
+  if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
+    navigator.serviceWorker.register('sw.js').then(function () {
+      navigator.serviceWorker.addEventListener('message', function (e) { if (e.data === 'offline-bereit') document.getElementById('offline').textContent = 'Offline bereit ✓'; });
+      if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('pruefen');
+    }).catch(function () { /* ohne Offline-Speicher */ });
+  }
+  // Test-Zugang: liefert nur Positionen und Zustände, ändert nichts
+  window.KYO = {
+    gs: function () { return K.GS; },
+    raum: function () { const r = K.raumAktuell(); return r && r.id; },
+    hotspots: function () { return K.hotspotsAktiv().map(function (h) { const r = K.hsRect(h); const p = K.bildschirmPunkt(r[0] + r[2] / 2, h.figur ? r[1] + r[3] * 0.45 : r[1] + r[3] / 2); return { id: h.id, name: K.hotspotName(h), x: p[0], y: p[1], ausgang: !!h.ausgang }; }); },
+    punkt: function (x, y) { return K.bildschirmPunkt(x, y); },
+    skript: function () { return K.inSkript(); },
+    kamera: function () { return K.kamera(); },
+    schnell: function (v) { K.schnell = v; }
+  };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})(K);

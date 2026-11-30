@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><body style="margin:0;background:#8d99a6">
+<canvas id="c" width="1100" height="330" style="image-rendering:pixelated;width:3300px"></canvas>
+<script src="../js/kern.js"></script><script src="../js/figuren.js"></script><script src="../js/besetzung.js"></script><script src="../js/orte_bau.js"></script><script src="../js/dinge_bild.js"></script>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');x.imageSmoothingEnabled=false;
+x.fillStyle='#a28a72';x.fillRect(0,0,1100,330);
+const ids=Object.keys(K.BES);let i=0;
+ids.forEach((id,n)=>{const sp=K.BES[id];const col=n%30,row=Math.floor(n/30);const X=18+col*36,Y=70+row*0;
+});
+// Zeile 1: alle Figuren rechts; Zeile 2: front; Zeile 3: Posen von Jūbei
+ids.forEach((id,n)=>{K.figurZeichnen(x,K.BES[id],'stehen',0,'r',20+n*36,80);K.figurZeichnen(x,K.BES[id],'stehen',0,'f',20+n*36,170);});
+const poses=['gehen','gehen','gehen','gehen','reden','zeigen','greifen','buecken','knien','sitzen','verbeugen','denken','k_stand','k_hoch','k_schlag','k_stoss','k_parade','k_taumel','k_fall','k_ziehen','k_fangen'];
+poses.forEach((p,n)=>{K.figurZeichnen(x,K.BES.jubei,p,p==='gehen'?n*2:0,'r',20+n*40,260);});
+K.figurZeichnen(x,K.BES.jubei,'stehen',0,'b',900,260);K.figurZeichnen(x,K.BES.nui,'stehen',0,'b',940,260);K.figurZeichnen(x,K.BES.chiyo,'gehen',3,'r',980,260);K.figurZeichnen(x,K.BES.genshichi,'sitzen',0,'r',1020,260);
+K.figurZeichnen(x,K.BES.tota,'k_stoss',0,'l',1060,260);
+K.figurZeichnen(x,K.BES.nui,'gehen',2,'l',900,320);K.figurZeichnen(x,K.BES.soan,'reden',1,'l',940,320);
+</script>
