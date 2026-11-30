@@ -4,7 +4,7 @@ ohne Service Worker. Aufruf: python3 tools/build_artefakt.py <ausgabe.html>"""
 import base64, os, re, sys
 W = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 html = open(os.path.join(W, 'index.html'), encoding='utf-8').read()
-css = open(os.path.join(W, 'css/spiel.css'), encoding='utf-8').read()
+css = open(os.path.join(W, 'css/spiel.css'), encoding='utf-8').read() + '\n' + open(os.path.join(W, 'css/stil.css'), encoding='utf-8').read()
 def font(m):
     p = os.path.join(W, 'css', m.group(1))
     return 'url(data:font/woff2;base64,' + base64.b64encode(open(p, 'rb').read()).decode() + ')'

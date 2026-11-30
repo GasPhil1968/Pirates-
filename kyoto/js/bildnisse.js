@@ -102,7 +102,7 @@ function malen(id, stimmung) {
   if (ex.russ) { g.dith(fx - 6, my - 1, 6, 3, null, 'g1', 'q'); }
   // Haare
   haarMalen(g, sp, ex, fx, fy, rx, ry, haar, haarL, haut);
-  // Kontur
+  K.figurShader(cv);
   return cv;
 }
 function haarMalen(g, sp, ex, fx, fy, rx, ry, haar, haarL, haut) {

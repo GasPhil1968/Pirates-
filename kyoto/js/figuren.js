@@ -130,7 +130,10 @@ function pose(sp, name, fr) {
   const L = H * 0.48;
   const shY = -H * 0.79;
   P.shY = shY;
-  // Standard: Hände locker
+  // Standard: Hände locker; „stehen“ atmet (Bildfolge 0–3), „_zu“ = Augen zu (Blinzeln)
+  if (name.slice(-3) === '_zu') { name = name.slice(0, -3); P.augenZu = true; }
+  if (name === 'stehen' && fr % 4 === 2) P.drop = 1;
+  if (name === 'stehen' && fr % 8 === 5) P.kopfX = 1;
   P.hn = [3, shY + 17]; P.hf = [-1, shY + 16];
   if (name === 'gehen') {
     const ph = (fr % 8) / 8 * Math.PI * 2, s = Math.sin(ph), c = Math.cos(ph);
@@ -426,7 +429,7 @@ K.posenMix = function (A, B, t) {
 };
 K.figurFrei = function (puffer, sp, P) {
   const cv = puffer || K.leinwand(BW, BH); const x = cv.getContext('2d'); x.clearRect(0, 0, BW, BH);
-  const g = K.maler(cv); g.ox = OX; g.oy = OY; seite(g, sp, P); K.kontur(cv, sp.kontur || 'i0');
+  const g = K.maler(cv); g.ox = OX; g.oy = OY; seite(g, sp, P); K.figurShader(cv);
   return cv;
 };
 // ------------------------------------------------------------ Bild erzeugen (gecacht)
@@ -447,7 +450,7 @@ K.figurBild = function (sp, name, fr, ansicht, ton) {
     if (name === 'reden') P.mund = fr % 2;
     front(g, sp, P, ansicht === 'b');
   }
-  K.kontur(cv, sp.kontur || 'i0');
+  K.figurShader(cv);
   CACHE.set(key, cv);
   return cv;
 };
@@ -462,7 +465,9 @@ K.figurZeichnen = function (ctx, sp, name, fr, ansicht, x, y, alpha, ton) {
 };
 // Schatten unter der Figur
 K.figurSchatten = function (ctx, x, y, w) {
-  ctx.fillStyle = 'rgba(11,10,13,0.35)';
-  const r = w || 7; for (let j = -1; j <= 1; j++) { const ww = Math.round(r * (j === 0 ? 1 : 0.7)); ctx.fillRect(Math.round(x) - ww, Math.round(y) + j, ww * 2, 1); }
+  const r = (w || 7) + 3;
+  ctx.save(); ctx.translate(Math.round(x), Math.round(y) + 0.5); ctx.scale(1, 0.3);
+  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(11,10,13,0.45)'); g.addColorStop(0.65, 'rgba(11,10,13,0.2)'); g.addColorStop(1, 'rgba(11,10,13,0)');
+  ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r * 2); ctx.restore();
 };
 })(K);

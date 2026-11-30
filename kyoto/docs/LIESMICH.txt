@@ -65,4 +65,4 @@ DATEIEN
   index.html, css/, js/, fonts/   das Spiel (Grafik, Musik und Geräusche entstehen im Browser)
   sw.js                           Offline-Speicher (wird bei jedem Bau neu versioniert)
   manifest.webmanifest, icon-*    App-Angaben für „Zum Home-Bildschirm“
-  Schrift: Atkinson Hyperlegible (SIL Open Font License)
+  Schriften: Atkinson Hyperlegible und Zen Old Mincho (beide SIL Open Font License)

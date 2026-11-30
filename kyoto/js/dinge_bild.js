@@ -20,25 +20,26 @@ K.SCHALEN = SCHALEN;
 // Schauseite: zylindrische schwarze Schale, Glasur endet über dem Fuß
 K.schaleSeite = function (g, cx, by, s, nr, opt) {
   opt = opt || {}; const d = SCHALEN[nr] || SCHALEN[1];
-  const w = Math.round(22 * s), h = Math.round(26 * s * d.hoehe), x = cx - w;
-  // Körper
-  const top = by - h;
-  g.rect(x, top + 2, w * 2, h - 4, 'i1');
-  // leicht gebauchter Umriss
-  g.rect(x - 1, top + Math.round(h * 0.3), 1, Math.round(h * 0.5), 'i1'); g.rect(x + w * 2, top + Math.round(h * 0.3), 1, Math.round(h * 0.5), 'i1');
-  // Rand
-  for (let i = 0; i < w * 2; i++) { const yy = d.rand === 'welle' ? Math.round(Math.sin(i / (w * 0.45)) * 1.5) : 0; g.vl(x + i, top + yy, top + 2, 'i1'); g.px(x + i, top + yy, 'i3'); }
-  // Glanzlicht links, Schatten rechts
-  g.vl(x + Math.round(w * 0.35), top + 4, by - Math.round(8 * s), 'g1'); g.vl(x + Math.round(w * 0.35) + 1, top + 6, by - Math.round(12 * s), 'i3');
-  g.dith(x + Math.round(w * 1.5), top + 3, Math.round(w * 0.5), h - 6, null, 'i0', 'h');
+  const w = Math.round(21 * s), h = Math.round(25 * s * d.hoehe), top = by - h, eh = Math.max(2, Math.round(w * 0.22));
+  const fh = Math.max(2, Math.round(5 * s)), fw = Math.round(w * 0.6);
+  // Körper: leicht gebaucht, unten eingezogen, Glasur endet über dem Fuß
+  const pts = [[cx - w, top + eh / 2], [cx + w, top + eh / 2], [cx + w + 1, top + h * 0.45], [cx + w - 1, by - fh - 3], [cx + fw + 2, by - fh], [cx - fw - 2, by - fh], [cx - w + 1, by - fh - 3], [cx - w - 1, top + h * 0.45]];
+  g.poly(pts, 'i1');
+  // weicher Glanz: breiter Streifen links, schmaler Lichtpunkt, Schatten rechts
+  g.poly([[cx - w * 0.62, top + eh], [cx - w * 0.38, top + eh], [cx - w * 0.42, by - fh - 4], [cx - w * 0.66, by - fh - 5]], 'i2');
+  g.vl(Math.round(cx - w * 0.52), top + eh + 2, Math.round(by - h * 0.45), 'g1');
+  g.poly([[cx + w * 0.55, top + eh], [cx + w, top + eh], [cx + w, by - fh - 3], [cx + w * 0.6, by - fh - 2]], 'i0');
+  // Öffnung von leicht oben: Randring und dunkles Inneres mit Tee-Schimmer
+  g.ell(cx, top + eh / 2, w, eh / 2, 'i2'); g.ell(cx, top + eh / 2, w - 2, Math.max(1, eh / 2 - 1), 'i0');
+  if (d.rand === 'welle') { g.px(cx - Math.round(w * 0.4), top, 'i3'); g.px(cx + Math.round(w * 0.3), top + 1, 'i3'); }
+  g.hl(cx - w + 2, cx - Math.round(w * 0.3), Math.round(top), 'g1');
   // Glasurläufe
-  d.lauf.forEach(function (f) { const lx = x + Math.round(w * 2 * f); g.vl(lx, by - Math.round(10 * s), by - Math.round(5 * s), 'i0'); g.px(lx, by - Math.round(4 * s), 'i0'); });
-  // Glasurfenster (helle Stelle, wo die Glasur fehlt) – Nr. 3 und 8
-  if (d.fenster) { const fx = x + Math.round(w * 1.1), fy = top + Math.round(h * 0.45); g.ell(fx, fy, Math.max(1, Math.round(3 * s)), Math.max(1, Math.round(2 * s)), 'c4'); g.px(fx - 1, fy, 'c5'); }
+  d.lauf.forEach(function (f) { const lx = Math.round(cx - w + w * 2 * f); g.vl(lx, by - fh - Math.round(9 * s), by - fh - 1, 'i0'); g.px(lx, by - fh, 'i0'); });
+  // Glasurfenster – Nr. 3 und 8
+  if (d.fenster) { const fx = Math.round(cx + w * 0.15), fy = Math.round(top + h * 0.48); g.ell(fx, fy, Math.max(1, Math.round(3 * s)), Math.max(1, Math.round(2 * s)), 'c4'); g.px(fx - 1, fy - 1, 'c5'); }
   // unglasierter Fuß
-  const fh = Math.max(2, Math.round(5 * s)), fw = Math.round(w * 0.62);
-  g.rect(cx - fw, by - fh, fw * 2, fh, d.ton); g.hl(cx - fw, cx + fw - 1, by - fh, K.stufe(d.ton, -1)); g.hl(cx - fw, cx + fw - 1, by - 1, K.stufe(d.ton, -2));
-  g.rect(x + 2, by - fh - 1, w * 2 - 4, 1, 'i0');
+  g.rect(cx - fw, by - fh, fw * 2, fh, d.ton); g.hl(cx - fw, cx + fw - 1, by - fh, K.stufe(d.ton, -1)); g.hl(cx - fw + 1, cx + fw - 2, by - 1, K.stufe(d.ton, -2));
+  g.vl(cx - fw, by - fh, by - 1, K.stufe(d.ton, 1));
   if (d.tropfen) g.rect(cx + fw - 4, by - fh, 2, Math.max(1, fh - 2), 'i1');
 };
 // Fußansicht (Unterseite) – das entscheidende Bild
@@ -185,6 +186,7 @@ K.titelBild = function () {
   K.schaleZeichnung(g, 236, 136, 50, 32, 8, 'fuss'); g.rect(236, 136, 50, 1, 'g4');
   // abgelegtes Schwert
   g.line(40, 204, 170, 192, 'i1', 2); g.line(40, 205, 170, 193, 'g0'); g.rect(150, 190, 3, 5, 'y2'); g.line(153, 192, 178, 190, 'r1', 2);
+  K.veredeln(c, { boden: 120 });
   return c;
 };
 // ------------------------------------------------------------ Aktbilder
@@ -221,6 +223,7 @@ K.aktBild = function (n) {
     K.toenen(c, 'regen');
     for (let i = 0; i < 260; i++) { const r = K.zufall(i + 9); const x = Math.round(r() * 384), y = Math.round(r() * 150); g.line(x, y, x - 1, y + 4, r() < 0.5 ? 'k2' : 'k1'); }
   }
+  K.veredeln(c, { boden: 105 });
   return c;
 };
 

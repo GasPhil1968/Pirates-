@@ -6,7 +6,7 @@ import hashlib, os, sys, zipfile, datetime, json
 
 WURZEL = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FASSUNG = sys.argv[1] if len(sys.argv) > 1 else '1.0.0'
-SPIEL = ['index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'css/spiel.css']
+SPIEL = ['index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png', 'css/spiel.css', 'css/stil.css']
 for d in ['js', 'js/inhalt', 'fonts']:
     for f in sorted(os.listdir(os.path.join(WURZEL, d))):
         p = d + '/' + f

@@ -161,6 +161,72 @@ K.kontur = function (cv, farbe, nurAussen) {
   x.putImageData(d, 0, 0); return cv;
 };
 
+// ------------------------------------------------------------ Figuren-Shader: farbige Kontur statt Schwarz, Kantenlicht, Schatten
+K.figurShader = function (cv) {
+  const x = cv.getContext('2d'), w = cv.width, h = cv.height, d = x.getImageData(0, 0, w, h), a = d.data, src = new Uint8ClampedArray(a);
+  const op = function (i, j) { return i >= 0 && j >= 0 && i < w && j < h && src[(j * w + i) * 4 + 3] > 0; };
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const k = (j * w + i) * 4;
+    if (src[k + 3] > 0) {
+      let f = 1;
+      if (!op(i - 1, j) || !op(i, j - 1)) f = 1.18;           // Licht von links oben
+      else if (!op(i + 1, j) || !op(i, j + 1)) f = 0.8;       // Schatten rechts unten
+      else if (!op(i + 2, j)) f = 0.9;
+      if (f !== 1) { a[k] = Math.min(255, src[k] * f + (f > 1 ? 6 : 0)); a[k + 1] = Math.min(255, src[k + 1] * f + (f > 1 ? 5 : 0)); a[k + 2] = Math.min(255, src[k + 2] * f + (f > 1 ? 3 : 0)); }
+      continue;
+    }
+    // Kontur: dunkle Fassung der Nachbarfarbe (Sel-out), unten etwas kräftiger
+    let n = -1;
+    if (op(i, j - 1)) n = ((j - 1) * w + i) * 4; else if (op(i - 1, j)) n = (j * w + i - 1) * 4; else if (op(i + 1, j)) n = (j * w + i + 1) * 4; else if (op(i, j + 1)) n = ((j + 1) * w + i) * 4;
+    if (n < 0) continue;
+    const t = op(i, j - 1) ? 0.22 : 0.32;
+    a[k] = src[n] * t + 8; a[k + 1] = src[n + 1] * t + 6; a[k + 2] = src[n + 2] * t + 9; a[k + 3] = 255;
+  }
+  x.putImageData(d, 0, 0); return cv;
+};
+// ------------------------------------------------------------ Veredeln eines Hintergrunds: Raster zu Mitteltönen glätten,
+// Bodentiefe, Kantenlicht an Hell-Dunkel-Grenzen, feine Körnung. Macht aus „gerechnet“ ein gemaltes Bild.
+K.veredeln = function (cv, opt) {
+  opt = opt || {};
+  const x = cv.getContext('2d'), w = cv.width, h = cv.height, d = x.getImageData(0, 0, w, h), a = d.data, s = new Uint8ClampedArray(a);
+  const px = function (i, j) { return (j * w + i) * 4; };
+  const gleich = function (p, q) { return Math.abs(s[p] - s[q]) + Math.abs(s[p + 1] - s[q + 1]) + Math.abs(s[p + 2] - s[q + 2]) < 18; };
+  for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+    const k = px(i, j), l = px(i - 1, j), r = px(i + 1, j), o = px(i, j - 1), u = px(i, j + 1);
+    // Schachbrett: alle vier Nachbarn gleich, Mitte anders -> Mischfarbe
+    if (gleich(l, r) && gleich(o, u) && gleich(l, o) && !gleich(k, l)) {
+      const m = 0.5; a[k] = s[k] * m + s[l] * (1 - m); a[k + 1] = s[k + 1] * m + s[l + 1] * (1 - m); a[k + 2] = s[k + 2] * m + s[l + 2] * (1 - m);
+      a[l] = a[l]; // Nachbarn bleiben
+    } else if (gleich(o, u) && !gleich(k, o)) {
+      // Zeilenraster: Ober- und Unterzeile gleich, diese anders -> mischen
+      for (let c = 0; c < 3; c++) a[k + c] = s[k + c] * 0.5 + s[o + c] * 0.5;
+    } else if (gleich(l, r) && !gleich(k, l)) {
+      for (let c = 0; c < 3; c++) a[k + c] = s[k + c] * 0.6 + s[l + c] * 0.4;
+    }
+  }
+  // zweiter Durchgang: verbliebene Einzelpunkte im Raster mit ihren Nachbarn mischen
+  const t = new Uint8ClampedArray(a);
+  for (let j = 1; j < h - 1; j++) for (let i = 1; i < w - 1; i++) {
+    const k = px(i, j), l = px(i - 1, j), r = px(i + 1, j);
+    const dl = Math.abs(t[k] - t[l]) + Math.abs(t[k + 1] - t[l + 1]) + Math.abs(t[k + 2] - t[l + 2]), dr = Math.abs(t[k] - t[r]) + Math.abs(t[k + 1] - t[r + 1]) + Math.abs(t[k + 2] - t[r + 2]);
+    if (dl > 40 && dr > 40 && Math.abs(t[l] - t[r]) + Math.abs(t[l + 1] - t[r + 1]) < 20) { for (let c = 0; c < 3; c++) a[k + c] = t[k + c] * 0.55 + (t[l + c] + t[r + c]) * 0.225; }
+  }
+  // Bodentiefe: hinten etwas dunstiger/kühler, vorn wärmer und heller
+  const boden = opt.boden || Math.round(h * 0.68);
+  for (let j = 0; j < h; j++) {
+    const f = j < boden ? 0 : (j - boden) / (h - boden);
+    const dunst = j < boden ? Math.max(0, 1 - j / boden) * 0.06 : 0;
+    for (let i = 0; i < w; i++) {
+      const k = px(i, j);
+      if (j >= boden) { a[k] = Math.min(255, a[k] * (0.9 + f * 0.16) + f * 6); a[k + 1] = Math.min(255, a[k + 1] * (0.9 + f * 0.13) + f * 3); a[k + 2] = a[k + 2] * (0.92 + f * 0.06); }
+      else if (dunst) { a[k] = a[k] * (1 - dunst) + 190 * dunst; a[k + 1] = a[k + 1] * (1 - dunst) + 196 * dunst; a[k + 2] = a[k + 2] * (1 - dunst) + 206 * dunst; }
+    }
+  }
+  // Körnung
+  let z = 12345;
+  for (let k = 0; k < a.length; k += 4) { z = (z * 1103515245 + 12345) & 0x7fffffff; const n = ((z >> 16) % 9) - 4; a[k] += n; a[k + 1] += n; a[k + 2] += n; }
+  x.putImageData(d, 0, 0); return cv;
+};
 // ------------------------------------------------------------ Umfärben einer ganzen Leinwand (Nacht, Regen, Abend)
 K.toenen = function (cv, art) {
   const x = cv.getContext('2d'), d = x.getImageData(0, 0, cv.width, cv.height), a = d.data;

@@ -1,0 +1,136 @@
+/* stil.css — der eigene Look: Washi-Papier mit gerissenen Rändern, Tusche, Zinnober-Siegel, Brokat-Montierung,
+   schwarzer Lack mit Goldlinie, Indigo-Stoff mit Shibori-Punkten. Liegt über spiel.css. */
+@font-face { font-family: 'Mincho'; src: url(../fonts/zen-old-mincho-latin-600-normal.woff2) format('woff2'); font-weight: 600; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: 'Mincho'; src: url(../fonts/zen-old-mincho-latin-ext-600-normal.woff2) format('woff2'); font-weight: 600; unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: 'Mincho'; src: url(../fonts/zen-old-mincho-latin-900-normal.woff2) format('woff2'); font-weight: 900; unicode-range: U+0000-00FF, U+2000-206F, U+2212; }
+@font-face { font-family: 'Mincho'; src: url(../fonts/zen-old-mincho-latin-ext-900-normal.woff2) format('woff2'); font-weight: 900; unicode-range: U+0100-024F, U+1E00-1EFF; }
+
+:root {
+  --mincho: 'Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
+  --washi: #efe7d6; --washi2: #e4d9c3; --tinte: #1b1714; --tinte2: #3a312a; --siegel: #b23a26; --gold: #c8a24a; --gold2: #e3c77a;
+  --lack: #120d0b; --lack2: #241812; --indigo: #1d2b4a; --indigo2: #2b3f68;
+  /* Papierfasern */
+  --fasern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .28 0 0 0 0 .18 0 0 0 .13 0'/%3E%3C/filter%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .32 0 0 0 0 .2 0 0 0 .5 -.2'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3Crect width='300' height='300' filter='url(%23g)' opacity='.5'/%3E%3C/svg%3E");
+  /* gerissener Rand als Maske */
+  --rand: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 300' preserveAspectRatio='none'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.04 .5' numOctaves='3' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14'/%3E%3C/filter%3E%3Crect x='8' y='8' width='984' height='284' fill='white' filter='url(%23d)'/%3E%3C/svg%3E");
+  --pinsel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 60' preserveAspectRatio='none'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .9' numOctaves='3' seed='2'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='9'/%3E%3C/filter%3E%3Cpath d='M6 34 C40 14 120 18 180 22 S270 26 294 30 C270 44 200 46 140 44 S40 52 6 34Z' fill='%231b1714' filter='url(%23p)'/%3E%3C/svg%3E");
+  --lackglanz: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,0) 40%, rgba(0,0,0,.25));
+}
+
+/* --------------------------------------------------- Gesprächsleiste: Washi mit gerissenem Rand */
+#gespraech {
+  background: var(--fasern), radial-gradient(120% 140% at 30% 0%, #f6f0e2, var(--washi) 55%, var(--washi2));
+  box-shadow: none; border-radius: 0; padding: 20px 28px 20px 22px; gap: 20px;
+  -webkit-mask-image: var(--rand); mask-image: var(--rand); -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+  filter: drop-shadow(0 6px 14px rgba(0,0,0,.55));
+}
+#gespraech::before { content: ''; position: absolute; left: 0; right: 0; top: 10px; height: 3px; background: linear-gradient(90deg, transparent, rgba(178,58,38,.35) 12%, rgba(178,58,38,.35) 88%, transparent); }
+#gespraech.erzaehler { background: var(--fasern), radial-gradient(120% 160% at 50% 0%, #e9dcc2, #d8c8a8); }
+#gespraech.erzaehler #gText { font-style: normal; text-align: center; color: #2c241d; letter-spacing: .01em; }
+#gBild { width: calc(var(--fs) * 6.4); height: calc(var(--fs) * 6.4); border: 0; border-radius: 0; padding: 5px; position: relative; overflow: visible;
+  background: repeating-linear-gradient(45deg, rgba(227,199,122,.22) 0 2px, transparent 2px 7px), repeating-linear-gradient(-45deg, rgba(227,199,122,.18) 0 2px, transparent 2px 7px), var(--indigo);
+  box-shadow: inset 0 0 0 1px var(--gold), 0 3px 8px rgba(0,0,0,.35); }
+#gBild canvas { box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+#gBild::after { content: ''; position: absolute; right: -8px; bottom: -8px; width: 22px; height: 22px; border-radius: 3px; background: var(--siegel); box-shadow: inset 0 0 0 2px rgba(255,255,255,.18); transform: rotate(-6deg); opacity: .92; }
+#gName { font-family: var(--mincho); font-weight: 900; font-size: calc(var(--fs) * .92); letter-spacing: .14em; color: var(--washi); align-self: flex-start;
+  padding: 5px 30px 7px 16px; margin: 0 0 8px -6px; background: linear-gradient(100deg, #1b1714, #2b231d 60%, #1b1714);
+  clip-path: polygon(0 22%, 3% 4%, 40% 0, 88% 8%, 100% 38%, 97% 92%, 55% 100%, 6% 94%, 1% 70%); }
+#gName:empty { display: none; }
+#gText { font-family: var(--mincho); font-weight: 600; font-size: calc(var(--fs) * 1.04); line-height: 1.55; color: var(--tinte); }
+#gText em { color: #6a3020; font-style: italic; }
+#gWeiter { color: var(--siegel); font-size: calc(var(--fs) * .9); }
+#gWeiter::before { content: '◆'; }
+#gWeiter { font-size: 0; } #gWeiter::before { font-size: calc(var(--fs) * .7); }
+.antwort { font-family: var(--mincho); font-weight: 600; font-size: calc(var(--fs) * .98); border: 0; border-radius: 0; position: relative; padding: 9px 16px 9px 22px; color: var(--tinte);
+  background: var(--fasern), linear-gradient(90deg, #fbf6ea, #f1e8d4); box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 2px 5px rgba(60,40,20,.18); transition: transform .12s, box-shadow .12s; }
+.antwort::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 5px; background: var(--tinte2); }
+.antwort:hover, .antwort:active { transform: translateX(4px); background: var(--fasern), linear-gradient(90deg, #fffaf0, #f6eedb); box-shadow: 0 3px 8px rgba(60,40,20,.28); border: 0; }
+.antwort:hover::before { background: var(--siegel); }
+.antwort.neu::before { background: var(--siegel); content: ''; }
+.antwort.neu::after { content: 'neu'; position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-family: var(--mincho); font-size: calc(var(--fs) * .62); color: #fff; background: var(--siegel); padding: 1px 6px; letter-spacing: .1em; }
+.antwort.gelesen { color: #6d6155; background: var(--fasern), linear-gradient(90deg, #ece4d2, #e3d8c2); }
+.antwort.gelesen::before { background: #b4a68f; }
+
+/* --------------------------------------------------- Leiste: schwarzer Lack, Goldlinie, Holztafeln */
+#leiste { background: var(--lackglanz), radial-gradient(140% 120% at 50% 0%, var(--lack2), var(--lack)); border-top: 0; box-shadow: inset 0 2px 0 rgba(200,162,74,.55), inset 0 3px 0 rgba(0,0,0,.6); }
+#tuch { border-radius: 2px; background:
+  radial-gradient(circle at 12px 12px, rgba(255,255,255,.16) 0 2px, transparent 3px) 0 0 / 24px 24px,
+  radial-gradient(circle at 0 0, rgba(255,255,255,.07) 0 5px, transparent 6px) 0 0 / 24px 24px,
+  linear-gradient(180deg, var(--indigo2), var(--indigo)); box-shadow: inset 0 0 0 1px rgba(200,162,74,.35), inset 0 6px 14px rgba(0,0,0,.45); }
+#tuchLeer { color: #9fb0c8; font-family: var(--mincho); font-style: normal; }
+.ding { border: 0; border-radius: 1px; background: var(--fasern), linear-gradient(160deg, #f8f2e4, #e2d6bf); box-shadow: 0 3px 6px rgba(0,0,0,.45), inset 0 0 0 1px rgba(120,90,50,.25); transform: rotate(var(--dreh, 0deg)); }
+.ding:nth-child(3n) { --dreh: -1.2deg; } .ding:nth-child(3n+1) { --dreh: .8deg; }
+.ding .dingName { font-family: var(--mincho); font-weight: 600; color: var(--tinte); }
+.lk { background: var(--lackglanz), linear-gradient(180deg, #2b1d15, #1a110c); border: 1px solid rgba(200,162,74,.55); border-radius: 2px; box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 2px 5px rgba(0,0,0,.5); }
+.lk:hover { border-color: var(--gold2); }
+.lk:active { background: #0d0907; }
+.lk svg { width: calc(var(--fs) * 1.25); height: calc(var(--fs) * 1.25); display: block; }
+.lkT { font-family: var(--mincho); font-weight: 600; letter-spacing: .04em; color: #e9dcc0; }
+.lk[data-n]:not([data-n=""]):not([data-n="0"])::after { border-radius: 2px; background: var(--siegel); font-family: var(--mincho); transform: rotate(-4deg); }
+#knAufgaben[data-n]::after { background: var(--indigo2); }
+.tuchPfeil { background: #1a110c; border: 1px solid rgba(200,162,74,.5); color: var(--gold2); border-radius: 2px; }
+
+/* --------------------------------------------------- Kontextmenü, Ding-Menü: gefaltetes Papier */
+.popup { border-radius: 0; padding: 10px 8px 8px; box-shadow: none; background: var(--fasern), linear-gradient(170deg, #faf4e6, #ebe0c9); filter: drop-shadow(0 6px 12px rgba(0,0,0,.55)); -webkit-mask-image: var(--rand); mask-image: var(--rand); -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+.kTitel { font-family: var(--mincho); font-weight: 900; letter-spacing: .08em; color: var(--siegel); border-bottom: 0; background: linear-gradient(90deg, rgba(27,23,20,.35), transparent) bottom / 100% 1px no-repeat; padding-bottom: 6px; }
+.kVerb { font-family: var(--mincho); font-weight: 600; background: transparent; border: 0; border-left: 3px solid transparent; border-radius: 0; color: var(--tinte); }
+.kVerb:hover, .kVerb:active { background: rgba(178,58,38,.08); border-left-color: var(--siegel); }
+#schwebe { font-family: var(--mincho); background: rgba(18,13,11,.9); color: var(--gold2); border-left: 2px solid var(--siegel); border-radius: 0; }
+
+/* --------------------------------------------------- Hinweise: Papieranhänger mit Siegel */
+.toast { font-family: var(--mincho); font-weight: 600; border-left: 0; border-radius: 0; padding: 9px 14px 9px 34px; position: relative; background: var(--fasern), linear-gradient(170deg, #faf4e6, #e9dec7); box-shadow: 0 4px 10px rgba(0,0,0,.5); }
+.toast::before { content: ''; position: absolute; left: 10px; top: 50%; width: 14px; height: 14px; margin-top: -7px; background: var(--indigo2); border-radius: 50%; box-shadow: inset 0 0 0 3px rgba(255,255,255,.25); }
+.toast.beweis::before { background: var(--siegel); border-radius: 2px; transform: rotate(-8deg); }
+#ortsname b { font-family: var(--mincho); font-weight: 900; letter-spacing: .12em; padding: 4px 34px 7px; background: linear-gradient(100deg, rgba(27,23,20,.92), rgba(43,35,29,.92)); clip-path: polygon(0 22%, 3% 4%, 40% 0, 88% 8%, 100% 38%, 97% 92%, 55% 100%, 6% 94%, 1% 70%); color: var(--washi); text-shadow: none; }
+#ortsname span { font-family: var(--mincho); font-weight: 600; display: block; margin-top: 6px; }
+.marke { font-family: var(--mincho); border-radius: 0; border: 0; border-left: 2px solid var(--gold); background: rgba(18,13,11,.88); }
+.marke.ausgang { border-left-color: #6d84aa; }
+#mitHinweis { font-family: var(--mincho); border-radius: 0; background: rgba(18,13,11,.92); border: 0; border-left: 3px solid var(--siegel); }
+
+/* --------------------------------------------------- Fenster: Papierbahn mit Goldkante */
+.fenster { border-radius: 0; box-shadow: 0 0 0 1px rgba(200,162,74,.7), 0 0 0 5px var(--lack), 0 0 0 6px rgba(200,162,74,.45), 0 14px 40px rgba(0,0,0,.7);
+  background: var(--fasern), radial-gradient(130% 120% at 30% 0%, #f7f1e3, var(--washi) 60%, var(--washi2)); }
+.fKopf { border-bottom: 0; background: linear-gradient(90deg, rgba(27,23,20,.25), transparent 70%) bottom / 100% 1px no-repeat; padding: 12px 12px 10px 20px; }
+.fKopf h2 { font-family: var(--mincho); font-weight: 900; letter-spacing: .08em; color: var(--tinte); font-size: calc(var(--fs) * 1.15); }
+.fKopf h2::before { content: ''; display: inline-block; width: 12px; height: 12px; margin-right: 10px; background: var(--siegel); transform: rotate(45deg) translateY(-2px); }
+.fZu { border-radius: 50%; width: 44px; height: 44px; border: 1px solid rgba(27,23,20,.4); background: transparent; font-family: var(--mincho); }
+.fZu:hover { background: var(--siegel); color: #fff; border-color: var(--siegel); }
+.knopf { border-radius: 0; font-family: var(--mincho); font-weight: 600; letter-spacing: .03em; background: var(--lackglanz), linear-gradient(180deg, #2b1d15, #1a110c); border: 1px solid rgba(200,162,74,.6); color: #efe2c4; }
+.knopf:hover { border-color: var(--gold2); }
+.knopf.an { background: var(--siegel); border-color: #e3967a; color: #fff; }
+.knopf.hell { background: var(--fasern), linear-gradient(180deg, #fbf6ea, #ece2cd); color: var(--tinte); border-color: rgba(27,23,20,.35); }
+.aufgaben h3, .hilfe h3, .fAnleitung .fInhalt h3 { font-family: var(--mincho); font-weight: 900; color: var(--siegel); letter-spacing: .05em; }
+.aufgaben li, .fAnleitung .fInhalt p, .fAnleitung .fInhalt li, .hBox p { font-family: var(--mincho); font-weight: 600; }
+.hBox { border-radius: 0; border: 0; box-shadow: inset 3px 0 0 var(--tinte2); background: rgba(255,255,255,.35); }
+.slot, .karte { border-radius: 0; font-family: var(--mincho); font-weight: 600; }
+.nahZeile { font-family: var(--mincho); font-weight: 600; font-size: calc(var(--fs) * 1.02); }
+/* Beweisbuch: Registerreiter, linierte Blätter */
+.buch .fenster { background: var(--fasern), linear-gradient(90deg, #e9dfca 0, #f4ecdb 37%, #e2d6be 38%, #f3ebd9 39%, #f6efe0 100%); }
+.bReiter button { font-family: var(--mincho); font-weight: 600; border-radius: 0; background: rgba(255,255,255,.35); border-color: rgba(27,23,20,.25); }
+.bReiter button.an { background: var(--siegel); color: #fff; border-color: var(--siegel); }
+.bEintrag { border-radius: 0; border: 0; border-bottom: 1px solid rgba(27,23,20,.12); background: transparent; font-family: var(--mincho); font-weight: 600; }
+.bEintrag:hover { background: rgba(255,255,255,.4); }
+.bEintrag.an { background: rgba(178,58,38,.08); box-shadow: inset 4px 0 0 var(--siegel); border-color: transparent; }
+.bEintrag.zweit { box-shadow: inset 4px 0 0 var(--indigo2); }
+.bRechts h3 { font-family: var(--mincho); font-weight: 900; letter-spacing: .03em; }
+.bText { font-family: var(--mincho); font-weight: 600; line-height: 1.6; }
+.bArt { border-radius: 0; font-family: var(--mincho); letter-spacing: .1em; }
+.bHinweis { border-radius: 0; border: 0; box-shadow: inset 3px 0 0 var(--gold); font-family: var(--mincho); }
+.bSkizze { border: 0; box-shadow: 0 2px 6px rgba(60,40,20,.25); }
+
+/* --------------------------------------------------- Akt-Karte und Titel */
+.akNr { font-family: var(--mincho); font-weight: 900; color: var(--gold2); letter-spacing: .5em; }
+.akTitel { font-family: var(--mincho); font-weight: 900; letter-spacing: .06em; font-size: calc(var(--fs) * 2); padding: 6px 44px 12px; background: linear-gradient(100deg, #2a1712, #3a2018 60%, #2a1712); clip-path: polygon(0 22%, 3% 4%, 40% 0, 88% 8%, 100% 38%, 97% 92%, 55% 100%, 6% 94%, 1% 70%); display: inline-block; }
+.akZeile { font-family: var(--mincho); font-weight: 600; font-style: normal; }
+.akBox canvas { box-shadow: 0 0 0 1px rgba(200,162,74,.6), 0 0 0 6px #0b0a0d, 0 0 0 7px rgba(200,162,74,.3); }
+#titelSchrift h1 { font-family: var(--mincho); font-weight: 900; letter-spacing: .02em; text-shadow: 0 2px 0 #0b0a0d, 0 0 30px rgba(11,10,13,.9); }
+#titelSchrift h1 small { font-weight: 600; color: var(--gold2); letter-spacing: .12em; }
+#titelSchrift p { font-family: var(--mincho); font-weight: 600; }
+#titelSchrift::after { content: ''; display: block; width: 26px; height: 26px; margin-top: 16px; background: var(--siegel); transform: rotate(-5deg); box-shadow: inset 0 0 0 3px rgba(255,255,255,.18); }
+#titelKnoepfe .knopf { background: rgba(18,13,11,.78); border: 0; border-left: 3px solid rgba(200,162,74,.7); font-size: calc(var(--fs) * 1.02); padding-left: 18px; }
+#titelKnoepfe .knopf.haupt { background: var(--siegel); border-left-color: var(--gold2); }
+#titelKnoepfe .knopf:hover { border-left-color: var(--gold2); background: rgba(40,28,20,.9); }
+#kampfText { font-family: var(--mincho) !important; font-weight: 600; background: rgba(12,9,8,.78) !important; border-left: 3px solid var(--siegel); border-radius: 0 !important; }
+.bark { font-family: var(--mincho); font-weight: 600; border-radius: 0; background: var(--fasern), linear-gradient(170deg, #fbf6ea, #ece2cd); }
+.kOrt { font-family: var(--mincho); font-weight: 600; border-radius: 0; border-color: rgba(27,23,20,.5); }
+.kOrt.hier { background: var(--siegel); }

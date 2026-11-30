@@ -53,6 +53,7 @@ function malen() {
   const S = K.GS;
   hg = K.leinwand(raum.breite, SH); const g = K.maler(hg); raum.malen(g, S);
   if (raum.licht && raum.licht !== 'tag') K.toenen(hg, raum.licht);
+  K.veredeln(hg, { boden: raum.boden });
   if (raum.nachLicht) raum.nachLicht(g, S);
   vorne = null;
   if (raum.vorne) { vorne = K.leinwand(raum.breite, SH); raum.vorne(K.maler(vorne), S); if (raum.licht && raum.licht !== 'tag') K.toenen(vorne, raum.licht); }
@@ -137,7 +138,7 @@ K.betreten = async function (id, x, y, ansicht, ohneBlende) {
   const r = K.RAEUME[id]; if (!r) throw new Error('Raum fehlt: ' + id);
   if (!ohneBlende && raum) await K.blende(true, 260);
   Object.keys(AKT).forEach(function (k) { if (k !== 'jubei') delete AKT[k]; });
-  raum = r; K.GS.raum = id; K.GS.gesehen[id] = (K.GS.gesehen[id] || 0) + 1;
+  raum = r; K.GS.raum = id; K.GS.gesehen[id] = (K.GS.gesehen[id] || 0) + 1; if (K.Leben) K.Leben.betreten();
   if (r.vorbereiten) r.vorbereiten(K.GS);
   malen(); netz = null;
   const sp = akteur('jubei', K.BES.jubei, x, y, ansicht || 'r');
@@ -314,6 +315,7 @@ function zeichnen() {
   const cx = Math.round(kamX);
   ctx.drawImage(hg, -cx, 0);
   if (raum.hinten) { ctx.save(); ctx.translate(-cx, 0); raum.hinten(ctx, jetzt, K.GS); ctx.restore(); }
+  if (K.Leben) { ctx.save(); ctx.translate(-cx, 0); K.Leben.zeichneBoden(ctx, raum); ctx.restore(); }
   // Ebenen und Akteure nach Fußlinie sortieren
   const l = ebenen.map(function (e) { return { y: e.y, e: e }; });
   Object.keys(AKT).forEach(function (k) { const a = AKT[k]; if (a.sichtbar) l.push({ y: a.y, a: a }); });
@@ -326,11 +328,13 @@ function zeichnen() {
     if (!raum.ohneSchatten) K.figurSchatten(ctx, a.x, a.y, 6 * (a.sp.breite || 1));
     let anim = a.anim, fr = a.fr;
     if (a.redet && (anim === 'stehen' || anim === 'reden')) { anim = 'reden'; }
+    if (a.blink && (anim === 'stehen' || anim === 'reden' || anim === 'denken')) anim = anim + '_zu';
     if (a.redet && anim === 'sitzen') { fr = Math.floor(jetzt / 160); }
     K.figurZeichnen(ctx, a.sp, anim, fr, a.ansicht, a.x, a.y, a.alpha, a.hell ? (raum.licht === 'nacht' ? 'laterne' : null) : (raum.figurTon || (raum.licht === 'nacht' ? 'nacht' : raum.licht === 'regen' ? 'regen' : raum.licht === 'abend' ? 'abend' : null)));
   });
   if (vorne) ctx.drawImage(vorne, 0, 0);
   if (raum.vordergrund) raum.vordergrund(ctx, jetzt, K.GS);
+  if (K.Leben) K.Leben.zeichneWelt(ctx, jetzt, raum);
   // Partikel (Regen, Laub, Funken)
   for (let i = partikel.length - 1; i >= 0; i--) { const p = partikel[i]; ctx.fillStyle = p.c; ctx.fillRect(Math.round(p.x), Math.round(p.y), p.w || 1, p.h || 1); }
   // Zeigen: alle Stellen markieren
@@ -350,6 +354,7 @@ function zeichnen() {
   // Rahmen um das gemeinte Ding
   if (K.markiert) { const r = hsRect(K.markiert); if (r) { ctx.strokeStyle = '#f3e29a'; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.strokeRect(Math.round(r[0]) + 0.5, Math.round(r[1]) + 0.5, Math.round(r[2]), Math.round(r[3])); ctx.setLineDash([]); } }
   ctx.restore();
+  if (K.Leben) K.Leben.zeichneLicht(ctx, raum);
   if (raum.ueberlagerung) raum.ueberlagerung(ctx, jetzt, K.GS);
   if (blende > 0) { ctx.globalAlpha = blende; ctx.fillStyle = blendeFarbe; ctx.fillRect(0, 0, W, SH); ctx.globalAlpha = 1; }
 }
@@ -366,6 +371,7 @@ function takt(t) {
       if (a.ft > dauer) { a.ft = 0; a.fr++; }
       if (a.leben && !a.weg.length && !K.inSkript()) a.leben(a, dt, jetzt);
     });
+    if (K.Leben) K.Leben.takt(dt, jetzt, raum);
     const s = AKT.jubei;
     if (s && raum.breite > W && !K.kameraFrei) kamZiel = K.clamp(s.x - W / 2, 0, raum.breite - W);
     kamX += (kamZiel - kamX) * Math.min(1, dt / 220);

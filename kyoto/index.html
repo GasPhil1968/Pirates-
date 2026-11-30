@@ -14,6 +14,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <meta name="apple-mobile-web-app-title" content="Achte Schale">
 <link rel="stylesheet" href="css/spiel.css">
+<link rel="stylesheet" href="css/stil.css">
 </head>
 <body>
 <div id="szeneRahmen">
@@ -25,12 +26,12 @@
 <div id="leiste">
   <button id="tuchL" class="tuchPfeil" aria-label="Tragetuch nach links">◀</button><div id="tuch" aria-label="Tragetuch"><div id="tuchDinge"></div><div id="tuchLeer">Das Tragetuch ist leer.</div></div><button id="tuchR" class="tuchPfeil" aria-label="Tragetuch nach rechts">▶</button>
   <div id="knoepfe">
-    <button id="knBuch" class="lk" aria-label="Beweisbuch"><span class="lkI">帳</span><span class="lkT">Beweisbuch</span></button>
-    <button id="knAufgaben" class="lk" aria-label="Aufgaben"><span class="lkI">◇</span><span class="lkT">Aufgaben</span></button>
-    <button id="knHilfe" class="lk" aria-label="Hilfe"><span class="lkI">?</span><span class="lkT">Hilfe</span></button>
-    <button id="knZeigen" class="lk" aria-label="Stellen zeigen"><span class="lkI">✧</span><span class="lkT">Zeigen</span></button>
-    <button id="knKarte" class="lk" aria-label="Stadtplan"><span class="lkI">⌖</span><span class="lkT">Stadtplan</span></button>
-    <button id="knMenue" class="lk" aria-label="Menü"><span class="lkI">≡</span><span class="lkT">Menü</span></button>
+    <button id="knBuch" class="lk" aria-label="Beweisbuch"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/><path d="M6.5 9h3M6.5 12h3M14.5 9h3M14.5 12h3"/></svg></span><span class="lkT">Beweisbuch</span></button>
+    <button id="knAufgaben" class="lk" aria-label="Aufgaben"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h3"/><path d="M5 3v18"/></svg></span><span class="lkT">Aufgaben</span></button>
+    <button id="knHilfe" class="lk" aria-label="Hilfe"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6"/><path d="M12 4v2"/><path d="M8 8c0-1 1-2 4-2s4 1 4 2v8c0 1-1 2-4 2s-4-1-4-2z"/><path d="M8 11h8M8 14h8"/><path d="M11 18v2h2v-2"/></svg></span><span class="lkT">Hilfe</span></button>
+    <button id="knZeigen" class="lk" aria-label="Stellen zeigen"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="lkT">Zeigen</span></button>
+    <button id="knKarte" class="lk" aria-label="Stadtplan"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="lkT">Stadtplan</span></button>
+    <button id="knMenue" class="lk" aria-label="Menü"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20L4 9c3-4 13-4 16 0z"/><path d="M12 20l-4-11M12 20l4-11M12 20V7"/></svg></span><span class="lkT">Menü</span></button>
   </div>
 </div>
 <div id="gespraech" role="dialog" aria-live="polite">
@@ -62,6 +63,7 @@
 <script src="js/orte_ufer_masuya.js"></script>
 <script src="js/ton.js"></script>
 <script src="js/motor.js"></script>
+<script src="js/leben.js"></script>
 <script src="js/oberflaeche.js"></script>
 <script src="js/nahansicht.js"></script>
 <script src="js/beweisbuch.js"></script>

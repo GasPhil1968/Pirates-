@@ -19,6 +19,7 @@ Kampf.spielen = function (id) {
     dunkel = def.dunkel || 0; dunkelZiel = dunkel; lichter = def.lichter ? def.lichter.slice() : [];
     hg = K.leinwand(def.breite || W, H); const g = K.maler(hg); K.MALEN[def.hg](g, K.GS); if (K.MALEN[def.hg + 'Vorne'] && def.vorne !== false) K.MALEN[def.hg + 'Vorne'](g, K.GS);
     if (def.licht && def.licht !== 'tag') K.toenen(hg, def.licht);
+    K.veredeln(hg, {});
     if (def.nachLicht) def.nachLicht(g);
     akteure = {}; dinge = {};
     Object.keys(def.akteure).forEach(function (k) {
