@@ -25,10 +25,10 @@ body.voll #szeneRahmen { box-shadow: none; }
 #szene.ueber { cursor: var(--cursorHs) 16 16, pointer; }
 #szene.tor { cursor: var(--cursorTor) 24 16, pointer; }
 body.kino #szene { transform: scale(1.08); }
-.kino { position: absolute; left: 0; right: 0; height: 0; background: #0a0807; z-index: 6; transition: height .6s cubic-bezier(.3,.1,.2,1); pointer-events: none; }
+.kinoBalken { position: absolute; left: 0; right: 0; height: 0; background: #0a0807; z-index: 6; transition: height .6s cubic-bezier(.3,.1,.2,1); pointer-events: none; }
 #kinoO { top: 0; } #kinoU { bottom: 0; }
-body.kino .kino { height: 9%; }
-body.kino #hud, body.kino #knTuch { opacity: 0; pointer-events: none; }
+body.kino .kinoBalken { height: 9%; }
+body.kino #hud, body.kino #knTuch, body.kino.gesperrt #hud, body.kino.gesperrt #knTuch { opacity: 0; pointer-events: none; }
 
 /* Übergang: Tusche breitet sich aus und zieht sich zurück */
 #uebergang { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(closest-side, #0d0b09 60%, #15110d); opacity: 0;
