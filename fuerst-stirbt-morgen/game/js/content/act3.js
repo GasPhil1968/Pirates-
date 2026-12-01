@@ -62,7 +62,7 @@ FS.room({
   walk: [[[16, 112], [304, 112], [304, 140], [16, 140]]], blocked: function () { return [[120, 106, 70, 10]]; }, scale: function (y) { return 0.95 + (y - 112) * 0.003; },
   paint: function (S, G) {
     const b = new Img(320, 144, F.k0);
-    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.plaster(x, y, R('w1 w2 w3'), 0.6));
+    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.plaster(x, y, R('w0 w1 w2 w3'), 0.52));
     sc.beam(b, 0, 320, 0, 6); [0, 110, 220, 314].forEach(function (x) { sc.pillar(b, x, 0, 106, 6); });
     // Regale voller Rollen
     for (let s = 0; s < 4; s++) { b.rect(226, 16 + s * 18, 84, 2, F.b3); for (let i = 0; i < 10; i++) { b.ellipse(232 + i * 8, 12 + s * 18, 3, 3, F.w3); b.px(232 + i * 8, 12 + s * 18, F.r3); } }

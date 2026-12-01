@@ -8,7 +8,7 @@ const F = FS.F, T = FS.T, R = FS.R, Img = FS.Img, ramp = FS.ramp, hash = FS.hash
 function paintLaden(S, G) {
   const night = G.act === 4, b = new Img(320, 144, F.k0);
   // Rückwand: Holzpaneele unten, Papiertapete oben
-  for (let y = 0; y < 100; y++) for (let x = 0; x < 320; x++) b.px(x, y, y > 62 ? tex.planksV(x, y, R('b1 b2 b3 b4'), 9, 2) : tex.plaster(x, y, R('c2 c3 c4 c5'), 0.55));
+  for (let y = 0; y < 100; y++) for (let x = 0; x < 320; x++) b.px(x, y, y > 62 ? tex.planksV(x, y, R('b1 b2 b3 b4'), 9, 2) : tex.plaster(x, y, R('w0 w1 w2 w3'), 0.42));
   sc.beam(b, 0, 320, 60, 4); sc.beam(b, 0, 320, 0, 6);
   for (let x = 0; x < 320; x += 80) sc.pillar(b, x, 0, 100, 5);
   // Fenster links: Regen, Stadt, Leuchtschrift

@@ -27,7 +27,7 @@ async function open(opts = {}) {
         if (s.errors.length) throw new Error('Spielfehler: ' + s.errors[0]);
         const card = await p.locator('.card').count();
         if (card) { await p.locator('.card').first().click({ force: true }).catch(() => {}); await p.waitForTimeout(150); continue; }
-        if (s.modal && !s.dlg && (await p.locator('#modal .panel.doc').count())) { await p.locator('#modal .panel.doc .plaque').first().click(); await p.waitForTimeout(120); continue; }
+        if (s.modal && !s.dlg && (await p.locator('#modal .panel.doc').count())) { await p.locator('#modal .panel.doc .act').first().click(); await p.waitForTimeout(120); continue; }
         if (s.dlg || s.modal) return s;
         if (s.mode === 'fight') return s;
         if (!s.busy && !s.speaking) { await p.waitForTimeout(120); const s2 = await D.st(); if (!s2.busy && !s2.speaking && !(await p.locator('.card').count())) return s2; continue; }

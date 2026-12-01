@@ -16,12 +16,12 @@ Das Spiel ist eine eigene Entwicklung. Als Referenz für Bedienung und Technik d
 | `game/js/engine/figure.js` | Prozedurales Figuren-Rig: Posen, Gewänder, Frisuren, Schwert, Seiten-/Front-/Rückansicht, Gesten |
 | `game/js/engine/audio.js` | WebAudio-Synthese: Koto, Shakuhachi, Shamisen, Taiko, Gong; 11 Stücke, Kulissen, Geräusche |
 | `game/js/engine/engine.js` | Zustand, Räume, Wegsuche (A*), Kamera, Akteure, Hotspots, Verben, Inventar, Skript-API, Nahansichten, Momente, Kampfabspieler, Speichern/Laden |
-| `game/js/engine/ui.js` | Oberfläche im Gestaltungssystem „Sumi & Washi“: Layout (Welt füllt den Schirm; Bedienung darüber oder auf einem Brett darunter; gedrehter Hochkant-Modus), Siegelknöpfe, Dialogstreifen fester Höhe mit Innen-Scrollen, Verlauf, Porträt mit Mimik, Antworten, Kontextzettel, Beutel mit Detailansicht, Tafeln (Pause, Speichern, Einstellungen), Tusche-Übergänge, Titelbild |
+| `game/js/engine/ui.js` | Oberfläche im Gestaltungssystem „Sumi, Indigo, Washi“: Layout (Welt füllt den Schirm; auf Tablet/Desktop liegt alles Bedienbare auf einem dunklen Tuch unter dem Bild, auf dem Handy nur zwei schmale Register und ein Eselsohr; gedrehter Hochkant-Modus), Dialogstreifen fester Höhe mit Innen-Scrollen, Verlauf als eigenes Dokument, Porträt mit Mimik, Antworten, Kontextzettel, Beutel mit Detailansicht, Tafeln (Pause als Spalte über Indigo-Lavierung, Speichern, Einstellungen), Langdruck für „alle Stellen“, Tusche-Übergänge, Titelbild |
 | `game/js/engine/book.js` | Notizbuch: Doppelseite (Desktop) bzw. eine Scrollseite (Handy), Lesebändchen, „neu“-Markierung, Meldung neuer Spuren |
-| `game/js/art/world.js` | Atmosphäre: Farbstimmung je Viertel und Tageszeit, Hintergrund-Glättung (gecacht), Nebel mit Transparenz, Vögel, Glühwürmchen, Staub, Blätter, Raumausstattung, Passanten, Vordergrund-Schilf, Titelbild |
+| `game/js/art/world.js` | Atmosphäre: kühle Farbstimmung je Viertel und Tageszeit, Hintergrund-Glättung (gecacht), Nebel mit Transparenz, lokale warme Lichtinseln an Laternen und Feuer (statt Sepiafilter), weiche Kontaktschatten, Vögel, Glühwürmchen, Staub, Blätter, Raumausstattung, Passanten, Vordergrund-Schilf, Titelbild |
 | `game/js/content/districts.js` | Viertel von Mizuhara (Name, Tageszeit, Wetter, Farbstimmung, Klangkulisse) und Statisten-Garderobe |
 | `game/js/content/notebook.js` | Inhalt des Notizbuchs: Personen, Orte, Spuren, Fragen, Vermutungen, Widersprüche – alles an Spielstand-Flags gebunden |
-| `game/css/game.css`, `game/fonts/` | Gestaltungssystem (Farben, Materialien, Typografie Shippori Mincho + Cormorant Garamond, OFL) |
+| `game/css/game.css`, `game/fonts/` | Gestaltungssystem „Sumi, Indigo, Washi“: Tusche/Anthrazit, Indigo, kühles Washi, dunkles Holz, sehr wenig Zinnober; je Oberfläche ein eigenes Material (Dialog, Verlauf, Notizbuch, Beutel, Pause); Typografie Shippori Mincho + Cormorant Garamond (OFL) |
 | `game/js/art/` | Besetzung (`cast.js`), Porträts, Gegenstandssymbole, Kulissen-Helfer und Titelbild |
 | `game/js/content/` | Gegenstände, je Akt eine Datei mit Räumen, Dialogen, Aufgaben und Tipps, Kämpfe (`fights.js`), Enden (`endings.js`) |
 | `docs/` | A Bauplan (Auflösung, Zeitreiseregel, Rätselabhängigkeiten, Enden) · B Lösungsweg · C Spielzeit · D Prüfbericht · LIESMICH |
@@ -42,7 +42,8 @@ node tools/scene_shots.js                      # Prüfbilder: Kämpfe aus der Ga
 node tools/ui_shots.js                         # Oberflächen-Prüfbilder (DEV="iPhone 13" / "iPhone 13 landscape" / "iPad Pro 11 landscape")
 node tools/dlg_qa.js                           # Dialogstreifen: Höhe, Scrollen, Auswahl, Verlauf (misst Anteil an der Bildhöhe)
 node tools/room_shots.js                       # alle Räume im jeweiligen Akt (Bildprüfung)
-python3 tools/build.py 1.3.0                   # version.js, sw.js mit Prüfsumme, Netlify-ZIP und Quellstand-ZIP
+node tools/ui_shots2.js                        # Altersabfrage, Abend, Nacht mit Dialog, große Entscheidung, Kampf
+python3 tools/build.py 1.4.0                   # version.js, sw.js mit Prüfsumme, Netlify-ZIP und Quellstand-ZIP
 ```
 Die Testskripte lesen über `window.FSDBG` nur Positionen und Zustände. Sie klicken und ziehen wie ein Spieler.
 

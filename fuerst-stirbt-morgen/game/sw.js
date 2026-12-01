@@ -1,6 +1,6 @@
 /* sw.js — Offline-Speicher für „Der Fürst stirbt erst morgen“. Von tools/build.py erzeugt.
    Neue Fassung = neuer Cache-Name; alte Caches werden beim Aktivieren gelöscht. */
-var CACHE = 'fsm-1.3.0-21a097b0ae';
+var CACHE = 'fsm-1.4.0-ce9913104a';
 var DATEIEN = [
 "./",
 "./css/game.css",

@@ -10,7 +10,7 @@ const root = $('book');
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; return e; }
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 const ok = function (w, G) { return !w || w(G); };
-const TABS = [['fall', 'Der Fall', '探'], ['personen', 'Personen', '人'], ['orte', 'Orte', '所'], ['spuren', 'Spuren', '証'], ['fragen', 'Fragen', '問'], ['notizen', 'Randnotizen', '書']];
+const TABS = [['fall', 'Der Fall'], ['personen', 'Personen'], ['orte', 'Orte'], ['spuren', 'Spuren'], ['fragen', 'Fragen'], ['notizen', 'Randnotizen']];
 let tab = 'fall', sel = null, lastGS = null;
 
 // ------------------------------------------------------------------ Was steht gerade im Buch? (mit Schlüsseln für „neu“)
@@ -64,7 +64,7 @@ function sketch(id) {
     const w = Math.min(img.w, 320), h = img.h, cx = Math.max(0, Math.round((img.w - w) / 2));
     const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); const d = x.createImageData(w, h);
     const lut = FS.LUT.sepia;
-    for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { let v = img.d[y * img.w + i + cx]; if (v === FS.T) v = 0; v = lut[v]; const q = FS.RGB[v], o = (y * w + i) * 4; const l = (q[0] * 0.3 + q[1] * 0.59 + q[2] * 0.11) / 255; const ink = Math.pow(l, 0.8); d.data[o] = 42 + ink * 197; d.data[o + 1] = 33 + ink * 197; d.data[o + 2] = 26 + ink * 183; d.data[o + 3] = 255; }
+    for (let y = 0; y < h; y++) for (let i = 0; i < w; i++) { let v = img.d[y * img.w + i + cx]; if (v === FS.T) v = 0; v = lut[v]; const q = FS.RGB[v], o = (y * w + i) * 4; const l = (q[0] * 0.3 + q[1] * 0.59 + q[2] * 0.11) / 255; const ink = Math.pow(l, 0.8); d.data[o] = 30 + ink * 200; d.data[o + 1] = 33 + ink * 200; d.data[o + 2] = 40 + ink * 196; /* kühle Tusche */ d.data[o + 3] = 255; }
     x.putImageData(d, 0, 0); sketchCache[key] = c.toDataURL(); return sketchCache[key];
   } catch (e) { return null; }
 }
@@ -120,7 +120,7 @@ function pagePlaces(G, c) {
 function pageClues(G, c) {
   const a = el('div', 'pg'), b = el('div', 'pg');
   a.appendChild(el('h3', '', 'Spuren'));
-  c.clues.forEach(function (q) { a.appendChild(el('div', 'clue', '<span class="seal">' + esc(q.k) + '</span><div>' + dot(G, 'c:' + q.id) + '<b>' + esc(q.t) + '</b><span>' + esc(q.d) + '</span></div>')); });
+  c.clues.forEach(function (q, i) { a.appendChild(el('div', 'clue' + (i === c.clues.length - 1 ? ' key' : ''), '<span class="cm"></span><div>' + dot(G, 'c:' + q.id) + '<b>' + esc(q.t) + '</b><span>' + esc(q.d) + '</span></div>')); });
   if (!c.clues.length) a.appendChild(el('p', 'quiet', 'Noch keine Spuren.'));
   b.appendChild(el('h3', '', 'Im Beutel'));
   const g = el('div', 'things'); (G.inv || []).forEach(function (id) { const t = el('div', 'thing', '<img src="' + FS.UI.icon(id) + '" alt=""><span>' + esc(FS.G.itemName(id)) + '</span>'); g.appendChild(t); }); b.appendChild(g);
@@ -147,7 +147,7 @@ function render() {
   const tabs = el('nav', 'tabs');
   TABS.forEach(function (t) {
     const has = c.keys.some(function (k) { return isNew(G, k) && ({ fall: /^[tqf]:/, personen: /^p:/, orte: /^o:/, spuren: /^[cf]:/, fragen: /^q:/, notizen: /^n:/ })[t[0]].test(k); });
-    const b = el('button', 'tab' + (t[0] === tab ? ' on' : ''), '<span class="tk">' + t[2] + '</span><span class="tl">' + t[1] + '</span>' + (has ? '<i class="neu"></i>' : '')); b.dataset.tab = t[0];
+    const b = el('button', 'tab' + (t[0] === tab ? ' on' : ''), '<span class="tl">' + t[1] + '</span>' + (has ? '<i class="neu"></i>' : '')); b.dataset.tab = t[0];
     b.addEventListener('click', function () { markSeen(G, c); tab = t[0]; render(); }); tabs.appendChild(b);
   });
   const pages = ({ fall: pageFall, personen: pagePeople, orte: pagePlaces, spuren: pageClues, fragen: pageQuestions, notizen: pageNotes })[tab](G, c);
@@ -156,7 +156,7 @@ function render() {
   spread.appendChild(head);
   const body = el('div', 'pages'); body.appendChild(pages[0]); body.appendChild(el('div', 'gutter')); body.appendChild(pages[1]); spread.appendChild(body);
   book.appendChild(tabs); book.appendChild(spread);
-  const close = el('button', 'plaque nbclose', 'Schließen'); close.addEventListener('click', BOOK.close); book.appendChild(close);
+  const close = el('button', 'act nbclose', 'Schließen'); close.addEventListener('click', BOOK.close); book.appendChild(close);
   root.appendChild(book);
   root._c = c;
 }

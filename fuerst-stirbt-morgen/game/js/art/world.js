@@ -33,8 +33,8 @@ WORLD.setRoom = function (id, G) {
   if (!gradeCache[key]) gradeCache[key] = d && d.grade ? buildGrade(d.grade, d.tgrade) : buildGrade(null, null);
   cur = gradeCache[key]; curKey = key; particles = null;
 };
-const FILM = buildGrade({ lift: [12, 10, 14], gain: [1.02, 0.98, 0.94], sat: 0.85, con: 1.1 }, null);
-const TITLE = buildGrade({ lift: [10, 6, 16], gain: [1.04, 0.97, 0.9], sat: 0.9, con: 1.04 }, null);
+const FILM = buildGrade({ lift: [6, 8, 16], gain: [0.96, 0.98, 1.0], sat: 0.82, con: 1.12 }, null);
+const TITLE = buildGrade({ lift: [4, 6, 14], gain: [0.96, 0.98, 1.02], sat: 0.9, con: 1.08 }, null);
 // ------------------------------------------------------------------ Hintergrund als ruhige Tuschefläche
 // Der statische Hintergrund eines Raums wird einmal kantenerhaltend geglättet (Sigma-Filter, drei Durchgänge,
 // Einzelpunkte entfernt). Pro Bild werden nur Pixel ersetzt, die noch genau dem Hintergrund entsprechen –
@@ -63,7 +63,7 @@ function bgSmooth(img) {
 }
 WORLD.prepare = function (img) { if (img) bgSmooth(img); };
 // Nebel als echte Transparenz (nach dem Zusammensetzen, vor der Farbstimmung)
-const FOG = { nebel: [[205, 200, 192], 70, 136, 0.4, 5], 'nebel-nacht': [[86, 96, 128], 84, 140, 0.36, 3], dunst: [[200, 182, 160], 26, 94, 0.28, 4], mist: [[196, 190, 186], 74, 132, 0.3, 4], titel: [[150, 110, 140], 84, 114, 0.5, 3] };
+const FOG = { nebel: [[205, 200, 192], 70, 136, 0.4, 5], 'nebel-nacht': [[86, 96, 128], 84, 140, 0.36, 3], dunst: [[200, 182, 160], 26, 94, 0.28, 4], mist: [[196, 190, 186], 74, 132, 0.3, 4], titel: [[96, 108, 132], 84, 114, 0.5, 3] };
 function fogRGBA(out, f, t, kx, o) {
   const bd = o && o.bg ? o.bg.d : null, bw = o && o.bg ? o.bg.w : 0, fd = o ? o.fb.d : null, okx = o ? (o.kx | 0) : 0;
   const c = f[0], y0 = f[1], y1 = f[2], dens = f[3], drift = f[4];
@@ -80,8 +80,53 @@ WORLD.post = function (out, o) {
   if (smooth && (mode === 'fight' || mode === 'moment')) out.set(sigma(sigma(out, W, H, 66, true), W, H, 36, false));
   if (mode === 'title') fogRGBA(out, FOG.titel, o.t, 0, o);
   else if (o.bg && WORLD.d && WORLD.d.out) { const w = WORLD.d.weather; const f = FOG[w] || (WORLD.d.mist ? FOG.mist : null); if (f) fogRGBA(out, f, o.t, o.kx, o); }
+  if (o.casters && o.bg) shadows(out, o);
   WORLD.grade(out, mode);
+  lights(out, o);
 };
+// ------------------------------------------------------------------ Kontaktschatten: weich, nach Lichtrichtung versetzt, nur auf dem Untergrund
+function shadows(out, o) {
+  const bd = o.bg.d, bw = o.bg.w, fd = o.fb.d, kx = o.kx | 0, outdoor = WORLD.d && WORLD.d.out;
+  o.casters.forEach(function (c) {
+    const rx = Math.max(4, c.w * (outdoor ? 0.95 : 0.78)), ry = Math.max(1.6, rx * (outdoor ? 0.24 : 0.3));
+    const cx = c.x + rx * (outdoor ? 0.32 : 0.16), cy = c.y - 0.6, k0 = c.cat ? 0.32 : 0.42;
+    for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(H - 1, Math.ceil(cy + ry)); y++) for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(W - 1, Math.ceil(cx + rx)); x++) {
+      const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, q = dx * dx + dy * dy; if (q >= 1) continue;
+      const k = y * W + x, bx = x + kx; if (bx < 0 || bx >= bw || fd[k] !== bd[y * bw + bx]) continue;   // nur Boden, nicht die Figur selbst
+      const a = k0 * Math.pow(1 - q, 1.4) * (dx < -0.3 ? 0.7 : 1), i = k * 4;
+      out[i] *= 1 - a; out[i + 1] *= 1 - a * 0.95; out[i + 2] *= 1 - a * 0.82;   // Schatten zum Indigo hin, nicht schwarz
+    }
+  });
+}
+// ------------------------------------------------------------------ Lokale Lichtquellen: Laternen und Feuer erzeugen warme Inseln, der Rest bleibt kühl
+const LIT = {}; [FS.F.o4, FS.F.o5, FS.F.o6].forEach(function (c) { LIT[c] = 1; });
+function staticLights(img) {   // leuchtende Laternenkörper im Hintergrundbild finden (einmal je Bild)
+  if (img._lights && img._lightSig === img._smSig) return img._lights;
+  const CS = 6, cw = Math.ceil(img.w / CS), ch = Math.ceil(img.h / CS), cnt = new Uint16Array(cw * ch);
+  for (let y = 0; y < img.h; y++) for (let x = 0; x < img.w; x++) if (LIT[img.d[y * img.w + x]]) cnt[Math.floor(y / CS) * cw + Math.floor(x / CS)]++;
+  const seen = new Uint8Array(cw * ch), L = [];
+  for (let c = 0; c < cw * ch; c++) {
+    if (seen[c] || cnt[c] < 3) continue; const st = [c]; seen[c] = 1; let x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, n = 0;
+    while (st.length) { const q = st.pop(), qx = q % cw, qy = Math.floor(q / cw); n += cnt[q]; x0 = Math.min(x0, qx); x1 = Math.max(x1, qx); y0 = Math.min(y0, qy); y1 = Math.max(y1, qy);
+      [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { const nx = qx + d[0], ny = qy + d[1]; if (nx < 0 || ny < 0 || nx >= cw || ny >= ch) return; const m = ny * cw + nx; if (!seen[m] && cnt[m] >= 3) { seen[m] = 1; st.push(m); } }); }
+    const w = (x1 - x0 + 1) * CS, h = (y1 - y0 + 1) * CS; if (n < 22 || w > 36 || h > 32) continue;   // kleine Fensterpunkte und breite Himmelsbänder sind keine Lampen
+    L.push({ x: (x0 + x1 + 1) * CS / 2, y: (y0 + y1 + 1) * CS / 2, r: 15 + Math.min(14, Math.sqrt(n)), s: 0.9 });
+  }
+  img._lights = L; img._lightSig = img._smSig; return L;
+}
+function lights(out, o) {
+  const list = [], t = o.t || 0;
+  if (o.bg) { const kx = o.kx | 0; staticLights(o.bg).forEach(function (l, i) { const x = l.x - kx; if (x > -60 && x < W + 60) list.push({ x: x, y: l.y, r: l.r, s: l.s * (0.92 + Math.sin(t * 5.3 + i * 1.7) * 0.05 + Math.sin(t * 11.7 + i) * 0.03) }); }); }
+  FS.LIGHTS.forEach(function (l, i) { list.push({ x: l.x, y: l.y, r: l.r, s: l.s * (0.9 + Math.sin(t * 6.1 + i * 2.3) * 0.06) }); });
+  FS.LIGHTS.length = 0;
+  list.forEach(function (l) {
+    const R = Math.max(18, l.r * 2.3), s = Math.min(1.6, l.s) * 0.5;
+    for (let y = Math.max(0, Math.floor(l.y - R)); y < Math.min(H, l.y + R); y++) for (let x = Math.max(0, Math.floor(l.x - R)); x < Math.min(W, l.x + R); x++) {
+      const d = Math.hypot(x - l.x, (y - l.y) * 1.1) / R; if (d >= 1) continue; const f = (1 - d) * (1 - d) * s, i = (y * W + x) * 4;
+      out[i] += f * (out[i] * 0.9 + 46); out[i + 1] += f * (out[i + 1] * 0.42 + 22); out[i + 2] += f * (4 - out[i + 2] * 0.14);
+    }
+  });
+}
 WORLD.grade = function (out, mode) {
   const g = mode === 'fight' || mode === 'moment' ? FILM : (mode === 'title' ? TITLE : cur);
   if (!g) return; const L0 = g.L[0], L1 = g.L[1], L2 = g.L[2], s = g.sat, vig = mode !== 'closeup';
@@ -143,22 +188,22 @@ let tBase = null;
 const LANT = [[108, 34, 1.0], [160, 58, 0.75], [236, 50, 0.85], [304, 30, 1.1]];
 function paintTitleBase() {
   const R = FS.R, ramp = FS.ramp, hash = FS.hash, b = new FS.Img(W, H, F.k0), sc = FS.sc;
-  // Himmel: Tusche-Violett oben, Glut über dem Horizont, Wolkenbänder
-  FS.grad(b, 0, 0, W, 92, R('k1 n1 v0 v1 q1 q2 r4 o3 o4'), { pow: 1.35, noise: 0.12 });
+  // Himmel: Tusche und tiefes Indigo, nur über dem Horizont ein schmaler Rest Abendlicht
+  FS.grad(b, 0, 0, W, 92, R('k0 k1 n0 n1 n2 n3 i3 g3 q3'), { pow: 1.15, noise: 0.1 });
   for (let y = 10; y < 70; y++) for (let x = 0; x < W; x++) { const n = FS.fbm(x * 0.018, y * 0.11, 3); if (n > 0.6 + (y - 10) * 0.002) b.px(x, y, FS.DOWN[b.get(x, y)]); else if (n < 0.33 && y > 40 && FS.bayer(x, y) < 0.5) b.px(x, y, FS.UP[b.get(x, y)]); }
   FS.stars(b, 0, 0, W, 22, 14, 5);
   // ferne Berge, kaum sichtbar
-  FS.mountains(b, 0, W, 84, 18, R('v1 v2 q1 q2'), 7, 0.01);
-  FS.mountains(b, 0, W, 90, 10, R('v0 v1 v2 q1'), 3, 0.02);
+  FS.mountains(b, 0, W, 84, 18, R('n2 n3 i3 g2'), 7, 0.01);
+  FS.mountains(b, 0, W, 90, 10, R('n1 n2 n3 g1'), 3, 0.02);
   // Burghügel mit Mauern, Burg mit Lichtkante links (Sonne geht links unter)
-  b.poly([[150, 92], [176, 72], [196, 66], [252, 66], [272, 74], [300, 92]], function (x, y) { return ramp(R('k1 v0 v1'), 0.35 + (FS.noise(x * 0.1, y * 0.2) - 0.5) * 0.3, x, y); });
-  for (let y = 66; y < 76; y++) for (let x = Math.round(196 - (y - 66) * 1.6); x < 252 + (y - 66) * 1.6; x++) b.px(x, y, tex.stone(x, y, R('k1 v0 v1 v2')));
+  b.poly([[150, 92], [176, 72], [196, 66], [252, 66], [272, 74], [300, 92]], function (x, y) { return ramp(R('k1 n0 n1'), 0.35 + (FS.noise(x * 0.1, y * 0.2) - 0.5) * 0.3, x, y); });
+  for (let y = 66; y < 76; y++) for (let x = Math.round(196 - (y - 66) * 1.6); x < 252 + (y - 66) * 1.6; x++) b.px(x, y, tex.stone(x, y, R('k1 n0 n1 n2')));
   titleCastle(b, 200, 70);
   // Lichtkante links an Burg und Hügel
   // Dunst über der Stadt
   for (let y = 78; y < 98; y++) for (let x = 0; x < W; x++) { const k = 1 - Math.abs(y - 88) / 10; if (FS.bayer(x, y) < k * 0.55 * FS.fbm(x * 0.03, y * 0.2, 2)) b.px(x, y, FS.UP[b.get(x, y)]); }
   // Dächer der Stadt: drei Reihen, je näher, desto dunkler (Luftperspektive)
-  const rows = [[92, 'v0 v1 v2', 0.6, 9], [100, 'k1 v0 v1', 0.5, 12], [108, 'k0 k1 k2', 0.4, 15]];
+  const rows = [[92, 'n1 n2 n3', 0.6, 9], [100, 'k1 n1 n2', 0.5, 12], [108, 'k0 k1 k2', 0.4, 15]];
   rows.forEach(function (rw, ri) {
     const r = FS.rng(31 + ri * 7); let x = -10 - r() * 20;
     while (x < W + 10) {
@@ -173,27 +218,26 @@ function paintTitleBase() {
   [[60, 96], [182, 98], [290, 94]].forEach(function (q, i) { for (let y = q[1] - 30; y < q[1]; y++) { const k = (q[1] - y) / 30, xx = q[0] + Math.sin(y * 0.15 + i) * 3 * k + k * 12; for (let dx = -2; dx <= 2; dx++) if (FS.bayer(xx + dx, y) < 0.35 * (1 - k)) b.px(Math.round(xx + dx), y, FS.UP[b.get(Math.round(xx + dx), y)]); } });
   // Gasse: festgetretene Erde mit Pfützen, die das Abendrot spiegeln
   for (let y = 112; y < H; y++) for (let x = 0; x < W; x++) { const k = (y - 112) / 32; b.px(x, y, ramp(R('k0 k1 b0 b1 b2'), 0.3 + k * 0.25 + (FS.noise(x * 0.08, y * 0.3) - 0.5) * 0.25, x, y)); }
-  [[150, 126, 26], [206, 134, 34]].forEach(function (q) { for (let k = 0; k < 4; k++) { const yy = q[1] + k * 2, hw = q[2] * (1 - k * 0.2); for (let x = Math.round(q[0] - hw); x < q[0] + hw; x++) if (FS.hash(x >> 1, yy) > 0.35) b.px(x, yy, k ? F.v1 : F.q1); } });
+  [[150, 126, 26], [206, 134, 34]].forEach(function (q) { for (let k = 0; k < 4; k++) { const yy = q[1] + k * 2, hw = q[2] * (1 - k * 0.2); for (let x = Math.round(q[0] - hw); x < q[0] + hw; x++) if (FS.hash(x >> 1, yy) > 0.35) b.px(x, yy, k ? F.n2 : F.g3); } });
   // Linke Häuserfront (dunkles Holz, Schiebegitter, Noren), lässt Raum für den Titel
   for (let y = 18; y < 132; y++) for (let x = 0; x < 104 - Math.max(0, (y - 112)) * 0.4; x++) b.px(x, y, tex.planksV(x, y, R('k0 k1 b0 b1'), 7, 4));
   sc.roof(b, -4, 116, 10, 24, 'k0 k1 g0', 4);
   for (let x = 4; x < 100; x += 4) b.vl(x, 34, 110, F.k0);   // Gitter (Kōshi)
   b.rect(0, 108, 104, 3, F.b1);
   sc.noren(b, 20, 32, 56, 26, 'i0 i1 i2 i3', true);
-  LANT.forEach(function (q) { FS.light(b, FS.lf.circle(q[0], q[1] + 5 * q[2], 34 * q[2], 28 * q[2], 1.9), null, Math.max(0, q[0] - 36), Math.max(0, q[1] - 30), Math.min(W, q[0] + 36), Math.min(H, q[1] + 40)); });
   return b;
 }
 function titleCastle(b, cx, base) {   // Tenshu: Steinsockel, vier Geschosse mit Putzwänden, geschwungene Dächer, Ziergiebel
   const R = FS.R, ramp = FS.ramp;
-  for (let y = 0; y < 11; y++) { const hw = 24 + y * 1.4; for (let x = Math.round(cx - hw); x < cx + hw; x++) b.px(x, base + y, tex.stone(x, base + y, R('k0 k1 v0 v1'))); }
+  for (let y = 0; y < 11; y++) { const hw = 24 + y * 1.4; for (let x = Math.round(cx - hw); x < cx + hw; x++) b.px(x, base + y, tex.stone(x, base + y, R('k0 k1 n0 n1'))); }
   const tiers = [[46, 11], [36, 10], [28, 9], [20, 8]]; let y = base;
   tiers.forEach(function (t, i) {
     const wy0 = y - t[1], hw = t[0] / 2;
-    for (let yy = wy0; yy < y; yy++) for (let x = Math.round(cx - hw); x < cx + hw; x++) b.px(x, yy, ramp(R('v0 v1 v2 q1 q2'), 0.75 - (x - cx + hw) / t[0] * 0.5 + (yy - wy0 < 1 ? -0.3 : 0), x, yy));
+    for (let yy = wy0; yy < y; yy++) for (let x = Math.round(cx - hw); x < cx + hw; x++) b.px(x, yy, ramp(R('n1 n2 g2 g3 g4'), 0.75 - (x - cx + hw) / t[0] * 0.5 + (yy - wy0 < 1 ? -0.3 : 0), x, yy));
     for (let x = Math.round(cx - hw + 3); x < cx + hw - 3; x += 6) { const lit = FS.hash(x, i) > 0.55; b.rect(x, wy0 + 3, 2, 2, lit ? (FS.hash(i, x) > 0.5 ? F.o4 : F.o3) : F.k1); }
     const rw = hw + 5, ry0 = wy0 - 4; FS.sc.roof(b, Math.round(cx - rw), Math.round(cx + rw), ry0, wy0 + 1, 'k0 k1 v0 v1', 3);
     b.hl(Math.round(cx - rw), Math.round(cx + rw), wy0 + 1, F.k0);
-    if (i === 1 || i === 2) b.poly([[cx - 7, ry0 + 1], [cx, ry0 - 4], [cx + 7, ry0 + 1]], function (x, yy) { return x < cx ? F.v1 : F.k1; });
+    if (i === 1 || i === 2) b.poly([[cx - 7, ry0 + 1], [cx, ry0 - 4], [cx + 7, ry0 + 1]], function (x, yy) { return x < cx ? F.n2 : F.k1; });
     y = ry0 + 1;
   });
   b.px(cx - 9, y - 1, F.y4); b.px(cx + 9, y - 1, F.y4); b.px(cx - 9, y - 2, F.y3); b.px(cx + 9, y - 2, F.y3);
@@ -217,6 +261,7 @@ FS.drawTitle = function (fb, t) {
   // ziehender Dunst zwischen den Dachreihen
   banner(fb, 132, 62, 100, t, 0); banner(fb, 290, 56, 96, t, 1.7);
   LANT.forEach(function (q, i) { const fl = 0.86 + Math.sin(t * 7 + i * 2.1) * 0.05 + Math.sin(t * 13.3 + i) * 0.04; lantern(fb, q[0], q[1], q[2], fl); });
+  LANT.forEach(function (q) { FS.glow(fb, q[0], q[1] + 5 * q[2], 16 * q[2], t, 1.1); });
   // Ren von hinten, rechts im Vordergrund, schaut zur Burg; Ärmel und Zopf im Wind
   const cast = FS.CAST && FS.CAST.ren;
   if (cast) {
@@ -224,7 +269,7 @@ FS.drawTitle = function (fb, t) {
     fb.blit(r.img, Math.round(256 - r.ox), Math.round(141 - r.oy), false, FS.LUT.shadow);
     // Lichtsaum vom Abendrot an der linken Kontur
     const x0 = Math.round(256 - r.ox), y0 = Math.round(141 - r.oy);
-    for (let j = 0; j < r.img.h; j++) for (let i = 0; i < r.img.w; i++) { if (r.img.d[j * r.img.w + i] === FS.T) continue; const left = i === 0 || r.img.d[j * r.img.w + i - 1] === FS.T; if (left && FS.bayer(i, j) < 0.7) fb.px(x0 + i, y0 + j, j < r.img.h * 0.4 ? F.q1 : F.v1); }
+    for (let j = 0; j < r.img.h; j++) for (let i = 0; i < r.img.w; i++) { if (r.img.d[j * r.img.w + i] === FS.T) continue; const left = i === 0 || r.img.d[j * r.img.w + i - 1] === FS.T; if (left && FS.bayer(i, j) < 0.7) fb.px(x0 + i, y0 + j, j < r.img.h * 0.4 ? F.n4 : F.n2); }
   }
   // Blätter und Glut-Funken
   for (let i = 0; i < 6; i++) { const per = 14, ph = (t + i * 2.7) % per, x = Math.round((40 + i * 53 + ph * 9 + Math.sin(ph * 1.4 + i) * 8) % 330) - 5, y = Math.round(20 + ph * 9); if (y < 140) { fb.px(x, y, i % 2 ? F.o2 : F.r3); if (Math.floor(ph * 4) % 2) fb.px(x + 1, y, FS.DOWN[i % 2 ? F.o2 : F.r3]); } }

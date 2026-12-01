@@ -123,13 +123,13 @@ FS.room({
   walk: [[[20, 112], [300, 112], [300, 140], [20, 140]]], scale: function (y) { return 0.95 + (y - 112) * 0.003; },
   paint: function (S, G) {
     const b = new Img(320, 144, F.k0);
-    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.plaster(x, y, R('q0 q1 q2 v1'), 0.45));
+    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.plaster(x, y, R('i0 i1 i2 n3'), 0.42));
     sc.beam(b, 0, 320, 0, 6); sc.beam(b, 0, 320, 62, 3); [0, 106, 212, 314].forEach(function (x) { sc.pillar(b, x, 0, 106, 6); });
     // Schminktisch mit großem Spiegel
     b.rect(176, 40, 54, 62, F.b1); b.ellipse(203, 62, 22, 20, F.y2); b.ellipse(203, 62, 19, 17, function (x, y) { return ramp(R('g1 g2 g3 g4'), 0.6 - Math.hypot(x - 196, y - 55) / 40, x, y); });
     b.rect(170, 92, 66, 12, F.b2); b.hl(170, 235, 92, F.b4); b.ellipse(184, 90, 3, 2, F.w4); b.rect(196, 87, 4, 5, F.r3); b.rect(216, 88, 6, 4, F.q3);
     // Kostüme, Perücken, Fächer
-    b.hl(20, 90, 26, F.b3); [[24, 'q'], [40, 'y'], [56, 'v'], [72, 't']].forEach(function (c, i) { const Rr = R(c[1] + '1 ' + c[1] + '2 ' + c[1] + '3'); b.poly([[c[0], 27], [c[0] + 12, 27], [c[0] + 15, 80], [c[0] - 3, 80]], function (x, y) { return ramp(Rr, 0.6 - (x - c[0]) / 20 + (((x + y) >> 2) % 3 === 0 ? 0.15 : 0), x, y); }); });
+    b.hl(20, 90, 26, F.b3); [[24, 'q'], [40, 'r'], [56, 'g'], [72, 't']].forEach(function (c, i) { const Rr = R(c[1] + '1 ' + c[1] + '2 ' + c[1] + '3'); b.poly([[c[0], 27], [c[0] + 12, 27], [c[0] + 15, 80], [c[0] - 3, 80]], function (x, y) { return ramp(Rr, 0.6 - (x - c[0]) / 20 + (((x + y) >> 2) % 3 === 0 ? 0.15 : 0), x, y); }); });
     [[120, 34], [138, 30]].forEach(function (p) { b.ellipse(p[0], p[1], 6, 7, F.k1); b.rect(p[0] - 1, p[1] + 6, 2, 10, F.b3); });
     b.poly([[248, 30], [270, 18], [292, 30]], F.r4); b.line(270, 30, 270, 18, F.b2);
     // Schultertrommel (gerissen)
@@ -193,7 +193,7 @@ FS.room({
   init: function () { return { span: 0 }; },
   paint: function (S, G) {
     const b = new Img(320, 144, F.k0);
-    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.planksV(x, y, R('b0 b1 b2 b3'), 10, 9));
+    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.planksV(x, y, R('c0 c1 c2 c3'), 10, 9));
     sc.beam(b, 0, 320, 0, 5); [0, 160, 314].forEach(function (x) { sc.pillar(b, x, 0, 106, 6); });
     // Masken an der Wand
     const M = [[184, 24, 'w'], [206, 22, 'r'], [228, 26, 'w'], [250, 22, 'k'], [272, 26, 'w'], [190, 50, 'c'], [214, 52, 'w'], [238, 50, 'r'], [262, 52, 'c']];
@@ -298,7 +298,7 @@ FS.room({
   walk: [[[16, 112], [304, 112], [304, 140], [16, 140]]], blocked: function () { return [[150, 104, 100, 10]]; }, scale: function (y) { return 0.95 + (y - 112) * 0.003; },
   paint: function (S, G) {
     const b = new Img(320, 144, F.k0);
-    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.plaster(x, y, R('c2 c3 c4 w2'), 0.55));
+    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.plaster(x, y, R('w0 w1 w2 w3'), 0.46));
     sc.beam(b, 0, 320, 0, 6); [0, 104, 210, 314].forEach(function (x) { sc.pillar(b, x, 0, 106, 6); });
     // Regale mit Papierbögen in Farben
     for (let s = 0; s < 4; s++) { const y = 14 + s * 18; b.rect(214, y + 12, 96, 3, F.b3); for (let i = 0; i < 12; i++) { const Rr = ['w3', 'q4', 't6', 'y4', 'w4', 'v4', 'r5', 'p5'][(i + s * 3) % 8]; b.rect(218 + i * 7, y + 2, 6, 10, F[Rr]); b.hl(218 + i * 7, 223 + i * 7, y + 2, F.l0); } }
@@ -452,7 +452,7 @@ FS.room({
   paint: function (S, G) {
     const b = new Img(320, 144, F.k0);
     sc.sky(b, 320, 60, G.act === 5 ? 'dawn' : 'grey');
-    for (let y = 20; y < 108; y++) for (let x = 0; x < 230; x++) b.px(x, y, tex.planksV(x, y, R('b0 b1 b2 b3'), 7, 13));
+    for (let y = 20; y < 108; y++) for (let x = 0; x < 230; x++) b.px(x, y, tex.planksV(x, y, R('c0 c1 c2 c3'), 7, 13));
     sc.roof(b, -4, 236, 6, 22, 'c0 c1 c2 c3', 0);
     for (let y = 9; y < 22; y++) for (let x = -4; x < 236; x++) if (FS.hash(x, y) < 0.3) b.px(x, y, F.c1);
     // Fenster zum Fluss

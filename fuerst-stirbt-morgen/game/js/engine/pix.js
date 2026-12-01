@@ -6,24 +6,35 @@ window.FS = FS;
 'use strict';
 
 const PAL = [
-  ['k0','0a0a10'],['k1','14131c'],['k2','1f1d29'],
-  ['g0','2b2a35'],['g1','3e3d4a'],['g2','56566a'],['g3','737487'],['g4','9496a6'],['g5','babdc8'],['g6','e2e3e8'],
-  ['w0','8f8676'],['w1','b3a993'],['w2','d3c9ae'],['w3','ebe2c8'],['w4','f8f3e2'],
-  ['b0','1e140f'],['b1','33231a'],['b2','4c3324'],['b3','6a4830'],['b4','8b613f'],['b5','ad7f53'],['b6','d0a571'],
-  ['c0','4a3a28'],['c1','6d5639'],['c2','917450'],['c3','b3946a'],['c4','d2b688'],['c5','ead3a6'],
-  ['r0','2a0b0d'],['r1','4e1215'],['r2','7a1b1b'],['r3','a52a22'],['r4','cc4128'],['r5','e96a3a'],['r6','f69a5e'],
-  ['o0','4b2309'],['o1','7c3c10'],['o2','b25e1a'],['o3','dd8a2a'],['o4','f5b64c'],['o5','ffdb8c'],['o6','fff2cc'],
-  ['y0','3c2d0c'],['y1','6a5216'],['y2','9c7c24'],['y3','c9a83b'],['y4','e9cf66'],['y5','f8ecac'],
+  // Palette „Sumi, Indigo, Washi“: Tusche und Anthrazit, tiefes Indigo, kühles Naturpapier, dunkles Naturholz,
+  // gedämpftes Moos; Zinnober nur sparsam. Gelb, Ocker und Creme sind keine Grundfarben mehr, nur noch Licht und Einzeldinge.
+  ['k0','0b0c0f'],['k1','14161b'],['k2','1e2128'],
+  ['g0','292c33'],['g1','393d45'],['g2','4f535c'],['g3','6a6e77'],['g4','8b8f96'],['g5','b2b5ba'],['g6','dcdee0'],
+  // Washi / Putz: kühles Grauweiß, keine Cremetöne
+  ['w0','7a7e82'],['w1','9da1a4'],['w2','b6b9b9'],['w3','cbcecc'],['w4','dfe1de'],
+  // Naturholz: Zeder, dunkel gebeizt, kühle Schatten
+  ['b0','151110'],['b1','221b18'],['b2','312722'],['b3','43362d'],['b4','574638'],['b5','6c5847'],['b6','836d59'],
+  // Verwittertes Holz, Stroh, Lehm: graustichig statt Ocker
+  ['c0','37352f'],['c1','4e4b44'],['c2','67635a'],['c3','827d71'],['c4','9f9a8c'],['c5','bcb7a9'],
+  // Zinnober
+  ['r0','270c0c'],['r1','471414'],['r2','6f1d19'],['r3','9b2c20'],['r4','b8402a'],['r5','d3613f'],['r6','e58c66'],
+  // Laternen- und Feuerlicht (nur als Lichtquelle)
+  ['o0','3f2109'],['o1','6e3912'],['o2','a2571c'],['o3','cf8530'],['o4','eeb055'],['o5','fbd48c'],['o6','fff0cf'],
+  // Blattgold, gedämpft
+  ['y0','2b2717'],['y1','4c4327'],['y2','75683e'],['y3','9f8c58'],['y4','c2ad78'],['y5','ddd2ac'],
   ['h0','4a2a20'],['h1','7a4634'],['h2','a8664b'],['h3','cf8d6a'],['h4','e8b18f'],['h5','f7d2b4'],
   ['s0','3a2318'],['s1','603b26'],['s2','8a5834'],['s3','b07b4d'],['s4','d4a170'],['s5','eac59a'],
-  ['n0','0b0f26'],['n1','131a3c'],['n2','1d2756'],['n3','2a3670'],['n4','3d4a8a'],['n5','5a66a6'],['n6','8590c4'],
-  ['i0','10142a'],['i1','1a2244'],['i2','263264'],['i3','34458a'],['i4','4a60ac'],
-  ['p0','0d1a14'],['p1','16291e'],['p2','22402b'],['p3','32583a'],['p4','477548'],['p5','6a965e'],['p6','9cbd84'],
-  ['m0','23240f'],['m1','3a3b19'],['m2','545626'],['m3','707337'],['m4','92964f'],
-  ['t0','06161b'],['t1','0c2a32'],['t2','133f48'],['t3','1d5660'],['t4','2b717a'],['t5','4a9496'],['t6','7dbcb4'],['t7','b6e0d4'],
-  ['v0','22132e'],['v1','3a1f4c'],['v2','573070'],['v3','7a4793'],['v4','a066b3'],['v5','c793d2'],
-  ['q0','4e1a2c'],['q1','7c2a45'],['q2','aa4466'],['q3','d66c8c'],['q4','f19db4'],['q5','fccad6'],
-  ['l0','fff7e0'],['l1','ffffff']
+  // Nachtblau und Indigo: die tragenden Farben
+  ['n0','0a0e22'],['n1','111836'],['n2','1a2450'],['n3','263269'],['n4','384684'],['n5','5462a2'],['n6','818cc0'],
+  ['i0','0e1226'],['i1','172040'],['i2','22305e'],['i3','304284'],['i4','4559a3'],
+  // Kiefer und Moos, gedämpft
+  ['p0','0c1813'],['p1','14261c'],['p2','1f3a29'],['p3','2e5037'],['p4','426a45'],['p5','618856'],['p6','8fac7c'],
+  ['m0','1d2117'],['m1','2f3626'],['m2','444e37'],['m3','5b674b'],['m4','768463'],
+  ['t0','07151a'],['t1','0d2830'],['t2','143b44'],['t3','1e505a'],['t4','2d6971'],['t5','4b8a8c'],['t6','7aafaa'],['t7','b0d3cb'],
+  ['v0','1f1429'],['v1','342043'],['v2','4e3163'],['v3','6c4683'],['v4','8f63a2'],['v5','b58fc2'],
+  // gedecktes Rosé (Stoffe)
+  ['q0','3d1824'],['q1','5f2638'],['q2','86374f'],['q3','ad546d'],['q4','c98196'],['q5','e3b6c3'],
+  ['l0','eceeea'],['l1','ffffff']
 ];
 const F = {}, RGB = [];
 PAL.forEach(function (p, i) { F[p[0]] = i; RGB.push([parseInt(p[1].substr(0, 2), 16), parseInt(p[1].substr(2, 2), 16), parseInt(p[1].substr(4, 2), 16)]); });
@@ -67,7 +78,7 @@ FS.stepLut = function (n) {
 FS.LUT = {
   night: FS.toneLut('k0 n0 n1 n2 n3 n4 n5 n6', 0.95, 4),
   moon: FS.toneLut('k0 n1 n2 n3 n4 n5 n6 g5', 1.0, 10),
-  sepia: FS.toneLut('k0 b0 b1 b2 c1 c2 c3 c4 c5 w3', 0.95, 4),
+  sepia: FS.toneLut('k0 k1 g0 g1 g2 g3 g4 g5 w3', 0.95, 4),   // alter Name, jetzt Tusche statt Sepia
   fire: FS.toneLut('k0 r0 r1 r2 r3 o2 o3 o4 o5', 1.0, 0),
   shadow: FS.toneLut('k0 k1 k2', 0.4, 0),
   dawn: FS.toneLut('k0 v0 v1 q1 q2 r4 o3 o4 o5 o6', 1.0, 6),
@@ -244,5 +255,6 @@ FS.water = function (fb, x0, y0, w, h, t, R, kam) {   // bewegtes Wasser (dynami
   for (let i = 0; i < w / 6; i++) { const wx = Math.floor((FS.hash(i, 3) * 900 + t * 6 * (FS.hash(i, 9) + 0.3)) % (w + 40)) - 20 + x0, wy = y0 + 1 + Math.floor(FS.hash(i, 5) * (h - 2)); if (FS.hash(i, Math.floor(t * 2 + i)) < 0.6) fb.hl(wx, wx + 2 + (i % 3), wy, R[R.length - 1]); }
 };
 FS.rain = function (fb, t, o) { o = o || {}; const n = o.n || 80, h = o.h || 144; for (let i = 0; i < n; i++) { const x = Math.floor((FS.hash(i, 1) * 360 + t * 40) % 340) - 10, y = Math.floor((FS.hash(i, 2) * h + t * (o.speed || 220)) % h); fb.line(x, y, x - 1, y + 4, i % 3 ? (o.c || F.n4) : (o.c2 || F.n5)); } };
-FS.glow = function (fb, cx, cy, r, t, s, maxY) { for (let y = Math.max(0, Math.floor(cy - r)); y < Math.min(maxY || 144, cy + r); y++) for (let x = Math.floor(cx - r); x < cx + r; x++) { const d = Math.hypot(x - cx, y - cy) / r; if (d >= 1) continue; const k = (1 - d) * (s || 1) * (0.85 + Math.sin(t * 7 + x * 0.3) * 0.08); if (FS.bayer(x, y) < k * 0.5) fb.px(x, y, FS.UP[fb.get(x, y)]); } };
+FS.LIGHTS = [];   // Lichtquellen dieses Bildes (Bildschirmkoordinaten), werden in world.js als warme Lichtinseln gerechnet
+FS.glow = function (fb, cx, cy, r, t, s) { if (FS.LIGHTS.length < 24) FS.LIGHTS.push({ x: cx, y: cy, r: r, s: s === undefined ? 1 : s, t: t || 0 }); };
 })(FS);

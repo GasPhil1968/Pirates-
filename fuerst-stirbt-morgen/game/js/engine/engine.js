@@ -234,6 +234,8 @@ function hotspotsNow() {
   return out;
 }
 G.hotspots = hotspotsNow;
+// Wer wirft einen Kontaktschatten? (sichtbare Figuren in Bildschirmkoordinaten)
+function casters() { const out = [], kx = Math.round(camX); Object.keys(ACT).forEach(function (k) { const a = ACT[k]; if (!a.visible || a.silhouette || !a.cast) return; if (a.cast.isCat) { out.push({ x: a.x - kx, y: a.y, w: 9, cat: true }); return; } const sc = scaleAt(a.y) * (a.scaleMul || 1); out.push({ x: a.x - kx, y: a.y, w: a.cast.H * sc * 0.3 }); }); return out; }
 function hsRect(h) {
   if (h.npc && ACT[h.npc]) { const a = ACT[h.npc]; if (!a.visible) return null; const hh = (a.lastH || a.cast.H * scaleAt(a.y)), w = Math.max(14, hh * 0.32); if (a.cast.isCat) return [a.x - 10, a.y - 13, 20, 14]; return [a.x - w / 2, a.y - hh, w, hh]; }
   return typeof h.r === 'function' ? h.r(S(), GS) : h.r;
@@ -553,7 +555,7 @@ G.videoStart = function (id) { const def = FIGHTS[id]; if (!def) return false; f
 G.videoStep = function (dtSec) {   // für tools/fight_video.js: genau ein Bild weiter, in Echtzeit inkl. Zeitlupe und Trefferstopp
   if (!fight || !fight.video) return null; lastDt = dtSec * 1000; if (shake > 0) shake -= lastDt; if (flash > 0) flash -= lastDt; drawFight();
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000 }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   return { t: fight.tt, done: fight.tt >= fight.def.dur && fight.freeze <= 0 };
 };
 G.endVideo = function () { if (fight && fight.video) { mode = fight.prev; fight = null; } };
@@ -620,7 +622,7 @@ function frame(now) {
     drawFrame();
   } catch (e) { report(e); }
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000 }); postFx(imgData.data);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null }); postFx(imgData.data);
   ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   FS.UI.tick(dt);
   requestAnimationFrame(frame);

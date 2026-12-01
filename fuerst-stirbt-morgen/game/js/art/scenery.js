@@ -5,7 +5,7 @@
 const F = FS.F, T = FS.T, R = FS.R, Img = FS.Img, ramp = FS.ramp, hash = FS.hash, bayer = FS.bayer, tex = FS.tex;
 const sc = FS.sc = {};
 sc.sky = function (b, w, y1, kind) {
-  const P = { dusk: 'n1 v1 v2 q2 r4 o3 o4', day: 't3 t4 t5 t6 t7', night: 'k0 n0 n1 n2 n3', dawn: 'n1 v1 q1 q2 r4 o4 o5', storm: 'k1 g0 g1 g2 g3', grey: 'g1 g2 g3 g4 g5' }[kind || 'day'];
+  const P = { dusk: 'n0 n1 n2 n3 i3 v2 q2 r4', day: 't3 t4 t5 t6 t7', night: 'k0 n0 n1 n2 n3', dawn: 'n1 n2 n3 v2 g3 q3 q4', storm: 'k1 g0 g1 g2 g3', grey: 'g1 g2 g3 g4 g5' }[kind || 'day'];
   FS.grad(b, 0, 0, w, y1, R(P), { pow: kind === 'night' ? 0.8 : 1.2, noise: 0.15 });
   if (kind === 'night') FS.stars(b, 0, 0, w, y1 * 0.8, Math.round(w / 6), 11);
   if (kind === 'dusk' || kind === 'day' || kind === 'dawn' || kind === 'grey' || kind === 'storm') {
@@ -50,7 +50,7 @@ sc.tawara = function (b, x, y, w, h) {  // Reisballen aus Stroh
 sc.boat = function (b, x, y, w, R0) { const Rr = R(R0 || 'b1 b2 b3 b4'); b.poly([[x, y], [x + w, y - 2], [x + w - 4, y + 5], [x + 4, y + 6]], function (xx, yy) { return ramp(Rr, 0.6 - (yy - y) / 10, xx, yy); }); b.hl(x + 1, x + w - 1, y, Rr[3]); };
 sc.noren = function (b, x, y, w, h, R0, mark) { const Rr = R(R0 || 'i1 i2 i3 i4'); const n = 3; for (let i = 0; i < n; i++) { const px = x + Math.round(i * w / n); for (let yy = y; yy < y + h; yy++) for (let xx = px; xx < x + Math.round((i + 1) * w / n) - 1; xx++) b.px(xx, yy, ramp(Rr, 0.55 - (yy - y) / (h * 3) + (xx === px ? -0.2 : 0), xx, yy)); } if (mark) { b.ellipse(x + w / 2, y + h / 2, 3, 3, F.w3); b.px(Math.round(x + w / 2), Math.round(y + h / 2), Rr[1]); } };
 sc.lampGlow = function (b, cx, cy, r, s) { FS.light(b, FS.lf.circle(cx, cy, r, r * 0.8, s || 2)); };
-sc.warm = function (b, f) { const warm = FS.toneLut('k0 b0 b1 b2 o1 b3 o2 b4 o3 o4 o5', 1, 4); for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) { const k = y * b.w + x, c = b.d[k]; if (c === T) continue; const v = f(x, y); if (v > 0 && bayer(x, y) < v) b.d[k] = warm[c]; } };
+sc.warm = function () { };   // früher: großflächiger Orange-Braun-Filter. Entfernt – Wärme entsteht nur noch an echten Lichtquellen (world.js).
 sc.night = function (b, keep) { const nt = FS.LUT.night; for (let y = 0; y < b.h; y++) for (let x = 0; x < b.w; x++) { const k = y * b.w + x; if (keep && keep(x, y)) continue; b.d[k] = nt[b.d[k]]; } };
 sc.sign = function (b, x, y, w, h, Rbg, glyphs) { b.rect(x, y, w, h, F.b1); b.rect(x + 1, y + 1, w - 2, h - 2, R(Rbg || 'c3')[0]); for (let i = 0; i < glyphs; i++) { const gx = x + 3 + i * Math.floor((w - 6) / glyphs); b.vl(gx + 1, y + 3, y + h - 4, F.k1); b.hl(gx, gx + 2, y + 4, F.k1); b.px(gx + 2, y + h - 5, F.k1); } };
 sc.bush = function (b, x, y, rx, ry, R0) { b.ellipse(x, y, rx, ry, function (xx, yy) { return ramp(R(R0 || 'p0 p1 p2 p3 p4'), 0.4 + (y - yy) / (ry * 2) + (hash(xx >> 1, yy >> 1) - 0.5) * 0.4, xx, yy); }); };

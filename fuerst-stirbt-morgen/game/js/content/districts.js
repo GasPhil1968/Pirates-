@@ -4,26 +4,28 @@
 'use strict';
 // Farbstimmung: lift = Schattenfarbe (wird in dunkle Töne gemischt), gain = Lichtfarbe, sat = Sättigung, con = Kontrast
 const D = FS.DISTRICTS = {
-  gegenwart: { name: 'Gegenwart', grade: { lift: [10, 12, 18], gain: [0.96, 0.98, 1.02], sat: 0.78, con: 1.04 }, scape: ['tropfen', 'uhr'], dust: true },
-  burg: { name: 'Burgbezirk', grade: { lift: [12, 12, 20], gain: [1.0, 0.98, 0.96], sat: 0.86, con: 1.08 }, scape: ['kraehe', 'banner', 'schritte'], birds: true },
-  samurai: { name: 'Samuraiviertel', grade: { lift: [8, 14, 12], gain: [0.98, 1.0, 0.95], sat: 0.84, con: 1.03 }, scape: ['shishi', 'vogel', 'furin'], dust: true },
-  haendler: { name: 'Händlerviertel', grade: { lift: [16, 11, 8], gain: [1.04, 0.99, 0.9], sat: 0.92, con: 1.02 }, scape: ['ruf', 'geta', 'abakus'], dust: true },
-  theater: { name: 'Theatergasse', grade: { lift: [18, 8, 12], gain: [1.05, 0.96, 0.9], sat: 0.95, con: 1.06 }, scape: ['shamisen', 'trommel', 'lachen'], dust: true },
-  handwerk: { name: 'Handwerkergasse', grade: { lift: [14, 10, 6], gain: [1.03, 0.98, 0.88], sat: 0.88, con: 1.05 }, scape: ['meissel', 'hammer', 'saege'], dust: true },
-  fluss: { name: 'Flussufer', grade: { lift: [6, 14, 18], gain: [0.94, 1.0, 1.02], sat: 0.82, con: 1.0 }, scape: ['wasser', 'ruder', 'reiher'], mist: true, birds: true, flies: true },
-  tor: { name: 'Altes Burgtor', grade: { lift: [12, 12, 16], gain: [0.98, 0.98, 0.98], sat: 0.8, con: 1.08 }, scape: ['wind', 'tempel', 'kraehe'], leaves: true, birds: true },
-  karte: { name: 'Mizuhara', grade: null, scape: [] }
+  // Grundstimmung je Viertel: Schatten Richtung Indigo/Anthrazit, Licht neutral bis kühl, Wärme nur an Lichtquellen
+  gegenwart: { name: 'Gegenwart', grade: { lift: [6, 9, 15], gain: [0.94, 0.97, 1.0], sat: 0.76, con: 1.08 }, scape: ['tropfen', 'uhr'], dust: true },
+  burg: { name: 'Burgbezirk', grade: { lift: [6, 8, 16], gain: [0.97, 0.98, 1.0], sat: 0.82, con: 1.1 }, scape: ['kraehe', 'banner', 'schritte'], birds: true },
+  samurai: { name: 'Samuraiviertel', grade: { lift: [5, 9, 12], gain: [0.97, 0.99, 0.99], sat: 0.85, con: 1.07 }, scape: ['shishi', 'vogel', 'furin'], dust: true },
+  haendler: { name: 'Händlerviertel', grade: { lift: [6, 7, 10], gain: [1.0, 0.99, 0.98], sat: 0.9, con: 1.07 }, scape: ['ruf', 'geta', 'abakus'], dust: true },
+  theater: { name: 'Theatergasse', grade: { lift: [8, 6, 20], gain: [0.95, 0.95, 1.0], sat: 0.95, con: 1.12 }, scape: ['shamisen', 'trommel', 'lachen'], dust: true },
+  handwerk: { name: 'Handwerkergasse', grade: { lift: [6, 8, 12], gain: [0.97, 0.98, 0.99], sat: 0.8, con: 1.09 }, scape: ['meissel', 'hammer', 'saege'], dust: true },
+  fluss: { name: 'Flussufer', grade: { lift: [4, 10, 16], gain: [0.92, 0.97, 1.0], sat: 0.78, con: 1.05 }, scape: ['wasser', 'ruder', 'reiher'], mist: true, birds: true, flies: true },
+  tor: { name: 'Altes Burgtor', grade: { lift: [6, 8, 14], gain: [0.96, 0.97, 1.0], sat: 0.78, con: 1.1 }, scape: ['wind', 'tempel', 'kraehe'], leaves: true, birds: true },
+  karte: { name: 'Mizuhara', grade: { lift: [4, 5, 8], gain: [0.98, 0.99, 1.0], sat: 0.9, con: 1.04 }, scape: [] }
 };
 const ROOM = { laden: 'gegenwart', buehne: 'burg', duellhof: 'burg', galerie: 'burg', archiv: 'burg', schreibstube: 'burg', kueche: 'samurai', papier: 'haendler', garderobe: 'theater', werkstatt: 'handwerk', steg: 'fluss', faehre: 'fluss', hof: 'fluss', tor: 'tor', karte: 'karte', zeugensicht: 'burg', maskenah: 'gegenwart', spalt1: 'burg', spalt2: 'burg' };
 const OUT = { buehne: 1, duellhof: 1, steg: 1, hof: 1, tor: 1 };
 // Tageszeit je Akt (einzelne Räume weichen ab)
 const TIME = { 1: 'Abend', 2: 'Morgen', 3: 'Mittag', 4: 'Nacht', 5: 'Morgengrauen', 6: 'Morgen' };
 const TGRADE = {
-  Morgen: { lift: [6, 4, 10], gain: [1.04, 1.0, 0.92], sat: 0.95 },
-  Mittag: { lift: [2, 2, 2], gain: [1.02, 1.01, 0.98], sat: 1.0 },
-  Abend: { lift: [12, 2, 14], gain: [1.08, 0.94, 0.82], sat: 0.95 },
-  Nacht: { lift: [0, 4, 16], gain: [0.86, 0.92, 1.06], sat: 0.7 },
-  Morgengrauen: { lift: [14, 4, 18], gain: [1.02, 0.92, 0.96], sat: 0.85 },
+  // Tageslicht neutral, Abend blaugrau, Nacht Indigo – kein Gelb- oder Sepiafilter
+  Morgen: { lift: [2, 3, 6], gain: [1.0, 1.0, 1.0], sat: 1.0 },
+  Mittag: { lift: [0, 0, 2], gain: [1.02, 1.02, 1.01], sat: 1.02 },
+  Abend: { lift: [4, 6, 16], gain: [0.86, 0.9, 1.0], sat: 0.88 },
+  Nacht: { lift: [2, 6, 20], gain: [0.74, 0.83, 1.02], sat: 0.72 },
+  Morgengrauen: { lift: [8, 8, 18], gain: [0.9, 0.91, 1.0], sat: 0.85 },
   Gegenwart: { lift: [0, 0, 0], gain: [1, 1, 1], sat: 1 }
 };
 const WEATHER = {

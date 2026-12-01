@@ -1,4 +1,28 @@
-# Prüfbericht – Fassung 1.3 (gestalterische Überarbeitung)
+# Prüfbericht – Fassung 1.4 (Farb- und Oberflächen-Neuausrichtung)
+
+## Was sich geändert hat
+- **Palette an der Wurzel ersetzt** (`pix.js`): Putz und Papier sind kühles Grauweiß statt Creme, Holz ist dunkles, kühleres Naturholz statt Ocker-Braun, das frühere Ocker (Stroh, Lehm, Hellholz) ist graustichig verwittert, Blattgold gedämpft, Moos kühler, Rosé gedeckt. Indigo und Anthrazit tragen das Bild.
+- **Sepia-Schleier entfernt:** Neun Räume legten mit `sc.warm` einen großflächigen Orange-Braun-Filter über das Bild – das ist gestrichen. Wärme entsteht nur noch an echten Lichtquellen: Laternen, Herdfeuer, Kerzen und Papierlampen werfen lokale, flackernde Lichtinseln (im Farbraum gerechnet, mit Abfall); alles außerhalb bleibt neutral oder kühl.
+- **Materialien getrennt:** Putzwände kühl, Garderobe (Theaterviertel) in Indigo-Lack statt Rosa, Werkstatt und Fährhütte aus verwittertem Grauholz, Titelbild als Indigo-Dämmerung mit warmen Laternen, Stadtplan auf kühlem Papier.
+- **Farbstimmung je Viertel und Tageszeit** neu: Schatten Richtung Indigo/Anthrazit, Tageslicht neutral, Abend blaugrau, Nacht Indigo, stärkerer Wertkontrast.
+- **Kontaktschatten** unter allen Figuren: weich, nach Lichtrichtung versetzt, nur auf dem Untergrund, zum Indigo hin getönt.
+- **HUD:** Die fünf runden Knöpfe sind vollständig entfernt. Tablet/Desktop: über der Welt liegt nichts; Beutel, „Notizbuch“ und „Innehalten“ liegen als Textaktionen auf einem dunklen Tuch unter dem Bild. Handy: zwei schmale hängende Indigo-Register (Notizbuch, Beutel) und ein Eselsohr für „Innehalten“. „Ein Wink“ und „Alle Stellen zeigen“ sind ins Pausenmenü gewandert; alle Stellen zeigt auch ein Langdruck auf die Welt (oder Taste H).
+- **Eigene Materialien je Oberfläche:** Dialog = kühles, fast weißes Washi ohne Rahmen mit Indigo-Namensreiter · Erzähler = Tuschelavierung · Verlauf = schmales kühles Dokument über Tuschelavierung · Notizbuch = neutrales Handpapier im Indigo-Einband · Beutel und Detailansicht = dunkles Tuch · Pause = Spalte über Indigo-Lavierung (Welt rechts sichtbar) · Einstellungen, Speichern, Entscheidungen = dunkle Indigo-Tafeln · Dokumente und neue Spuren = kühles Papier mit einem Zinnoberstempel.
+- **Knöpfe:** keine Holzplaketten, keine Kreise, keine Pillen mehr – Textaktionen mit feiner Unterstreichung; Zinnober nur als kleine Raute oder Linie. Dekorative Kanji auf Tafeln und Bändchen entfernt.
+
+## Geprüft für 1.4
+Umgebung: Chromium (Playwright) unter Linux; Desktop 1280 × 800, Geräteemulation iPhone 13 quer, iPhone 13 hochkant (gedreht), iPad Pro 11 quer. Nur über die Oberfläche bedient. **Nicht geprüft:** echte Geräte, Safari, Firefox, Ton (stummgeschaltet); Farbwirkung nur auf dem Testbildschirm beurteilt, nicht kalibriert.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Daumennagel-Test aller 18 Raum-/Aktbilder (`room_shots.js`) | Erster Eindruck Indigo, Anthrazit, Grauweiß, dunkles Holz; Gelb/Ocker/Creme nirgends mehr bestimmend; Wärme nur an Laternen, Herd, Kerze, Papierlampe. Nachgebessert: zu grelle Putzwände (Laden, Papierladen, Schreibstube) |
+| Oberflächenbilder Desktop und iPhone quer (`ui_shots.js`, `ui_shots2.js`) | Titel, Außen- und Innenszene, Dialog, Antworten, Verlauf, Beutel, Detailansicht, Notizbuch (alle Bänder), Pause, Einstellungen, Altersabfrage, Abend, Nacht mit Dialog, große Entscheidung, Kampf. Keine runde Knopfreihe, keine Cremetafel. Nachgebessert: Pausenmenü auf flachen Schirmen zweispaltig, „Schließen“ im Notizbuch in die Bändchenleiste, Akt- und Ortskarte nicht mehr gleichzeitig, offener Dialog wird beim Kampfstart ausgeblendet, flaches Brett im Hochkant-Modus |
+| Dialoghöhe (`dlg_qa.js`) | Desktop 17,5 % · iPhone quer 18,7 % · iPhone hochkant 14,9 % (liegt dort unter dem Bild, verdeckt die Welt nicht). Mausrad scrollt, Mehr-Hinweis bei Überlänge, Auswahl, Verlauf ✓ |
+| Gesamtdurchlauf (`pt_full.js`) | Titelbild → Neues Spiel → Akt I–V in einer Sitzung, alle Kämpfe angesehen → Ende „Das offene Tor“ → Titelbild, 630 s, keine Konsolenfehler ✓ |
+| Touch, iPhone 13 quer, Akt I + II | Akt I + II nur mit Touch (hängende Register, Beutel-Register, Detailansicht per Tipp, Antworten im flachen Streifen) ✓ keine Konsolenfehler; Akt I zusätzlich am Desktop mit der zuletzt geänderten Karten-Logik ✓ |
+| Speichern/Laden, Offline | Speichern/Laden mit Fassung 1.4: Akt IV „Urkunde“ → Neuladen → „Fortsetzen“ erhält Wahl und Urkunde; Platz 2 stellt den alten Zustand her; weiter bis Ende „Die andere Zeit“ ✓. Offline: Cache fsm-1.4.0 (46 Einträge), Netz getrennt, neu geladen, gespielt ✓ |
+
+# Frühere Prüfung – Fassung 1.3 (gestalterische Überarbeitung)
 
 ## Was sich geändert hat
 - **Gestaltungssystem „Sumi & Washi“:** Tusche, handgeschöpftes Papier, Lackholz, Indigo-Tuch, Zinnober nur als Siegel. Schriften Shippori Mincho (Titel, Text) und Cormorant Garamond (Erzähler, Notizen), beide OFL, im Spiel enthalten.

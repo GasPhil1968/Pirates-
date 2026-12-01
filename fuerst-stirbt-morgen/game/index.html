@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#15120f">
+<meta name="theme-color" content="#101216">
 <title>Der Fürst stirbt erst morgen</title>
 <meta name="description" content="Ein Detektiv-Adventure im Japan der ausgehenden Sengoku-Zeit. Für Erwachsene.">
 <link rel="manifest" href="manifest.webmanifest">
@@ -18,20 +18,15 @@
     <canvas id="world" width="320" height="144" aria-label="Spielwelt"></canvas>
     <div id="fx"></div>
     <div id="loc"><span id="loc-name"></span><span id="loc-sub"></span></div>
-    <div id="hud">
-      <button id="b-buch" class="hb" aria-label="Notizbuch"></button>
-      <button id="b-beutel" class="hb" aria-label="Beutel"></button>
-      <button id="b-tipp" class="hb" aria-label="Tipp"></button>
-      <button id="b-zeig" class="hb" aria-label="Zeigen"></button>
-      <button id="b-menu" class="hb" aria-label="Menü"></button>
-    </div>
     <div id="held"></div>
-    <div id="nahbar"><button id="nahzu" class="plaque">‹ Zurück</button><span id="nahname"></span></div>
-    <div id="fightbar"><button id="f-skip" class="plaque">Überspringen</button><button id="f-again" class="plaque">Nochmal ansehen</button><button id="f-go" class="plaque hot">Weiter</button></div>
+    <div id="nahbar"><button id="nahzu" class="act">‹ Zurück</button><span id="nahname"></span></div>
+    <div id="fightbar"><button id="f-skip" class="act">Überspringen</button><button id="f-again" class="act">Nochmal ansehen</button><button id="f-go" class="act hot">Weiter</button></div>
   </div>
   <div id="lower"></div>
+  <nav id="ctl" aria-label="Notizbuch und Beutel"><button id="b-buch" class="reg" aria-label="Notizbuch (N)">Notizbuch</button><button id="b-beutel" class="reg" aria-label="Beutel">Beutel</button></nav>
+  <button id="b-menu" class="fold" aria-label="Innehalten (Esc)"><span>Innehalten</span></button>
   <div id="tray"><button id="inv-l" class="iarr" aria-label="zurück">‹</button><div id="inv"></div><button id="inv-r" class="iarr" aria-label="weiter">›</button></div>
-  <div id="dbox"><div id="dpor"></div><div id="dname"></div><div id="dtext"></div><div id="dmore">⌄</div><button id="dlog" aria-label="Gesprächsverlauf">録</button></div>
+  <div id="dbox"><div id="dpor"></div><div id="dname"></div><div id="dtext"></div><div id="dmore" aria-hidden="true"></div><button id="dlog" aria-label="Gesprächsverlauf (L)">Verlauf</button></div>
   <div id="layer"></div>
   <div id="toast"></div>
   <div id="clue"></div>
@@ -40,7 +35,7 @@
   <div id="modal"></div>
   <div id="title"></div>
   <div id="wipe"></div>
-  <div id="rot"><div class="rotbox"><div class="seal big">城</div><p>Der Fürst stirbt erst morgen wird quer gespielt.</p><p class="quiet">Gerät drehen – oder hier weiterspielen, das Bild liegt dann quer.</p><button id="rotgo" class="plaque hot">Quer weiterspielen</button></div></div>
+  <div id="rot"><div class="rotbox"><p class="rt">Der Fürst stirbt erst morgen</p><p>wird quer gespielt.</p><p class="quiet">Gerät drehen – oder hier weiterspielen, das Bild liegt dann quer.</p><button id="rotgo" class="act hot">Quer weiterspielen</button></div></div>
 </div>
 <script src="js/version.js"></script>
 <script src="js/engine/pix.js"></script>
