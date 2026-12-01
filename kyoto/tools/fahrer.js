@@ -21,12 +21,12 @@ class Fahrer {
   }
   async waehle(teil) {
     await this.weiter();
-    const btns = await this.p.$$('#gWahl .antwort');
+    const btns = await this.p.$$('#gespraech .antwort');
     for (const b of btns) { const t = await b.textContent(); if (t.indexOf(teil) >= 0) { await b.scrollIntoViewIfNeeded(); const bb = await b.boundingBox(); await this.tipp(bb.x + bb.width / 2, bb.y + bb.height / 2); this.log.push('Antwort: ' + teil); return; } }
     const alle = []; for (const b of btns) alle.push(await b.textContent());
     throw new Error('Antwort fehlt: ' + teil + ' | da: ' + alle.join(' / '));
   }
-  async abschied() { const w = await this.weiter(); if (w !== 'wahl') return; const btns = await this.p.$$('#gWahl .antwort'); const b = btns[btns.length - 1]; if (!b) return; const bb = await b.boundingBox(); await this.tipp(bb.x + bb.width / 2, bb.y + bb.height / 2); await this.weiter(); }
+  async abschied() { const w = await this.weiter(); if (w !== 'wahl') return; const ende = await this.p.$$('#gEnde .antwort'); const btns = ende.length ? ende : await this.p.$$('#gWahl .antwort'); const b = btns[btns.length - 1]; if (!b) return; await b.scrollIntoViewIfNeeded(); const bb = await b.boundingBox(); await this.tipp(bb.x + bb.width / 2, bb.y + bb.height / 2); await this.weiter(); }
   async rahmen() { return this.p.evaluate(() => { const r = document.getElementById('szeneRahmen').getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom, w: r.width, h: r.height }; }); }
   async hsPos(id) { const l = await this.p.evaluate(() => KYO.hotspots()); return l.find(h => h.id === id); }
   // Hotspot ins Bild holen (Kamera folgt Jūbei)

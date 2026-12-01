@@ -69,7 +69,7 @@ UI.sag = function (wer, text, opt) {
     bildnisSetzen(wer, opt.stimmung);
     const name = opt.name || NAMEN(wer);
     $('gName').textContent = name;
-    const t = $('gText'); t.innerHTML = ''; $('gWahl').innerHTML = '';
+    const t = $('gText'); t.innerHTML = ''; $('gWahl').innerHTML = ''; $('gEnde').innerHTML = '';
     $('gRechts').scrollTop = 0; folgt = true;
     const a = wer ? K.AKT[wer] : null; if (a) a.redet = true;
     K.Ton && wer && K.Ton.stimme(wer, text.length);
@@ -96,12 +96,12 @@ UI.frage = function (opts, wer) {
     const g = $('gespraech'); g.classList.add('offen', 'wahl'); g.classList.remove('erzaehler', 'mehr', 'wichtig');
     bildnisSetzen(wer || 'jubei', 'denken');
     $('gName').textContent = NAMEN(wer || 'jubei'); $('gText').innerHTML = ''; $('gWeiter').classList.remove('da');
-    const w = $('gWahl'); w.innerHTML = ''; $('gRechts').scrollTop = 0; folgt = false;
+    const w = $('gWahl'), we = $('gEnde'); w.innerHTML = ''; we.innerHTML = ''; $('gRechts').scrollTop = 0; folgt = false;
     opts.forEach(function (o) {
       const k = el('button', 'antwort' + (o.neu ? ' neu' : '') + (o.gelesen ? ' gelesen' : ''), K.esc(o.t));
       k.dataset.id = o.id;
-      k.addEventListener('click', function (e) { e.stopPropagation(); if (zugBewegt) { zugBewegt = false; return; } g.classList.remove('offen', 'wahl'); w.innerHTML = ''; tippVoll = null; logEintrag({ wahl: true, wer: wer || 'jubei', name: NAMEN(wer || 'jubei'), text: o.t }); res(o.id); });
-      w.appendChild(k);
+      k.addEventListener('click', function (e) { e.stopPropagation(); if (zugBewegt) { zugBewegt = false; return; } g.classList.remove('offen', 'wahl'); w.innerHTML = ''; we.innerHTML = ''; tippVoll = null; logEintrag({ wahl: true, wer: wer || 'jubei', name: NAMEN(wer || 'jubei'), text: o.t }); res(o.id); });
+      (o.id === '_ende' ? we : w).appendChild(k);
     });
     tippVoll = null;
     setTimeout(mehrPruefen, 0);
@@ -111,7 +111,7 @@ UI.frage = function (opts, wer) {
 let zugStart = null, zugBewegt = false;
 function gesprRunter(e) { zugStart = [e.clientX, e.clientY]; zugBewegt = false; }
 function gesprZug(e) { if (zugStart && (e.pointerType !== 'mouse' || e.buttons) && Math.hypot(e.clientX - zugStart[0], e.clientY - zugStart[1]) > 8) zugBewegt = true; }
-function gesprTipp(e) { const bew = zugBewegt; zugStart = null; if (e.target.closest('.antwort') || e.target.closest('#gLog')) return; zugBewegt = false; if (bew) return; if (tippVoll) tippVoll(); }
+function gesprTipp(e) { const bew = zugBewegt; zugStart = null; if (e.target.closest('.antwort') || e.target.closest('#gLog') || e.target.closest('#gEnde')) return; zugBewegt = false; if (bew) return; if (tippVoll) tippVoll(); }
 UI.protokoll = function () {
   const d = el('div', 'protokollListe');
   if (!UI.LOG.length) d.appendChild(el('p', 'klein', 'Noch kein Gespräch.'));
