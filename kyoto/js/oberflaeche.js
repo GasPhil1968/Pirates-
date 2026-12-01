@@ -99,7 +99,7 @@ UI.frage = function (opts, wer) {
     opts.forEach(function (o) {
       const k = el('button', 'antwort' + (o.neu ? ' neu' : '') + (o.gelesen ? ' gelesen' : ''), K.esc(o.t));
       k.dataset.id = o.id;
-      k.addEventListener('click', function (e) { e.stopPropagation(); if (zugBewegt) return; g.classList.remove('offen', 'wahl'); w.innerHTML = ''; tippVoll = null; logEintrag({ wahl: true, wer: wer || 'jubei', name: NAMEN(wer || 'jubei'), text: o.t }); res(o.id); });
+      k.addEventListener('click', function (e) { e.stopPropagation(); if (zugBewegt) { zugBewegt = false; return; } g.classList.remove('offen', 'wahl'); w.innerHTML = ''; tippVoll = null; logEintrag({ wahl: true, wer: wer || 'jubei', name: NAMEN(wer || 'jubei'), text: o.t }); res(o.id); });
       w.appendChild(k);
     });
     tippVoll = null;
@@ -109,8 +109,8 @@ UI.frage = function (opts, wer) {
 // Wischen im Text scrollt, ohne weiterzuschalten
 let zugStart = null, zugBewegt = false;
 function gesprRunter(e) { zugStart = [e.clientX, e.clientY]; zugBewegt = false; }
-function gesprZug(e) { if (zugStart && Math.hypot(e.clientX - zugStart[0], e.clientY - zugStart[1]) > 8) zugBewegt = true; }
-function gesprTipp(e) { if (e.target.closest('.antwort') || e.target.closest('#gLog')) return; const bew = zugBewegt; zugStart = null; zugBewegt = false; if (bew) return; if (tippVoll) tippVoll(); }
+function gesprZug(e) { if (zugStart && (e.pointerType !== 'mouse' || e.buttons) && Math.hypot(e.clientX - zugStart[0], e.clientY - zugStart[1]) > 8) zugBewegt = true; }
+function gesprTipp(e) { const bew = zugBewegt; zugStart = null; if (e.target.closest('.antwort') || e.target.closest('#gLog')) return; zugBewegt = false; if (bew) return; if (tippVoll) tippVoll(); }
 UI.protokoll = function () {
   const d = el('div', 'protokollListe');
   if (!UI.LOG.length) d.appendChild(el('p', 'klein', 'Noch kein Gespräch.'));
