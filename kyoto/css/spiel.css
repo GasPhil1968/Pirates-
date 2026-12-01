@@ -432,7 +432,7 @@ body.klein #leiste { height: 74px; padding-top: 8px; padding-bottom: 6px; }
 .bHinweis { margin: 4px 0 12px; padding: 8px 12px; font-family: var(--mincho); font-weight: 600; line-height: 1.4; background: rgba(168,64,44,.08); box-shadow: inset 3px 0 0 var(--zinnober); }
 .bLeer { padding: 12px 4px; font-family: var(--mincho); font-weight: 600; font-style: italic; color: var(--textLeise); line-height: 1.5; }
 .vorlegen .bMarken { display: none; }
-.vorlegen .bBox { grid-template-rows: 0 minmax(0, 1fr); }
+.vorlegen .bBox { grid-template-rows: minmax(0, 1fr); padding-top: 14px; }
 @media (max-width: 760px), (max-height: 500px) {
   .buch .fenster { height: 96vh; padding: 8px; }
   .bBox { grid-template-columns: minmax(0, 44%) minmax(0, 1fr); }
