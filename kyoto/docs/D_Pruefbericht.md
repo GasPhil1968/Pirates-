@@ -66,3 +66,11 @@ Zusätzlich:
 - Die Raumhintergründe bleiben Pixelbilder (384×216); sie wurden ergänzt, nicht neu gemalt. Ein echter Holzschnitt-Look der Räume hätte jede Szene neu zeichnen bedeutet.
 - Telefon hochkant ist weiterhin nicht spielbar (Hinweis zum Drehen); Tablet hochkant ist spielbar.
 - Kein Test auf echten Geräten; alle Prüfungen in Chromium mit Geräteprofilen.
+
+**Geprüft (Fassung 1.4.0, Chromium mit Geräteprofilen)**
+- Vollständiger Durchlauf Desktop 1280×800, Nui-Weg, Kämpfe übersprungen: 28/28 Prüfpunkte, 0 Seitenfehler, 191 s.
+- Vollständiger Durchlauf iPad Pro 11 quer (Touch), Chiyo-Weg, alle Kämpfe und Sōans Ende angesehen: 28/28, 0 Seitenfehler, 534 s.
+- Touchziele iPad Pro 11, iPad (7. Gen.), iPad mini, Desktop: keine Ziele unter 44 px.
+- Offline: geladen, Netz aus, neu geladen, neues Spiel – läuft, 0 Fehler.
+- Gesprächshöhe gemessen (`tools/oberflaeche_qa.js`): iPhone 13 quer Text 14–22 %, Antwortliste 37 %; Desktop Text 8–24 %, Antwortliste 14 %.
+- Gefunden und behoben: ein zweiter Antwortklick mit der Maus wurde verschluckt; während der Anhörung machte ein Klassenname-Zusammenstoß (Kinobalken/Kino-Zustand) die Seite unbedienbar; im Vorlege-Modus fielen die Notizbuchseiten auf Höhe 0; Tragetuch-Pfeile waren 32 px breit.
