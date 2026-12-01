@@ -102,7 +102,7 @@ body.tuchOffen #leiste { transform: none; }
 .ding.gewaehlt::after, body.mitModus .ding.mit::after { content: ''; position: absolute; inset: -2% 4% 14%; background: var(--kreis) center / contain no-repeat; filter: invert(1) sepia(1) saturate(3) hue-rotate(-30deg) brightness(.75); opacity: .8; pointer-events: none; }
 .ding.neu { animation: neu 1.2s ease 2; }
 @keyframes neu { 50% { transform: translateY(-5px); } }
-.tuchPfeil { flex: 0 0 auto; width: 32px; min-height: 44px; color: var(--elfenbein); display: none; opacity: .8; }
+.tuchPfeil { flex: 0 0 auto; width: 44px; min-height: 44px; color: var(--elfenbein); display: none; opacity: .8; }
 .tuchPfeil svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
 body.tuchVoll .tuchPfeil { display: block; }
 
