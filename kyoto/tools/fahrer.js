@@ -42,7 +42,9 @@ class Fahrer {
   }
   async hs(id, verb) {
     await this.weiter();
-    const h = await this.insBild(id);
+    let h = await this.insBild(id);
+    // warten, bis das Ziel stillsteht (nach Kämpfen und Übergängen laufen Figuren noch an ihren Platz)
+    for (let k = 0; k < 20; k++) { await this.p.waitForTimeout(120); const h2 = await this.hsPos(id); const ruhig = !(await this.p.evaluate(() => KYO.skript())); if (h2 && Math.abs(h2.x - h.x) < 1 && Math.abs(h2.y - h.y) < 1 && ruhig) { h = h2; break; } h = h2 || h; }
     await this.tipp(h.x, h.y);
     await this.p.waitForTimeout(80);
     const menu = await this.p.$('#kontext.offen');
