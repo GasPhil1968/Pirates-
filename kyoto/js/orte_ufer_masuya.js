@@ -8,7 +8,7 @@ const B = K.BAU; const M = K.MALEN = K.MALEN || {};
 M.ufer = function (g, S, nacht) {
   const W = 640;
   if (nacht) B.himmel(g, 0, 0, W, 110, ['q0', 'q1', 'q2', 'q3'], 41);
-  else B.himmel(g, 0, 0, W, 110, ['k2', 'k3', 'k4', 'k5', 'y5'], 41);
+  else B.himmel(g, 0, 0, W, 110, ['k1', 'k2', 'k3', 'k4', 'k5'], 41);
   // Higashiyama jenseits des Flusses
   B.berge(g, 0, 50, W, 50, nacht ? 'q2' : 'k1', nacht ? 'q1' : 'm2', 12);
   B.berge(g, 0, 70, W, 34, nacht ? 'q1' : 'm1', nacht ? 'q0' : 'm2', 15);
@@ -53,7 +53,7 @@ M.uferNacht = function (g, S) { M.ufer(g, S, true); };
 // --------------------------------------------------------------- Masuya: Lieferhof
 M.masuyaHof = function (g, S) {
   const W = 448;
-  B.himmel(g, 0, 0, W, 60, ['p0', 'r1', 'r3', 'r5', 'y4'], 51);
+  B.himmel(g, 0, 0, W, 60, ['q1', 'q3', 'n2', 'n3', 'k0'], 51);
   // Lagerhaus mit Ziegeldach (reiches Haus) und weißem Putz
   B.speicher(g, 10, 22, 140, 120, 23); B.speicherTuer(g, 60, 92, 40, 50);
   // Hauptgebäude mit Galerie, Ahorn

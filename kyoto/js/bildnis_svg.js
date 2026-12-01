@@ -44,7 +44,7 @@ K.bildnisSVG = function (id, stimmung, opt) {
   const muster = sp.muster;
   const s = [];
   s.push('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 110" class="bildnis-svg' + (opt.tusche ? ' tusche' : '') + '" role="img" aria-label="' + (sp.name || '') + '">');
-  s.push('<defs><filter id="' + u + 'k"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="' + (id.length * 7) + '"/><feColorMatrix values="0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .22 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>');
+  s.push('<defs><filter id="' + u + 'k"><feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="' + (id.length * 7) + '"/><feColorMatrix values="0 0 0 0 .25 0 0 0 0 .27 0 0 0 0 .31 0 0 0 .16 0"/><feComposite in2="SourceGraphic" operator="in"/></filter>');
   s.push('<pattern id="' + u + 'm" width="6" height="6" patternUnits="userSpaceOnUse">' + (muster === 'streifen' ? '<rect width="2" height="6" fill="rgba(0,0,0,.18)"/>' : muster === 'karo' ? '<path d="M0 3H6M3 0V6" stroke="rgba(0,0,0,.18)" stroke-width="1"/>' : '<circle cx="3" cy="3" r="1" fill="rgba(255,255,255,.35)"/>') + '</pattern></defs>');
   // Rücken: Biwa, Bündel
   if (sp.traegt === 'biwa') s.push('<path d="M74 40 C92 44 96 78 84 104 L62 104 C60 80 62 50 74 40Z" fill="#8a5a36" stroke="' + T + '" stroke-width="1.4"/><path d="M78 40 L90 4" stroke="' + T + '" stroke-width="3"/>');

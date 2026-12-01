@@ -74,3 +74,14 @@ Zusätzlich:
 - Offline: geladen, Netz aus, neu geladen, neues Spiel – läuft, 0 Fehler.
 - Gesprächshöhe gemessen (`tools/oberflaeche_qa.js`): iPhone 13 quer Text 14–22 %, Antwortliste 37 %; Desktop Text 8–24 %, Antwortliste 14 %.
 - Gefunden und behoben: ein zweiter Antwortklick mit der Maus wurde verschluckt; während der Anhörung machte ein Klassenname-Zusammenstoß (Kinobalken/Kino-Zustand) die Seite unbedienbar; im Vorlege-Modus fielen die Notizbuchseiten auf Höhe 0; Tragetuch-Pfeile waren 32 px breit.
+
+## Nachtrag Fassung 1.5.0 – Farb- und Oberflächen-Neuanfang
+**Was sich geändert hat**
+- **Palette an der Quelle neu gesetzt** (`js/kern.js`): Holz (Zeder, dunkel gebeizt, verwittert), Erde und Putz graubraun bzw. neutralgrau statt Ocker, Grautöne ohne Gelbstich, Stroh/Senf gedämpft und nur für Dinge, Kaki und Zinnober gedämpft, Himmel kühl, Indigo vertieft. Weil alle Räume nur Palettenschlüssel verwenden, gilt das für jede Szene, jede Figur, jede Nahansicht und den Stadtplan – kein Filter darüber.
+- **Licht**: keine warmen Ganzbild-Schleier mehr. Tageslicht neutral, Schatten in Anthrazit und Indigo, Abend blaugrau (Masuyas Hof mit Indigohimmel), Nacht Indigo; warm ist nur, was leuchtet (Laternen, Lampen, eine erleuchtete Tür). Bodentiefe ohne Wärme, Figurenkanten neutral, Staub und Dampf kühl.
+- **Kontaktschatten** statt runder Kleckse: dunkler Kern an den Füßen und ein weicher Schlagschatten, der dem Raumlicht folgt (draußen nach rechts, drinnen kurz, nachts und im Regen kaum, abends lang nach links).
+- **Keine Knopfreihe mehr.** Dauerhaft sichtbar sind nur zwei schmale Indigoreiter am oberen Rand: Notizbuch und Tragetuch (neue Einträge: ein kleiner Zinnoberpunkt). Innehalten mit Esc; auf Touch-Geräten eine kleine Lasche oben rechts, am Rechner nur beim Hinzeigen sichtbar. Stellen zeigen: lange drücken oder Tab. Stadtplan, Hilfe, Sichern, Laden, Einstellungen, Verlauf liegen in „Innehalten“; Aufgaben und Hilfe zusätzlich im Notizbuch unter „Offene Fragen“.
+- **Eigene Materialien je System**: Gespräch kühles, fast weißes Washi mit kleinem Indigo-Namensreiter; Gesprächsverlauf ein eigenes, kühleres Dokument über Tuschlavierung, kleiner, die Welt bleibt sichtbar; Notizbuch neutrales Handpapier in Indigoleinen; Tragetuch und Ding-Ansicht dunkler Indigostoff; Innehalten Indigo-Anthrazit-Lavierung ohne Papier; Einstellungen, Spielstände, Hilfe dunkle Tafel; neue Spur weißes Papier mit einem Zinnoberstempel; Ortskarte nur Schrift mit feinem Strich.
+- **Keine braunen Knöpfe**: Handlungen sind Schrift mit feinem Strich (Zinnober beim Hinzeigen), die Hauptsache ein kleiner Indigoreiter; „schließen“ als Wort statt Kreis-Kreuz.
+- **Gesprächshöhe**: Text höchstens 20 % der Bildschirmhöhe, Antwortlisten höchstens 25 %; alles Längere rollt innen.
+- **Titelbild** in Indigo und Anthrazit; warm sind nur Laterne und Lichterpunkte.

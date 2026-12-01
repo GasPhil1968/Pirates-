@@ -66,21 +66,21 @@ function statisten(dt, raum) {
 }
 // ---------------------------------------------------------------- Licht und Stimmung je Ort
 const ATMO = {
-  gasse: { schattenband: [150, 22], licht: [[0, 0, 'rgba(255,214,150,0.16)'], [1, 1, 'rgba(40,30,60,0.14)']], vignette: 0.35, voegel: true, staub: [[0, 150, 640, 66]] },
-  brandhof: { schattenband: [118, 14], licht: [[0, 0, 'rgba(255,220,170,0.12)'], [1, 1, 'rgba(30,25,40,0.18)']], vignette: 0.4, voegel: 'kraehen', rauch: [[150, 150], [236, 140], [330, 160], [200, 170]], asche: true },
-  kontor: { licht: [[1, 0, 'rgba(255,220,160,0.10)'], [0, 1, 'rgba(10,8,6,0.35)']], vignette: 0.55, schacht: [[334, 40, 46, 120, -60]], flackern: [[233, 145, 18]] },
-  studier: { licht: [[1, 0, 'rgba(255,236,190,0.14)'], [0, 1, 'rgba(20,14,10,0.28)']], vignette: 0.5, schacht: [[256, 24, 118, 100, -90]] },
-  yanagiya: { schattenband: [134, 16], licht: [[0, 0, 'rgba(255,214,150,0.14)'], [1, 1, 'rgba(30,25,40,0.16)']], vignette: 0.35, rauch: [[456, 100], [484, 100]], dampf: [[456, 102]], voegel: true },
-  aburaya: { licht: [[0.5, 0, 'rgba(255,210,140,0.08)'], [0, 1, 'rgba(10,8,6,0.4)']], vignette: 0.6, dampf: [[161, 138]], flackern: [[230, 68, 14], [258, 68, 14]] },
-  ufer: { licht: [[0, 0, 'rgba(255,236,200,0.18)'], [1, 1, 'rgba(40,50,70,0.12)']], vignette: 0.28, glitzern: [[0, 100, 640, 46]], voegel: 'reiher' },
-  ufernacht: { licht: [[0, 0, 'rgba(40,50,90,0.2)'], [1, 1, 'rgba(0,0,10,0.35)']], vignette: 0.6, glitzern: [[0, 100, 640, 46, true]], flackern: [[360, 146, 26]] },
-  kamigasse: { schattenband: [146, 18], licht: [[0, 0, 'rgba(255,226,170,0.14)'], [1, 1, 'rgba(30,30,50,0.15)']], vignette: 0.32, laub: [[90, 60, 70, 40], [440, 60, 60, 30]], voegel: true },
-  vordach: { licht: [[0, 0, 'rgba(255,236,200,0.10)'], [0.5, 1, 'rgba(10,8,6,0.3)']], vignette: 0.5, schacht: [[40, 44, 70, 92, 50], [196, 70, 84, 66, 50]] },
-  kueche: { licht: [[0, 0, 'rgba(255,214,150,0.12)'], [1, 1, 'rgba(20,16,20,0.22)']], vignette: 0.4, rauch: [[48, 108], [84, 108], [120, 108]], dampf: [[48, 110], [120, 110]] },
-  innenhof: { licht: [[0, 0, 'rgba(120,140,170,0.14)'], [1, 1, 'rgba(10,12,20,0.3)']], vignette: 0.5, ringe: [[20, 166, 60, 6], [230, 172, 70, 6], [300, 206, 60, 6], [60, 204, 40, 6]] },
-  masuyaHof: { schattenband: [142, 16], licht: [[1, 0, 'rgba(255,170,90,0.2)'], [0, 1, 'rgba(40,10,30,0.22)']], vignette: 0.42, staub: [[0, 140, 448, 76]] },
-  chashitsu: { licht: [[0.4, 0, 'rgba(255,230,180,0.1)'], [0, 1, 'rgba(14,10,8,0.35)']], vignette: 0.6, dampf: [[191, 158]], schacht: [[150, 46, 54, 40, 40], [240, 56, 36, 30, 40]] },
-  mizuya: { licht: [[1, 0, 'rgba(255,236,200,0.12)'], [0, 1, 'rgba(14,10,8,0.3)']], vignette: 0.5, schacht: [[260, 30, 80, 46, -50]], dampf: [[260, 82]] }
+  gasse: { schattenband: [150, 22], licht: [[0, 0, 'rgba(226,232,240,0.07)'], [1, 1, 'rgba(14,22,48,0.18)']], vignette: 0.35, voegel: true, staub: [[0, 150, 640, 66]] },
+  brandhof: { schattenband: [118, 14], licht: [[0, 0, 'rgba(210,216,224,0.08)'], [1, 1, 'rgba(14,20,40,0.24)']], vignette: 0.4, voegel: 'kraehen', rauch: [[150, 150], [236, 140], [330, 160], [200, 170]], asche: true },
+  kontor: { licht: [[1, 0, 'rgba(230,236,244,0.09)'], [0, 1, 'rgba(8,12,28,0.38)']], vignette: 0.55, schacht: [[334, 40, 46, 120, -60]], flackern: [[233, 145, 18]] },
+  studier: { licht: [[1, 0, 'rgba(232,238,246,0.11)'], [0, 1, 'rgba(8,12,28,0.32)']], vignette: 0.5, schacht: [[256, 24, 118, 100, -90]] },
+  yanagiya: { schattenband: [134, 16], licht: [[0, 0, 'rgba(226,232,240,0.06)'], [1, 1, 'rgba(14,22,48,0.2)']], vignette: 0.35, rauch: [[456, 100], [484, 100]], dampf: [[456, 102]], voegel: true },
+  aburaya: { licht: [[0.5, 0, 'rgba(200,210,224,0.04)'], [0, 1, 'rgba(8,10,16,0.46)']], vignette: 0.6, dampf: [[161, 138]], flackern: [[230, 68, 14], [258, 68, 14]] },
+  ufer: { licht: [[0, 0, 'rgba(214,224,234,0.12)'], [1, 1, 'rgba(30,42,60,0.18)']], vignette: 0.28, glitzern: [[0, 100, 640, 46]], voegel: 'reiher' },
+  ufernacht: { licht: [[0, 0, 'rgba(30,40,80,0.22)'], [1, 1, 'rgba(0,0,10,0.4)']], vignette: 0.6, glitzern: [[0, 100, 640, 46, true]], flackern: [[360, 146, 26]] },
+  kamigasse: { schattenband: [146, 18], licht: [[0, 0, 'rgba(224,230,240,0.08)'], [1, 1, 'rgba(14,22,50,0.2)']], vignette: 0.32, laub: [[90, 60, 70, 40], [440, 60, 60, 30]], voegel: true },
+  vordach: { licht: [[0, 0, 'rgba(228,234,242,0.07)'], [0.5, 1, 'rgba(8,12,30,0.34)']], vignette: 0.5, schacht: [[40, 44, 70, 92, 50], [196, 70, 84, 66, 50]] },
+  kueche: { licht: [[0, 0, 'rgba(220,226,234,0.06)'], [1, 1, 'rgba(10,14,32,0.28)']], vignette: 0.4, rauch: [[48, 108], [84, 108], [120, 108]], dampf: [[48, 110], [120, 110]] },
+  innenhof: { licht: [[0, 0, 'rgba(120,140,170,0.14)'], [1, 1, 'rgba(8,10,20,0.34)']], vignette: 0.5, ringe: [[20, 166, 60, 6], [230, 172, 70, 6], [300, 206, 60, 6], [60, 204, 40, 6]] },
+  masuyaHof: { schattenband: [142, 16], licht: [[1, 0, 'rgba(60,76,120,0.16)'], [0, 1, 'rgba(6,8,18,0.42)']], vignette: 0.42, staub: [[0, 140, 448, 76]] },
+  chashitsu: { licht: [[0.4, 0, 'rgba(226,232,240,0.06)'], [0, 1, 'rgba(10,10,14,0.4)']], vignette: 0.6, dampf: [[191, 158]], schacht: [[150, 46, 54, 40, 40], [240, 56, 36, 30, 40]] },
+  mizuya: { licht: [[1, 0, 'rgba(228,234,242,0.08)'], [0, 1, 'rgba(8,12,28,0.34)']], vignette: 0.5, schacht: [[260, 30, 80, 46, -50]], dampf: [[260, 82]] }
 };
 let teile = [], voegel = [], vogelTakt = 4000;
 L.betreten = function () { teile = []; voegel = []; statTakt = 2500; vogelTakt = 2000; };
@@ -109,32 +109,32 @@ L.takt = function (dt, jetzt, raum) {
 L.zeichneBoden = function (ctx, raum) {
   const A = ATMO[raum.id]; if (!A || !A.schattenband) return;
   const y = A.schattenband[0], hh = A.schattenband[1], g = ctx.createLinearGradient(0, y, 0, y + hh);
-  g.addColorStop(0, 'rgba(20,14,12,0.38)'); g.addColorStop(1, 'rgba(20,14,12,0)'); ctx.fillStyle = g; ctx.fillRect(0, y, raum.breite, hh);
+  g.addColorStop(0, 'rgba(10,14,32,0.42)'); g.addColorStop(1, 'rgba(10,14,32,0)'); ctx.fillStyle = g; ctx.fillRect(0, y, raum.breite, hh);
 };
 // ---------------------------------------------------------------- Zeichnen in Weltkoordinaten (nach den Figuren)
 L.zeichneWelt = function (ctx, jetzt, raum) {
   const A = ATMO[raum.id]; if (!A) return;
   // Lichtschächte
-  if (A.schacht) A.schacht.forEach(function (q) { const g = ctx.createLinearGradient(q[0], q[1], q[0] + q[4], H); g.addColorStop(0, 'rgba(255,240,200,0.16)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] + q[2], q[1]); ctx.lineTo(q[0] + q[2] + q[4], q[1] + q[3] + 60); ctx.lineTo(q[0] + q[4], q[1] + q[3] + 60); ctx.closePath(); ctx.fill(); });
+  if (A.schacht) A.schacht.forEach(function (q) { const g = ctx.createLinearGradient(q[0], q[1], q[0] + q[4], H); g.addColorStop(0, 'rgba(226,234,244,0.14)'); g.addColorStop(1, 'rgba(226,234,244,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(q[0], q[1]); ctx.lineTo(q[0] + q[2], q[1]); ctx.lineTo(q[0] + q[2] + q[4], q[1] + q[3] + 60); ctx.lineTo(q[0] + q[4], q[1] + q[3] + 60); ctx.closePath(); ctx.fill(); });
   // Wasserglitzern
-  if (A.glitzern) A.glitzern.forEach(function (q) { const n = 40; for (let i = 0; i < n; i++) { const x = q[0] + ((i * 97 + Math.floor(jetzt / (q[4] ? 300 : 140)) * 13 * (i % 3 + 1)) % q[2]), y = q[1] + ((i * 53) % q[3]); const an = Math.sin(jetzt / 300 + i * 1.7) > 0.6; if (!an) continue; ctx.fillStyle = q[4] ? 'rgba(160,180,230,0.55)' : 'rgba(255,255,240,0.75)'; ctx.fillRect(Math.round(x), Math.round(y), 2 + (i % 2), 1); } });
+  if (A.glitzern) A.glitzern.forEach(function (q) { const n = 40; for (let i = 0; i < n; i++) { const x = q[0] + ((i * 97 + Math.floor(jetzt / (q[4] ? 300 : 140)) * 13 * (i % 3 + 1)) % q[2]), y = q[1] + ((i * 53) % q[3]); const an = Math.sin(jetzt / 300 + i * 1.7) > 0.6; if (!an) continue; ctx.fillStyle = q[4] ? 'rgba(160,180,230,0.55)' : 'rgba(236,242,246,0.8)'; ctx.fillRect(Math.round(x), Math.round(y), 2 + (i % 2), 1); } });
   // flackernde Lampen
   if (A.flackern) A.flackern.forEach(function (q) { const f = 0.75 + Math.sin(jetzt / 90 + q[0]) * 0.1 + Math.random() * 0.12; const g = ctx.createRadialGradient(q[0], q[1], 1, q[0], q[1], q[2] * f); g.addColorStop(0, 'rgba(255,200,110,0.42)'); g.addColorStop(1, 'rgba(255,200,110,0)'); ctx.fillStyle = g; ctx.fillRect(q[0] - q[2], q[1] - q[2], q[2] * 2, q[2] * 2); });
   teile.forEach(function (t) {
     const p = t.l / t.L;
-    if (t.art === 'rauch' || t.art === 'dampf') { const r = (t.r || 1) + (1 - p) * (t.art === 'rauch' ? 6 : 4); ctx.globalAlpha = (t.art === 'rauch' ? 0.22 : 0.32) * Math.min(1, p * 2) * Math.min(1, (1 - p) * 6); ctx.fillStyle = t.art === 'rauch' ? '#8d8a8e' : '#ece6da'; ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, 6.28); ctx.fill(); }
+    if (t.art === 'rauch' || t.art === 'dampf') { const r = (t.r || 1) + (1 - p) * (t.art === 'rauch' ? 6 : 4); ctx.globalAlpha = (t.art === 'rauch' ? 0.22 : 0.32) * Math.min(1, p * 2) * Math.min(1, (1 - p) * 6); ctx.fillStyle = t.art === 'rauch' ? '#84878d' : '#e3e4e1'; ctx.beginPath(); ctx.arc(t.x, t.y, r, 0, 6.28); ctx.fill(); }
     else if (t.art === 'asche') { ctx.globalAlpha = Math.min(1, p * 3) * 0.8; ctx.fillStyle = '#6f6c72'; ctx.fillRect(Math.round(t.x), Math.round(t.y), 1, 1); }
-    else if (t.art === 'laub') { ctx.globalAlpha = Math.min(1, p * 4); ctx.fillStyle = ['#ad4f25', '#cc6f34', '#b8412a', '#c49f3a'][Math.floor(t.ph) % 4]; ctx.fillRect(Math.round(t.x), Math.round(t.y), 2, 1); }
-    else if (t.art === 'staubkorn') { ctx.globalAlpha = Math.sin(p * Math.PI) * 0.7; ctx.fillStyle = '#fff1c2'; ctx.fillRect(Math.round(t.x), Math.round(t.y), 1, 1); }
+    else if (t.art === 'laub') { ctx.globalAlpha = Math.min(1, p * 4); ctx.fillStyle = ['#88432f', '#a25a41', '#a8402c', '#928857'][Math.floor(t.ph) % 4]; ctx.fillRect(Math.round(t.x), Math.round(t.y), 2, 1); }
+    else if (t.art === 'staubkorn') { ctx.globalAlpha = Math.sin(p * Math.PI) * 0.7; ctx.fillStyle = '#e6ebf0'; ctx.fillRect(Math.round(t.x), Math.round(t.y), 1, 1); }
     else if (t.art === 'ring') { ctx.globalAlpha = p * 0.6; ctx.strokeStyle = '#cfd8e0'; ctx.lineWidth = 0.7; ctx.beginPath(); ctx.ellipse(t.x, t.y, (1 - p) * 5 + 1, ((1 - p) * 5 + 1) * 0.35, 0, 0, 6.28); ctx.stroke(); }
   });
   ctx.globalAlpha = 1;
-  voegel.forEach(function (v) { const f = Math.sin(v.ph) > 0; ctx.fillStyle = v.art === 'kraehen' ? '#17151a' : v.art === 'reiher' ? '#ece6da' : '#3b3a3e'; const x = Math.round(v.x), y = Math.round(v.y); if (v.art === 'reiher') { ctx.fillRect(x - 1, y, 4, 1); ctx.fillRect(x - 4, y - (f ? 2 : -1), 3, 1); ctx.fillRect(x + 3, y - (f ? 2 : -1), 3, 1); ctx.fillRect(x + 3, y + 1, 3, 1); } else { ctx.fillRect(x, y, 1, 1); ctx.fillRect(x - 2, y - (f ? 1 : -1), 2, 1); ctx.fillRect(x + 1, y - (f ? 1 : -1), 2, 1); } });
+  voegel.forEach(function (v) { const f = Math.sin(v.ph) > 0; ctx.fillStyle = v.art === 'kraehen' ? '#17151a' : v.art === 'reiher' ? '#e3e4e1' : '#34363b'; const x = Math.round(v.x), y = Math.round(v.y); if (v.art === 'reiher') { ctx.fillRect(x - 1, y, 4, 1); ctx.fillRect(x - 4, y - (f ? 2 : -1), 3, 1); ctx.fillRect(x + 3, y - (f ? 2 : -1), 3, 1); ctx.fillRect(x + 3, y + 1, 3, 1); } else { ctx.fillRect(x, y, 1, 1); ctx.fillRect(x - 2, y - (f ? 1 : -1), 2, 1); ctx.fillRect(x + 1, y - (f ? 1 : -1), 2, 1); } });
 };
 // ---------------------------------------------------------------- Licht und Vignette (Bildschirmkoordinaten)
 L.zeichneLicht = function (ctx, raum) {
   const A = ATMO[raum.id]; if (!A) return;
   if (A.licht) { const a = A.licht[0], b = A.licht[1]; const g = ctx.createLinearGradient(a[0] * W, a[1] * H, b[0] * W, b[1] * H); g.addColorStop(0, a[2]); g.addColorStop(1, b[2]); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
-  if (A.vignette) { const g = ctx.createRadialGradient(W / 2, H * 0.55, H * 0.35, W / 2, H * 0.55, W * 0.72); g.addColorStop(0, 'rgba(8,6,6,0)'); g.addColorStop(1, 'rgba(8,6,6,' + A.vignette + ')'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+  if (A.vignette) { const g = ctx.createRadialGradient(W / 2, H * 0.55, H * 0.35, W / 2, H * 0.55, W * 0.72); g.addColorStop(0, 'rgba(6,9,22,0)'); g.addColorStop(1, 'rgba(6,9,22,' + A.vignette + ')'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
 };
 })(K);

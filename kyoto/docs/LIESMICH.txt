@@ -20,17 +20,18 @@ BEDIENUNG
   • Tippen auf den Boden: Jūbei geht hin.
   • Tippen auf eine Person oder ein Ding: ein Zettel mit dem, was dort möglich ist (Ansehen, Sprechen, Nehmen,
     Genau untersuchen). Gibt es nur „Ansehen“, schaut Jūbei direkt. Er geht hin, wendet sich zu und handelt.
-  • Tragetuch (Beutel oben links, Taste I): das Indigotuch schlägt sich auf. Gegenstand antippen → er liegt groß
+  • Tragetuch (Reiter oben links, Taste I): das dunkle Tuch entrollt sich. Gegenstand antippen → er liegt groß
     vor dir mit „Ansehen“, „Genau untersuchen“, „Benutzen mit …“ (dann das Ziel antippen) oder „Zurück“.
     Mit der Maus lässt sich ein Gegenstand auch direkt auf ein Ziel ziehen.
   • Gespräche: Antwort antippen. Ein rotes Siegel markiert neue, wichtige Fragen; Gelesenes wird blasser.
     Weiter mit einem Tipp ins Gespräch (oder Leertaste). Das Gesprächsfeld hat eine feste Höhe; längere Texte
     rollen darin (Wischen, Mausrad, Pfeiltasten), ein kleiner roter Pinselpfeil zeigt, dass noch Text folgt.
-    Das Gesprächsprotokoll (Blatt-Symbol am Gespräch, Taste L oder Menü) zeigt alles bisher Gesagte.
+    Der Gesprächsverlauf („Verlauf“ am Gespräch, Taste L oder Menü) zeigt alles bisher Gesagte.
   • Nahansichten: Stellen antippen, drehen, markieren, Zeichnungen darüberlegen. „Stellen zeigen“ kreist alle
     antippbaren Stellen ein.
-  • Täfelchen oben rechts: Notizbuch (N) · Aufgaben (A) · Hilfe (H) · Zeigen (Tab) · Stadtplan (K, ab Akt II) ·
-    Menü (Esc). Das Menü „Innehalten“ hält das Spiel an.
+  • Am Bildrand stehen nur zwei Reiter: Notizbuch (N) und Tragetuch (I). Alle antippbaren Stellen zeigen:
+    lange auf die Szene drücken oder Tab. „Innehalten“ (Esc oder die kleine Lasche oben rechts, am Rechner beim
+    Hinzeigen sichtbar) enthält Stadtplan, Stellen zeigen, Hilfe, Sichern, Laden, Einstellungen, Verlauf.
 
 DAS NOTIZBUCH
   Jūbeis Notizbuch hat Lesezeichen: Spuren (getrennt nach „selbst gesehen“, „gehört“, „geschlossen“),
@@ -46,10 +47,11 @@ DIE TAGESUHR
   Handlungen zweier Häuser in die richtige Reihenfolge – dann siehst du, wo eine Aussage nicht passt.
 
 HILFE, AUFGABEN, SPEICHERN
-  • „Aufgaben“ zeigt, was ansteht und was erledigt ist, dazu die Nebenfälle im Viertel.
-  • „Hilfe“: zu jeder offenen Aufgabe drei Stufen – ein Schubs, ein deutlicher Hinweis, zuletzt die Lösung.
+  • Notizbuch → „Offene Fragen“ zeigt, was ansteht (Taste A zeigt alle Aufgaben samt Nebenfällen).
+  • Hilfe: zu jeder offenen Aufgabe drei Stufen – ein Schubs, ein deutlicher Hinweis, zuletzt die Lösung.
+    Direkt unter der Aufgabe in „Offene Fragen“ oder über Innehalten → Hilfe (Taste H).
   • Automatisch gesichert wird bei jedem Ortswechsel. Im Menü gibt es drei weitere Speicherplätze.
-  • Menü → Einstellungen: Textgröße (bis „sehr groß“), Texttempo, Musik, Geräusche, Kampfszenen.
+  • Innehalten → Einstellungen: Textgröße (bis „sehr groß“), Texttempo, Musik, Geräusche, Kampfszenen, Blut und Härte.
 
 HINWEIS ZUM INHALT
   Das Spiel zeigt Schwertkämpfe mit Blut, Tote und am Ende eine Seppuku-Szene mit Enthauptung durch den Sekundanten.

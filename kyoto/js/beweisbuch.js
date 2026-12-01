@@ -135,7 +135,13 @@ function zeichneLinks() {
     const offen = UI.offeneAufgaben();
     liste.appendChild(UI.el('h4', null, 'Was als Nächstes ansteht'));
     if (!offen.length) liste.appendChild(UI.el('div', 'bLeer', 'Gerade nichts Dringendes.'));
-    offen.forEach(function (a) { liste.appendChild(UI.el('div', 'bFrage', K.esc(a.t))); });
+    offen.forEach(function (a) {
+      const f = UI.el('div', 'bFrage', K.esc(a.t)); liste.appendChild(f);
+      if (!a.hilfe || modus) return;
+      const S = K.GS, stufe = S.hilfe[a.id] || 0;
+      for (let i = 0; i < stufe; i++) f.appendChild(UI.el('div', 'bHilfeStufe s' + (i + 1), K.esc(typeof a.hilfe[i] === 'function' ? a.hilfe[i](S) : a.hilfe[i])));
+      if (stufe < a.hilfe.length) { const b = UI.el('button', 'knopf', stufe === 0 ? 'ein Schubs' : stufe === 1 ? 'deutlicher' : 'die Lösung'); b.onclick = function () { S.hilfe[a.id] = stufe + 1; S.hilfeGenutzt++; zeichneLinks(); }; f.appendChild(UI.el('br')); f.appendChild(b); }
+    });
     const fragen = K.GS.beweise.filter(function (id) { const b = K.BEWEISE[id]; return b && /\?\s*$/.test(b.titel); });
     if (fragen.length) { liste.appendChild(UI.el('h4', null, 'Fragen, die ich mir notiert habe')); fragen.forEach(function (id) { liste.appendChild(eintragKnopf(id)); }); }
     L.appendChild(liste);

@@ -22,9 +22,10 @@ UI.layout = function () {
   R.setProperty('--fs', fs + 'px'); R.setProperty('--sx', sx + 'px'); R.setProperty('--sy', sy + 'px');
   R.setProperty('--szeneW', w + 'px'); R.setProperty('--szeneH', h + 'px');
   // Gesprächshöhe fest begrenzt: auf Telefonen höchstens 22 % der Bildschirmhöhe, sonst etwa ein Viertel der Szene
-  const gH = klein ? Math.round(vh * 0.22) : Math.max(Math.round(fs * 5.4), Math.min(Math.round(h * 0.27), Math.round(vh * 0.25)));
-  R.setProperty('--gH', gH + 'px'); R.setProperty('--gHw', Math.round(vh * (klein ? 0.42 : 0.4)) + 'px');
-  const gUnten = viel ? Math.max(10, vh - (sy + h) - gH - 24) : Math.max(8, vh - (sy + h) + 10);
+  // Gespräch: höchstens ein Fünftel der Bildschirmhöhe, Antwortlisten höchstens ein Viertel – längerer Inhalt rollt innen
+  const gH = Math.max(Math.round(fs * 4.3), Math.round(vh * 0.2));
+  R.setProperty('--gH', gH + 'px'); R.setProperty('--gHw', Math.max(gH, Math.round(vh * 0.25)) + 'px');
+  const gUnten = viel ? Math.max(10, vh - (sy + h) - gH - 30) : Math.max(8, vh - (sy + h) + 10);
   R.setProperty('--gUnten', gUnten + 'px');
   R.setProperty('--hud', (klein ? 44 : K.clamp(Math.round(fs * 2.4), 44, 52)) + 'px');
   document.body.classList.toggle('klein', klein);
@@ -120,7 +121,7 @@ UI.protokoll = function () {
     z.appendChild(el('div', null, (e.wer ? '<b>' + K.esc(e.name) + (e.wahl ? ' · gefragt' : '') + '</b>' : '') + K.esc(e.text).replace(/\*([^*]+)\*/g, '<em>$1</em>')));
     d.appendChild(z);
   });
-  const f = UI.fenster('protokoll oben', 'Gesprächsprotokoll', d);
+  const f = UI.fenster('protokoll oben', 'Gesprächsverlauf', d);
   setTimeout(function () { f.b.scrollTop = f.b.scrollHeight; }, 0);
 };
 
@@ -281,6 +282,10 @@ UI.ortsname = function (n, teil) {
   const schl = (r ? r.id : n) + '/' + (K.GS ? K.GS.akt : 0);
   o.classList.toggle('gross', !ortGesehen[schl]); ortGesehen[schl] = 1;
   o.classList.remove('da'); void o.offsetWidth; o.classList.add('da');
+  // einmalig: wie man ohne Knopfleiste zurechtkommt
+  let gezeigt = false; try { gezeigt = !!localStorage.getItem('kyoto.hinweisReiter'); } catch (e) { gezeigt = true; }
+  if (!gezeigt && !K.schnell && !UI._hinweis) { UI._hinweis = true; try { localStorage.setItem('kyoto.hinweisReiter', '1'); } catch (e) { /* egal */ } const touch = matchMedia('(pointer: coarse)').matches;
+    setTimeout(function () { UI.toast(touch ? 'Lange auf die Szene drücken zeigt alle Stellen. Die Lasche oben rechts hält das Spiel an.' : 'Tab zeigt alle Stellen, Esc hält das Spiel an. N Notizbuch · I Tragetuch · L Gesprächsverlauf.'); }, 3600); }
 };
 // Neue Spur: ein kurzer Pinselstrich mit Namen, kein Fenster
 UI.spur = function (titel, art) {
@@ -335,9 +340,7 @@ K.aufgaben = function (l) { l.forEach(function (a) { K.AUFGABEN.push(a); }); };
 function offeneAufgaben() { const S = K.GS; return K.AUFGABEN.filter(function (a) { return a.akt === S.akt && (!a.sichtbar || a.sichtbar(S)) && !a.fertig(S); }); }
 UI.offeneAufgaben = offeneAufgaben;
 UI.aufgabenAktualisieren = function () {
-  const n = offeneAufgaben().length; const k = $('knAufgaben'); if (k) k.dataset.n = n;
   const nb = K.GS.beweise.filter(function (b) { return K.GS.neueBeweise[b]; }).length; const kb = $('knBuch'); if (kb) kb.dataset.n = nb || '';
-  const kk = $('knKarte'); if (kk) kk.style.display = K.F('karte') ? '' : 'none';
 };
 UI.aufgabenZeigen = function () {
   const S = K.GS, d = el('div', 'aufgaben');
@@ -397,13 +400,18 @@ UI.menueZeigen = function () {
   let fe = null;
   const eintrag = function (t, f, leise) { const b = el('button', 'pEintrag' + (leise ? ' leise' : ''), t); b.onclick = f; d.appendChild(b); return b; };
   const zuUnd = function (f) { return function () { UI.fensterZu(fe.m); f(); }; };
+  const trenner = function () { d.appendChild(el('div', 'pTrenner')); };
   eintrag('Weiterspielen', function () { UI.fensterZu(fe.m); });
   eintrag('Notizbuch', zuUnd(function () { K.Buch.oeffnen(); }));
   eintrag('Tragetuch', zuUnd(function () { UI.tuch(true); }));
-  eintrag('Spiel sichern', function () { UI.spielstaende('sichern'); });
-  eintrag('Spiel laden', function () { UI.spielstaende('laden'); });
-  eintrag('Einstellungen', function () { UI.einstellungenZeigen(); });
-  eintrag('Gesprächsprotokoll', function () { UI.protokoll(); }, true);
+  if (K.F('karte')) eintrag('Stadtplan', zuUnd(function () { K.skript(function () { return UI.karte(); }); }));
+  eintrag('Stellen zeigen', zuUnd(function () { setTimeout(function () { K.zeigen(); }, 120); }));
+  eintrag('Hilfe', function () { UI.hilfeZeigen(); });
+  trenner();
+  eintrag('Spiel sichern', function () { UI.spielstaende('sichern'); }, true);
+  eintrag('Spiel laden', function () { UI.spielstaende('laden'); }, true);
+  eintrag('Einstellungen', function () { UI.einstellungenZeigen(); }, true);
+  eintrag('Gesprächsverlauf', function () { UI.protokoll(); }, true);
   eintrag('Spielanleitung', function () { UI.anleitung(); }, true);
   eintrag(document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild', function () { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* nicht verfügbar */ } UI.alleFensterZu(); K.pause = false; }, true);
   eintrag('Hauptmenü', function () { K.autoSichern(); UI.alleFensterZu(); K.pause = false; UI.titel(); }, true);
@@ -489,10 +497,6 @@ UI.init = function () {
   window.addEventListener('resize', function () { UI.tuchAktualisieren(); });
   $('knTuch').onclick = function () { clearTimeout(tuchZuT); UI.tuch(); };
   $('knBuch').onclick = function () { if (!gesperrt) K.Buch.oeffnen(); };
-  $('knAufgaben').onclick = function () { if (!gesperrt) UI.aufgabenZeigen(); };
-  $('knHilfe').onclick = function () { if (!gesperrt) UI.hilfeZeigen(); };
-  $('knZeigen').onclick = function () { if (!gesperrt && !UI.modal()) K.zeigen(); };
-  $('knKarte').onclick = function () { if (!gesperrt && !UI.modal()) K.skript(function () { return UI.karte(); }); };
   $('knMenue').onclick = function () { if (!UI.modal() || !gesperrt) UI.menueZeigen(); };
   document.addEventListener('keydown', function (e) {
     if ($('titel').classList.contains('offen') && !document.querySelector('.modal.offen')) return;

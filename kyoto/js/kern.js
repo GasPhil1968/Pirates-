@@ -7,36 +7,37 @@ window.K = K;
 
 // ------------------------------------------------------------ Palette (Rampen jeweils dunkel -> hell)
 const PAL = {
-  // Tusche und Ruß
-  i0: '0b0a0d', i1: '17151a', i2: '24212a', i3: '332f38',
-  g0: '3b3a3e', g1: '54525a', g2: '6f6c72', g3: '8d8a8e', g4: 'aeaaa8', g5: 'cfcac2', g6: 'ece6da',
-  // verwittertes Holz
-  w0: '241a15', w1: '382a21', w2: '4d3b2f', w3: '665141', w4: '826a56', w5: 'a28a72', w6: 'c2ab8f',
-  // Ton, Lehm, Erde
-  c0: '3f2a1e', c1: '5e3f2b', c2: '80583b', c3: 'a0754f', c4: 'bf9668', c5: 'd9b88a', c6: 'ecd5ac',
-  // Indigo
-  n0: '0f1626', n1: '1a2540', n2: '26365a', n3: '344a75', n4: '4a6290', n5: '6d84aa', n6: '9fb0c8',
-  // Kaki, Rost
-  r0: '3b1610', r1: '5e2416', r2: '86361d', r3: 'ad4f25', r4: 'cc6f34', r5: 'e3964f',
+  // Tusche, Ruß, Anthrazit (kühl, nie reines Schwarz)
+  i0: '0b0b0e', i1: '15161a', i2: '202227', i3: '2d3036',
+  // neutrale Grautöne: Putz, Stein, Asche, Washi (gebrochenes Weiß ohne Gelbstich)
+  g0: '34363b', g1: '4b4e54', g2: '666970', g3: '84878d', g4: 'a5a8ac', g5: 'c6c8c9', g6: 'e3e4e1',
+  // Holz: Zeder, dunkel gebeizt, verwittert – braun, aber gedeckt und kühl im Schatten
+  w0: '1b1613', w1: '29211c', w2: '392f28', w3: '4b4036', w4: '615449', w5: '7c6f62', w6: '988d80',
+  // Erde, Lehm, Putz: graubraun statt Ocker
+  c0: '2d2824', c1: '423b35', c2: '5a524b', c3: '746b63', c4: '91887e', c5: 'b1aaa1', c6: 'd2cec7',
+  // Indigo – die Leitfarbe
+  n0: '0c1220', n1: '151e35', n2: '202d4c', n3: '2c3e65', n4: '405582', n5: '63779f', n6: '94a3be',
+  // Kaki, Rost (gedämpft)
+  r0: '351812', r1: '50241a', r2: '6d3224', r3: '88432f', r4: 'a25a41', r5: 'bd7a60',
   // Zinnober (sparsam)
-  v0: '5a1a14', v1: '8e2a1c', v2: 'b8412a', v3: 'd8644a',
-  // Ocker und Gold
-  y0: '4a3a14', y1: '70581c', y2: '9a7a26', y3: 'c49f3a', y4: 'e2c35c', y5: 'f3e29a',
-  // Moos, Kiefer
-  m0: '1b2418', m1: '2a3822', m2: '3d4f2d', m3: '546739', m4: '6f834a', m5: '93a266',
+  v0: '561a14', v1: '842a1e', v2: 'a8402c', v3: 'c65a43',
+  // Stroh, Bambus, Senf (nur für Dinge, nicht für Flächen)
+  y0: '39331f', y1: '544d30', y2: '726a42', y3: '928857', y4: 'b0a778', y5: 'cdc7a4',
+  // Moos, Kiefer (gedämpft, leicht bläulich)
+  m0: '17201a', m1: '222f25', m2: '324334', m3: '445945', m4: '5c7159', m5: '7d9178',
   // Haut
-  s0: '5a3826', s1: '7d5034', s2: 'a06c48', s3: 'c08b62', s4: 'd9a87e', s5: 'ecc6a0',
-  // Himmel (staubig)
-  k0: '4e5a6a', k1: '6b7889', k2: '8d99a6', k3: 'b2bac0', k4: 'd3d6d4', k5: 'e9e8e0',
+  s0: '543829', s1: '744e39', s2: '94694f', s3: 'af8567', s4: 'c69f83', s5: 'dbbca3',
+  // Himmel (kühl, staubig)
+  k0: '3f4d63', k1: '5a6a82', k2: '7d8ca2', k3: 'a2aebd', k4: 'c5cdd5', k5: 'e0e5e9',
   // Nacht
-  q0: '07080f', q1: '0e1120', q2: '161b31', q3: '222a47', q4: '323d60',
-  // Licht
-  l0: 'f0a040', l1: 'ffd27a', l2: 'fff1c2',
-  // Färberpurpur, Tee
-  p0: '3a2238', p1: '5a3456', p2: '7e4c74', p3: 'a3769a',
-  t0: '3a2e18', t1: '55462a', t2: '74643e', t3: '978656',
+  q0: '06070e', q1: '0d1020', q2: '151a30', q3: '212946', q4: '313c5e',
+  // Licht (Laterne, Lampe – nur örtlich)
+  l0: 'e0973e', l1: 'f2c878', l2: 'fbecc4',
+  // Färberpurpur, Tee (Tatami: gedämpftes Oliv)
+  p0: '33212f', p1: '4f3149', p2: '6c4864', p3: '8d6c86',
+  t0: '2b2a1f', t1: '403e2e', t2: '595640', t3: '757156',
   // Wasser
-  a0: '1b2b33', a1: '2a434c', a2: '3e5f67', a3: '5d8085', a4: '8eaaa9', a5: 'c3d6d0'
+  a0: '17252d', a1: '253a43', a2: '37525b', a3: '547278', a4: '849e9f', a5: 'b9cbc9'
 };
 const RGB = {};
 Object.keys(PAL).forEach(function (k) { const h = PAL[k]; RGB[k] = [parseInt(h.substr(0, 2), 16), parseInt(h.substr(2, 2), 16), parseInt(h.substr(4, 2), 16)]; PAL[k] = '#' + h; });
@@ -172,7 +173,7 @@ K.figurShader = function (cv) {
       if (!op(i - 1, j) || !op(i, j - 1)) f = 1.18;           // Licht von links oben
       else if (!op(i + 1, j) || !op(i, j + 1)) f = 0.8;       // Schatten rechts unten
       else if (!op(i + 2, j)) f = 0.9;
-      if (f !== 1) { a[k] = Math.min(255, src[k] * f + (f > 1 ? 6 : 0)); a[k + 1] = Math.min(255, src[k + 1] * f + (f > 1 ? 5 : 0)); a[k + 2] = Math.min(255, src[k + 2] * f + (f > 1 ? 3 : 0)); }
+      if (f !== 1) { a[k] = Math.min(255, src[k] * f + (f > 1 ? 3 : 0)); a[k + 1] = Math.min(255, src[k + 1] * f + (f > 1 ? 4 : 0)); a[k + 2] = Math.min(255, src[k + 2] * f + (f > 1 ? 7 : 0)); }
       continue;
     }
     // Kontur: dunkle Fassung der Nachbarfarbe (Sel-out), unten etwas kräftiger
@@ -211,15 +212,15 @@ K.veredeln = function (cv, opt) {
     const dl = Math.abs(t[k] - t[l]) + Math.abs(t[k + 1] - t[l + 1]) + Math.abs(t[k + 2] - t[l + 2]), dr = Math.abs(t[k] - t[r]) + Math.abs(t[k + 1] - t[r + 1]) + Math.abs(t[k + 2] - t[r + 2]);
     if (dl > 40 && dr > 40 && Math.abs(t[l] - t[r]) + Math.abs(t[l + 1] - t[r + 1]) < 20) { for (let c = 0; c < 3; c++) a[k + c] = t[k + c] * 0.55 + (t[l + c] + t[r + c]) * 0.225; }
   }
-  // Bodentiefe: hinten etwas dunstiger/kühler, vorn wärmer und heller
+  // Bodentiefe: hinten kühler Dunst, vorn etwas mehr Kontrast – ohne Wärme
   const boden = opt.boden || Math.round(h * 0.68);
   for (let j = 0; j < h; j++) {
     const f = j < boden ? 0 : (j - boden) / (h - boden);
     const dunst = j < boden ? Math.max(0, 1 - j / boden) * 0.06 : 0;
     for (let i = 0; i < w; i++) {
       const k = px(i, j);
-      if (j >= boden) { a[k] = Math.min(255, a[k] * (0.9 + f * 0.16) + f * 6); a[k + 1] = Math.min(255, a[k + 1] * (0.9 + f * 0.13) + f * 3); a[k + 2] = a[k + 2] * (0.92 + f * 0.06); }
-      else if (dunst) { a[k] = a[k] * (1 - dunst) + 190 * dunst; a[k + 1] = a[k + 1] * (1 - dunst) + 196 * dunst; a[k + 2] = a[k + 2] * (1 - dunst) + 206 * dunst; }
+      if (j >= boden) { const m = 0.9 + f * 0.12; a[k] = Math.min(255, a[k] * m); a[k + 1] = Math.min(255, a[k + 1] * m); a[k + 2] = Math.min(255, a[k + 2] * m + f * 2); }
+      else if (dunst) { a[k] = a[k] * (1 - dunst) + 178 * dunst; a[k + 1] = a[k + 1] * (1 - dunst) + 188 * dunst; a[k + 2] = a[k + 2] * (1 - dunst) + 204 * dunst; }
     }
   }
   // Körnung
@@ -238,9 +239,9 @@ K.toenen = function (cv, art) {
     else if (art === 'mond') { r = L * 0.5 + r * 0.3; g = L * 0.56 + g * 0.3; b = L * 0.7 + b * 0.36 + 14; }
     else if (art === 'laterne') { r = r * 0.75 + L * 0.2 + 20; g = g * 0.6 + L * 0.15 + 6; b = b * 0.4 + L * 0.1; }
     else if (art === 'regen') { r = r * 0.62 + L * 0.18; g = g * 0.66 + L * 0.2; b = b * 0.7 + L * 0.26 + 6; }
-    else if (art === 'abend') { r = r * 0.82 + 22; g = g * 0.66 + 8; b = b * 0.55 + 6; }
-    else if (art === 'morgen') { r = r * 0.9 + 10; g = g * 0.92 + 8; b = b * 0.96 + 10; }
-    else if (art === 'sepia') { r = L * 0.95 + 18; g = L * 0.82 + 8; b = L * 0.62; }
+    else if (art === 'abend') { r = r * 0.6 + L * 0.12; g = g * 0.64 + L * 0.14 + 2; b = b * 0.72 + L * 0.2 + 12; }
+    else if (art === 'morgen') { r = r * 0.9 + L * 0.06; g = g * 0.92 + L * 0.06 + 2; b = b * 0.94 + L * 0.08 + 9; }
+    else if (art === 'sepia') { r = L * 0.8 + 4; g = L * 0.84 + 6; b = L * 0.94 + 14; }
     a[i] = r; a[i + 1] = g; a[i + 2] = b;
   }
   // auf die Palette zurückrunden, damit das Bild nicht verschwimmt

@@ -169,7 +169,7 @@ K.IKON = IKON;
 // ------------------------------------------------------------ Titelbild
 K.titelBild = function () {
   const c = K.leinwand(384, 216), g = K.maler(c);
-  B.himmel(g, 0, 0, 384, 120, ['p0', 'r1', 'r2', 'r3', 'r4', 'y4'], 9);
+  B.himmel(g, 0, 0, 384, 120, ['q1', 'q2', 'q3', 'n2', 'n3', 'k0'], 9);
   B.berge(g, 0, 70, 384, 40, 'p1', 'p0', 3);
   g.rect(300, 34, 8, 60, 'p0'); for (let j = 0; j < 5; j++) g.rect(291 - j, 38 + j * 11, 26 + j * 2, 3, 'p0'); g.vl(304, 20, 36, 'p0');
   for (let i = 0; i < 6; i++) B.brettdach(g, -10 + i * 70, 96 + (i % 2) * 6, 72, 18, 40 + i, i % 2 === 0);

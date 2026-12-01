@@ -140,6 +140,8 @@ K.betreten = async function (id, x, y, ansicht, ohneBlende) {
   Object.keys(AKT).forEach(function (k) { if (k !== 'jubei') delete AKT[k]; });
   raum = r; K.GS.raum = id; K.GS.gesehen[id] = (K.GS.gesehen[id] || 0) + 1; if (K.Leben) K.Leben.betreten();
   if (r.vorbereiten) r.vorbereiten(K.GS);
+  const innen = !r.breite && (r.ton === 'innen' || r.ton === 'masuya' || r.ton === 'kamigyo' && id === 'vordach');
+  K.schattenLicht = r.licht === 'nacht' ? { dx: 0, len: 0, a: 0.16 } : r.licht === 'regen' ? { dx: 0, len: 0.2, a: 0.2 } : innen ? { dx: 0.3, len: 0.5, a: 0.22 } : id === 'masuyaHof' ? { dx: -1, len: 1.8, a: 0.18 } : { dx: 1, len: 1.4, a: 0.26 };
   malen(); netz = null;
   const sp = akteur('jubei', K.BES.jubei, x, y, ansicht || 'r');
   sp.sichtbar = r.ohneSpieler ? false : true;
@@ -417,7 +419,12 @@ function tippen(e) {
 }
 K.init = function () {
   cv = document.getElementById('szene'); ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
-  cv.addEventListener('pointerup', function (e) { if (e.button && e.button !== 0) return; tippen(e); });
+  // Lange drücken (Touch) zeigt alle Stellen; der folgende Tipp löst dann nichts aus
+  let langT = null, langStart = null, langAus = false;
+  cv.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') return; langAus = false; langStart = [e.clientX, e.clientY]; clearTimeout(langT); langT = setTimeout(function () { if (!K.inSkript() && !K.UI.modal()) { langAus = true; K.zeigen(); } }, 520); });
+  cv.addEventListener('pointermove', function (e) { if (langStart && Math.hypot(e.clientX - langStart[0], e.clientY - langStart[1]) > 10) { clearTimeout(langT); langStart = null; } });
+  cv.addEventListener('pointerup', function (e) { clearTimeout(langT); langStart = null; if (langAus) { langAus = false; return; } if (e.button && e.button !== 0) return; tippen(e); });
+  cv.addEventListener('pointercancel', function () { clearTimeout(langT); langStart = null; });
   cv.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; if (K.inSkript() || K.UI.modal()) { K.UI.schwebe(null); cv.classList.remove('ueber', 'tor'); return; } const p = szenePunkt(e); const h = K.hotspotBei(p[0], p[1], 2); K.UI.schwebe(h, e.clientX, e.clientY); cv.classList.toggle('ueber', !!h && !h.ausgang); cv.classList.toggle('tor', !!h && !!h.ausgang); });
   cv.addEventListener('pointerleave', function () { K.UI.schwebe(null); });
   requestAnimationFrame(takt);

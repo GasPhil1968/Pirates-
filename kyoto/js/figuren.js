@@ -463,11 +463,25 @@ K.figurZeichnen = function (ctx, sp, name, fr, ansicht, x, y, alpha, ton) {
   else ctx.drawImage(cv, Math.round(x) - OX, Math.round(y) - OY);
   if (alpha != null) ctx.globalAlpha = 1;
 };
-// Schatten unter der Figur
+// Schatten unter der Figur: dunkler Kontaktkern an den Füßen und ein weicher Schlagschatten, der dem Licht des Raums folgt
+// (draußen bei Tag von links oben – also nach rechts fallend, drinnen kurz und weich, nachts und im Regen kaum).
+K.schattenLicht = { dx: 1, len: 1.3, a: 0.24 };
 K.figurSchatten = function (ctx, x, y, w) {
-  const r = (w || 7) + 3;
-  ctx.save(); ctx.translate(Math.round(x), Math.round(y) + 0.5); ctx.scale(1, 0.3);
-  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, r); g.addColorStop(0, 'rgba(11,10,13,0.45)'); g.addColorStop(0.65, 'rgba(11,10,13,0.2)'); g.addColorStop(1, 'rgba(11,10,13,0)');
-  ctx.fillStyle = g; ctx.fillRect(-r, -r, r * 2, r * 2); ctx.restore();
+  const L = K.schattenLicht, b = (w || 6) + 1, X = Math.round(x), Y = Math.round(y) + 0.5;
+  ctx.save();
+  // Schlagschatten
+  if (L.len > 0.25) {
+    const cx = X + L.dx * b * L.len * 0.55, rx = b * (0.9 + L.len * 0.55), ry = 2.2;
+    ctx.translate(cx, Y); ctx.scale(1, ry / rx);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, rx); g.addColorStop(0, 'rgba(10,14,30,' + L.a + ')'); g.addColorStop(0.7, 'rgba(10,14,30,' + (L.a * 0.45) + ')'); g.addColorStop(1, 'rgba(10,14,30,0)');
+    ctx.fillStyle = g; ctx.fillRect(-rx, -rx, rx * 2, rx * 2);
+    ctx.restore(); ctx.save();
+  }
+  // Kontaktkern
+  const k = ctx.createRadialGradient(0, 0, 0, 0, 0, b * 0.85);
+  ctx.translate(X, Y); ctx.scale(1, 0.24);
+  k.addColorStop(0, 'rgba(8,9,14,' + Math.min(0.55, L.a + 0.22) + ')'); k.addColorStop(1, 'rgba(8,9,14,0)');
+  ctx.fillStyle = k; ctx.fillRect(-b, -b, b * 2, b * 2);
+  ctx.restore();
 };
 })(K);

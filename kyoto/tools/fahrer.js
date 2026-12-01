@@ -97,7 +97,7 @@ class Fahrer {
   }
   async vorlegen(titelTeil) { await this.weiter(); await this.p.waitForSelector('.buch.vorlegen', { timeout: 8000 }); await this.buchEintrag(titelTeil); await this.knopf('Diesen Beleg vorlegen'); await this.p.waitForTimeout(80); this.log.push('Vorgelegt: ' + titelTeil); }
   async buchReiter(name) { await this.weiter(); await this.tippEl('#knBuch'); await this.p.waitForTimeout(150); await this.knopf(name); await this.p.waitForTimeout(200); }
-  async karte(ort) { await this.weiter(); await this.tippEl('#knKarte'); await this.p.waitForTimeout(200); await this.knopf(ort); await this.p.waitForTimeout(300); await this.weiter(); }
+  async karte(ort) { await this.weiter(); await this.tippEl('#knMenue'); await this.p.waitForTimeout(250); await this.knopf('Stadtplan'); await this.p.waitForTimeout(300); await this.knopf(ort); await this.p.waitForTimeout(300); await this.weiter(); }
   async hat(b) { return (await this.zustand()).beweise.indexOf(b) >= 0; }
   async pruefe(bed, text) { if (!bed) { this.fehler.push(text); console.log('FEHLER:', text); } else console.log('ok:', text); }
   async bild(pfad) { await this.p.screenshot({ path: pfad }); }

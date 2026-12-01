@@ -8,7 +8,7 @@
 // Brandhof, Mittag. Tōta (von Kihei bezahlt) will Nuis Zeichenbogen. Jūbei kämpft nur mit der Schwertscheide.
 K.KAEMPFE.k1 = {
   hg: 'brandhof', breite: 512, kamera: 100,
-  staubFarben: ['#54525a', '#8d8a8e', '#24212a', '#a28a72'],
+  staubFarben: ['#4b4e54', '#84878d', '#202227', '#7c6f62'],
   akteure: {
     soan: { x: 456, y: 182, dir: 'l', pose: 'stehen' },
     nui: { x: 322, y: 196, dir: 'l', pose: 'stehen' },
@@ -24,7 +24,7 @@ K.KAEMPFE.k1 = {
     { id: 'balken', art: 'stange', x: 404, y: 186, rot: 0.2 },
     { id: 'messer', art: 'messer', x: 360, y: 180, sicht: false }
   ],
-  umgebung: function (dt, t, teile) { if (Math.random() < dt / 90) teile.push({ x: 100 + Math.random() * 384, y: 120 + Math.random() * 60, vx: 14 + Math.random() * 10, vy: -4 + Math.random() * 6, l: 2200, c: Math.random() < 0.5 ? '#54525a' : '#8d8a8e', w: 1 }); },
+  umgebung: function (dt, t, teile) { if (Math.random() < dt / 90) teile.push({ x: 100 + Math.random() * 384, y: 120 + Math.random() * 60, vx: 14 + Math.random() * 10, vy: -4 + Math.random() * 6, l: 2200, c: Math.random() < 0.5 ? '#4b4e54' : '#84878d', w: 1 }); },
   schritte: [
     { titel: 'Brandhof · Mittag' },
     { w: 1500, titel: '' },
@@ -65,10 +65,10 @@ K.KAEMPFE.k1 = {
     { w: 500, a: 'tota', pose: 'greifen' }, { w: 250, ding: 'balken', sicht: false, ton: 'holz' }, { a: 'tota', waffe: 'stock', pose: 'k_hoch' },
     { w: 600, text: '' },
     // dritter Schlagabtausch: der Balken
-    { w: 100, a: 'tota', pose: 'k_schlag', x: 362, d: 380, ton: 'whoosh', bogen: [358, 150, 24, -1.6, 0.4], bogenFarbe: '#c2ab8f' },
+    { w: 100, a: 'tota', pose: 'k_schlag', x: 362, d: 380, ton: 'whoosh', bogen: [358, 150, 24, -1.6, 0.4], bogenFarbe: '#988d80' },
     { w: 300, a: 'jubei', pose: 'k_blockHoch', x: 316, d: 360, staub: true, ton: 'holz', wackel: 4, splitter: [334, 140, 10] },
     { w: 500, a: 'tota', pose: 'k_hoch', blend: 200 },
-    { w: 300, a: 'tota', pose: 'k_schlagTief', blend: 90, ton: 'whoosh', bogen: [356, 156, 26, -1.8, 1.0], bogenFarbe: '#c2ab8f' }, { a: 'jubei', pose: 'k_ducken', x: 300, d: 320, staub: true, linien: 300 },
+    { w: 300, a: 'tota', pose: 'k_schlagTief', blend: 90, ton: 'whoosh', bogen: [356, 156, 26, -1.8, 1.0], bogenFarbe: '#988d80' }, { a: 'jubei', pose: 'k_ducken', x: 300, d: 320, staub: true, linien: 300 },
     { w: 460, a: 'tota', pose: 'k_rueckhand', ton: 'whoosh' }, { a: 'jubei', pose: 'k_parade', ton: 'holz', splitter: [312, 148, 14], wackel: 3, stopp: 80 },
     { w: 500, kamera: { c: 356, s: 1.35, y: 6, d: 600 }, text: 'Matsu streckt den Besen vor.', a: 'matsu', pose: 'greifen', x: 378, y: 206, d: 400 },
     { w: 300, a: 'tota', pose: 'k_laufen', x: 368, d: 330, dir: 'r' },
@@ -97,7 +97,7 @@ K.KAEMPFE.k1 = {
 // Wasser; im Dunkeln führt der Blinde. Kanbei greift ein und zieht blank.
 K.KAEMPFE.k2 = {
   hg: 'uferNacht', breite: 640, kamera: 160, figurTon: 'mond', dunkel: 0.12, boden: 190, lichter: ['lat'],
-  staubFarben: ['#222a47', '#323d60', '#161b31'],
+  staubFarben: ['#222a47', '#313c5e', '#161b31'],
   akteure: {
     jubei: { x: 200, y: 186, dir: 'r', pose: 'gehen' },
     genshichi: { x: 226, y: 190, dir: 'r', pose: 'gehen' },
@@ -112,7 +112,7 @@ K.KAEMPFE.k2 = {
     { id: 'stern1', art: 'shuriken', x: 0, y: 0, sicht: false },
     { id: 'stern2', art: 'shuriken', x: 0, y: 0, sicht: false }
   ],
-  umgebung: function (dt, t, teile) { if (Math.random() < dt / 140) teile.push({ x: 160 + Math.random() * 384, y: 104 + Math.random() * 24, vx: 6, vy: 0, l: 500, c: '#323d60', w: 2 }); },
+  umgebung: function (dt, t, teile) { if (Math.random() < dt / 140) teile.push({ x: 160 + Math.random() * 384, y: 104 + Math.random() * 24, vx: 6, vy: 0, l: 500, c: '#313c5e', w: 2 }); },
   schritte: [
     { titel: 'Kamo-Ufer · Nacht' },
     { w: 1400, titel: '', text: 'Der Heimweg am Fluss. Grillen, Wasser, eine einzelne Laterne.' },
@@ -130,14 +130,14 @@ K.KAEMPFE.k2 = {
     { w: 360, a: 'jubei', pose: 'k_parade', blend: 50, dir: 'r', ton: 'klirr', funken: [304, 150, 16], stopp: 90 }, { ding: 'stern1', flug: { x: 330, y: 200, h: 20, d: 500, dreh: 20, staub: true }, text: 'Ein Wurfeisen. Jūbei schlägt es mit der Scheide beiseite.' },
     { w: 600, a: 'shinobi2', pose: 'k_hoch', x: 268, d: 200, text: '' },
     // die Laterne
-    { w: 300, a: 'shinobi2', pose: 'k_schlag', ton: 'whoosh', bogen: [272, 150, 20, -1.6, 0.2], bogenFarbe: '#9fb0c8' },
+    { w: 300, a: 'shinobi2', pose: 'k_schlag', ton: 'whoosh', bogen: [272, 150, 20, -1.6, 0.2], bogenFarbe: '#94a3be' },
     { w: 200, ding: 'lat', folgt: null }, { ding: 'lat', flug: { x: 290, y: 140, h: 40, d: 900, dreh: 9, spritzer: true }, a: 'jubei', pose: 'k_ducken', staub: true, zeitlupe: [0.35, 1400], text: 'Der Schnitt trifft die Laterne. Sie fliegt in den Fluss.' },
     { w: 900, ton: 'platsch', ding: 'lat', sicht: false }, { dunkel: 0.42, licht: [] },
     { w: 900, text: 'Dunkel. Jetzt sieht Genshichi so viel wie alle anderen.' },
     { w: 1100, text: 'Genshichi: „Links. Tief.“' }, { a: 'shinobi2', pose: 'k_ausfall', x: 284, d: 200, ton: 'zisch' },
     { w: 220, a: 'jubei', pose: 'k_blockHoch', dir: 'l', blend: 60, ton: 'schwert', funken: [288, 146, 18], wackel: 3, stopp: 100 },
     { w: 400, text: 'Genshichi: „Hinter Euch. Hoch.“' }, { a: 'shinobi1', pose: 'k_sprung', sprung: [26, 600], x: 330, y: 188, d: 600, nachbild: true },
-    { w: 600, a: 'shinobi1', pose: 'k_schlagTief', nachbild: false, ton: 'whoosh', bogen: [326, 150, 24, -1.8, 1.0], bogenFarbe: '#9fb0c8' }, { w: 100, a: 'jubei', dir: 'r', pose: 'k_parade', ton: 'schwert', funken: [318, 146, 22], blitz: 0.6, stopp: 140 },
+    { w: 600, a: 'shinobi1', pose: 'k_schlagTief', nachbild: false, ton: 'whoosh', bogen: [326, 150, 24, -1.8, 1.0], bogenFarbe: '#94a3be' }, { w: 100, a: 'jubei', dir: 'r', pose: 'k_parade', ton: 'schwert', funken: [318, 146, 22], blitz: 0.6, stopp: 140 },
     { w: 500, a: 'jubei', pose: 'k_schlag', ton: 'schlag', bogen: [316, 154, 18, -1.1, 0.6] }, { a: 'shinobi1', pose: 'k_taumel', x: 350, d: 280, staub: true, text: '' },
     // der Blinde wehrt sich
     { w: 700, a: 'tota', pose: 'k_laufen', x: 346, y: 194, d: 400, text: 'Tōta will an Jūbei vorbei – zu dem Blinden.' },
@@ -176,7 +176,7 @@ K.KAEMPFE.k2 = {
 // Masuyas Lieferhof, Abenddämmerung. Die Schalenkiste soll zum Speicher am Fluss. Chiyo springt vom Dach.
 K.KAEMPFE.k3 = {
   hg: 'masuyaHof', breite: 448, kamera: 32, figurTon: 'abend', boden: 190,
-  staubFarben: ['#80583b', '#a0754f', '#5e3f2b'],
+  staubFarben: ['#5a524b', '#746b63', '#423b35'],
   akteure: {
     shinobi3: { x: 230, y: 150, dir: 'l', pose: 'k_atmen', sicht: false, waffe: 'katana' },
     traeger2: { x: 150, y: 180, dir: 'r', pose: 'k_laufen', sp: 'traeger2' },
@@ -187,7 +187,7 @@ K.KAEMPFE.k3 = {
     chiyo: { x: 372, y: 180, dir: 'l', pose: 'k_atmen', sicht: false, waffe: 'tanto' }
   },
   dinge: [{ id: 'kasten', art: 'kasten', x: 136, y: 181, folgt: 'traeger2', fx: -13, fy: 28 }, { id: 'stern1', art: 'shuriken', x: 0, y: 0, sicht: false }, { id: 'stern2', art: 'shuriken', x: 0, y: 0, sicht: false }],
-  umgebung: function (dt, t, teile) { if (Math.random() < dt / 120) teile.push({ x: 300 + Math.random() * 140, y: 50 + Math.random() * 40, vx: -16 - Math.random() * 12, vy: 18 + Math.random() * 12, reib: 1, l: 5000, c: ['#ad4f25', '#cc6f34', '#b8412a', '#c49f3a'][Math.floor(Math.random() * 4)], w: 2 }); },
+  umgebung: function (dt, t, teile) { if (Math.random() < dt / 120) teile.push({ x: 300 + Math.random() * 140, y: 50 + Math.random() * 40, vx: -16 - Math.random() * 12, vy: 18 + Math.random() * 12, reib: 1, l: 5000, c: ['#88432f', '#a25a41', '#a8402c', '#928857'][Math.floor(Math.random() * 4)], w: 2 }); },
   schritte: [
     { titel: 'Haus Masuya · Abenddämmerung' },
     { w: 200, a: 'traeger2', x: 250, d: 2400, linear: true, staub: true }, { a: 'traeger3', x: 224, d: 2400, linear: true }, { a: 'helfer', x: 196, d: 2400, linear: true },
@@ -220,7 +220,7 @@ K.KAEMPFE.k3 = {
     { w: 900, kamera: { c: 250, s: 1.4, y: 6, d: 500 }, text: '' },
     // Die Wache und der Knüppel
     { w: 200, a: 'helfer', pose: 'k_laufen', x: 236, y: 196, d: 500 }, { w: 500, a: 'helfer', pose: 'k_hoch' },
-    { w: 300, a: 'helfer', pose: 'k_schlag', ton: 'whoosh', bogen: [246, 150, 22, -1.6, 0.3], bogenFarbe: '#c2ab8f' },
+    { w: 300, a: 'helfer', pose: 'k_schlag', ton: 'whoosh', bogen: [246, 150, 22, -1.6, 0.3], bogenFarbe: '#988d80' },
     { w: 120, a: 'chiyo', pose: 'k_parade', x: 252, y: 196, d: 120, blend: 60, ton: 'schwert', funken: [246, 148, 18], blitz: 0.6, stopp: 140 }, { text: 'Chiyo fängt den Knüppel mit dem Kurzschwert ab.' },
     { w: 400, a: 'chiyo', pose: 'k_tritt', ton: 'schlag' }, { a: 'helfer', pose: 'k_getroffen', x: 214, d: 300, staub: true },
     { w: 500, a: 'wache', pose: 'k_laufen', dir: 'l', x: 300, y: 192, d: 400 }, { w: 400, a: 'wache', pose: 'k_ausfall', ton: 'zisch' },
@@ -252,7 +252,7 @@ K.KAEMPFE.k3 = {
 // Innerer Hof, Regen. Gonza will die Anhörung beenden, bevor Gonroku spricht. Langes Belauern, ein einziger Schlag.
 K.KAEMPFE.k4 = {
   hg: 'innenhof', breite: 384, licht: 'regen', regen: true, boden: 200,
-  staubFarben: ['#8d8a8e', '#6f6c72', '#aeaaa8'],
+  staubFarben: ['#84878d', '#666970', '#a5a8ac'],
   akteure: {
     fuyuno: { x: 170, y: 120, dir: 'r', pose: 'stehen' }, beamter: { x: 226, y: 121, dir: 'l', pose: 'stehen' },
     soan: { x: 84, y: 176, dir: 'r', pose: 'stehen' },
@@ -302,7 +302,7 @@ K.KAEMPFE.k4 = {
 // Ist „Blut und Härte“ aus, blendet die Szene vor dem Schnitt ab.
 K.KAEMPFE.k5 = {
   hg: 'innenhof', breite: 384, licht: 'regen', figurTon: 'regen', boden: 200, skipText: 'Szene überspringen ▸▸',
-  staubFarben: ['#8d8a8e', '#6f6c72', '#aeaaa8'],
+  staubFarben: ['#84878d', '#666970', '#a5a8ac'],
   akteure: {
     fuyuno: { x: 170, y: 120, dir: 'f', pose: 'stehen' }, beamter: { x: 226, y: 121, dir: 'l', pose: 'stehen' },
     jubei: { x: 300, y: 200, dir: 'l', pose: 'stehen' }, nui: { x: 326, y: 204, dir: 'l', pose: 'stehen' }, chiyo: { x: 350, y: 198, dir: 'l', pose: 'stehen' },
