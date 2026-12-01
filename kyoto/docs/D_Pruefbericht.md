@@ -85,3 +85,15 @@ Zusätzlich:
 - **Keine braunen Knöpfe**: Handlungen sind Schrift mit feinem Strich (Zinnober beim Hinzeigen), die Hauptsache ein kleiner Indigoreiter; „schließen“ als Wort statt Kreis-Kreuz.
 - **Gesprächshöhe**: Text höchstens 20 % der Bildschirmhöhe, Antwortlisten höchstens 25 %; alles Längere rollt innen. Die Abschiedszeile („Das war alles.“ usw.) steht in einer eigenen Zeile unten im Feld und ist so immer erreichbar, auch wenn die Fragen rollen müssen (der Testlauf fand genau diese Stelle: bei sieben Fragen lag der Abschied außerhalb des sichtbaren Bereichs).
 - **Titelbild** in Indigo und Anthrazit; warm sind nur Laterne und Lichterpunkte.
+
+**Geprüft (Fassung 1.5.0, Chromium mit Geräteprofilen)**
+- Vollständiger Durchlauf Desktop 1280×800, Nui-Weg, alle Kämpfe und Sōans Ende angesehen: 28/28 Prüfpunkte, 0 Seitenfehler, 405 s.
+- Vollständiger Durchlauf iPad Pro 11 quer (Touch), Chiyo-Weg, alle Kämpfe angesehen: 28/28, 0 Seitenfehler, 615 s.
+- Touchziele iPad Pro 11, iPad (7. Gen.), iPad mini, Desktop: keine Ziele unter 44 px. Offline: läuft ohne Netz, 0 Fehler.
+- Gesprächshöhe gemessen: iPhone 13 quer Text 13–20 %, Antwortliste 25 %; Desktop 1280×800 Text 7–20 %, Antwortliste 14 %.
+- Bildschirmfoto-Prüfung in Daumennagelgröße: Innenraum, Außen, Abend, Nacht, Regen, Gespräch, Antworten, Verlauf, Notizbuch, Tragetuch, Ding, Innehalten, Einstellungen, Titel, Aktkarte, Kampf. Erster Eindruck überall Indigo, Anthrazit, gebrochenes Weiß und dunkles Holz; keine Knopfreihe; kein gemeinsames Cremepapier.
+- Gefunden und behoben: bei sieben Fragen lag die Abschiedszeile außerhalb des rollenden Bereichs (jetzt eigene, immer sichtbare Zeile); die Reiter blieben im Kampf sichtbar; der Testfahrer tippte nach Kämpfen auf noch laufende Figuren.
+
+**Grenzen**
+- Die Räume sind weiterhin die Pixelbilder (384×216), jetzt in neuer Palette und neuem Licht, nicht neu gemalt.
+- Telefon hochkant: Hinweis zum Drehen. Kein Test auf echten Geräten.
