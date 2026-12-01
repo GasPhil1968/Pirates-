@@ -120,7 +120,32 @@ A.sfx = function (n, p) {
     case 'klopf': tone(t, 300, 0.06, 0.25, 'triangle'); tone(t + 0.18, 300, 0.06, 0.25, 'triangle'); break;
     case 'klick': tone(t, 1200, 0.03, 0.1, 'square'); break;
     case 'tee': noise(t, 0.8, 2500, 3, 0.06, 'bandpass'); break;
+    // Klangkulisse der Viertel (leise, vereinzelt)
+    case 'shishi': tone(t, 380, 0.09, 0.22, 'triangle'); tone(t, 190, 0.2, 0.12, 'sine'); noise(t + 0.6, 0.6, 1400, 0.7, 0.03, 'bandpass'); break;
+    case 'furin': INS.kane(t, 2093, 0.18, sfxGain); INS.kane(t + 0.13, 2637, 0.12, sfxGain); break;
+    case 'vogel': { for (let i = 0; i < 3; i++) { const o = tone(t + i * 0.12, 2800 + Math.random() * 600, 0.07, 0.05, 'sine'); o.frequency.exponentialRampToValueAtTime(3800, t + i * 0.12 + 0.06); } break; }
+    case 'kraehe': { for (let i = 0; i < 2; i++) { const o = tone(t + i * 0.34, 520, 0.22, 0.06, 'sawtooth'); o.frequency.linearRampToValueAtTime(380, t + i * 0.34 + 0.2); noise(t + i * 0.34, 0.2, 900, 2, 0.04, 'bandpass'); } break; }
+    case 'banner': { const fl = noise(t, 0.9, 500, 1.5, 0.05, 'bandpass'); fl.frequency.linearRampToValueAtTime(900, t + 0.5); break; }
+    case 'schritte': for (let i = 0; i < 4; i++) noise(t + i * 0.42, 0.05, 500, 1.2, 0.05, 'bandpass'); break;
+    case 'ruf': { const o = tone(t, 330, 0.9, 0.035, 'triangle'); o.frequency.linearRampToValueAtTime(440, t + 0.3); o.frequency.linearRampToValueAtTime(300, t + 0.8); break; }
+    case 'geta': for (let i = 0; i < 6; i++) tone(t + i * 0.28 + (i % 2) * 0.03, 900 + (i % 2) * 140, 0.03, 0.05, 'triangle'); break;
+    case 'abakus': for (let i = 0; i < 5; i++) tone(t + i * 0.07 + Math.random() * 0.03, 1700 + Math.random() * 400, 0.02, 0.05, 'square'); break;
+    case 'shamisen': { const n = [0, 3, 5, 7, 10][Math.floor(Math.random() * 5)]; INS.koto(t, 294 * Math.pow(2, n / 12), 0.18, sfxGain); INS.koto(t + 0.35, 220 * Math.pow(2, n / 12), 0.14, sfxGain); break; }
+    case 'trommel': INS.taiko(t, 80, 0.18, sfxGain); INS.taiko(t + 0.5, 80, 0.12, sfxGain); break;
+    case 'lachen': noise(t, 0.5, 900, 2.5, 0.025, 'bandpass'); noise(t + 0.2, 0.4, 1200, 2.5, 0.02, 'bandpass'); break;
+    case 'hammer': for (let i = 0; i < 3; i++) { tone(t + i * 0.5, 600, 0.05, 0.06, 'square'); noise(t + i * 0.5, 0.04, 2500, 1.5, 0.05); } break;
+    case 'saege': for (let i = 0; i < 4; i++) noise(t + i * 0.3, 0.22, 2200, 3, 0.03, 'bandpass'); break;
+    case 'wasser': for (let i = 0; i < 4; i++) noise(t + i * 0.3 + Math.random() * 0.2, 0.18, 700 + Math.random() * 500, 1.5, 0.05, 'bandpass'); break;
+    case 'ruder': { const o = tone(t, 160, 0.4, 0.06, 'sawtooth'); o.frequency.linearRampToValueAtTime(130, t + 0.35); noise(t + 0.5, 0.4, 600, 1, 0.05, 'bandpass'); break; }
+    case 'reiher': { const o = tone(t, 700, 0.35, 0.04, 'sawtooth'); o.frequency.linearRampToValueAtTime(420, t + 0.3); break; }
+    case 'tempel': INS.kane(t, 110, 0.35, sfxGain); break;
+    case 'grille': for (let i = 0; i < 8; i++) tone(t + i * 0.09, 4200, 0.04, 0.025, 'square'); break;
+    case 'tropfen': for (let i = 0; i < 3; i++) { const o = tone(t + i * 0.6 + Math.random() * 0.3, 1200 + Math.random() * 600, 0.08, 0.04, 'sine'); o.frequency.exponentialRampToValueAtTime(500, t + i * 0.6 + 0.08); } break;
+    case 'uhr': for (let i = 0; i < 4; i++) tone(t + i * 1.0, 2000, 0.02, 0.03, 'square'); break;
     default: break;
   }
 };
+// Viertel-Klangkulisse: vereinzelte Ereignisse in unregelmäßigen Abständen
+let scapeTm = null, scapeList = [];
+A.scape = function (list) { scapeList = list || []; if (scapeTm) clearTimeout(scapeTm); scapeTm = null; if (!scapeList.length) return; const next = function () { scapeTm = setTimeout(function () { if (ctx && ctx.state === 'running' && scapeList.length) A.sfx(scapeList[Math.floor(Math.random() * scapeList.length)]); next(); }, 3500 + Math.random() * 7000); }; next(); };
 })(FS);

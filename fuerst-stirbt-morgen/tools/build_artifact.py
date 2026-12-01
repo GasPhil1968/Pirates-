@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """Erzeugt eine Einzelseite (alles inline, ohne Service Worker und Manifest) für ein claude.ai-Artefakt."""
-import os, re, sys
+import os, re, sys, base64
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); G = os.path.join(ROOT, 'game')
 out = sys.argv[1]
 html = open(os.path.join(G, 'index.html'), encoding='utf-8').read()
 css = open(os.path.join(G, 'css', 'game.css'), encoding='utf-8').read()
+css = re.sub(r'url\(\.\./fonts/([^)]+\.woff2)\)', lambda m: 'url(data:font/woff2;base64,' + base64.b64encode(open(os.path.join(G, 'fonts', m.group(1)), 'rb').read()).decode() + ')', css)
 body = html[html.index('<body>') + 6: html.index('</body>')]
 def inl(m):
     src = open(os.path.join(G, m.group(1)), encoding='utf-8').read().replace('</script', '<\\/script')

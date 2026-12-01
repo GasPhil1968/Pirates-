@@ -16,6 +16,7 @@ async function open(opts = {}) {
   const D = {
     b, ctx, p, errs, touch,
     async tapAt(x, y) { if (touch) await p.touchscreen.tap(x, y); else { await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(30); await p.mouse.up(); } await p.waitForTimeout(80); },
+    async closeTray() { if (await p.locator('#tray.on').count()) { await p.locator('#b-beutel').click(); await p.waitForTimeout(200); } },
     async canvasPt(fx, fy) { const r = await p.locator('#world').boundingBox(); return [r.x + fx * r.width, r.y + fy * r.height]; },
     async st() { return p.evaluate(() => FSDBG.state()); },
     async idle(max = 60000) {
@@ -26,7 +27,7 @@ async function open(opts = {}) {
         if (s.errors.length) throw new Error('Spielfehler: ' + s.errors[0]);
         const card = await p.locator('.card').count();
         if (card) { await p.locator('.card').first().click({ force: true }).catch(() => {}); await p.waitForTimeout(150); continue; }
-        if (s.modal && !s.dlg && (await p.locator('#modal .panel.doc').count())) { await p.locator('#modal .panel.doc .bbtn').first().click(); await p.waitForTimeout(120); continue; }
+        if (s.modal && !s.dlg && (await p.locator('#modal .panel.doc').count())) { await p.locator('#modal .panel.doc .plaque').first().click(); await p.waitForTimeout(120); continue; }
         if (s.dlg || s.modal) return s;
         if (s.mode === 'fight') return s;
         if (!s.busy && !s.speaking) { await p.waitForTimeout(120); const s2 = await D.st(); if (!s2.busy && !s2.speaking && !(await p.locator('.card').count())) return s2; continue; }
@@ -41,12 +42,12 @@ async function open(opts = {}) {
       let h = await p.evaluate(i => FSDBG.hot(i), id);
       if (!h) throw new Error('Hotspot nicht da: ' + id + ' in ' + JSON.stringify(await p.evaluate(() => FSDBG.hots())));
       for (let k = 0; k < 4 && (h.fx < 0.03 || h.fx > 0.97); k++) { const r = await p.evaluate(() => FSDBG.ren()); await D.walk(Math.max(10, Math.min(h.rx, r.x + (h.fx > 0.5 ? 150 : -150))), r.y); h = await p.evaluate(i => FSDBG.hot(i), id); if (!h) return D.idle(); }
-      const [x, y] = await D.canvasPt(h.fx, h.fy); await D.tapAt(x, y); await p.waitForTimeout(150);
+      await D.closeTray(); const [x, y] = await D.canvasPt(h.fx, h.fy); await D.tapAt(x, y); await p.waitForTimeout(150);
       const which = p.locator('.menu button[data-h="' + id + '"]'); if (await which.count()) { await which.first().click(); await p.waitForTimeout(120); }
       if (verb) { const b = p.locator('.menu button[data-v="' + verb + '"]'); if (await b.count()) await b.first().click(); else if (await p.locator('.menu').count()) throw new Error('Verb fehlt: ' + verb + ' bei ' + id); }
       await p.waitForTimeout(150); return D.idle();
     },
-    async walk(x, y) { await D.idle(); const f = await p.evaluate(([a, b]) => FSDBG.floor(a, b), [x, y]); const [sx, sy] = await D.canvasPt(Math.max(0.02, Math.min(0.98, f.fx)), Math.min(0.97, f.fy)); await D.tapAt(sx, sy); await p.waitForTimeout(1500); return D.idle(); },
+    async walk(x, y) { await D.idle(); await D.closeTray(); const f = await p.evaluate(([a, b]) => FSDBG.floor(a, b), [x, y]); const [sx, sy] = await D.canvasPt(Math.max(0.02, Math.min(0.98, f.fx)), Math.min(0.97, f.fy)); await D.tapAt(sx, sy); await p.waitForTimeout(1500); return D.idle(); },
     async say(k) { await D.idle(); const b = p.locator('#dlg button[data-k="' + k + '"]'); if (!(await b.count())) throw new Error('Option fehlt: ' + k + ' / vorhanden: ' + (await p.locator('#dlg button').allTextContents()).join(' | ')); await b.first().click(); await p.waitForTimeout(120); return D.idle(); },
     async opts() { return p.locator('#dlg button').evaluateAll(bs => bs.map(b => b.dataset.k)); },
     async vis(id) { let h = await p.evaluate(i => FSDBG.hot(i), id); if (!h) throw new Error('Hotspot fehlt: ' + id); for (let k = 0; k < 4 && (h.fx < 0.03 || h.fx > 0.97); k++) { const r = await p.evaluate(() => FSDBG.ren()); await D.walk(Math.max(10, Math.min(h.rx, r.x + (h.fx > 0.5 ? 150 : -150))), r.y); h = await p.evaluate(i => FSDBG.hot(i), id); } return h; },
@@ -68,7 +69,7 @@ async function open(opts = {}) {
         }
       } else {
         await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150);
-        await p.locator('.menu button[data-v="Benutzen mit …"]').click(); await p.waitForTimeout(100);
+        await p.locator('#inspect button[data-v="Benutzen mit …"]').click(); await p.waitForTimeout(100);
         if (id.startsWith('item:')) { const t = p.locator('.slot[data-item="' + id.slice(5) + '"]'); const tb = await t.boundingBox(); await D.tapAt(tb.x + tb.width / 2, tb.y + tb.height / 2); }
         else { const h = await p.evaluate(i => FSDBG.hot(i), id); if (!h) throw new Error('Hotspot fehlt: ' + id); const [x, y] = await D.canvasPt(h.fx, h.fy); await D.tapAt(x, y); }
       }
@@ -76,16 +77,16 @@ async function open(opts = {}) {
       const which = p.locator('.menu button[data-h="' + id + '"]'); if (await which.count()) await which.first().click();
       return D.idle();
     },
-    async findSlot(item) { const slot = p.locator('.slot[data-item="' + item + '"]'); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-l').click().catch(() => {}); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-r').click().catch(() => {}); return slot; },
-    async itemAction(item, label) { await D.idle(); const slot = await D.findSlot(item); const bb = await slot.boundingBox(); await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150); await p.locator('.menu button[data-v="' + label + '"]').click(); await p.waitForTimeout(150); return D.idle(); },
-    async fight(skip) { for (let i = 0; i < 200; i++) { const s = await D.st(); if (s.mode === 'fight') break; await p.waitForTimeout(100); } if (skip) await p.locator('#f-skip').click(); await p.locator('#f-go').waitFor({ state: 'visible', timeout: 30000 }); await D.shot('kampf_' + Date.now() % 100000); await p.locator('#f-go').click(); await p.waitForTimeout(200); return D.idle(); },
+    async findSlot(item) { if (await p.locator('#b-beutel').isVisible() && !(await p.locator('#tray.on').count())) { await p.locator('#b-beutel').click(); await p.waitForTimeout(250); } const slot = p.locator('.slot[data-item="' + item + '"]'); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-l').click().catch(() => {}); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-r').click().catch(() => {}); return slot; },
+    async itemAction(item, label) { await D.idle(); const slot = await D.findSlot(item); const bb = await slot.boundingBox(); await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150); await p.locator('#inspect button[data-v="' + ({ Ansehen: 'Betrachten', Betrachte: 'Betrachten' }[label] || label) + '"]').click(); await p.waitForTimeout(150); return D.idle(); },
+    async fight(skip) { for (let i = 0; i < 200; i++) { const s = await D.st(); if (s.mode === 'fight') break; await p.waitForTimeout(100); } if (skip) await p.locator('#f-skip').click(); await p.locator('#f-go').waitFor({ state: 'visible', timeout: 120000 }); await D.shot('kampf_' + Date.now() % 100000); await p.locator('#f-go').click(); await p.waitForTimeout(200); return D.idle(); },
     async closeNah() { await D.idle(); if (await p.locator('#nahzu').isVisible()) { await p.locator('#nahzu').click(); await p.waitForTimeout(600); } return D.idle(); },
-    async closeModal() { const b = p.locator('#modal .bbtn', { hasText: /Schließen|Weiterspielen/ }); if (await b.count()) await b.first().click(); await p.waitForTimeout(150); },
-    async choice(k) { await p.locator('#modal .opt[data-k="' + k + '"]').click(); await p.waitForTimeout(200); return D.idle(); },
+    async closeModal() { const b = p.locator('#modal button', { hasText: /Schließen|Weiterspielen/ }); if (await b.count()) await b.first().click(); await p.waitForTimeout(150); },
+    async choice(k) { await p.locator('#modal .opt2[data-k="' + k + '"]').click(); await p.waitForTimeout(200); return D.idle(); },
     async shot(n) { await p.screenshot({ path: SHOT + '_' + n + '.png' }); },
     async flag(k) { return (await D.st()).flags[k]; },
     async expect(cond, msg) { if (!cond) throw new Error('Erwartung verletzt: ' + msg); },
-    async menuBtn(text) { await p.locator('.bbtn', { hasText: text }).first().click(); await p.waitForTimeout(250); }
+    async menuBtn(text) { const wasTitle = (await D.st()).mode === 'title'; await p.locator('.bbtn', { hasText: text }).first().click(); await p.waitForTimeout(250); if (wasTitle && /Neues Spiel|Fortsetzen/.test(text)) for (let i = 0; i < 40 && (await D.st()).mode === 'title'; i++) await p.waitForTimeout(100); }
   };
   return D;
 }

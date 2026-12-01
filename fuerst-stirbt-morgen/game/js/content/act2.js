@@ -25,25 +25,30 @@ let planBg = null;
 FS.room({
   id: 'karte', name: 'Stadtplan von Mizuhara', noRen: true, noSave: true, camX: 0, width: 320, music: function (S, G) { return G.act >= 4 ? 'nacht' : 'stadt'; }, amb: 'strasse',
   paint: function (S, G) {
-    const b = new Img(320, 144, F.w2);
-    for (let y = 0; y < 144; y++) for (let x = 0; x < 320; x++) b.px(x, y, ramp(R('w0 w1 w2 w3'), 0.65 + (FS.fbm(x * 0.05, y * 0.05, 3) - 0.5) * 0.3 - Math.hypot(x - 160, y - 72) / 500, x, y));
-    // Fluss
-    for (let x = 0; x < 320; x++) { const yc = 118 + Math.sin(x * 0.02) * 10 + (x > 200 ? (x - 200) * 0.05 : 0); for (let y = Math.floor(yc - 9); y < yc + 9; y++) b.px(x, y, ramp(R('t2 t3 t4 t5'), 0.5 + Math.sin(x * 0.3 + y) * 0.1, x, y)); }
-    // Hochwasserflächen im Osten
-    b.ellipse(282, 96, 30, 10, function (x, y) { return bayer(x, y) < 0.5 ? F.t4 : F.t5; }); FS.mountains(b, 0, 320, 18, 14, R('m2 m3 m4 w1'), 5, 0.02);
-    // Burgberg mit Mauern
-    b.poly([[130, 60], [160, 26], [230, 22], [250, 60]], F.w1); for (let i = 0; i < 4; i++) b.ring(190, 44, 40 - i * 7, 16 - i * 3, F.w0);
-    FS.sc.castle(b, 192, 30, 0.45, 'w1 w2 w3 w4');
-    // Gassen
-    [[40, 90, 290, 90], [90, 60, 90, 130], [150, 50, 150, 112], [200, 60, 240, 112], [60, 110, 240, 110]].forEach(function (l) { b.line(l[0], l[1], l[2], l[3], F.w0); });
-    for (let i = 0; i < 70; i++) { const x = 30 + hash(i, 1) * 240, y = 70 + hash(i, 2) * 40; if (Math.abs(y - 90) < 3) continue; b.rect(Math.round(x), Math.round(y), 4, 3, F.c2); b.hl(Math.round(x), Math.round(x) + 3, Math.round(y), F.b3); }
-    // Kompass und Siegel
-    b.ellipse(22, 22, 10, 10, F.w1); b.vl(22, 12, 32, F.r3); b.hl(12, 32, 22, F.b2); b.ellipse(300, 18, 9, 9, F.r3); b.ellipse(300, 17, 4, 4, F.r5);
-    FS.light(b, FS.lf.vignette(320, 144, 1.4));
+    // Tuschekarte auf Washi: Berge als Lavierung, Fluss in Indigo-Grau, Viertel als zarte Farbwäsche, Häuser als Pinseltupfer
+    const b = new Img(320, 144, F.w3);
+    for (let y = 0; y < 144; y++) for (let x = 0; x < 320; x++) b.px(x, y, ramp(R('w0 w1 w2 w3 w4'), 0.78 + (FS.fbm(x * 0.04, y * 0.3, 3) - 0.5) * 0.16 - Math.pow(Math.hypot((x - 160) / 170, (y - 72) / 80), 3) * 0.35, x, y));
+    for (let x = 0; x < 320; x++) { const top = 6 + 14 * FS.fbm(x * 0.02 + 3, 1, 4); for (let y = Math.floor(top); y < 30; y++) { const k = (y - top) / (30 - top); if (bayer(x, y) < (1 - k) * 0.85) b.px(x, y, ramp(R('g2 g3 g4 w1'), 0.2 + k * 0.8, x, y)); } }
+    const wash = function (cx, cy, rx, ry, col, d) { for (let y = Math.floor(cy - ry); y < cy + ry; y++) for (let x = Math.floor(cx - rx); x < cx + rx; x++) { const q = Math.hypot((x - cx) / rx, (y - cy) / ry) + (FS.noise(x * 0.15, y * 0.15) - 0.5) * 0.4; if (q < 1 && bayer(x, y) < (1 - q) * d) b.px(x, y, col); } };
+    wash(110, 62, 26, 14, F.q4, 0.5); wash(62, 94, 30, 16, F.c4, 0.5); wash(118, 104, 30, 12, F.y4, 0.45); wash(200, 86, 32, 14, F.m4, 0.5); wash(214, 54, 18, 10, F.g4, 0.4);
+    // Fluss und überschwemmte Felder
+    for (let x = 0; x < 320; x++) { const yc = 118 + Math.sin(x * 0.02) * 10 + (x > 200 ? (x - 200) * 0.05 : 0); for (let y = Math.floor(yc - 9); y < yc + 9; y++) { const e = 1 - Math.abs(y - yc) / 9; b.px(x, y, ramp(R('g1 g2 n4 n5 g4'), 0.25 + (1 - e) * 0.5 + (FS.noise(x * 0.2, y * 0.6) - 0.5) * 0.3, x, y)); } if (x % 9 < 4) b.px(x, Math.round(yc + Math.sin(x * 0.7) * 3), F.g4); }
+    b.ellipse(282, 96, 30, 10, function (x, y) { return bayer(x, y) < 0.35 ? F.n5 : (bayer(x, y) < 0.6 ? F.g4 : F.w1); });
+    for (let x = 146; x < 156; x++) { b.px(x, 104, F.b2); b.px(x, 122, F.b2); } for (let y = 104; y < 123; y += 3) b.hl(146, 155, y, F.b3);
+    // Burgberg: Höhenlinien in Tusche, darauf die Burg
+    b.poly([[130, 60], [160, 26], [230, 22], [250, 60]], function (x, y) { return ramp(R('w1 w2 w3'), 0.6 + (FS.noise(x * 0.1, y * 0.1) - 0.5) * 0.3, x, y); });
+    for (let i = 0; i < 5; i++) b.ring(190, 44, 44 - i * 7, 17 - i * 3, i % 2 ? F.g3 : F.g2);
+    FS.sc.castle(b, 192, 30, 0.45, 'g2 g3 g4 w2');
+    // Gassen als Pinselstriche
+    [[40, 90, 290, 90], [90, 60, 90, 130], [150, 50, 150, 112], [200, 60, 240, 112], [60, 110, 240, 110], [118, 56, 150, 50], [214, 54, 196, 84]].forEach(function (l, i) { b.thick(l[0], l[1], l[2], l[3], i < 2 ? 0.9 : 0.6, F.g2); });
+    for (let i = 0; i < 110; i++) { const x = 26 + hash(i, 1) * 250, y = 66 + hash(i, 2) * 46; if (Math.abs(y - 90) < 3 || Math.abs(y - 110) < 3 || (x > 128 && x < 250 && y < 62)) continue; const w = 3 + Math.round(hash(i, 3) * 2); b.rect(Math.round(x), Math.round(y), w, 2, F.g2); b.hl(Math.round(x), Math.round(x) + w - 1, Math.round(y) - 1, F.k2); }
+    // Windrose (Pinselkreis) und Siegel des Kartenzeichners
+    b.ring(22, 22, 9, 9, F.g1); b.ring(22, 22, 8, 8, F.g2); b.vl(22, 11, 33, F.g1); b.hl(11, 33, 22, F.g2); b.px(22, 10, F.r3); b.px(22, 9, F.r3);
+    b.rect(292, 10, 16, 16, F.r3); b.rect(294, 12, 12, 12, F.r4); b.hl(296, 303, 15, F.w3); b.vl(299, 14, 22, F.w3); b.hl(296, 303, 20, F.w3);
     return b;
   },
   anim: function (fb, v) {
-    ORTE.forEach(function (o) { if (v.G.act < o.from || (o.until && v.G.act > o.until)) return; const p = (Math.sin(v.t * 3 + o.x) + 1) / 2; fb.ellipse(o.x, o.y, 3.5, 3.5, F.r2); fb.ellipse(o.x, o.y, 2.2, 2.2, p > 0.5 ? F.r5 : F.r4); });
+    ORTE.forEach(function (o) { if (v.G.act < o.from || (o.until && v.G.act > o.until)) return; const p = (Math.sin(v.t * 2 + o.x) + 1) / 2; fb.ring(o.x + 0.5, o.y + 0.5, 4.5, 4.5, F.k2); fb.ellipse(o.x, o.y, 2.6, 2.6, F.r3); if (p > 0.6) fb.ellipse(o.x, o.y, 1.4, 1.4, F.r5); });
     if (v.G.act >= 4) { fb.ellipse(196, 40, 3.5, 3.5, F.i2); fb.ellipse(196, 40, 2, 2, F.i4); }
   },
   hotspots: ORTE.map(function (o) { return { id: 'ort_' + o.id, name: o.name, r: [o.x - 8, o.y - 8, 16, 16], when: function (S, G) { return G.act >= o.from && (!o.until || G.act <= o.until) && !(G.act >= 4); }, exit: { to: o.id, entry: o.entry || 'plan' }, schau: o.name + '.' }; })

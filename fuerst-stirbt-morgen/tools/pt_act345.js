@@ -67,7 +67,7 @@ async function act5(D) {
   await D.choice(r);
   await D.choice(process.env.KAI || 'ren'); if ((await D.st()).mode === 'fight') { await D.fight(!!process.env.SKIP); await D.idle(); }
   await D.shot('a5_vorzeit');
-  if (process.env.EPISHOT) { await D.p.locator('#modal .opt[data-k="' + t + '"]').click(); for (let i = 0; i < 70; i++) { await D.p.waitForTimeout(700); if (i % 3 === 0) await D.shot('epi_' + String(i).padStart(2, '0')); const c = D.p.locator('.card'); if (i % 3 === 2 && await c.count()) await c.first().click({ force: true }).catch(() => {}); if ((await D.st()).mode === 'title') break; } }
+  if (process.env.EPISHOT) { await D.p.locator('#modal .opt2[data-k="' + t + '"]').click(); for (let i = 0; i < 70; i++) { await D.p.waitForTimeout(700); if (i % 3 === 0) await D.shot('epi_' + String(i).padStart(2, '0')); const c = D.p.locator('.card'); if (i % 3 === 2 && await c.count()) await c.first().click({ force: true }).catch(() => {}); if ((await D.st()).mode === 'title') break; } }
   else await D.choice(t);
   for (let i = 0; i < 400; i++) { const st = await D.st(); if (st.mode === 'title') break; if (st.dlg) { const o = await D.opts(); await D.say(o[0]); } if (i % 12 === 0) await D.shot('epi_' + i); await D.p.keyboard.press('Space'); const c = D.p.locator('.card'); if (await c.count()) { if (i % 10 === 0) await D.shot('ende_' + i); await c.first().click({ force: true }).catch(() => {}); } await D.p.waitForTimeout(150); }
 }

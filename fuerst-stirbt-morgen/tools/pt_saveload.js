@@ -15,10 +15,10 @@ const { act4, act5 } = require('./pt_act345');
     s = await D.st(); console.log('nach Neuladen/Fortsetzen:', 'Akt', s.act, 'Raum', s.room, 'wahl4', s.wahl4, 'inv', s.inv.join(','));
     if (s.wahl4 !== 'urkunde' || s.inv.indexOf('urkunde') < 0) throw new Error('Wahl/Inventar nicht gespeichert');
     // manuell auf Platz 2 speichern, etwas tun, Platz 2 laden
-    await D.menuBtn('Menü'); await D.p.locator('#modal .bbtn', { hasText: 'Speichern' }).click(); await D.p.waitForTimeout(200); await D.p.locator('.slotrow[data-slot="2"]').click(); await D.p.waitForTimeout(400);
+    await D.p.locator('#b-menu').click(); await D.p.waitForTimeout(300); await D.p.locator('#modal .bbtn', { hasText: 'Speichern' }).click(); await D.p.waitForTimeout(200); await D.p.locator('.slotrow[data-slot="2"]').click(); await D.p.waitForTimeout(400);
     await D.hot('bunzo', 'rede'); await D.say('los');
     const vor = await D.flag('a5.bunzoFrei');
-    await D.menuBtn('Menü'); await D.p.locator('#modal .bbtn', { hasText: 'Laden' }).click(); await D.p.waitForTimeout(200); await D.p.locator('.slotrow[data-slot="2"]').click(); await D.p.waitForTimeout(900); await D.idle();
+    await D.p.locator('#b-menu').click(); await D.p.waitForTimeout(300); await D.p.locator('#modal .bbtn', { hasText: 'Laden' }).click(); await D.p.waitForTimeout(200); await D.p.locator('.slotrow[data-slot="2"]').click(); await D.p.waitForTimeout(900); await D.idle();
     const nach = await D.flag('a5.bunzoFrei'); console.log('Bunzō frei vor Laden:', vor, '/ nach Laden von Platz 2:', !!nach);
     await D.shot('saveload_menu');
     await act5(D);

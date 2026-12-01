@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0a0a10">
+<meta name="theme-color" content="#15120f">
 <title>Der Fürst stirbt erst morgen</title>
-<meta name="description" content="Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit. Für Erwachsene.">
+<meta name="description" content="Ein Detektiv-Adventure im Japan der ausgehenden Sengoku-Zeit. Für Erwachsene.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -17,22 +17,30 @@
   <div id="stage">
     <canvas id="world" width="320" height="144" aria-label="Spielwelt"></canvas>
     <div id="fx"></div>
-    <div id="hover"></div>
-    <div id="bar">
-      <div class="bcol"><button id="b-tipp" class="bbtn">Tipp</button><button id="b-aufg" class="bbtn">Aufgaben</button></div>
-      <button id="inv-l" class="iarr" aria-label="Inventar zurück">‹</button>
-      <div id="inv"></div>
-      <button id="inv-r" class="iarr" aria-label="Inventar weiter">›</button>
-      <div class="bcol"><button id="b-zeig" class="bbtn">Zeigen</button><button id="b-menu" class="bbtn">Menü</button></div>
+    <div id="loc"><span id="loc-name"></span><span id="loc-sub"></span></div>
+    <div id="hud">
+      <button id="b-buch" class="hb" aria-label="Notizbuch"></button>
+      <button id="b-beutel" class="hb" aria-label="Beutel"></button>
+      <button id="b-tipp" class="hb" aria-label="Tipp"></button>
+      <button id="b-zeig" class="hb" aria-label="Zeigen"></button>
+      <button id="b-menu" class="hb" aria-label="Menü"></button>
     </div>
-    <div id="nahbar"><span id="nahname"></span><button id="nahzu" class="bbtn">Zurück</button></div>
-    <div id="fightbar"><button id="f-skip" class="bbtn">Überspringen ▸▸</button><button id="f-again" class="bbtn">Nochmal ansehen</button><button id="f-go" class="bbtn hot">Weiter</button></div>
-    <div id="layer"></div>
-    <div id="toast"></div>
-    <div id="title"></div>
-    <div id="modal"></div>
-    <div id="rot"><p>Dieses Spiel wird quer gespielt.<br>Bitte das Gerät drehen.</p></div>
+    <div id="held"></div>
+    <div id="nahbar"><button id="nahzu" class="plaque">‹ Zurück</button><span id="nahname"></span></div>
+    <div id="fightbar"><button id="f-skip" class="plaque">Überspringen</button><button id="f-again" class="plaque">Nochmal ansehen</button><button id="f-go" class="plaque hot">Weiter</button></div>
   </div>
+  <div id="lower"></div>
+  <div id="tray"><button id="inv-l" class="iarr" aria-label="zurück">‹</button><div id="inv"></div><button id="inv-r" class="iarr" aria-label="weiter">›</button></div>
+  <div id="dbox"><div id="dpor"></div><div id="dname"></div><div id="dtext"></div><div id="dmore">⌄</div><button id="dlog" aria-label="Gesprächsverlauf">録</button></div>
+  <div id="layer"></div>
+  <div id="toast"></div>
+  <div id="clue"></div>
+  <div id="book"></div>
+  <div id="inspect"></div>
+  <div id="modal"></div>
+  <div id="title"></div>
+  <div id="wipe"></div>
+  <div id="rot"><div class="rotbox"><div class="seal big">城</div><p>Der Fürst stirbt erst morgen wird quer gespielt.</p><p class="quiet">Gerät drehen – oder hier weiterspielen, das Bild liegt dann quer.</p><button id="rotgo" class="plaque hot">Quer weiterspielen</button></div></div>
 </div>
 <script src="js/version.js"></script>
 <script src="js/engine/pix.js"></script>
@@ -40,10 +48,12 @@
 <script src="js/engine/audio.js"></script>
 <script src="js/engine/engine.js"></script>
 <script src="js/engine/ui.js"></script>
+<script src="js/engine/book.js"></script>
 <script src="js/art/cast.js"></script>
 <script src="js/art/portraits.js"></script>
 <script src="js/art/icons.js"></script>
 <script src="js/art/scenery.js"></script>
+<script src="js/art/world.js"></script>
 <script src="js/content/items.js"></script>
 <script src="js/content/act1.js"></script>
 <script src="js/content/act2.js"></script>
@@ -54,5 +64,7 @@
 <script src="js/content/choreo.js"></script>
 <script src="js/content/fights2.js"></script>
 <script src="js/content/endings.js"></script>
+<script src="js/content/notebook.js"></script>
+<script src="js/content/districts.js"></script>
 <script src="js/engine/main.js"></script>
 </body></html>

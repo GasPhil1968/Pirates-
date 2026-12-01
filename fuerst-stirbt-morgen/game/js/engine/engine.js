@@ -169,7 +169,9 @@ function loadRoom(id, entry) {
   ren.x = e[0]; ren.y = e[1]; ren.dir = e[2] || 'R'; ren.path = null; ren.anim = 'stand'; ren.visible = !room.noRen; ren.pose = null; ren.gest = null; ren.lut = null; ren.silhouette = false;
   placeNpcs(); camSet();
   FS.audio.music(typeof room.music === 'function' ? room.music(S(), GS) : room.music); FS.audio.ambience(typeof room.amb === 'function' ? room.amb(S(), GS) : room.amb);
-  if (FS.UI) FS.UI.roomName(typeof room.name === 'function' ? room.name(S(), GS) : room.name);
+  if (FS.WORLD) FS.WORLD.setRoom(id, GS);
+  if (FS.audio.scape) { const dd = FS.DISTRICT ? FS.DISTRICT(id, GS) : null; FS.audio.scape(dd ? dd.scape : []); }
+  if (FS.UI) FS.UI.roomName(typeof room.name === 'function' ? room.name(S(), GS) : room.name, id);
 }
 async function gotoRoom(id, entry, opt) {
   opt = opt || {};
@@ -194,17 +196,19 @@ function drawFrame() {
   if (fight) { drawFight(); return; }
   if (moment) { fb.d.fill(F.k0); moment.draw(fb, (gt - moment.t0) / 1000, moment); return; }
   if (!room) { fb.d.fill(0); return; }
-  if (dirty) { bg = room.paint(S(), GS); layers = room.layers ? room.layers(S(), GS) : []; dirty = false; }
+  if (dirty) { bg = room.paint(S(), GS); if (FS.WORLD && FS.WORLD.dress) bg = FS.WORLD.dress(bg, room.id, S(), GS); layers = room.layers ? room.layers(S(), GS) : []; dirty = false; }
   const kx = Math.round(camX);
   fb.copyFrom(bg, kx, 0);
   const v = { t: gt / 1000, kx: kx, S: S(), G: GS };
   if (room.anim) room.anim(fb, v);
+  if (FS.WORLD && FS.WORLD.back) FS.WORLD.back(fb, v, room.id, GS);
   const list = [];
   Object.keys(ACT).forEach(function (k) { const a = ACT[k]; if (a.visible) list.push({ y: a.y + (a.zOff || 0), a: a }); });
   layers.forEach(function (l) { list.push({ y: l.y, l: l }); });
   list.sort(function (p, q) { return p.y - q.y; });
   list.forEach(function (e) { if (e.a) drawActor(fb, e.a, kx); else if (e.l.img) fb.blit(e.l.img, (e.l.x || 0) - kx, e.l.oy || 0); else if (e.l.draw) e.l.draw(fb, v); });
   if (room.front) room.front(fb, v);
+  if (FS.WORLD && !room.noWorld) { FS.WORLD.front(fb, v); FS.WORLD.over(fb, v, room.id); }
   if (showHot > 0) drawHotMarks(kx);
 }
 function drawHotMarks(kx) {
@@ -338,6 +342,8 @@ G.tapWorld = function (rx, ry, sx, sy) {
   if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, open); else open(hs[0]);
 };
 G.dropItem = function (id, rx, ry, sx, sy) { if (busy || mode === 'title') return; const hs = hitHotspots(rx, ry); if (!hs.length) { API.sag('Da ist nichts, woran ich ' + itemName(id) + ' benutzen könnte.'); return; } if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, function (h) { doVerb('benutze', h, id); }); else doVerb('benutze', hs[0], id); };
+G.hoverInfo = function (rx, ry) { if (!room || busy || (mode !== 'play' && mode !== 'closeup')) return null; const hs = hitHotspots(rx, ry); if (!hs.length) return null; const r = hsRect(hs[0]); if (!r) return null; return { fx: (r[0] + r[2] / 2 - camX) / W, fy: Math.max(0.06, Math.min(0.94, (r[1] + r[3] / 2) / SH)), name: hsName(hs[0]), exit: !!hs[0].exit }; };
+G.hotspotMarks = function () { if (!room || (mode !== 'play' && mode !== 'closeup')) return []; return hotspotsNow().map(function (h) { const r = hsRect(h); if (!r) return null; const fx = (r[0] + r[2] / 2 - camX) / W; if (fx < -0.02 || fx > 1.02) return null; return { fx: fx, fy: (r[1] + r[3] / 2) / SH, exit: !!h.exit, name: hsName(h) }; }).filter(Boolean); };
 G.hoverName = function (rx, ry) { if (!room || busy || mode === 'title') return ''; const hs = hitHotspots(rx, ry); return hs.length ? hsName(hs[0]) : ''; };
 G.toRoom = function (fx, fy) { return [fx * W + (room && !room.noRen ? camX : camX), fy * SH]; };
 G.toScreen = function (x, y) { return [(x - camX) / W, y / SH]; };
@@ -355,7 +361,7 @@ async function say(id, text, o) {
   if (a) a.talking = true;
   const c = (a && a.cast) || FS.CAST[id] || { voice: '#fff', name: id };
   const dur = Math.max(1300, 650 + text.length * 52) * (SET.tempo || 1);
-  try { await FS.UI.speech(text, { color: o.color || c.voice, pos: o.pos || speakerPos(id), name: o.name || (id === 'ren' ? null : (c.name)), dur: dur, narr: o.narr }); }
+  try { await FS.UI.speech(text, { id: o.portrait || (a && a.cast ? a.cast.id : (FS.CAST[id] ? id : null)), color: o.color || c.voice, pos: o.pos || speakerPos(id), name: o.name || (id === 'ren' ? null : (c.name)), dur: dur, narr: o.narr }); }
   finally { if (a) a.talking = false; }
 }
 
@@ -547,7 +553,7 @@ G.videoStart = function (id) { const def = FIGHTS[id]; if (!def) return false; f
 G.videoStep = function (dtSec) {   // für tools/fight_video.js: genau ein Bild weiter, in Echtzeit inkl. Zeitlupe und Trefferstopp
   if (!fight || !fight.video) return null; lastDt = dtSec * 1000; if (shake > 0) shake -= lastDt; if (flash > 0) flash -= lastDt; drawFight();
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000 }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   return { t: fight.tt, done: fight.tt >= fight.def.dur && fight.freeze <= 0 };
 };
 G.endVideo = function () { if (fight && fight.video) { mode = fight.prev; fight = null; } };
@@ -614,7 +620,7 @@ function frame(now) {
     drawFrame();
   } catch (e) { report(e); }
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); postFx(imgData.data);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000 }); postFx(imgData.data);
   ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   FS.UI.tick(dt);
   requestAnimationFrame(frame);

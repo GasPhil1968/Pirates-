@@ -51,9 +51,9 @@ function draw(id, expr) {
   [-1, 1].forEach(function (s) {
     const x0 = Math.round(cx + s * ex);
     if (closed) { b.hl(x0 - 2, x0 + 2, eyeY, SK[0]); return; }
-    const w = d.eye === 'round' ? 2.4 : 2.8, h = d.eye === 'narrow' || d.eye === 'sharp' ? 1.0 : (d.eye === 'round' ? 1.8 : 1.4);
+    const w = d.eye === 'round' ? 2.4 : 2.8; let h = d.eye === 'narrow' || d.eye === 'sharp' ? 1.0 : (d.eye === 'round' ? 1.8 : 1.4); if (expr === 'o') h += 0.7; if (expr === 's' || expr === 'a') h = Math.max(0.8, h - 0.5);
     b.ellipse(x0, eyeY, w, h, F.w4);
-    b.ellipse(x0 + (d.eye === 'sharp' ? s * 0.5 : 0), eyeY, 1.3, Math.max(1, h), F.k1); b.px(x0 - 1, eyeY - 1, F.l1);
+    b.ellipse(x0 + (d.eye === 'sharp' ? s * 0.5 : 0) + (expr === 't' || expr === 's' ? 1 : 0), eyeY, expr === 'o' ? 1.0 : 1.3, Math.max(1, h), F.k1); b.px(x0 - 1, eyeY - 1, F.l1);
     b.hl(x0 - Math.round(w), x0 + Math.round(w), Math.round(eyeY - h - 0.5), d.female ? F.k0 : SK[0]);
     if (d.female) { b.px(x0 + s * 3, Math.round(eyeY - h), F.k0); }
     if (d.eye === 'droop') b.px(x0 + s * 2, eyeY + 1, SK[0]);
@@ -61,12 +61,15 @@ function draw(id, expr) {
     if (d.paint) { b.px(x0 + s * 3, eyeY, F.r4); b.px(x0 + s * 3, eyeY - 1, F.r4); b.px(x0 + s * 4, eyeY - 1, F.r3); }
     // Brauen
     const by = eyeY - 4 - (d.eye === 'round' ? 1 : 0); const tilt = d.eye === 'sharp' ? 1 : (d.eye === 'worried' ? -1 : 0);
-    for (let t = 0; t < d.brow; t++) b.line(x0 - 3, by + t + (s > 0 ? tilt : -tilt) * 0, x0 + 3, by + t - tilt * s, HR[1]);
+    // Mimik über die Brauen: zornig = innen tief, erschrocken = hoch, nachdenklich = eine hoch, misstrauisch = flach und tief
+    let oy = 0, iy = 0; if (expr === 'a') { oy = -1; iy = 2; } else if (expr === 'o') { oy = -2; iy = -2; } else if (expr === 't' && s > 0) { oy = -2; iy = -1; } else if (expr === 's') { oy = 1; iy = 1; }
+    const xo = x0 - 3 * s, xi = x0 + 3 * s;   // außen / innen
+    for (let t = 0; t < Math.max(1, d.brow); t++) b.line(xo, by + t + oy + (tilt ? -tilt : 0), xi, by + t + iy + (tilt ? tilt : 0), HR[1]);
   });
   // Nase, Mund
   b.vl(cx + 1, eyeY + 2, eyeY + 6, SK[Math.max(0, SK.length - 4)]); b.px(cx, eyeY + 7, SK[0]); b.px(cx + 2, eyeY + 7, SK[0]);
   const my = cy + 11, L = d.lips ? R(d.lips) : [SK[0], SK[1]];
-  switch (expr === 'o' ? 'open' : (expr === 'l' ? 'smile' : d.mouth)) {
+  switch (expr === 'o' ? 'open' : (expr === 'l' ? 'smile' : (expr === 'a' ? 'thin' : (expr === 't' || expr === 's' ? 'smirk' : d.mouth)))) {
     case 'smile': b.hl(cx - 3, cx + 3, my, L[0]); b.px(cx - 4, my - 1, L[0]); b.px(cx + 4, my - 1, L[0]); if (d.lips) b.hl(cx - 2, cx + 2, my + 1, L[1]); break;
     case 'grin': b.hl(cx - 4, cx + 4, my, L[0]); b.hl(cx - 3, cx + 3, my + 1, F.w4); b.px(cx + 5, my - 1, L[0]); break;
     case 'smirk': b.hl(cx - 2, cx + 3, my, L[0]); b.px(cx + 4, my - 1, L[0]); if (d.lips) b.hl(cx - 1, cx + 2, my + 1, L[1]); break;

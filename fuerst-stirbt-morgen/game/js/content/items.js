@@ -45,3 +45,16 @@ FS.combos({
   'wolle+teeschale': 'Wolle in den Tee. Das wäre ein Verbrechen gegen beides.'
 });
 })(FS);
+// Kurzbeschreibungen für die Detailansicht im Beutel (die ausführliche Betrachtung bleibt beim Ansehen)
+FS.ITEM_KURZ = {
+  maske_alt: 'Weißes Holz, nachgedunkelt. Ein Flussgott mit halb geschlossenen Augen, innen drei eingelegte Pflöcke über einem alten Riss.',
+  maske: 'Dieselbe Maske wie in Tada-sans Laden – nur jünger. Ein Gesicht, das man nur ungesehen trägt.',
+  futter: 'Ein Fetzen Ärmelfutter, im Kampf abgerissen. Eingestickt: das Zeichen der Torwache.',
+  zettel: 'Ein Lieferzettel: vierzig Ballen Reis für eine Witwe am Fluss. Gutes Papier, zu gut für eine Speicherliste.',
+  bestellung: 'Eine Seite aus Ayames Bestellbuch: wer wann welches Papier gekauft hat.',
+  knotenschnur: 'Tomes Pegelschnur. Ein Knoten pro Tag, dick bei hohem Wasser, ein roter Faden fürs Laternenfest.',
+  gedicht: 'Ein Siegesgedicht in schöner Schrift, bezahlt und fertig zum Vorlesen.',
+  spielverbot: 'Das Original von Suzus Spielverbot, mit dem Siegel der Schreibstube.',
+  urkunde: 'Der Erlass der Flutnacht, mit dem Siegel des alten Fürsten. Was darin steht, kann einen Kanzler stürzen.',
+  halburkunde: 'Eine halb verbrannte Urkunde. Der Text ist zu lesen, das Siegel fehlt.'
+};

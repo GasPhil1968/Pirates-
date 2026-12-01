@@ -1,32 +1,36 @@
 DER FÜRST STIRBT ERST MORGEN
-Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 1.0
+Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 1.3
 Für Erwachsene: Intrige, blutige Schwertkämpfe, Shinobi, Seppuku und Enthauptung (als Schattenspiel hinter einem
 Papierschirm), erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“ stellbar). Ren kann nicht sterben und nicht steckenbleiben.
 
 SPIELEN
   • Netlify: Den Inhalt dieses ZIPs (index.html liegt in der Wurzel) bei app.netlify.com → „Add new site“ →
     „Deploy manually“ hochladen oder den entpackten Ordner auf app.netlify.com/drop ziehen.
-  • Auf dem iPad die Adresse in Safari öffnen und warten, bis auf dem Titelbild unten rechts „Offline bereit ✓“ steht.
+  • Auf dem iPad die Adresse in Safari öffnen und warten, bis auf dem Titelbild unten links „Offline bereit ✓“ steht.
     Dann Teilen → „Zum Home-Bildschirm“: Das Spiel startet im Vollbild und läuft danach auch ohne Internet.
   • Am Computer genügt ein moderner Browser (Chrome, Edge, Firefox, Safari). Querformat. Ton an lohnt sich.
   • Direkt per Doppelklick auf index.html geht auch – nur die Offline-Installation braucht einen Webserver.
 
 BEDIENUNG
-  • Tippen/Klicken auf den Boden: Ren geht hin.
-  • Tippen auf ein Ding oder eine Person: ein Menü mit dem, was dort gerade Sinn ergibt (Ansehen, Nehmen, Reden,
-    Benutzen, Schieben, Öffnen, Setzen …). Gibt es nur „Ansehen“, schaut Ren direkt hin. Ausgänge: einmal tippen.
+  • Tippen/Klicken auf den Boden: Ren geht hin. Am Computer zeigt ein Pinselkreis, wo man etwas tun kann.
+  • Tippen auf ein Ding oder eine Person: ein Papierzettel mit dem, was dort gerade Sinn ergibt (Ansehen, Nehmen,
+    Reden, Benutzen, Schieben, Öffnen, Setzen …). Gibt es nur „Ansehen“, schaut Ren direkt hin. Ausgänge: einmal tippen.
   • Liegen zwei Ziele dicht beieinander, fragt das Spiel „Welches?“.
-  • Inventar unten: Gegenstand antippen → Ansehen / Benutzen mit … (dann Ziel antippen) / Benutzen.
-    Oder den Gegenstand auf ein Ziel im Bild bzw. auf einen anderen Gegenstand ziehen.
-  • Gespräche: Antwort antippen. Ein ♥ markiert einen Flirt. Freundlich bleiben oder ablehnen geht immer.
-  • Reden überspringen: irgendwo hintippen (am Computer auch Leertaste).
-  • Tipp: gestufte Hilfe zur aktuellen Aufgabe – erst ein Schubs, dann deutlicher, zuletzt die Lösung.
-  • Aufgaben: was gerade ansteht und was erledigt ist; dort auch das Notizbuch mit allen Hinweisen.
-  • Zeigen: alle anklickbaren Stellen kurz markieren (am Computer: Taste H).
+  • Oben rechts fünf Siegelknöpfe: Notizbuch · Beutel (nur auf Handys, sonst liegt der Beutel unter dem Bild) ·
+    Ein Wink (gestufte Hilfe) · Auge (alle Stellen kurz zeigen, Taste H) · Menü (Esc).
+  • Beutel: Gegenstand antippen → Detailansicht mit Betrachten / Benutzen / Benutzen mit … / Kombinieren / Zurück.
+    Oder den Gegenstand nach oben ins Bild auf ein Ziel ziehen bzw. auf einen anderen Gegenstand.
+  • Gespräche laufen in einem flachen Papierstreifen (auf dem Handy höchstens ein Fünftel des Bildschirms).
+    Lange Texte scrollen darin (Wischen, Mausrad, Pfeiltasten); ein kleiner Pfeil zeigt, dass noch Text folgt.
+    Antippen blättert weiter. 録 (oder Taste L) öffnet den Gesprächsverlauf. Ein ♥ markiert einen Flirt.
+  • Notizbuch (Taste N): Der Fall (Fährten, offene Fragen, Vermutungen, Widersprüche) · Personen · Orte (mit Skizze)
+    · Spuren · Fragen · Randnotizen. Widerlegte Vermutungen werden durchgestrichen, Neues trägt einen roten Punkt.
+    Das Buch ordnet nur, was Ren weiß – schließen muss man selbst.
   • Kämpfe sind Teil der Geschichte: ansehen, „Überspringen“ oder „Nochmal ansehen“. Überspringen führt zum selben
     Ergebnis. Im Menü und auf dem Titelbild lassen sich gesehene Kämpfe jederzeit wieder abspielen.
-  • Menü (oder Esc): Speichern (3 Plätze), Laden, Einstellungen (Texttempo, Musik, Geräusche, intime Szenen),
-    Kämpfe ansehen, Anleitung, Vollbild, zurück zum Titelbild.
+  • Menü „Innehalten“: Weiterspielen, Notizbuch, Gesprächsverlauf, Speichern (3 Plätze), Laden, Einstellungen
+    (Texttempo, Musik, Geräusche, intime Szenen, Hochkant-Verhalten, Vollbild), Kämpfe ansehen, Bedienung, Titelbild.
+  • Hochkant gehaltenes Handy: Das Spiel bittet ums Drehen – oder „Quer weiterspielen“ legt das Bild quer.
 
 SPIELSTÄNDE
   • Automatisch gespeichert wird bei jedem Ortswechsel und nach jeder großen Entscheidung („Fortsetzen“ auf dem
@@ -45,3 +49,4 @@ DATEIEN
   sw.js                   Offline-Speicher (jede neue Fassung bekommt eine neue Prüfsumme)
   manifest.webmanifest    App-Angaben für „Zum Home-Bildschirm“
   icon-*.png              App-Symbole
+  fonts/                  Schriften Shippori Mincho und Cormorant Garamond (SIL Open Font License, siehe fonts/OFL*.txt)
