@@ -49,3 +49,20 @@ Zusätzlich:
 - Kämpfe mit Blut (Spritzer, Flecken am Boden, Blut an der Klinge, Chiburi), Shinobi am Kamo und bei Masuya (Wurfeisen, Blendpulver), neue Szene „Sōans Ende“ (Seppuku, Enthauptung durch den Sekundanten Kanbei) nach dem Geständnis.
 - Menü → „Blut und Härte“: an (Standard) / aus. Aus: keine Blutteilchen, die Seppuku-Szene blendet vor dem Schnitt ab (geprüft: läuft 37 s, 0 Fehler).
 - Vollständiger Durchlauf (Desktop, Nui-Weg, alle Kämpfe und die Seppuku-Szene angesehen): 28/28 Prüfpunkte, 0 Seitenfehler, 301 s.
+
+## Nachtrag Fassung 1.4.0 – neue Bildsprache
+**Was sich geändert hat**
+- **Oberfläche als Gestaltungssystem** (`css/stil.css`, `css/spiel.css`): Sumi, Elfenbein, gealtertes Washi, Indigo, sparsames Zinnober, dunkles Holz. Pinselstriche, Ensō-Kreis, Siegel, Pinselrahmen und Papierkanten als SVG; Zen Old Mincho für Titel, Namen und Texte. Eigener Mauszeiger (Pinselspitze, Ensō über antippbaren Stellen, Pfeil an Ausgängen).
+- **Szene als gerahmtes Bild über den ganzen Bildschirm**; die frühere Knopfleiste unten ist weg. Kleine Lacktäfelchen oben rechts (Notizbuch, Aufgaben, Hilfe, Zeigen, Stadtplan, Menü), Beutel oben links öffnet das **Tragetuch** als Indigotuch. Tablet hochkant: Szene oben, Gespräch darunter; Telefon hochkant: gestaltete Bitte zu drehen.
+- **Gespräch kompakt mit fester Höhe**: Telefon quer höchstens 22 % der Bildschirmhöhe, sonst etwa ein Viertel der Szene. Längere Texte rollen innen (Wischen, Mausrad, Pfeiltasten), rollen automatisch mit, solange man nicht selbst hochgerollt hat; Pinselpfeil und Ausblendung zeigen weiteren Text. Namensbanner in Tusche, rotes Siegel bei Hauptfiguren, illustrierte Brustbilder im Holzschnittstil mit Ausdrücken (ruhig, ernst, zornig, lächelnd, erschrocken, nachdenklich, misstrauisch). **Gesprächsprotokoll** (Taste L).
+- **Antworten** als Einträge mit Pinselstrich, rotes Siegel für Neues; auf breiten Bildschirmen zweispaltig. *Abweichung:* Bei Antwortlisten darf das Feld auf dem Telefon bis 42 % hoch werden (gemessen 37 %), sonst wären nur zwei Antworten sichtbar; die Liste rollt innen.
+- **Notizbuch** statt Beweisbuch: Doppelseite in Indigoleinen mit Lesezeichen Spuren / Personen / Orte / Offene Fragen / Theorien (+ Tagesuhr, Acht Schalen). Personen mit Brustbild und den Einträgen, die sie betreffen; Fehlversuche beim Gegenüberstellen stehen durchgestrichen unter „Theorien“. Gegenüberstellen und Vorlegen unverändert.
+- **Ding ansehen**: Gegenstand groß auf Indigostoff, kurzer Text, Ansehen / Genau untersuchen / Benutzen mit … / Zurück.
+- **Innehalten** (Pause) über der abgedunkelten Szene, eigenes Einstellungsfenster, **Titelbild** als bewegtes Tuschebild (Kyōto in der Dämmerung, Regen, Dunst, Laternen, Rauch, wehender Noren, Jūbei als Silhouette) mit 京都 und Siegel; Menü Fortsetzen / Neues Spiel / Laden / Einstellungen / Spielanleitung / Mitwirkende.
+- **Übergänge**: Tuschefleck breitet sich beim Ortswechsel aus (300 ms) und weicht (420 ms); Ortskarte „Name · Viertel · Tageszeit“, groß nur beim ersten Besuch im Akt. Neue Spur als kurzer Pinselstrich statt Fenster. Kino-Balken während der Anhörung in Akt V.
+- **Welt** (`js/welt.js`): Vordergrundebene mit Parallaxe (1,35-fach) je Viertel – Shimogyō Vordachpfosten, Noren-Zipfel, Fässer, Karrenrad und wehende Nobori; Kamigyō geschnittene Büsche und Steinlaternen; am Kamo Schilf, Weidenzweige und ein treibendes Boot (nachts mit Laterne); Brandhof verkohlte Balken. Neue Passanten: Bote (schnell), Zimmermann, Bauer mit Strohhut, Gefolgsleute in der Oberstadt.
+
+**Nicht erreicht / Grenzen**
+- Die Raumhintergründe bleiben Pixelbilder (384×216); sie wurden ergänzt, nicht neu gemalt. Ein echter Holzschnitt-Look der Räume hätte jede Szene neu zeichnen bedeutet.
+- Telefon hochkant ist weiterhin nicht spielbar (Hinweis zum Drehen); Tablet hochkant ist spielbar.
+- Kein Test auf echten Geräten; alle Prüfungen in Chromium mit Geräteprofilen.

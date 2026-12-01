@@ -25,7 +25,7 @@ K.einstSichern = function () { schreib('kyoto.einst', JSON.stringify(EINST)); };
 
 // ------------------------------------------------------------ Spielzustand
 function neuesSpiel() {
-  return { v: 1, akt: 1, raum: null, pos: null, blick: 'r', flags: {}, inv: [], beweise: [], neueBeweise: {}, uhr: {}, rs: {}, spielMs: 0, hilfe: {}, hilfeGenutzt: 0, gesehen: {}, themen: {}, start: Date.now() };
+  return { v: 1, akt: 1, raum: null, pos: null, blick: 'r', flags: {}, inv: [], beweise: [], neueBeweise: {}, uhr: {}, rs: {}, spielMs: 0, hilfe: {}, hilfeGenutzt: 0, gesehen: {}, themen: {}, irrtuemer: [], start: Date.now() };
 }
 K.neuesSpiel = neuesSpiel;
 K.GS = neuesSpiel();
@@ -136,7 +136,7 @@ function bewegen(a, dt) {
 // ------------------------------------------------------------ Raum betreten
 K.betreten = async function (id, x, y, ansicht, ohneBlende) {
   const r = K.RAEUME[id]; if (!r) throw new Error('Raum fehlt: ' + id);
-  if (!ohneBlende && raum) await K.blende(true, 260);
+  if (!ohneBlende && raum) { if (K.UI && K.UI.tusche) await K.UI.tusche(true); else await K.blende(true, 260); }
   Object.keys(AKT).forEach(function (k) { if (k !== 'jubei') delete AKT[k]; });
   raum = r; K.GS.raum = id; K.GS.gesehen[id] = (K.GS.gesehen[id] || 0) + 1; if (K.Leben) K.Leben.betreten();
   if (r.vorbereiten) r.vorbereiten(K.GS);
@@ -148,7 +148,7 @@ K.betreten = async function (id, x, y, ansicht, ohneBlende) {
   K.Ton && K.Ton.ort(r.ton || null, r.wetter || null);
   K.UI && K.UI.ortsname(r.name, r.ortsteil); K.UI && K.UI.schwebe(null);
   K.GS.pos = [x, y]; K.GS.blick = ansicht || 'r';
-  if (!ohneBlende) await K.blende(false, 300);
+  if (!ohneBlende) { if (K.UI && K.UI.tusche) { K.blendeSofort(0); await K.UI.tusche(false); } else await K.blende(false, 300); }
   if (r.betreten) await K.skript(function () { return r.betreten(K.GS); });
   K.autoSichern();
 };
@@ -316,6 +316,7 @@ function zeichnen() {
   ctx.drawImage(hg, -cx, 0);
   if (raum.hinten) { ctx.save(); ctx.translate(-cx, 0); raum.hinten(ctx, jetzt, K.GS); ctx.restore(); }
   if (K.Leben) { ctx.save(); ctx.translate(-cx, 0); K.Leben.zeichneBoden(ctx, raum); ctx.restore(); }
+  if (K.Welt) { ctx.save(); ctx.translate(-cx, 0); K.Welt.zeichneHinten(ctx, jetzt, raum); ctx.restore(); }
   // Ebenen und Akteure nach Fußlinie sortieren
   const l = ebenen.map(function (e) { return { y: e.y, e: e }; });
   Object.keys(AKT).forEach(function (k) { const a = AKT[k]; if (a.sichtbar) l.push({ y: a.y, a: a }); });
@@ -354,6 +355,7 @@ function zeichnen() {
   // Rahmen um das gemeinte Ding
   if (K.markiert) { const r = hsRect(K.markiert); if (r) { ctx.strokeStyle = '#f3e29a'; ctx.lineWidth = 1; ctx.setLineDash([2, 2]); ctx.strokeRect(Math.round(r[0]) + 0.5, Math.round(r[1]) + 0.5, Math.round(r[2]), Math.round(r[3])); ctx.setLineDash([]); } }
   ctx.restore();
+  if (K.Welt) K.Welt.zeichneVorne(ctx, jetzt, raum, kamX);
   if (K.Leben) K.Leben.zeichneLicht(ctx, raum);
   if (raum.ueberlagerung) raum.ueberlagerung(ctx, jetzt, K.GS);
   if (blende > 0) { ctx.globalAlpha = blende; ctx.fillStyle = blendeFarbe; ctx.fillRect(0, 0, W, SH); ctx.globalAlpha = 1; }
@@ -416,7 +418,7 @@ function tippen(e) {
 K.init = function () {
   cv = document.getElementById('szene'); ctx = cv.getContext('2d'); ctx.imageSmoothingEnabled = false;
   cv.addEventListener('pointerup', function (e) { if (e.button && e.button !== 0) return; tippen(e); });
-  cv.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; if (K.inSkript() || K.UI.modal()) { K.UI.schwebe(null); return; } const p = szenePunkt(e); const h = K.hotspotBei(p[0], p[1], 2); K.UI.schwebe(h, e.clientX, e.clientY); cv.style.cursor = h ? 'pointer' : 'default'; });
+  cv.addEventListener('pointermove', function (e) { if (e.pointerType !== 'mouse') return; if (K.inSkript() || K.UI.modal()) { K.UI.schwebe(null); cv.classList.remove('ueber', 'tor'); return; } const p = szenePunkt(e); const h = K.hotspotBei(p[0], p[1], 2); K.UI.schwebe(h, e.clientX, e.clientY); cv.classList.toggle('ueber', !!h && !h.ausgang); cv.classList.toggle('tor', !!h && !!h.ausgang); });
   cv.addEventListener('pointerleave', function () { K.UI.schwebe(null); });
   requestAnimationFrame(takt);
 };

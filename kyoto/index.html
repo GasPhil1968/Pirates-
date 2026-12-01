@@ -20,42 +20,51 @@
 <div id="szeneRahmen">
   <canvas id="szene" width="384" height="216" aria-label="Spielszene"></canvas>
   <div id="marken"></div>
+  <div id="kinoO" class="kino"></div><div id="kinoU" class="kino"></div>
+  <div id="uebergang" aria-hidden="true"></div>
   <div id="ortsname"></div>
   <div id="mitHinweis"></div>
-</div>
-<div id="leiste">
-  <button id="tuchL" class="tuchPfeil" aria-label="Tragetuch nach links">◀</button><div id="tuch" aria-label="Tragetuch"><div id="tuchDinge"></div><div id="tuchLeer">Das Tragetuch ist leer.</div></div><button id="tuchR" class="tuchPfeil" aria-label="Tragetuch nach rechts">▶</button>
-  <div id="knoepfe">
-    <button id="knBuch" class="lk" aria-label="Beweisbuch"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1z"/><path d="M12 6v14"/><path d="M6.5 9h3M6.5 12h3M14.5 9h3M14.5 12h3"/></svg></span><span class="lkT">Beweisbuch</span></button>
-    <button id="knAufgaben" class="lk" aria-label="Aufgaben"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h10v18H7z"/><path d="M10 7h4M10 11h4M10 15h3"/><path d="M5 3v18"/></svg></span><span class="lkT">Aufgaben</span></button>
-    <button id="knHilfe" class="lk" aria-label="Hilfe"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4h6"/><path d="M12 4v2"/><path d="M8 8c0-1 1-2 4-2s4 1 4 2v8c0 1-1 2-4 2s-4-1-4-2z"/><path d="M8 11h8M8 14h8"/><path d="M11 18v2h2v-2"/></svg></span><span class="lkT">Hilfe</span></button>
-    <button id="knZeigen" class="lk" aria-label="Stellen zeigen"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12c3-5 7-7 10-7s7 2 10 7c-3 5-7 7-10 7s-7-2-10-7z"/><circle cx="12" cy="12" r="3"/></svg></span><span class="lkT">Zeigen</span></button>
-    <button id="knKarte" class="lk" aria-label="Stadtplan"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg></span><span class="lkT">Stadtplan</span></button>
-    <button id="knMenue" class="lk" aria-label="Menü"><span class="lkI"><svg viewBox="0 0 24 24" fill="none" stroke="#e3c77a" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20L4 9c3-4 13-4 16 0z"/><path d="M12 20l-4-11M12 20l4-11M12 20V7"/></svg></span><span class="lkT">Menü</span></button>
+  <div id="hud">
+    <button id="knBuch" class="lk" aria-label="Notizbuch" title="Notizbuch (N)"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M7 5.5c4-.6 8-.3 10 1.2v20.6c-2.4-1.4-6-1.7-10-1.1z"/><path d="M7 5.5c4-.6 8-.3 10 1.2v20.6c-2.4-1.4-6-1.7-10-1.1zM17 6.7c2-1.5 5.4-1.8 9-1.2v20.7c-3.6-.6-6.6-.3-9 1.1"/><path d="M10 11.5c1.8-.3 3.6-.2 4.6.3M10 15.5c1.8-.3 3.6-.2 4.6.3M19.6 11.8c1.4-.5 3-.6 4.2-.4"/><path class="s" d="M21 4.5v8l1.4-1.3 1.4 1.3v-8.4"/></svg><span class="lkT">Notizbuch</span></button>
+    <button id="knAufgaben" class="lk" aria-label="Aufgaben" title="Aufgaben (A)"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M9 6h14v20H9z"/><path d="M9 6h14v20H9zM6.5 4.5v23M25.5 4.5v23"/><path d="M12.5 11h7M12.5 15h7M12.5 19h4.5"/></svg><span class="lkT">Aufgaben</span></button>
+    <button id="knHilfe" class="lk" aria-label="Hilfe" title="Hilfe (H)"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M11 9c0-1.4 2-2.4 5-2.4s5 1 5 2.4v13c0 1.4-2 2.4-5 2.4s-5-1-5-2.4z"/><path d="M11 9c0-1.4 2-2.4 5-2.4s5 1 5 2.4v13c0 1.4-2 2.4-5 2.4s-5-1-5-2.4zM13 4.5h6M16 4.5v2M11 13h10M11 17.5h10M14.5 24.5v3h3v-3"/></svg><span class="lkT">Hilfe</span></button>
+    <button id="knZeigen" class="lk" aria-label="Stellen zeigen" title="Stellen zeigen (Tab)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3.5 16c4-6.4 8.4-9 12.5-9s8.5 2.6 12.5 9c-4 6.4-8.4 9-12.5 9s-8.5-2.6-12.5-9z"/><circle class="s" cx="16" cy="16" r="3.6"/></svg><span class="lkT">Zeigen</span></button>
+    <button id="knKarte" class="lk" aria-label="Stadtplan" title="Stadtplan (K)"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M4.5 8.5l7.5-3 8 3 7.5-3v18l-7.5 3-8-3-7.5 3z"/><path d="M4.5 8.5l7.5-3 8 3 7.5-3v18l-7.5 3-8-3-7.5 3zM12 5.5v18M20 8.5v18"/><circle class="s" cx="16" cy="15" r="1.8"/></svg><span class="lkT">Stadtplan</span></button>
+    <button id="knMenue" class="lk" aria-label="Menü" title="Menü (Esc)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M8 9.5c5-1 11-1 16 0M7 16c5.6-1 12.4-1 18 0M8 22.5c5-1 11-1 16 0"/></svg><span class="lkT">Menü</span></button>
+  </div>
+  <button id="knTuch" class="lk" aria-label="Tragetuch" title="Tragetuch (I)"><svg viewBox="0 0 32 32" aria-hidden="true"><path class="f" d="M5 13c3-2 19-2 22 0l-2 12c-6 2-12 2-18 0z"/><path d="M5 13c3-2 19-2 22 0l-2 12c-6 2-12 2-18 0zM11 12c0-5 2.4-7 5-7s5 2 5 7"/><path class="s" d="M14 17.5c1.4 1.2 2.6 1.2 4 0l-.6 3.4h-2.8z"/></svg><span class="lkT">Tragetuch</span></button>
+  <div id="leiste">
+    <button id="tuchL" class="tuchPfeil" aria-label="Tragetuch nach links"><svg viewBox="0 0 16 16"><path d="M10.5 3L5 8l5.5 5"/></svg></button><div id="tuch" aria-label="Tragetuch"><div id="tuchDinge"></div><div id="tuchLeer">Das Tragetuch ist leer.</div></div><button id="tuchR" class="tuchPfeil" aria-label="Tragetuch nach rechts"><svg viewBox="0 0 16 16"><path d="M5.5 3L11 8l-5.5 5"/></svg></button>
   </div>
 </div>
 <div id="gespraech" role="dialog" aria-live="polite">
   <div id="gBild"></div>
-  <div id="gRechts"><div id="gName"></div><div id="gText"></div><div id="gWahl"></div><div id="gWeiter">▼</div></div>
+  <div id="gName"></div>
+  <div id="gRechts"><div id="gText"></div><div id="gWahl"></div></div>
+  <div id="gMehr" aria-hidden="true"></div>
+  <button id="gLog" aria-label="Gesprächsprotokoll" title="Gesprächsprotokoll (L)"><svg viewBox="0 0 24 24"><path d="M6 4.5h12v15H6zM9 9h6M9 12h6M9 15h4"/></svg></button>
+  <div id="gWeiter"></div>
 </div>
 <div id="kontext" class="popup"></div>
 <div id="dingMenue" class="popup"></div>
 <div id="schwebe"></div>
 <div id="toasts"></div>
+<div id="spur" aria-live="polite"></div>
 <div id="modals"></div>
 <div id="titel" class="offen">
-  <div id="titelBild"></div>
-  <div id="titelSchrift"><h1>Die achte Schale<br><small>von Kyōto</small></h1><p>Herbst 1586</p></div>
+  <canvas id="titelBild" aria-hidden="true"></canvas>
+  <div id="titelSchrift"><div class="tKanji" aria-hidden="true">京都</div><h1>Die achte Schale<small>von Kyōto</small></h1><p>Herbst im vierzehnten Jahr Tenshō · 1586</p></div>
   <div id="titelKnoepfe"></div>
   <div id="titelFassung"></div>
   <div id="offline"></div>
 </div>
-<div id="hochkant"><p>Die achte Schale wird quer gespielt.<br>Bitte das Gerät drehen.</p></div>
+<div id="hochkant"><div class="hkKarte"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="40" y="14" width="26" height="46" rx="3"/><path d="M78 28c10 4 14 14 10 24M84 50l4 3 2-5"/><rect class="q" x="54" y="40" width="46" height="26" rx="3"/></svg><p>Die achte Schale wird quer gespielt.<br>Bitte das Gerät drehen.</p></div></div>
 <script src="js/fassung.js"></script>
 <script src="js/kern.js"></script>
 <script src="js/figuren.js"></script>
 <script src="js/besetzung.js"></script>
 <script src="js/bildnisse.js"></script>
+<script src="js/bildnis_svg.js"></script>
 <script src="js/orte_bau.js"></script>
 <script src="js/dinge_bild.js"></script>
 <script src="js/orte_shimogyo.js"></script>
@@ -64,7 +73,9 @@
 <script src="js/ton.js"></script>
 <script src="js/motor.js"></script>
 <script src="js/leben.js"></script>
+<script src="js/welt.js"></script>
 <script src="js/oberflaeche.js"></script>
+<script src="js/titelbild.js"></script>
 <script src="js/nahansicht.js"></script>
 <script src="js/beweisbuch.js"></script>
 <script src="js/kampf.js"></script>

@@ -31,7 +31,7 @@ Kampf.spielen = function (id) {
     schritte = absolut(def.schritte.filter(function (s) { return hart ? !s.ohneBlut : !s.nurBlut; }));
     def._dauer = schritte.length ? schritte[schritte.length - 1].t + 300 : def.dauer;
     kam = { x: def.kamera || 0, y: 0, s: 1 }; kamVon = null;
-    Kampf.aktiv = true; K.pause = true; document.getElementById('ortsname').classList.remove('da');
+    Kampf.aktiv = true; K.pause = true; K.UI && K.UI.kino && K.UI.kino(false); document.getElementById('ortsname').classList.remove('da');
     const r = document.getElementById('szeneRahmen');
     textEl = document.createElement('div'); textEl.id = 'kampfText'; textEl.style.cssText = 'position:absolute;left:50%;bottom:9%;transform:translateX(-50%);max-width:86%;text-align:center;color:#ece6da;background:rgba(11,10,13,.74);padding:6px 14px;border-radius:3px;font-size:calc(var(--fs)*.92);pointer-events:none;opacity:0;transition:opacity .35s';
     titelEl = document.createElement('div'); titelEl.style.cssText = 'position:absolute;left:0;right:0;top:38%;text-align:center;color:#ece6da;font-size:calc(var(--fs)*1.9);letter-spacing:.08em;text-shadow:0 3px 0 #0b0a0d,0 0 24px #0b0a0d;pointer-events:none;opacity:0;transition:opacity .6s';

@@ -13,7 +13,7 @@ K.beweis = function (id, still) {
   if (K.hatB(id)) return false;
   const b = K.BEWEISE[id]; if (!b) { console.warn('Beweis fehlt', id); return false; }
   K.GS.beweise.push(id); K.GS.neueBeweise[id] = 1;
-  if (!still) { UI.toast('<b>Beweisbuch:</b> ' + K.esc(b.titel) + ' <i>(' + ART[b.art] + ')</i>', 'beweis'); K.Ton && K.Ton.effekt('beweis'); }
+  if (!still) { UI.spur(b.titel, b.art); K.Ton && K.Ton.effekt('beweis'); }
   UI.aufgabenAktualisieren();
   return true;
 };
@@ -39,9 +39,10 @@ function symbol(b) {
   return c;
 }
 
-// ------------------------------------------------------------ Buch öffnen
+// ------------------------------------------------------------ Notizbuch: Doppelseite, Lesezeichen, Handschrift
 const Buch = {}; K.Buch = Buch;
-let reiter = 'alle', auswahl = null, zweit = null, modus = null, waehlenAufl = null, filterFn = null, aufforderung = '';
+let reiter = 'alle', auswahl = null, zweit = null, modus = null, waehlenAufl = null, filterFn = null, aufforderung = '', person = null;
+const SPUREN = { alle: 1, gesehen: 1, gehoert: 1, geschlossen: 1 };
 Buch.oeffnen = function (opt) {
   opt = opt || {};
   modus = opt.modus || null; filterFn = opt.filter || null; aufforderung = opt.aufforderung || '';
@@ -49,67 +50,141 @@ Buch.oeffnen = function (opt) {
   if (reiter === 'uhr' || reiter === 'tafel') reiter = 'alle';
   if (modus === 'waehlen') reiter = 'alle';
   zweit = null;
-  const box = UI.el('div', 'bBox'); box.style.display = 'contents';
-  const links = UI.el('div', 'bLinks'), rechts = UI.el('div', 'bRechts');
-  box.appendChild(links); box.appendChild(rechts);
-  const fe = UI.fenster('buch' + (modus ? ' vorlegen' : ''), modus === 'waehlen' ? (opt.titel || 'Beleg vorlegen') : 'Beweisbuch', box, { zu: function () { if (waehlenAufl) { const r = waehlenAufl; waehlenAufl = null; r(null); } } });
-  fe.b.style.display = 'flex'; fe.b.style.padding = '0';
-  Buch._fe = fe; Buch._links = links; Buch._rechts = rechts;
-  zeichneLinks(); zeichneRechts();
+  const box = UI.el('div', 'bBox');
+  const links = UI.el('div', 'bLinks seite'), rechts = UI.el('div', 'bRechts seite');
+  const marken = UI.el('div', 'bMarken');
+  box.appendChild(marken); box.appendChild(links); box.appendChild(rechts);
+  const fe = UI.fenster('buch' + (modus ? ' vorlegen' : ''), modus === 'waehlen' ? (opt.titel || 'Beleg vorlegen') : 'Notizbuch', box, { zu: function () { if (waehlenAufl) { const r = waehlenAufl; waehlenAufl = null; r(null); } } });
+  Buch._fe = fe; Buch._links = links; Buch._rechts = rechts; Buch._marken = marken;
+  K.Ton && K.Ton.effekt && K.Ton.effekt('papier');
+  alles();
 };
 Buch.waehlen = function (titel, aufford, filter) {
   return new Promise(function (r) { waehlenAufl = r; Buch.oeffnen({ modus: 'waehlen', titel: titel, aufforderung: aufford, filter: filter }); });
 };
-function reiterListe() {
-  const l = [['alle', 'Alle'], ['gesehen', 'Gesehen'], ['gehoert', 'Gehört'], ['geschlossen', 'Geschlossen']];
-  if (!modus && K.F('tagesuhr')) l.push(['uhr', 'Tagesuhr']);
-  if (!modus && K.F('tafel')) l.push(['tafel', 'Acht Schalen']);
+function alles() { zeichneMarken(); zeichneLinks(); zeichneRechts(); }
+function abschnitt() { return SPUREN[reiter] ? 'spuren' : reiter; }
+function zeichneMarken() {
+  const M = Buch._marken; M.innerHTML = '';
+  const l = [['spuren', 'Spuren']];
+  if (!modus) { l.push(['personen', 'Personen'], ['orte', 'Orte'], ['fragen', 'Offene Fragen'], ['theorien', 'Theorien']); if (K.F('tagesuhr')) l.push(['uhr', 'Tagesuhr']); if (K.F('tafel')) l.push(['tafel', 'Acht Schalen']); }
+  l.forEach(function (t) {
+    const b = UI.el('button', 'bMarke' + (t[0] === abschnitt() ? ' an' : '') + (t[0] === 'uhr' || t[0] === 'tafel' ? ' tafel' : ''), t[1]);
+    b.onclick = function () {
+      if (t[0] === 'uhr') { UI.fensterZu(Buch._fe.m); K.skript(function () { return UI.nahansicht('tagesuhr'); }); return; }
+      if (t[0] === 'tafel') { UI.fensterZu(Buch._fe.m); K.skript(function () { return UI.nahansicht('tafel'); }); return; }
+      reiter = t[0] === 'spuren' ? 'alle' : t[0]; if (modus === 'gegen') modus = null; K.Ton && K.Ton.effekt && K.Ton.effekt('papier'); alles();
+    };
+    M.appendChild(b);
+  });
+}
+function quelleVon(b) { return b.quelle ? (typeof b.quelle === 'function' ? b.quelle(K.GS) : b.quelle) : ''; }
+function eintragKnopf(id) {
+  const b = K.BEWEISE[id];
+  const e = UI.el('button', 'bEintrag ' + b.art + (id === auswahl ? ' an' : '') + (id === zweit ? ' zweit' : ''));
+  e.appendChild(UI.el('span', 'bZeichen', ''));
+  e.appendChild(UI.el('span', 'bTitel', K.esc(b.titel) + (K.GS.neueBeweise[id] ? '<span class="neuP">neu</span>' : '') + '<span class="art">' + ART[b.art] + (quelleVon(b) ? ' · ' + K.esc(quelleVon(b)) : '') + '</span>'));
+  e.onclick = function () {
+    if (modus === 'gegen') { if (id === auswahl) return; zweit = id; zeichneLinks(); gegenueber(auswahl, id); return; }
+    auswahl = id; delete K.GS.neueBeweise[id]; UI.aufgabenAktualisieren(); zeichneLinks(); zeichneRechts();
+    if (window.innerWidth < 760) Buch._rechts.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+  return e;
+}
+// Wer kommt in meinen Notizen vor? Personen, deren Name in Einträgen steht oder mit denen ich gesprochen habe
+function personen() {
+  const l = [];
+  Object.keys(K.BES).forEach(function (id) {
+    const sp = K.BES[id]; if (id === 'jubei' || !sp.name || /^(kunde|torknecht|magd|passantin|moench|wache|helfer|gast|soanWeiss|beamter)$/.test(id)) return;
+    const n = sp.name; const bez = K.GS.beweise.filter(function (b) { const B = K.BEWEISE[b]; if (!B) return false; return (B.titel + ' ' + quelleVon(B) + ' ' + (typeof B.text === 'string' ? B.text : '')).indexOf(n) >= 0; });
+    if (bez.length || K.GS.themen[id]) l.push({ id: id, name: n, bez: bez });
+  });
   return l;
 }
 function zeichneLinks() {
   const L = Buch._links; L.innerHTML = '';
-  const r = UI.el('div', 'bReiter');
-  reiterListe().forEach(function (t) { const b = UI.el('button', t[0] === reiter ? 'an' : '', t[1]); b.onclick = function () { reiter = t[0]; if (t[0] === 'uhr') { UI.fensterZu(Buch._fe.m); K.skript(function () { return UI.nahansicht('tagesuhr'); }); return; } if (t[0] === 'tafel') { UI.fensterZu(Buch._fe.m); K.skript(function () { return UI.nahansicht('tafel'); }); return; } zeichneLinks(); }; r.appendChild(b); });
-  L.appendChild(r);
-  const liste = UI.el('div', 'bListe');
-  const ids = K.GS.beweise.slice().reverse().filter(function (id) { const b = K.BEWEISE[id]; return b && (reiter === 'alle' || b.art === reiter) && (!filterFn || filterFn(id)); });
-  if (!ids.length) liste.appendChild(UI.el('div', 'bLeer', 'Noch nichts eingetragen.'));
-  ids.forEach(function (id) {
-    const b = K.BEWEISE[id];
-    const e = UI.el('button', 'bEintrag' + (id === auswahl ? ' an' : '') + (id === zweit ? ' zweit' : ''));
-    e.appendChild(symbol(b));
-    const t = UI.el('span', null, K.esc(b.titel) + (K.GS.neueBeweise[id] ? '<span class="neuP">neu</span>' : '') + '<span class="art">' + ART[b.art] + (b.quelle ? ' · ' + K.esc(typeof b.quelle === 'function' ? b.quelle(K.GS) : b.quelle) : '') + '</span>');
-    e.appendChild(t);
-    e.onclick = function () {
-      if (modus === 'gegen') { if (id === auswahl) return; zweit = id; zeichneLinks(); gegenueber(auswahl, id); return; }
-      auswahl = id; delete K.GS.neueBeweise[id]; UI.aufgabenAktualisieren(); zeichneLinks(); zeichneRechts();
-    };
-    liste.appendChild(e);
-  });
-  L.appendChild(liste);
+  const ab = abschnitt();
+  if (ab === 'spuren') {
+    const f = UI.el('div', 'bFilter');
+    [['alle', 'Alle'], ['gesehen', 'Gesehen'], ['gehoert', 'Gehört'], ['geschlossen', 'Geschlossen']].forEach(function (t) { const b = UI.el('button', t[0] === reiter ? 'an' : '', t[1]); b.onclick = function () { reiter = t[0]; zeichneLinks(); }; f.appendChild(b); });
+    L.appendChild(f);
+    const liste = UI.el('div', 'bListe');
+    const ids = K.GS.beweise.slice().reverse().filter(function (id) { const b = K.BEWEISE[id]; return b && (reiter === 'alle' || b.art === reiter) && (!filterFn || filterFn(id)); });
+    if (!ids.length) liste.appendChild(UI.el('div', 'bLeer', 'Noch nichts eingetragen.'));
+    ids.forEach(function (id) { liste.appendChild(eintragKnopf(id)); });
+    L.appendChild(liste);
+  } else if (ab === 'personen') {
+    const liste = UI.el('div', 'bListe bPersonen'); const P = personen();
+    if (!P.length) liste.appendChild(UI.el('div', 'bLeer', 'Noch niemand.'));
+    P.forEach(function (p) {
+      const e = UI.el('button', 'bPerson' + (p.id === person ? ' an' : ''));
+      if (K.bildnisElement) e.appendChild(K.bildnisElement(p.id, null));
+      e.appendChild(UI.el('span', null, K.esc(p.name) + '<span class="art">' + (p.bez.length ? p.bez.length + (p.bez.length === 1 ? ' Eintrag' : ' Einträge') : 'gesprochen') + '</span>'));
+      e.onclick = function () { person = p.id; zeichneLinks(); zeichneRechts(); };
+      liste.appendChild(e);
+    });
+    L.appendChild(liste);
+  } else if (ab === 'orte') {
+    const liste = UI.el('div', 'bListe bOrte');
+    const gruppen = {};
+    Object.keys(K.GS.gesehen).forEach(function (id) { const r = K.RAEUME[id]; if (!r) return; const v = /Kamigyō/.test(r.ortsteil || '') ? 'Kamigyō – Oberstadt' : /Kamo|Shijō/.test(r.ortsteil || '') ? 'Am Kamo' : 'Shimogyō – Unterstadt'; (gruppen[v] = gruppen[v] || []).push(r); });
+    Object.keys(gruppen).forEach(function (v) { liste.appendChild(UI.el('h4', null, K.esc(v))); gruppen[v].forEach(function (r) { liste.appendChild(UI.el('div', 'bOrt', '<b>' + K.esc(r.name) + '</b><span class="art">' + K.esc(r.ortsteil || '') + '</span>')); }); });
+    L.appendChild(liste);
+  } else if (ab === 'fragen') {
+    const liste = UI.el('div', 'bListe bFragen');
+    const offen = UI.offeneAufgaben();
+    liste.appendChild(UI.el('h4', null, 'Was als Nächstes ansteht'));
+    if (!offen.length) liste.appendChild(UI.el('div', 'bLeer', 'Gerade nichts Dringendes.'));
+    offen.forEach(function (a) { liste.appendChild(UI.el('div', 'bFrage', K.esc(a.t))); });
+    const fragen = K.GS.beweise.filter(function (id) { const b = K.BEWEISE[id]; return b && /\?\s*$/.test(b.titel); });
+    if (fragen.length) { liste.appendChild(UI.el('h4', null, 'Fragen, die ich mir notiert habe')); fragen.forEach(function (id) { liste.appendChild(eintragKnopf(id)); }); }
+    L.appendChild(liste);
+  } else if (ab === 'theorien') {
+    const liste = UI.el('div', 'bListe bTheorien');
+    const schl = K.GS.beweise.filter(function (id) { const b = K.BEWEISE[id]; return b && b.art === 'geschlossen'; }).reverse();
+    liste.appendChild(UI.el('h4', null, 'Was ich daraus schließe'));
+    if (!schl.length) liste.appendChild(UI.el('div', 'bLeer', 'Noch keine Schlüsse. Stelle zwei Spuren einander gegenüber.'));
+    schl.forEach(function (id) { liste.appendChild(eintragKnopf(id)); });
+    const irr = K.GS.irrtuemer || [];
+    if (irr.length) {
+      liste.appendChild(UI.el('h4', null, 'Verworfen'));
+      irr.slice().reverse().forEach(function (x) { const A = K.BEWEISE[x[0]], B = K.BEWEISE[x[1]]; if (A && B) liste.appendChild(UI.el('div', 'bVerworfen', '<s>„' + K.esc(A.titel) + '“ und „' + K.esc(B.titel) + '“</s>')); });
+    }
+    L.appendChild(liste);
+  }
 }
 function zeichneRechts() {
   const R = Buch._rechts; R.innerHTML = '';
+  const ab = abschnitt();
+  if (ab === 'personen') {
+    const P = personen().find(function (p) { return p.id === person; });
+    if (!P) { R.appendChild(UI.el('div', 'bLeer', 'Wen ich getroffen habe und was ich über sie weiß. Tippe links auf einen Namen.')); return; }
+    const kopf = UI.el('div', 'bPKopf'); if (K.bildnisElement) kopf.appendChild(K.bildnisElement(P.id, null)); kopf.appendChild(UI.el('h3', null, K.esc(P.name))); R.appendChild(kopf);
+    if (!P.bez.length) R.appendChild(UI.el('p', 'bText', 'Gesprochen, aber noch nichts eingetragen.'));
+    P.bez.forEach(function (id) { const e = eintragKnopf(id); e.onclick = function () { reiter = 'alle'; auswahl = id; delete K.GS.neueBeweise[id]; UI.aufgabenAktualisieren(); alles(); }; R.appendChild(e); });
+    return;
+  }
+  if (ab === 'orte') { R.appendChild(UI.el('div', 'bLeer', 'Wo ich gewesen bin. ' + (K.F('karte') ? 'Der Stadtplan zeigt, wie die Viertel zusammenhängen.' : ''))); if (K.F('karte')) { const k = UI.el('button', 'knopf', 'Stadtplan öffnen'); k.onclick = function () { UI.fensterZu(Buch._fe.m); K.skript(function () { return UI.karte(); }); }; R.appendChild(k); } return; }
   if (modus === 'waehlen' && aufforderung) R.appendChild(UI.el('div', 'bHinweis', K.esc(aufforderung)));
   if (modus === 'gegen') R.appendChild(UI.el('div', 'bHinweis', 'Wähle links den Eintrag, den du „' + K.esc(K.BEWEISE[auswahl].titel) + '“ gegenüberstellen willst.'));
   const b = auswahl && K.BEWEISE[auswahl];
   if (!b || !K.hatB(auswahl)) {
-    if (!modus) R.appendChild(UI.el('div', 'bLeer', 'Tippe links auf einen Eintrag. Zwei Einträge kannst du einander gegenüberstellen: Wo sie sich berühren oder widersprechen, entsteht ein Schluss oder eine neue Frage.'));
+    if (!modus) R.appendChild(UI.el('div', 'bLeer', ab === 'fragen' ? 'Offene Aufgaben und Fragen. Wer nicht weiterweiß, findet unter „Hilfe“ drei Stufen.' : 'Tippe links auf einen Eintrag. Zwei Einträge kannst du einander gegenüberstellen: Wo sie sich berühren oder widersprechen, entsteht ein Schluss oder eine neue Frage.'));
     return;
   }
   R.appendChild(UI.el('h3', null, K.esc(b.titel)));
   R.appendChild(UI.el('span', 'bArt ' + b.art, ART[b.art]));
-  const sk = skizze(b, b.skW || 160, b.skH || 90); if (sk) { sk.className = 'bSkizze'; R.appendChild(sk); }
+  const sk = skizze(b, b.skW || 160, b.skH || 90); if (sk) { const rahmen = UI.el('div', 'bSkizzeRahmen'); sk.className = 'bSkizze'; rahmen.appendChild(sk); R.appendChild(rahmen); }
   R.appendChild(UI.el('div', 'bText', textVon(b)));
-  if (b.quelle) R.appendChild(UI.el('div', 'bQuelle', 'Quelle: ' + K.esc(typeof b.quelle === 'function' ? b.quelle(K.GS) : b.quelle)));
+  if (b.quelle) R.appendChild(UI.el('div', 'bQuelle', 'Quelle: ' + K.esc(quelleVon(b))));
   const ak = UI.el('div', 'bAktion');
   if (modus === 'waehlen') {
     const v = UI.el('button', 'knopf an', 'Diesen Beleg vorlegen'); v.onclick = function () { const r = waehlenAufl; waehlenAufl = null; UI.fensterZu(Buch._fe.m); modus = null; if (r) r(auswahl); }; ak.appendChild(v);
   } else if (modus === 'gegen') {
     const a = UI.el('button', 'knopf hell', 'Abbrechen'); a.onclick = function () { modus = null; zweit = null; zeichneLinks(); zeichneRechts(); }; ak.appendChild(a);
   } else {
-    const gg = UI.el('button', 'knopf', 'Gegenüberstellen …'); gg.onclick = function () { modus = 'gegen'; zweit = null; zeichneLinks(); zeichneRechts(); }; ak.appendChild(gg);
-    if (b.nah) { const n = UI.el('button', 'knopf', 'Genauer ansehen'); n.onclick = function () { UI.fensterZu(Buch._fe.m); K.skript(function () { return UI.nahansicht(b.nah); }); }; ak.appendChild(n); }
+    const gg = UI.el('button', 'knopf', 'Gegenüberstellen …'); gg.onclick = function () { modus = 'gegen'; zweit = null; if (!SPUREN[reiter]) reiter = 'alle'; alles(); }; ak.appendChild(gg);
+    if (b.nah) { const n = UI.el('button', 'knopf hell', 'Genauer ansehen'); n.onclick = function () { UI.fensterZu(Buch._fe.m); K.skript(function () { return UI.nahansicht(b.nah); }); }; ak.appendChild(n); }
   }
   R.appendChild(ak);
 }
@@ -129,6 +204,8 @@ function gegenueber(a, b) {
       if (s.dann) await s.dann(K.GS);
       return;
     }
+    const irr = K.GS.irrtuemer = K.GS.irrtuemer || [];
+    if (!irr.some(function (x) { return (x[0] === a && x[1] === b) || (x[0] === b && x[1] === a); })) { irr.push([a, b]); if (irr.length > 12) irr.shift(); }
     await K.sag('jubei', erwiderung(a, b));
   });
 }
@@ -141,5 +218,5 @@ function erwiderung(a, b) {
   if (ta === tb) return '„' + A.titel + '“ und „' + Bb.titel + '“ sagen beide etwas über ' + ta + ' – aber dasselbe. Daraus folgt nichts Neues.';
   return '„' + A.titel + '“ betrifft ' + ta + ', „' + Bb.titel + '“ dagegen ' + tb + '. Das berührt sich nicht. Ich darf nicht verbinden, was nur nebeneinander liegt.';
 }
-Buch.zuruecksetzen = function () { auswahl = null; zweit = null; modus = null; reiter = 'alle'; };
+Buch.zuruecksetzen = function () { auswahl = null; zweit = null; modus = null; reiter = 'alle'; person = null; };
 })(K);

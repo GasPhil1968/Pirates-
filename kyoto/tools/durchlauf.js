@@ -166,7 +166,7 @@ const WEG = arg.weg || 'nui', BIS = +(arg.bis || 9);
     // Speichern/Laden nach der Verzweigung
     await f.tippEl('#knMenue'); await f.knopf('Spiel sichern'); await f.knopf('Sichern'); await f.fensterZu(); await f.fensterZu();
     const vorher = await f.zustand();
-    await f.tippEl('#knMenue'); await f.knopf('Zum Titelbild'); await f.p.waitForTimeout(300);
+    await f.tippEl('#knMenue'); await f.knopf('Hauptmenü'); await f.p.waitForTimeout(300);
     await f.tippEl('#titelKnoepfe .knopf:nth-child(3)'); await f.knopf('Laden'); await f.p.waitForTimeout(600); await f.weiter();
     const nachher = await f.zustand();
     await f.pruefe(nachher.akt === 5 && nachher.flags['weg' + (WEG === 'chiyo' ? 'Chiyo' : 'Nui')] && nachher.beweise.length === vorher.beweise.length && nachher.raum === vorher.raum, 'Speichern und Laden nach der Verzweigung: Akt, Weg, Beweise, Ort erhalten');

@@ -1,4 +1,4 @@
-/* beweise.js — alle Einträge des Beweisbuchs, ihre Skizzen, die Schlüsse aus Gegenüberstellungen und konkrete
+/* beweise.js — alle Einträge des Notizbuchs, ihre Skizzen, die Schlüsse aus Gegenüberstellungen und konkrete
    Erwiderungen auf naheliegende, aber falsche Verbindungen. Jede zentrale Schlussfolgerung ruht auf mindestens
    zwei unabhängig zugänglichen Beobachtungen. */
 (function (K) {

@@ -69,7 +69,7 @@ function fehlend() {
   if (!K.hatB('widerrufEntwurf')) l.push('Ryōsais zerrissenen Widerruf');
   if (!K.hatB('matsuHoerte') && !K.hatB('gonrokuAussage')) l.push('ein unabhängig gehörtes Wort aus dem Streit');
   if (!K.hatB('gonrokuAussage')) l.push('Gonrokus Aussage');
-  if (!K.hatB('gonrokuGlaubwuerdig')) l.push('den Beweis, dass Gonroku von der Luke aus sehen konnte, was er sagt (Beweisbuch: Gegenüberstellen)');
+  if (!K.hatB('gonrokuGlaubwuerdig')) l.push('den Beweis, dass Gonroku von der Luke aus sehen konnte, was er sagt (Notizbuch: Gegenüberstellen)');
   if (!K.hatB('chiyoSahSoan')) l.push('Chiyos Beobachtung');
   if (!K.hatB('alibiFalsch')) l.push('die Fehler in Sōans Alibi');
   if (!K.hatB('lampeHaken')) l.push('was Nui über die Lampe ihres Vaters weiß');
@@ -108,7 +108,7 @@ K.raum({
     { id: 'beamter', figur: 'beamter', name: 'Beamter des Stadtverwalters', schau: 'Ein Beamter des Stadtverwalters. Er schreibt nicht mit. Er merkt sich alles.' }
   ],
   ausgaenge: [],
-  betreten: async function (S) { if (!S.flags.anhoerungLaeuft && !S.ende) { S.flags.anhoerungLaeuft = true; await anhoerung(); } }
+  betreten: async function (S) { if (!S.flags.anhoerungLaeuft && !S.ende) { S.flags.anhoerungLaeuft = true; K.UI.kino(true); try { await anhoerung(); } finally { K.UI.kino(false); } } }
 });
 const ANKLAGE = [
   { id: 'ware', t: 'Die acht Schalen waren nicht im Lager, als es brannte.', richtig: ['wareFort', 'siebenBeiGlaeubigern', 'achteBeiMasuya', 'keineSchaleVerbrannt', 'kistenUnterTisch', 'gebuehrenbuch'],
@@ -275,7 +275,7 @@ async function abspann() {
   const d = K.UI.el('div', 'abspann');
   d.innerHTML = '<p style="font-size:1.2em"><b>Die achte Schale von Kyōto</b></p>' +
     '<p>Sōan ist überführt. ' + (S.flags.wegChiyo ? 'Chiyo hat ihre Quelle offengelegt und ist frei, ihren eigenen Weg zu laufen.' : 'Nuis Zeichnung hat die Herkunft der achten Schale belegt; Chiyos Quelle blieb verborgen.') + ' ' + (S.flags.epilog === 'oeffentlich' ? 'Ryōsai wird öffentlich als fehlbarer Mann gewürdigt.' : 'Ryōsais Mitschuld wurde im engen Kreis geklärt.') + '</p>' +
-    '<p class="klein">Spielzeit: ' + K.UI.zeitText(S.spielMs) + ' · Hilfen genutzt: ' + S.hilfeGenutzt + ' · Nebenfälle: ' + nf + ' von 3 · Einträge im Beweisbuch: ' + S.beweise.length + '</p>' +
+    '<p class="klein">Spielzeit: ' + K.UI.zeitText(S.spielMs) + ' · Hilfen genutzt: ' + S.hilfeGenutzt + ' · Nebenfälle: ' + nf + ' von 3 · Einträge im Notizbuch: ' + S.beweise.length + '</p>' +
     '<p class="klein">Geschichte, Figuren, Orte, Grafik, Musik und Programm sind für dieses Spiel neu entstanden. Schrift: Atkinson Hyperlegible (SIL Open Font License).</p>';
   const b = K.UI.el('button', 'knopf breit', 'Zum Titelbild'); b.onclick = function () { K.UI.alleFensterZu(); K.kein_auto = false; K.UI.titel(); };
   d.appendChild(b);
@@ -287,7 +287,7 @@ K.aufgaben([
   { id: 'a5_ofumi', akt: 5, t: 'Hören, was O-Fumi über den gesprungenen Krug zu sagen hat.', fertig: function () { return K.hatB('gonrokuFrueh'); }, hilfe: ['O-Fumi hat nach dir geschickt.', 'Frag sie nach dem Krug.', 'O-Fumi → „Der Krug – gehört er Gonroku?“'] },
   { id: 'a5_krug', akt: 5, t: 'Den Krug untersuchen.', sichtbar: function () { return K.hat('krug') || K.hat('pfandmarken'); }, fertig: function () { return K.hatB('pfandmarken'); }, hilfe: ['Im Krug klappert etwas.', 'Sieh dir den Krug im Tragetuch an.', 'Krug antippen → Ansehen.'] },
   { id: 'a5_luke', akt: 5, t: 'Am Brandhof prüfen, was man von der Ladeluke aus sieht.', sichtbar: function () { return K.hatB('gonrokuFrueh'); }, fertig: function () { return K.hatB('sichtLuke'); }, hilfe: ['Gonroku stand an der Ladeluke. Konnte er von dort sehen, was er beschrieb?', 'Brandhof → Ladeluke → genau untersuchen. Tippe alles an, was du von dort aus siehst – und was nicht.', 'Tischplatz, unter dem Tisch, Lampenplatz, Fundort und das Haupttor antippen.'] },
-  { id: 'a5_schluss', akt: 5, t: 'Im Beweisbuch klären, ob Gonroku glaubwürdig ist.', sichtbar: function () { return K.hatB('gonrokuFrueh'); }, fertig: function () { return K.hatB('gonrokuGlaubwuerdig'); }, hilfe: ['Was Gonroku vor der Öffnung sagte, passt zu etwas, das du im ersten Akt gesehen hast.', 'Stelle seine frühe Aussage den Kisten unter dem Tisch gegenüber, dann das Ergebnis der Sichtprüfung.', '„O-Fumi: Was Gonroku vor der Öffnung sagte“ ↔ „Leere Kisten unter dem Arbeitstisch“; dann „Gonroku sah ins Lager …“ ↔ „Von der Ladeluke sieht man unter den Tisch“.'] },
+  { id: 'a5_schluss', akt: 5, t: 'Im Notizbuch klären, ob Gonroku glaubwürdig ist.', sichtbar: function () { return K.hatB('gonrokuFrueh'); }, fertig: function () { return K.hatB('gonrokuGlaubwuerdig'); }, hilfe: ['Was Gonroku vor der Öffnung sagte, passt zu etwas, das du im ersten Akt gesehen hast.', 'Stelle seine frühe Aussage den Kisten unter dem Tisch gegenüber, dann das Ergebnis der Sichtprüfung.', '„O-Fumi: Was Gonroku vor der Öffnung sagte“ ↔ „Leere Kisten unter dem Arbeitstisch“; dann „Gonroku sah ins Lager …“ ↔ „Von der Ladeluke sieht man unter den Tisch“.'] },
   { id: 'a5_gonroku', akt: 5, t: 'Gonroku finden und zur Aussage bewegen.', sichtbar: function () { return K.hatB('gonrokuFrueh'); }, fertig: function (S) { return !!S.flags.gonrokuMit; }, hilfe: ['Wer sich am Kamo versteckt, ist schnell weg – sagt Sumiya.', 'Am Kamo-Ufer, hinter den Holzbündeln. Drohungen und Geld helfen nicht.', 'Kamo-Ufer → Gonroku → „Ich sage für dich aus … Marken zurückgeben“ (dafür die Pfandmarken aus dem Krug holen).'] },
   { id: 'a5_anhoerung', akt: 5, t: 'Zur Anhörung in die Residenz Fuyuno gehen.', sichtbar: function (S) { return !!S.flags.gonrokuMit; }, fertig: function (S) { return !!S.flags.gestaendnis; }, hilfe: ['Kamigyō, das Tor der Residenz. Kanbei sagt dir, ob dir noch etwas fehlt.', 'In der Anhörung brauchst du für jede Behauptung zwei Belege. Zum Schluss: Woher wusste Sōan, wo die Lampe stand?', 'Belege: Ware fort / sieben bei Gläubigern; Widerruf / Matsu hörte; Gonrokus Aussage / Chiyo sah Sōan. Zuletzt „Sōans Diktat“ vorlegen und fragen: „Wann habt Ihr die Lampe auf dem Tisch gesehen?“'] }
 ]);

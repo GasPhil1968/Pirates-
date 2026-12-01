@@ -46,9 +46,9 @@ function idle(a, dt, jetzt, raum) {
 }
 // ---------------------------------------------------------------- Passanten
 const STATISTEN = {
-  gasse: { sp: ['passantin', 'traeger2', 'moench', 'traeger3', 'kunde', 'magd'], y: [180, 210], takt: [5000, 11000] },
-  kamigasse: { sp: ['passantin', 'wache', 'traeger3', 'gast', 'moench'], y: [176, 208], takt: [6000, 13000] },
-  ufer: { sp: ['traeger2', 'traeger3', 'passantin', 'kunde'], y: [178, 210], takt: [5000, 10000] },
+  gasse: { sp: ['passantin', 'traeger2', 'moench', 'traeger3', 'kunde', 'magd', 'bote', 'handwerker', 'bauer'], y: [180, 210], takt: [5000, 11000] },
+  kamigasse: { sp: ['gefolgsmann', 'wache', 'gast', 'moench', 'gefolgsmann', 'bote'], y: [176, 208], takt: [6000, 13000] },
+  ufer: { sp: ['traeger2', 'traeger3', 'passantin', 'kunde', 'bauer', 'bote'], y: [178, 210], takt: [5000, 10000] },
   yanagiya: { sp: ['magd', 'torknecht'], y: [186, 206], takt: [12000, 20000] }
 };
 let statNr = 0, statTakt = 3000;
@@ -59,7 +59,7 @@ function statisten(dt, raum) {
   statTakt = c.takt[0] + Math.random() * (c.takt[1] - c.takt[0]);
   const vonLinks = Math.random() < 0.5, id = 'stat' + (statNr++), sp = c.sp[Math.floor(Math.random() * c.sp.length)];
   const y = c.y[0] + Math.random() * (c.y[1] - c.y[0]), x0 = vonLinks ? -20 : raum.breite + 20, x1 = vonLinks ? raum.breite + 20 : -20;
-  const a = K.akteur(id, K.BES[sp], x0, y, vonLinks ? 'r' : 'l'); a._statist = true; a._gesetzt = false; a.tempo = 34 + Math.random() * 22;
+  const a = K.akteur(id, K.BES[sp], x0, y, vonLinks ? 'r' : 'l'); a._statist = true; a._gesetzt = false; a.tempo = sp === 'bote' ? 72 : 34 + Math.random() * 22;
   if (sp === 'traeger2') a.sp = K.BES.traeger2;
   a.weg = [[x1, y + (Math.random() - 0.5) * 8]]; a.anim = sp === 'traeger2' ? 'tragen' : 'gehen';
   a.fertig = function () { K.figurWeg(id); };

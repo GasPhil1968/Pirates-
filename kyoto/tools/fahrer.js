@@ -69,14 +69,17 @@ class Fahrer {
   // Tragetuch
   async ding(id, aktion) {
     await this.weiter();
+    await this.tuchAuf();
     await this.tippEl('.ding[data-ding="' + id + '"]');
     await this.p.waitForTimeout(80);
     const btns = await this.p.$$('#dingMenue .kVerb');
     for (const b of btns) { const t = await b.textContent(); if (t.indexOf(aktion || 'Ansehen') >= 0) { const bb = await b.boundingBox(); await this.tipp(bb.x + bb.width / 2, bb.y + bb.height / 2); return; } }
     throw new Error('Dingmenü: ' + aktion);
   }
+  async tuchAuf() { const offen = await this.p.evaluate(() => document.body.classList.contains('tuchOffen')); if (!offen) { await this.tippEl('#knTuch'); await this.p.waitForTimeout(400); } }
   async dingAuf(id, ziel) { await this.weiter(); await this.insBild(ziel); await this.ding(id, 'Benutzen mit'); const h = await this.hsPos(ziel); await this.tipp(h.x, h.y); await this.weiter(); }
   async ziehen(id, ziel) { // echtes Ziehen aus dem Tragetuch (nur Maus)
+    const h0 = await this.insBild(ziel); await this.tuchAuf();
     const e = await this.p.$('.ding[data-ding="' + id + '"]'); const bb = await e.boundingBox(); const h = await this.insBild(ziel);
     await this.p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await this.p.mouse.down(); await this.p.mouse.move(bb.x + 40, bb.y - 40, { steps: 5 }); await this.p.mouse.move(h.x, h.y, { steps: 10 }); await this.p.mouse.up(); await this.weiter();
   }

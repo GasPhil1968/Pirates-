@@ -8,22 +8,27 @@ const $ = function (id) { return document.getElementById(id); };
 function el(tag, cls, html) { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
 UI.el = el;
 
-// ------------------------------------------------------------ Layout: Szene so groß wie möglich, darunter die Leiste
+// ------------------------------------------------------------ Layout: die Szene ist ein gerahmtes Bild, so groß wie möglich
 let szeneW = 0, szeneH = 0;
 UI.layout = function () {
-  const vw = window.innerWidth, vh = window.innerHeight;
-  const minLeiste = vw < 700 ? 64 : 88;
-  let w = Math.min(vw, (vh - minLeiste) * 16 / 9); let h = w * 9 / 16;
-  w = Math.floor(w); h = Math.floor(h);
+  const vw = window.innerWidth, vh = window.innerHeight, R = document.documentElement.style;
+  let w = Math.floor(Math.min(vw, vh * 16 / 9)), h = Math.floor(w * 9 / 16);
   szeneW = w; szeneH = h;
-  const r = $('szeneRahmen'); r.style.width = w + 'px'; r.style.height = h + 'px'; r.style.left = Math.floor((vw - w) / 2) + 'px';
-  const leiste = $('leiste'); leiste.style.top = h + 'px'; leiste.style.height = (vh - h) + 'px';
-  const fs = K.clamp(Math.round(Math.min(w / 52, (vh) / 34)), 15, 24) * (K.EINST.textgroesse || 1);
-  document.documentElement.style.setProperty('--fs', fs + 'px');
-  document.documentElement.style.setProperty('--szeneH', h + 'px');
-  document.documentElement.style.setProperty('--leisteH', (vh - h) + 'px');
-  document.documentElement.style.setProperty('--szeneW', w + 'px');
-  document.body.classList.toggle('flach', (vh - h) < 104);
+  const sx = Math.floor((vw - w) / 2), unten = vh - h;
+  // Ist unten viel Platz (Tablet hochkant), sitzt die Szene oben und das Gespräch darunter; sonst mittig
+  const viel = unten > 240, sy = viel ? Math.max(0, Math.floor(unten * 0.18)) : Math.floor(unten / 2);
+  const klein = vh <= 500;
+  const fs = K.clamp(Math.round(Math.min(w / 56, vh / 31)), 14, 22) * (K.EINST.textgroesse || 1);
+  R.setProperty('--fs', fs + 'px'); R.setProperty('--sx', sx + 'px'); R.setProperty('--sy', sy + 'px');
+  R.setProperty('--szeneW', w + 'px'); R.setProperty('--szeneH', h + 'px');
+  // Gesprächshöhe fest begrenzt: auf Telefonen höchstens 22 % der Bildschirmhöhe, sonst etwa ein Viertel der Szene
+  const gH = klein ? Math.round(vh * 0.22) : Math.max(Math.round(fs * 5.4), Math.min(Math.round(h * 0.27), Math.round(vh * 0.25)));
+  R.setProperty('--gH', gH + 'px'); R.setProperty('--gHw', Math.round(vh * (klein ? 0.42 : 0.4)) + 'px');
+  const gUnten = viel ? Math.max(10, vh - (sy + h) - gH - 24) : Math.max(8, vh - (sy + h) + 10);
+  R.setProperty('--gUnten', gUnten + 'px');
+  R.setProperty('--hud', (klein ? 44 : K.clamp(Math.round(fs * 2.4), 44, 52)) + 'px');
+  document.body.classList.toggle('klein', klein);
+  document.body.classList.toggle('voll', sx < 2 && sy < 2);
 };
 UI.szeneMass = function () { return [szeneW, szeneH]; };
 
@@ -32,48 +37,92 @@ let gesperrt = false;
 UI.sperren = function (s) { gesperrt = s; document.body.classList.toggle('gesperrt', s); };
 UI.modal = function () { return !!document.querySelector('.modal.offen') || $('gespraech').classList.contains('offen'); };
 
-// ------------------------------------------------------------ Gesprächsleiste
+// ------------------------------------------------------------ Gespräch: feste Höhe, scrollt innen, Protokoll
 let sagAufloesen = null, tippVoll = null;
 const NAMEN = function (wer) { if (!wer) return ''; const a = K.AKT[wer]; if (a && a.name) return a.name; const b = K.BES[wer]; return b ? b.name : wer; };
+const WICHTIG = { soan: 1, soanWeiss: 1, nui: 1, ofumi: 1, chiyo: 1, genshichi: 1, kihei: 1, kanbei: 1, gonroku: 1, masuya: 1, fuyuno: 1 };
+UI.LOG = [];
+function logEintrag(e) { UI.LOG.push(e); if (UI.LOG.length > 400) UI.LOG.shift(); }
+let folgt = true; // automatisch nach unten scrollen, solange der Spieler nicht selbst hochgescrollt hat
+function mehrPruefen() {
+  const r = $('gRechts'), g = $('gespraech');
+  const unten = r.scrollHeight - r.scrollTop - r.clientHeight < 4;
+  g.classList.toggle('mehr', !unten && r.scrollHeight > r.clientHeight + 4);
+  g.classList.toggle('hoch', r.scrollTop > 3);
+  return unten;
+}
+function nachUnten() { const r = $('gRechts'); if (folgt) r.scrollTop = r.scrollHeight; mehrPruefen(); }
+function bildnisSetzen(wer, stimmung) {
+  const bild = $('gBild'); bild.innerHTML = '';
+  if (!wer) return;
+  if (K.bildnisElement && K.BES[wer]) bild.appendChild(K.bildnisElement(wer, stimmung));
+  else { const b = K.bildnis ? K.bildnis(wer, stimmung) : null; if (b) { const d = el('div', 'bildnis'); d.appendChild(b); bild.appendChild(d); } }
+}
 UI.sag = function (wer, text, opt) {
+  opt = opt || {};
   return new Promise(function (res) {
     const g = $('gespraech');
-    g.classList.add('offen'); g.classList.remove('wahl');
+    g.classList.add('offen'); g.classList.remove('wahl', 'mehr');
     g.classList.toggle('erzaehler', !wer);
-    const bild = $('gBild'); bild.innerHTML = '';
-    if (wer) { const b = K.bildnis ? K.bildnis(wer, opt.stimmung) : null; if (b) bild.appendChild(b); }
-    $('gName').textContent = opt.name || NAMEN(wer);
+    g.classList.toggle('wichtig', !!WICHTIG[wer]);
+    bildnisSetzen(wer, opt.stimmung);
+    const name = opt.name || NAMEN(wer);
+    $('gName').textContent = name;
     const t = $('gText'); t.innerHTML = ''; $('gWahl').innerHTML = '';
+    $('gRechts').scrollTop = 0; folgt = true;
     const a = wer ? K.AKT[wer] : null; if (a) a.redet = true;
     K.Ton && wer && K.Ton.stimme(wer, text.length);
+    logEintrag({ wer: wer, stimmung: opt.stimmung, name: name, text: String(text) });
     // Text Zeichen für Zeichen, Antippen zeigt alles
     const voll = String(text); let n = 0; const tempo = 28 * (K.EINST.tempo || 1);
-    const zeig = function (s) { t.innerHTML = K.esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>'); };
+    const zeig = function (s) { t.innerHTML = K.esc(s).replace(/\*([^*]+)\*/g, '<em>$1</em>'); nachUnten(); };
     let fertig = false, iv = null;
     const ende = function () { fertig = true; if (iv) clearInterval(iv); zeig(voll); $('gWeiter').classList.add('da'); if (a) a.redet = false; };
     if (K.schnell) ende(); else iv = setInterval(function () { n += Math.max(1, Math.round(tempo / 30)); if (n >= voll.length) ende(); else zeig(voll.substr(0, n)); }, 33);
     $('gWeiter').classList.remove('da');
-    tippVoll = function () { if (!fertig) { ende(); return; } tippVoll = null; sagAufloesen = null; if (a) a.redet = false; g.classList.remove('offen'); res(); };
+    tippVoll = function () {
+      if (!fertig) { ende(); return; }
+      // Ist noch Text unter dem Rand verborgen, rollt der erste Tipp ihn ins Bild
+      const r = $('gRechts'); if (!K.schnell && !mehrPruefen()) { folgt = true; r.scrollTo({ top: r.scrollHeight, behavior: 'smooth' }); setTimeout(mehrPruefen, 260); return; }
+      tippVoll = null; sagAufloesen = null; if (a) a.redet = false; g.classList.remove('offen'); res();
+    };
     sagAufloesen = tippVoll;
     if (K.schnell) setTimeout(function () { if (tippVoll) tippVoll(); }, 5);
   });
 };
 UI.frage = function (opts, wer) {
   return new Promise(function (res) {
-    const g = $('gespraech'); g.classList.add('offen', 'wahl'); g.classList.remove('erzaehler');
-    const bild = $('gBild'); bild.innerHTML = ''; const b = K.bildnis ? K.bildnis(wer || 'jubei') : null; if (b) bild.appendChild(b);
+    const g = $('gespraech'); g.classList.add('offen', 'wahl'); g.classList.remove('erzaehler', 'mehr', 'wichtig');
+    bildnisSetzen(wer || 'jubei', 'denken');
     $('gName').textContent = NAMEN(wer || 'jubei'); $('gText').innerHTML = ''; $('gWeiter').classList.remove('da');
-    const w = $('gWahl'); w.innerHTML = '';
-    opts.forEach(function (o, i) {
+    const w = $('gWahl'); w.innerHTML = ''; $('gRechts').scrollTop = 0; folgt = false;
+    opts.forEach(function (o) {
       const k = el('button', 'antwort' + (o.neu ? ' neu' : '') + (o.gelesen ? ' gelesen' : ''), K.esc(o.t));
       k.dataset.id = o.id;
-      k.addEventListener('click', function (e) { e.stopPropagation(); g.classList.remove('offen', 'wahl'); w.innerHTML = ''; tippVoll = null; res(o.id); });
+      k.addEventListener('click', function (e) { e.stopPropagation(); if (zugBewegt) return; g.classList.remove('offen', 'wahl'); w.innerHTML = ''; tippVoll = null; logEintrag({ wahl: true, wer: wer || 'jubei', name: NAMEN(wer || 'jubei'), text: o.t }); res(o.id); });
       w.appendChild(k);
     });
     tippVoll = null;
+    setTimeout(mehrPruefen, 0);
   });
 };
-function gesprTipp(e) { if (e.target.closest('.antwort')) return; if (tippVoll) tippVoll(); }
+// Wischen im Text scrollt, ohne weiterzuschalten
+let zugStart = null, zugBewegt = false;
+function gesprRunter(e) { zugStart = [e.clientX, e.clientY]; zugBewegt = false; }
+function gesprZug(e) { if (zugStart && Math.hypot(e.clientX - zugStart[0], e.clientY - zugStart[1]) > 8) zugBewegt = true; }
+function gesprTipp(e) { if (e.target.closest('.antwort') || e.target.closest('#gLog')) return; const bew = zugBewegt; zugStart = null; zugBewegt = false; if (bew) return; if (tippVoll) tippVoll(); }
+UI.protokoll = function () {
+  const d = el('div', 'protokollListe');
+  if (!UI.LOG.length) d.appendChild(el('p', 'klein', 'Noch kein Gespräch.'));
+  UI.LOG.forEach(function (e) {
+    const z = el('div', 'pZeile' + (!e.wer ? ' erz' : '') + (e.wahl ? ' wahl' : ''));
+    if (e.wer) { const b = K.bildnisElement && K.BES[e.wer] ? K.bildnisElement(e.wer, e.stimmung) : el('div', 'bildnis'); z.appendChild(b); }
+    z.appendChild(el('div', null, (e.wer ? '<b>' + K.esc(e.name) + (e.wahl ? ' · gefragt' : '') + '</b>' : '') + K.esc(e.text).replace(/\*([^*]+)\*/g, '<em>$1</em>')));
+    d.appendChild(z);
+  });
+  const f = UI.fenster('protokoll oben', 'Gesprächsprotokoll', d);
+  setTimeout(function () { f.b.scrollTop = f.b.scrollHeight; }, 0);
+};
 
 // Gespräch mit Themen: jedes Thema verschwindet nicht, wird aber als gelesen markiert
 UI.themenGespraech = async function (wer, themen, abschied) {
@@ -97,7 +146,7 @@ UI.menue = function (h, verben, cx, cy) {
   const m = $('kontext'); m.innerHTML = '';
   m.appendChild(el('div', 'kTitel', K.esc(K.hotspotName(h))));
   verben.forEach(function (v) {
-    const b = el('button', 'kVerb', K.esc(K.VERB[v]));
+    const b = el('button', 'kVerb', K.esc(K.VERB[v])); b.dataset.v = v;
     b.addEventListener('click', function (e) { e.stopPropagation(); UI.menueZu(); K.handle(h, v); });
     m.appendChild(b);
   });
@@ -113,14 +162,21 @@ UI.schwebe = function (h, x, y) {
   const s = $('schwebe');
   if (!h || UI.modal() || $('kontext').classList.contains('offen')) { s.style.display = 'none'; return; }
   s.textContent = (UI.benutzeMit ? (K.DINGE[UI.benutzeMit].name + ' → ') : '') + K.hotspotName(h); s.style.display = 'block';
-  s.style.left = (x + 14) + 'px'; s.style.top = (y - 10) + 'px';
+  const sw = s.offsetWidth; s.style.left = K.clamp(x + 18, 4, window.innerWidth - sw - 4) + 'px'; s.style.top = (y + 16) + 'px';
 };
 UI.tippMarke = function (x, y) { const m = el('div', 'tippMarke'); m.style.left = x + 'px'; m.style.top = y + 'px'; document.body.appendChild(m); setTimeout(function () { m.remove(); }, 450); };
 
-// ------------------------------------------------------------ Tragetuch (Inventar)
+// ------------------------------------------------------------ Tragetuch (Inventar): Indigotuch, das sich aufschlägt
 UI.benutzeMit = null;
-UI.benutzeMitStart = function (d) { UI.benutzeMit = d; document.body.classList.add('mitModus'); $('mitHinweis').innerHTML = K.esc(K.DINGE[d].name) + ' benutzen mit … <button id="mitAbbruch">Abbrechen</button>'; $('mitHinweis').classList.add('da'); $('mitAbbruch').onclick = function (e) { e.stopPropagation(); UI.benutzeMitEnde(); }; };
-UI.benutzeMitEnde = function () { UI.benutzeMit = null; document.body.classList.remove('mitModus'); $('mitHinweis').classList.remove('da'); };
+UI.tuch = function (auf) {
+  const offen = auf == null ? !document.body.classList.contains('tuchOffen') : !!auf;
+  document.body.classList.toggle('tuchOffen', offen);
+  if (offen) K.Ton && K.Ton.effekt && K.Ton.effekt('papier');
+  if (offen) setTimeout(function () { const tu = $('tuch'); document.body.classList.toggle('tuchVoll', tu.scrollWidth > tu.clientWidth + 4); }, 340);
+};
+UI.benutzeMitStart = function (d) { UI.benutzeMit = d; UI.tuch(false); document.body.classList.add('mitModus'); const k = document.querySelector('.ding[data-ding="' + d + '"]'); if (k) k.classList.add('mit'); $('mitHinweis').innerHTML = '<span>' + K.esc(K.DINGE[d].name) + ' benutzen mit …</span><button id="mitAbbruch">Abbrechen</button>'; $('mitHinweis').classList.add('da'); $('mitAbbruch').onclick = function (e) { e.stopPropagation(); UI.benutzeMitEnde(); }; };
+UI.benutzeMitEnde = function () { UI.benutzeMit = null; document.body.classList.remove('mitModus'); document.querySelectorAll('.ding.mit').forEach(function (x) { x.classList.remove('mit'); }); $('mitHinweis').classList.remove('da'); };
+let tuchZuT = null;
 UI.tuchAktualisieren = function (neu) {
   const t = $('tuchDinge'); t.innerHTML = '';
   K.GS.inv.forEach(function (d) {
@@ -133,19 +189,33 @@ UI.tuchAktualisieren = function (neu) {
     t.appendChild(k);
   });
   $('tuchLeer').style.display = K.GS.inv.length ? 'none' : 'block';
+  const kt = $('knTuch'); if (kt) kt.dataset.n = '';
+  // Neues Ding: das Tuch schlägt sich kurz auf und zeigt es
+  if (neu && !document.body.classList.contains('tuchOffen') && !K.schnell) { UI.tuch(true); clearTimeout(tuchZuT); tuchZuT = setTimeout(function () { if (!UI.benutzeMit) UI.tuch(false); }, 2400); }
   setTimeout(function () { const tu = $('tuch'); document.body.classList.toggle('tuchVoll', tu.scrollWidth > tu.clientWidth + 4); if (neu) { const e = t.querySelector('.ding.neu'); if (e) e.scrollIntoView({ inline: 'nearest', block: 'nearest' }); } }, 0);
 };
+// Ding ansehen: groß auf Stoff, kurzer Text, Handlungen
 function dingMenue(d, k) {
+  clearTimeout(tuchZuT);
   const m = $('dingMenue'); m.innerHTML = '';
   const def = K.DINGE[d];
-  m.appendChild(el('div', 'kTitel', K.esc(def.name)));
-  const opts = [['Ansehen', function () { K.dingAnsehen(d); }], ['Benutzen mit …', function () { UI.benutzeMitStart(d); }]];
-  if (def.nah) opts.splice(1, 0, ['Genau untersuchen', function () { K.skript(function () { return UI.nahansicht(def.nah); }); }]);
-  opts.forEach(function (o) { const b = el('button', 'kVerb', o[0]); b.addEventListener('click', function (e) { e.stopPropagation(); m.classList.remove('offen'); o[1](); }); m.appendChild(b); });
+  document.querySelectorAll('.ding.gewaehlt').forEach(function (x) { x.classList.remove('gewaehlt'); }); k.classList.add('gewaehlt');
+  const karte = el('div', 'iKarte');
+  const bild = el('div', 'iBild'); const ic = K.dingIcon ? K.dingIcon(d) : null; if (ic) bild.appendChild(ic); karte.appendChild(bild);
+  karte.appendChild(el('div', 'iName', K.esc(def.name)));
+  karte.appendChild(el('div', 'iText', K.esc(def.text || '')));
+  const kn = el('div', 'iKnoepfe');
+  const zu = function () { m.classList.remove('offen'); k.classList.remove('gewaehlt'); };
+  const opts = [['Ansehen', 'schau', function () { K.dingAnsehen(d); }], ['Benutzen mit …', 'mit', function () { UI.benutzeMitStart(d); }]];
+  if (def.nah) opts.splice(1, 0, ['Genau untersuchen', 'nah', function () { K.skript(function () { return UI.nahansicht(def.nah); }); }]);
+  opts.forEach(function (o) { const b = el('button', 'kVerb', o[0]); b.dataset.v = o[1]; b.addEventListener('click', function (e) { e.stopPropagation(); zu(); o[2](); }); kn.appendChild(b); });
+  const z = el('button', 'kVerb zurueck', 'Zurück'); z.addEventListener('click', function (e) { e.stopPropagation(); zu(); }); kn.appendChild(z);
+  karte.appendChild(kn);
+  m.appendChild(karte);
+  m.onpointerup = function (e) { if (e.target === m) zu(); };
+  m.style.left = ''; m.style.top = '';
   m.classList.add('offen');
-  const r = k.getBoundingClientRect(), mr = m.getBoundingClientRect();
-  m.style.left = K.clamp(r.left + r.width / 2 - mr.width / 2, 6, window.innerWidth - mr.width - 6) + 'px';
-  m.style.top = Math.max(6, r.top - mr.height - 8) + 'px';
+  K.Ton && K.Ton.effekt && K.Ton.effekt('papier');
 }
 function dingZiehen(k, d) {
   let start = null, geist = null, gezogen = false;
@@ -200,7 +270,34 @@ UI.toast = function (html, art) {
   const alle = $('toasts').children; if (alle.length > 3) alle[0].remove();
   setTimeout(function () { t.classList.add('weg'); }, 3400); setTimeout(function () { t.remove(); }, 4200);
 };
-UI.ortsname = function (n, teil) { const o = $('ortsname'); o.innerHTML = '<b>' + K.esc(n) + '</b>' + (teil ? '<span>' + K.esc(teil) + '</span>' : ''); o.classList.remove('da'); void o.offsetWidth; o.classList.add('da'); };
+const TAGESZEIT = { morgen: 'Morgen', abend: 'Abend', nacht: 'Nacht', regen: 'Regen', tag: 'Tag' };
+const ortGesehen = {};
+UI.ortsname = function (n, teil) {
+  const r = K.raumAktuell && K.raumAktuell();
+  const innen = r && (r.ton === 'innen' || r.ton === 'masuya') && !r.breite;
+  const viertel = teil ? teil.split(',').pop().replace(/–.*$/, '').trim() : '';
+  const zeit = innen ? '' : TAGESZEIT[(r && r.licht) || 'tag'];
+  const o = $('ortsname'); o.innerHTML = '<b>' + K.esc(n) + '</b>' + (viertel || zeit ? '<span>' + K.esc([viertel, zeit].filter(Boolean).join(' · ')) + '</span>' : '');
+  const schl = (r ? r.id : n) + '/' + (K.GS ? K.GS.akt : 0);
+  o.classList.toggle('gross', !ortGesehen[schl]); ortGesehen[schl] = 1;
+  o.classList.remove('da'); void o.offsetWidth; o.classList.add('da');
+};
+// Neue Spur: ein kurzer Pinselstrich mit Namen, kein Fenster
+UI.spur = function (titel, art) {
+  const s = $('spur'); s.innerHTML = '<span class="sK">' + (art === 'geschlossen' ? 'Neuer Schluss' : 'Neue Spur') + '</span><span class="sT">' + K.esc(titel) + '</span>';
+  s.classList.remove('da'); void s.offsetWidth; s.classList.add('da');
+};
+// Übergang zwischen Orten: Tusche breitet sich aus (zu) und weicht (auf)
+UI.tusche = function (zu) {
+  const u = $('uebergang');
+  return new Promise(function (res) {
+    if (K.schnell) { u.className = ''; res(); return; }
+    u.className = ''; void u.offsetWidth; u.className = zu ? 'zu' : 'auf';
+    setTimeout(function () { if (!zu) u.className = ''; res(); }, zu ? 300 : 420);
+  });
+};
+// Kino: Balken oben und unten, leichte Annäherung – nur für Schlüsselmomente
+UI.kino = function (an) { document.body.classList.toggle('kino', !!an); };
 UI.zeigenMarken = function () {
   const u = $('marken'); u.innerHTML = '';
   K.hotspotsAktiv().forEach(function (h) {
@@ -230,7 +327,7 @@ UI.fenster = function (cls, titel, inhalt, opt) {
   return { m: m, f: f, b: b };
 };
 UI.fensterZu = function (m) { if (!m) return; m.classList.remove('offen'); m.remove(); if (m._zu) m._zu(); };
-UI.alleFensterZu = function () { document.querySelectorAll('.modal').forEach(function (m) { m.remove(); }); };
+UI.alleFensterZu = function () { document.querySelectorAll('.modal').forEach(function (m) { m.remove(); }); K.pause = false; };
 
 // ------------------------------------------------------------ Aufgaben und Hilfe
 K.AUFGABEN = []; // {id, akt, t, fertig(S), sichtbar(S), hilfe:[3 Stufen]}
@@ -258,7 +355,7 @@ UI.aufgabenZeigen = function () {
 UI.hilfeZeigen = function () {
   const S = K.GS, d = el('div', 'hilfe');
   const offen = offeneAufgaben().filter(function (a) { return a.hilfe; });
-  if (!offen.length) { d.innerHTML = '<p>Gerade steht nichts an, wobei ich dir helfen müsste. Schau ins Beweisbuch oder geh weiter.</p>'; UI.fenster('fHilfe', 'Hilfe', d); return; }
+  if (!offen.length) { d.innerHTML = '<p>Gerade steht nichts an, wobei ich dir helfen müsste. Schau ins Notizbuch oder geh weiter.</p>'; UI.fenster('fHilfe', 'Hilfe', d); return; }
   d.appendChild(el('p', 'klein', 'Jede Aufgabe hat drei Stufen: ein Schubs, ein deutlicher Hinweis, zuletzt die Lösung.'));
   offen.forEach(function (a) {
     const box = el('div', 'hBox'); box.appendChild(el('h3', null, K.esc(a.t)));
@@ -292,18 +389,29 @@ UI.spielstaende = function (modus) {
   ['auto', 1, 2, 3].forEach(function (n) { if (modus === 'sichern' && n === 'auto') return; d.appendChild(platzZeile(n, modus, neu)); });
   UI.fenster('fPlaetze', modus === 'sichern' ? 'Spiel sichern' : 'Spiel laden', d);
 };
+// Innehalten: die Szene bleibt dahinter schwach sichtbar
 UI.menueZeigen = function () {
-  const d = el('div', 'menueListe');
-  const knopf = function (t, f) { const b = el('button', 'knopf breit', t); b.onclick = f; d.appendChild(b); };
-  knopf('Spiel sichern', function () { UI.spielstaende('sichern'); });
-  knopf('Spiel laden', function () { UI.spielstaende('laden'); });
-  d.appendChild(einstellungen());
-  knopf(document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild', function () { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* nicht verfügbar */ } UI.alleFensterZu(); });
-  knopf('Spielanleitung', function () { UI.anleitung(); });
-  knopf('Zum Titelbild', function () { K.autoSichern(); UI.alleFensterZu(); UI.titel(); });
-  d.appendChild(el('p', 'klein', 'Spielzeit: ' + zeitText(K.GS.spielMs) + ' · Hilfen genutzt: ' + K.GS.hilfeGenutzt + ' · Fassung ' + K.VERSION));
-  UI.fenster('fMenue', 'Menü', d);
+  if (document.querySelector('.modal.pause')) return;
+  K.pause = true;
+  const d = el('div', 'pListe');
+  let fe = null;
+  const eintrag = function (t, f, leise) { const b = el('button', 'pEintrag' + (leise ? ' leise' : ''), t); b.onclick = f; d.appendChild(b); return b; };
+  const zuUnd = function (f) { return function () { UI.fensterZu(fe.m); f(); }; };
+  eintrag('Weiterspielen', function () { UI.fensterZu(fe.m); });
+  eintrag('Notizbuch', zuUnd(function () { K.Buch.oeffnen(); }));
+  eintrag('Tragetuch', zuUnd(function () { UI.tuch(true); }));
+  eintrag('Spiel sichern', function () { UI.spielstaende('sichern'); });
+  eintrag('Spiel laden', function () { UI.spielstaende('laden'); });
+  eintrag('Einstellungen', function () { UI.einstellungenZeigen(); });
+  eintrag('Gesprächsprotokoll', function () { UI.protokoll(); }, true);
+  eintrag('Spielanleitung', function () { UI.anleitung(); }, true);
+  eintrag(document.fullscreenElement ? 'Vollbild beenden' : 'Vollbild', function () { try { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen(); } catch (e) { /* nicht verfügbar */ } UI.alleFensterZu(); K.pause = false; }, true);
+  eintrag('Hauptmenü', function () { K.autoSichern(); UI.alleFensterZu(); K.pause = false; UI.titel(); }, true);
+  const fuss = el('p', 'klein pFuss', 'Spielzeit ' + zeitText(K.GS.spielMs) + ' · Hilfen ' + K.GS.hilfeGenutzt + ' · Fassung ' + K.VERSION);
+  const box = el('div'); box.appendChild(d); box.appendChild(fuss);
+  fe = UI.fenster('pause', 'Innehalten', box, { zu: function () { K.pause = false; } });
 };
+UI.einstellungenZeigen = function () { UI.fenster('fEinst', 'Einstellungen', einstellungen()); };
 function einstellungen() {
   const d = el('div', 'einst');
   const zeile = function (t, werte, akt, f) {
@@ -342,28 +450,44 @@ UI.aktKarte = function (n) {
   });
 };
 
-// ------------------------------------------------------------ Titelbild
+// ------------------------------------------------------------ Titelbild: Kyōto in der Dämmerung, bewegt
 UI.titel = function () {
   const t = $('titel'); t.classList.add('offen');
-  const bild = $('titelBild'); bild.innerHTML = ''; if (K.titelBild) bild.appendChild(K.titelBild());
+  UI.alleFensterZu(); $('gespraech').classList.remove('offen'); UI.tuch(false);
+  if (K.Titelbild) K.Titelbild.start($('titelBild'));
   const k = $('titelKnoepfe'); k.innerHTML = '';
-  const knopf = function (txt, f, cls) { const b = el('button', 'knopf breit ' + (cls || ''), txt); b.onclick = f; k.appendChild(b); return b; };
+  const knopf = function (txt, f, cls) { const b = el('button', 'knopf ' + (cls || ''), txt); b.onclick = f; k.appendChild(b); return b; };
+  const weg = function () { t.classList.remove('offen'); if (K.Titelbild) K.Titelbild.stop(); };
   const auto = K.speicherInfo('auto');
-  if (auto) knopf('Fortsetzen', async function () { t.classList.remove('offen'); K.Ton && K.Ton.start(); await K.laden('auto'); }, 'haupt');
-  knopf('Neues Spiel', function () { t.classList.remove('offen'); K.Ton && K.Ton.start(); K.neuesSpielStarten(); }, auto ? '' : 'haupt');
-  knopf('Spiel laden', function () { UI.spielstaende('laden'); });
-  knopf('Spielanleitung', function () { UI.anleitung(); });
+  if (auto) knopf('Fortsetzen', async function () { weg(); K.Ton && K.Ton.start(); await K.laden('auto'); }, 'haupt');
+  knopf('Neues Spiel', function () { weg(); K.Ton && K.Ton.start(); K.neuesSpielStarten(); }, auto ? '' : 'haupt');
+  knopf('Laden', function () { UI.spielstaende('laden'); });
+  knopf('Einstellungen', function () { UI.einstellungenZeigen(); });
+  knopf('Spielanleitung', function () { UI.anleitung(); }, 'leise');
+  knopf('Mitwirkende', function () { UI.mitwirkende(); }, 'leise');
   $('titelFassung').textContent = 'Fassung ' + K.VERSION;
+};
+UI.mitwirkende = function () {
+  UI.fenster('fMit', 'Mitwirkende', '<div class="mitwirkende"><h3>Die achte Schale von Kyōto</h3><p>Ein Detektivadventure im Herbst 1586</p>' +
+    '<h3>Geschichte, Rätsel, Bild und Klang</h3><p>Entstanden mit Claude Code im Auftrag des Herausgebers</p>' +
+    '<h3>Schriften</h3><p>Zen Old Mincho (Yoshimichi Ohira) · Atkinson Hyperlegible (Braille Institute)<br>beide unter der SIL Open Font License</p>' +
+    '<h3>Klang</h3><p>Alle Geräusche und die Biwa entstehen beim Spielen im Browser</p>' +
+    '<h3>Vorbilder</h3><p>Farbholzschnitt, Tuschmalerei und die Stadtschirme „Rakuchū rakugai zu“</p></div>');
 };
 
 // ------------------------------------------------------------ Knöpfe der Leiste
 UI.init = function () {
   UI.layout();
   window.addEventListener('resize', UI.layout);
-  $('gespraech').addEventListener('pointerup', gesprTipp);
+  const g = $('gespraech');
+  g.addEventListener('pointerdown', gesprRunter); g.addEventListener('pointermove', gesprZug); g.addEventListener('pointerup', gesprTipp);
+  $('gRechts').addEventListener('scroll', function () { const unten = mehrPruefen(); folgt = unten; }, { passive: true });
+  $('gLog').addEventListener('pointerup', function (e) { e.stopPropagation(); });
+  $('gLog').onclick = function (e) { e.stopPropagation(); UI.protokoll(); };
   $('tuchL').onclick = function () { $('tuch').scrollBy({ left: -240, behavior: 'smooth' }); };
   $('tuchR').onclick = function () { $('tuch').scrollBy({ left: 240, behavior: 'smooth' }); };
   window.addEventListener('resize', function () { UI.tuchAktualisieren(); });
+  $('knTuch').onclick = function () { clearTimeout(tuchZuT); UI.tuch(); };
   $('knBuch').onclick = function () { if (!gesperrt) K.Buch.oeffnen(); };
   $('knAufgaben').onclick = function () { if (!gesperrt) UI.aufgabenZeigen(); };
   $('knHilfe').onclick = function () { if (!gesperrt) UI.hilfeZeigen(); };
@@ -371,11 +495,29 @@ UI.init = function () {
   $('knKarte').onclick = function () { if (!gesperrt && !UI.modal()) K.skript(function () { return UI.karte(); }); };
   $('knMenue').onclick = function () { if (!UI.modal() || !gesperrt) UI.menueZeigen(); };
   document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape') { const m = document.querySelector('.modal.offen:last-child'); if (m && !m.classList.contains('aktKarte')) UI.fensterZu(m); UI.menueZu(); UI.benutzeMitEnde(); }
-    if (e.key === ' ' || e.key === 'Enter') { if (tippVoll) { e.preventDefault(); tippVoll(); } }
-    if (e.key === 'Tab' && !UI.modal()) { e.preventDefault(); K.zeigen(); }
+    if ($('titel').classList.contains('offen') && !document.querySelector('.modal.offen')) return;
+    const k = e.key.toLowerCase();
+    if (e.key === 'Escape') {
+      const m = document.querySelector('.modal.offen:last-child');
+      if ($('dingMenue').classList.contains('offen')) $('dingMenue').classList.remove('offen');
+      else if (m && !m.classList.contains('aktKarte')) UI.fensterZu(m);
+      else if (UI.benutzeMit) UI.benutzeMitEnde();
+      else if (document.body.classList.contains('tuchOffen')) UI.tuch(false);
+      else if (!$('gespraech').classList.contains('offen') && !K.Kampf.aktiv) UI.menueZeigen();
+      UI.menueZu(); return;
+    }
+    if (e.key === ' ' || e.key === 'Enter') { if (tippVoll) { e.preventDefault(); tippVoll(); } return; }
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp' || e.key === 'PageDown' || e.key === 'PageUp') { if ($('gespraech').classList.contains('offen')) { e.preventDefault(); const r = $('gRechts'); r.scrollBy({ top: (e.key.indexOf('Up') >= 0 ? -1 : 1) * r.clientHeight * (e.key.indexOf('Page') === 0 ? 0.9 : 0.4), behavior: 'smooth' }); } return; }
+    if (k === 'l') { if (!document.querySelector('.protokoll')) UI.protokoll(); return; }
+    if (e.key === 'Tab' && !UI.modal()) { e.preventDefault(); K.zeigen(); return; }
+    if (UI.modal() || gesperrt) return;
+    if (k === 'n' || k === 'j') K.Buch.oeffnen();
+    else if (k === 'i') UI.tuch();
+    else if (k === 'h') UI.hilfeZeigen();
+    else if (k === 'a') UI.aufgabenZeigen();
+    else if (k === 'k' && K.F('karte')) K.skript(function () { return UI.karte(); });
   });
-  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#kontext') && !e.target.closest('#dingMenue') && !e.target.closest('.ding')) { $('kontext').classList.remove('offen'); $('dingMenue').classList.remove('offen'); if (e.target.id !== 'szene') K.markiert = null; } });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest('#kontext') && !e.target.closest('#dingMenue') && !e.target.closest('.ding')) { $('kontext').classList.remove('offen'); if (e.target.id !== 'szene') K.markiert = null; } });
   UI.tuchAktualisieren(); UI.aufgabenAktualisieren();
 };
 // Zurufe: kleine Sprechblase über einer Figur, blockiert nichts (z. B. Sōan diktiert weiter, während man spielt)

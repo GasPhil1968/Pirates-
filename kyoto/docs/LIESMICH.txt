@@ -18,20 +18,24 @@ WORUM ES GEHT
 
 BEDIENUNG
   • Tippen auf den Boden: Jūbei geht hin.
-  • Tippen auf eine Person oder ein Ding: ein Menü mit dem, was dort möglich ist (Ansehen, Sprechen, Nehmen,
+  • Tippen auf eine Person oder ein Ding: ein Zettel mit dem, was dort möglich ist (Ansehen, Sprechen, Nehmen,
     Genau untersuchen). Gibt es nur „Ansehen“, schaut Jūbei direkt. Er geht hin, wendet sich zu und handelt.
-  • Tragetuch (unten links): Gegenstand antippen → „Ansehen“, „Genau untersuchen“ oder „Benutzen mit …“
-    und dann das Ziel antippen. Oder den Gegenstand aus dem Tuch auf eine Person, ein Ding oder einen anderen
-    Gegenstand ziehen. Jede Ziehbewegung hat diese Tipp-Alternative. Sind es viele Dinge, blättern die Pfeile.
-  • Gespräche: Antwort antippen. Ein roter Punkt markiert neue, wichtige Fragen; Gelesenes wird blasser.
-    Weiter mit einem Tipp in die Gesprächsleiste (oder Leertaste).
-  • Nahansichten: Stellen antippen, drehen, markieren, Zeichnungen darüberlegen. „Stellen zeigen“ rahmt alle
-    antippbaren Stellen.
-  • Leiste rechts: Beweisbuch · Aufgaben · Hilfe · Zeigen (alle Stellen kurz markieren, auch Tab-Taste) ·
-    Stadtplan (ab Akt II) · Menü.
+  • Tragetuch (Beutel oben links, Taste I): das Indigotuch schlägt sich auf. Gegenstand antippen → er liegt groß
+    vor dir mit „Ansehen“, „Genau untersuchen“, „Benutzen mit …“ (dann das Ziel antippen) oder „Zurück“.
+    Mit der Maus lässt sich ein Gegenstand auch direkt auf ein Ziel ziehen.
+  • Gespräche: Antwort antippen. Ein rotes Siegel markiert neue, wichtige Fragen; Gelesenes wird blasser.
+    Weiter mit einem Tipp ins Gespräch (oder Leertaste). Das Gesprächsfeld hat eine feste Höhe; längere Texte
+    rollen darin (Wischen, Mausrad, Pfeiltasten), ein kleiner roter Pinselpfeil zeigt, dass noch Text folgt.
+    Das Gesprächsprotokoll (Blatt-Symbol am Gespräch, Taste L oder Menü) zeigt alles bisher Gesagte.
+  • Nahansichten: Stellen antippen, drehen, markieren, Zeichnungen darüberlegen. „Stellen zeigen“ kreist alle
+    antippbaren Stellen ein.
+  • Täfelchen oben rechts: Notizbuch (N) · Aufgaben (A) · Hilfe (H) · Zeigen (Tab) · Stadtplan (K, ab Akt II) ·
+    Menü (Esc). Das Menü „Innehalten“ hält das Spiel an.
 
-DAS BEWEISBUCH
-  Einträge sind getrennt nach „selbst gesehen“, „von jemandem gehört“ und „daraus geschlossen“.
+DAS NOTIZBUCH
+  Jūbeis Notizbuch hat Lesezeichen: Spuren (getrennt nach „selbst gesehen“, „gehört“, „geschlossen“),
+  Personen (wer vorkommt und welche Einträge sie betreffen), Orte, Offene Fragen und Theorien (Schlüsse und
+  durchgestrichene Irrtümer).
   Eintrag wählen → „Gegenüberstellen …“ → zweiten Eintrag wählen. Passt beides zusammen, entsteht ein Schluss
   oder eine neue Frage. Passt es nicht, sagt Jūbei konkret, warum. Fehlversuche kosten nichts.
   Später kommen zwei Tafeln dazu: „Acht Schalen“ (wer verwahrt welche Schale?) und die „Tagesuhr“.
@@ -65,4 +69,5 @@ DATEIEN
   index.html, css/, js/, fonts/   das Spiel (Grafik, Musik und Geräusche entstehen im Browser)
   sw.js                           Offline-Speicher (wird bei jedem Bau neu versioniert)
   manifest.webmanifest, icon-*    App-Angaben für „Zum Home-Bildschirm“
-  Schriften: Atkinson Hyperlegible und Zen Old Mincho (beide SIL Open Font License)
+  Schriften: Atkinson Hyperlegible und Zen Old Mincho (beide SIL Open Font License; von Zen Old Mincho
+  sind zusätzlich nur die beiden Zeichen 京都 für das Titelbild eingebettet)
