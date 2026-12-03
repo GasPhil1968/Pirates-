@@ -62,9 +62,11 @@ class Fahrer {
       let h = await this.insBild(id);
       // warten, bis das Ziel stillsteht (nach Kämpfen und Übergängen laufen Figuren noch an ihren Platz)
       for (let k = 0; k < 20; k++) { await this.p.waitForTimeout(120); const h2 = await this.hsPos(id); const ruhig = !(await this.p.evaluate(() => KYO.skript())); if (h2 && Math.abs(h2.x - h.x) < 1 && Math.abs(h2.y - h.y) < 1 && ruhig) { h = h2; break; } h = h2 || h; }
+      if (process.env.KYO_DEBUG === id) { const info = await this.p.evaluate(() => ({ kam: K.kamera(), raum: KYO.raum(), j: [K.AKT.jubei.x, K.AKT.jubei.y], skript: KYO.skript(), gespr: document.getElementById('gespraech').className, modal: !!document.querySelector('.modal.offen') })); console.log('DEBUG', id, JSON.stringify(h), JSON.stringify(info)); await this.p.screenshot({ path: (process.env.KYO_DEBUG_PFAD || '/tmp') + '/debug_' + id + '_' + versuch + '.png' }); }
       await this.tipp(h.x, h.y);
       await this.p.waitForTimeout(80);
       const menu = await this.p.$('#kontext.offen');
+      if (process.env.KYO_DEBUG === id) console.log('DEBUG Menü offen:', !!menu, await this.p.evaluate(() => (document.querySelector('#kontext .kTitel') || {}).textContent || ''));
       if (menu) {
         // Stimmt der Zettel? Sonst hat der Tipp eine andere Figur getroffen: schließen und noch einmal
         const titel = await this.p.evaluate(() => (document.querySelector('#kontext .kTitel') || {}).textContent || '');
