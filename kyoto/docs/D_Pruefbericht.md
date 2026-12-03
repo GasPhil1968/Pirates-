@@ -106,3 +106,15 @@ Zusätzlich:
 - **Rätsel**: Ryōsais Geheimkästchen (Akt II; Reihenfolge aus der Erinnerung „Der Fuß zuerst“, darin sein nie abgeschickter Brief) und Kintsugi im Epilog (Scherben nach Nuis Zeichnung wählen, drehen, einsetzen, Gold).
 - **Japanische Note**: Akte mit 第一幕 … 第五幕, deutschem Haiku und Hyōshigi; Wildgänse über Kamigyō; Notizbuch-Seite „Begriffe“ (19 Wörter, mit ehrlichen Hinweisen, wo etwas erst später üblich wird).
 - **Behoben**: Esc schloss den Kontextzettel nicht allein, sondern öffnete zugleich „Innehalten“. Ein schneller Tipp, der eine Gesprächszeile schloss, konnte durch die Szene fallen und Jūbei loslaufen lassen (seit das Gespräch schmaler und mittig ist, landete er auf begehbarem Boden) – die Szene nimmt eine Viertelsekunde nach dem Schließen eines Gesprächs keine Tipps an.
+
+**Geprüft (Fassung 2.0.0, Chromium mit Geräteprofilen)**
+- Vollständiger Durchlauf Desktop 1280×800, Nui-Weg, **alle vier Kämpfe selbst gekämpft** (der Testfahrer liest die verlangte Antwort und tippt die Knöpfe wie ein Spieler): 31/31 Prüfpunkte, 0 Seitenfehler, 0 verlorene Kämpfe, 435 s. Enthält Tōtas Schicksal (Mitgefühl), Geheimkästchen mit Fehlversuch, Brief an Nui, Kintsugi mit Fehlversuch.
+- Vollständiger Durchlauf iPad Pro 11 quer (Touch), Chiyo-Weg, Kämpfe übersprungen, Tōta: Pflicht: 31/31, 0 Seitenfehler, 512 s.
+- Einzelprüfung Duell: Kampf I gewonnen (normal), Kampf IV absichtlich verloren → Niederlage-Auswahl erscheint, „Weiter“ setzt die Geschichte fort; 0 Fehler.
+- Zwischensequenzen: alle fünf mit jeder Szene abgespielt und fotografiert (23 Bilder), 0 Fehler.
+- Touchziele (drei iPads, Desktop): keine unter 44 px. Offline: läuft ohne Netz, 0 Fehler. Artefakt-Fassung: startet mit dem Prolog, 0 Fehler.
+
+**Grenzen**
+- Die Figuren der Zwischensequenzen sind bewusst schlichte Tuschesilhouetten; die Räume sind die bekannten Pixelbilder.
+- Der Prüffahrer trifft in den Duellen den Beginn des Zeitfensters, nicht den „vollkommenen“ Moment – Lücken und Gegenschläge entstehen dabei vor allem nach erkannten Finten. Die Feinabstimmung der Schwierigkeit für Menschen ist geschätzt, nicht mit Testspielern gemessen.
+- Kein Test auf echten Geräten.
