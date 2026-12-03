@@ -85,7 +85,7 @@ UI.sag = function (wer, text, opt) {
       if (!fertig) { ende(); return; }
       // Ist noch Text unter dem Rand verborgen, rollt der erste Tipp ihn ins Bild
       const r = $('gRechts'); if (!K.schnell && !mehrPruefen()) { folgt = true; r.scrollTo({ top: r.scrollHeight, behavior: 'smooth' }); setTimeout(mehrPruefen, 260); return; }
-      tippVoll = null; sagAufloesen = null; if (a) a.redet = false; g.classList.remove('offen'); res();
+      tippVoll = null; sagAufloesen = null; if (a) a.redet = false; g.classList.remove('offen'); UI.gesprZu = performance.now(); res();
     };
     sagAufloesen = tippVoll;
     if (K.schnell) setTimeout(function () { if (tippVoll) tippVoll(); }, 5);
@@ -100,7 +100,7 @@ UI.frage = function (opts, wer) {
     opts.forEach(function (o) {
       const k = el('button', 'antwort' + (o.neu ? ' neu' : '') + (o.gelesen ? ' gelesen' : ''), K.esc(o.t));
       k.dataset.id = o.id;
-      k.addEventListener('click', function (e) { e.stopPropagation(); if (zugBewegt) { zugBewegt = false; return; } g.classList.remove('offen', 'wahl'); w.innerHTML = ''; we.innerHTML = ''; tippVoll = null; logEintrag({ wahl: true, wer: wer || 'jubei', name: NAMEN(wer || 'jubei'), text: o.t }); res(o.id); });
+      k.addEventListener('click', function (e) { e.stopPropagation(); if (zugBewegt) { zugBewegt = false; return; } g.classList.remove('offen', 'wahl'); w.innerHTML = ''; we.innerHTML = ''; tippVoll = null; UI.gesprZu = performance.now(); logEintrag({ wahl: true, wer: wer || 'jubei', name: NAMEN(wer || 'jubei'), text: o.t }); res(o.id); });
       (o.id === '_ende' ? we : w).appendChild(k);
     });
     tippVoll = null;
