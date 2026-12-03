@@ -506,6 +506,7 @@ UI.init = function () {
     const k = e.key.toLowerCase();
     if (e.key === 'Escape') {
       const m = document.querySelector('.modal.offen:last-child');
+      if ($('kontext').classList.contains('offen')) { UI.menueZu(); return; }
       if ($('dingMenue').classList.contains('offen')) $('dingMenue').classList.remove('offen');
       else if (m && !m.classList.contains('aktKarte')) UI.fensterZu(m);
       else if (UI.benutzeMit) UI.benutzeMitEnde();

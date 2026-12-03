@@ -58,16 +58,22 @@ class Fahrer {
   }
   async hs(id, verb) {
     await this.weiter();
-    let h = await this.insBild(id);
-    // warten, bis das Ziel stillsteht (nach Kämpfen und Übergängen laufen Figuren noch an ihren Platz)
-    for (let k = 0; k < 20; k++) { await this.p.waitForTimeout(120); const h2 = await this.hsPos(id); const ruhig = !(await this.p.evaluate(() => KYO.skript())); if (h2 && Math.abs(h2.x - h.x) < 1 && Math.abs(h2.y - h.y) < 1 && ruhig) { h = h2; break; } h = h2 || h; }
-    await this.tipp(h.x, h.y);
-    await this.p.waitForTimeout(80);
-    const menu = await this.p.$('#kontext.offen');
-    if (menu) {
-      const btns = await this.p.$$('#kontext .kVerb'); let ok = false;
-      for (const b of btns) { const t = await b.textContent(); if (t.indexOf(verb || 'Ansehen') >= 0) { const bb = await b.boundingBox(); await this.tipp(bb.x + bb.width / 2, bb.y + bb.height / 2); ok = true; break; } }
-      if (!ok) { const alle = []; for (const b of btns) alle.push(await b.textContent()); throw new Error('Verb fehlt: ' + verb + ' bei ' + id + ' | ' + alle.join('/')); }
+    for (let versuch = 0; versuch < 4; versuch++) {
+      let h = await this.insBild(id);
+      // warten, bis das Ziel stillsteht (nach Kämpfen und Übergängen laufen Figuren noch an ihren Platz)
+      for (let k = 0; k < 20; k++) { await this.p.waitForTimeout(120); const h2 = await this.hsPos(id); const ruhig = !(await this.p.evaluate(() => KYO.skript())); if (h2 && Math.abs(h2.x - h.x) < 1 && Math.abs(h2.y - h.y) < 1 && ruhig) { h = h2; break; } h = h2 || h; }
+      await this.tipp(h.x, h.y);
+      await this.p.waitForTimeout(80);
+      const menu = await this.p.$('#kontext.offen');
+      if (menu) {
+        // Stimmt der Zettel? Sonst hat der Tipp eine andere Figur getroffen: schließen und noch einmal
+        const titel = await this.p.evaluate(() => (document.querySelector('#kontext .kTitel') || {}).textContent || '');
+        if (h.name && titel && titel !== h.name) { this.log.push('Tipp traf ' + titel + ' statt ' + h.name + ' – noch einmal'); await this.p.keyboard.press('Escape'); await this.p.waitForTimeout(400); continue; }
+        const btns = await this.p.$$('#kontext .kVerb'); let ok = false;
+        for (const b of btns) { const t = await b.textContent(); if (t.indexOf(verb || 'Ansehen') >= 0) { const bb = await b.boundingBox(); await this.tipp(bb.x + bb.width / 2, bb.y + bb.height / 2); ok = true; break; } }
+        if (!ok) { const alle = []; for (const b of btns) alle.push(await b.textContent()); throw new Error('Verb fehlt: ' + verb + ' bei ' + id + ' | ' + alle.join('/')); }
+      }
+      break;
     }
     this.log.push('Tipp: ' + id + ' ' + (verb || ''));
     this.schritte++;

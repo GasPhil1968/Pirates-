@@ -97,3 +97,12 @@ Zusätzlich:
 **Grenzen**
 - Die Räume sind weiterhin die Pixelbilder (384×216), jetzt in neuer Palette und neuem Licht, nicht neu gemalt.
 - Telefon hochkant: Hinweis zum Drehen. Kein Test auf echten Geräten.
+
+## Nachtrag Fassung 2.0.0 – Kämpfe, Zwischensequenzen, Charakterentwicklung, Rätsel
+**Was neu ist**
+- **Selbst kämpfen** (`js/kampf.js`, `js/inhalt/duelle.js`): Die vier Kämpfe der Geschichte sind jetzt Duelle. Der Gegner verrät seinen Angriff durch seine Haltung – hoher Hieb (oben abwehren), fegender Tiefschlag (springen), Stoß oder Wurf (zur Seite), Finte (ruhig bleiben). Spätes, richtiges Lesen ist eine vollkommene Parade und öffnet eine Lücke für den Gegenschlag. Beide Seiten haben Haltung (Rauten); Niederlage bietet „Noch einmal“, „Als Film ansehen“ oder „Weiter“ – nie eine Sackgasse. Bedienung mit Knöpfen (上 下 横 斬), Wischen oder Tasten. Einstellungen: selbst kämpfen / als Film / überspringen, leicht / normal / schwer. Mehrere Gegner nacheinander, Shinobi mit Wurfeisen, Tōta, Gonza mit dem Langschwert. Im letzten Kampf zieht Jūbei zum ersten Mal die Klinge.
+- **Zwischensequenzen** (`js/film.js`, `js/inhalt/filme.js`): fünf Tuschebild-Sequenzen in der Art einer Bildrolle – Prolog (die Brandnacht, ohne den Täter zu zeigen), „Der Fuß zuerst“ (vor Akt II), „Der Markt“ (vor Akt III), „Dreißig Jahre“ (vor Sōans Ende), „Herbst am Kamo“ (Epilog, abhängig von Entscheidungen). Flöte, Biwa, Feuer- und Tempelglocke; antippen blättert, „überspringen“ beendet.
+- **Charakterentwicklung**: Jūbeis Vorgeschichte (der öffentliche Widerspruch auf dem Markt, der Verlust seines Amts) und sein Weg mit drei Werten (Mitgefühl, Pflicht, Wahrhaftigkeit); Tōtas Schicksal nach Kampf I verändert Kampf II; Nuis Vertrauen wächst durch Taten; Eindrücke im Notizbuch ändern sich und Überholtes wird durchgestrichen (auch „Ich – Mizuno Jūbei“ und Ryōsai); Epilog und letzter Satz hängen davon ab.
+- **Rätsel**: Ryōsais Geheimkästchen (Akt II; Reihenfolge aus der Erinnerung „Der Fuß zuerst“, darin sein nie abgeschickter Brief) und Kintsugi im Epilog (Scherben nach Nuis Zeichnung wählen, drehen, einsetzen, Gold).
+- **Japanische Note**: Akte mit 第一幕 … 第五幕, deutschem Haiku und Hyōshigi; Wildgänse über Kamigyō; Notizbuch-Seite „Begriffe“ (19 Wörter, mit ehrlichen Hinweisen, wo etwas erst später üblich wird).
+- **Behoben**: Esc schloss den Kontextzettel nicht allein, sondern öffnete zugleich „Innehalten“.
