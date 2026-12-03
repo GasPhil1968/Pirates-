@@ -52,6 +52,7 @@ class Fahrer {
       const r = await this.rahmen();
       if (h.x > r.l + 20 && h.x < r.r - 20) return h;
       const x = h.x < r.l ? r.l + 30 : r.r - 30; const y = r.t + r.h * 0.975;
+      await this.p.waitForTimeout(300);
       await this.tipp(x, y); await this.p.waitForTimeout(1500);
     }
     return this.hsPos(id);
@@ -63,6 +64,7 @@ class Fahrer {
       // warten, bis das Ziel stillsteht (nach Kämpfen und Übergängen laufen Figuren noch an ihren Platz)
       for (let k = 0; k < 20; k++) { await this.p.waitForTimeout(120); const h2 = await this.hsPos(id); const ruhig = !(await this.p.evaluate(() => KYO.skript())); if (h2 && Math.abs(h2.x - h.x) < 1 && Math.abs(h2.y - h.y) < 1 && ruhig) { h = h2; break; } h = h2 || h; }
       if (process.env.KYO_DEBUG === id) { const info = await this.p.evaluate(() => ({ kam: K.kamera(), raum: KYO.raum(), j: [K.AKT.jubei.x, K.AKT.jubei.y], skript: KYO.skript(), gespr: document.getElementById('gespraech').className, modal: !!document.querySelector('.modal.offen') })); console.log('DEBUG', id, JSON.stringify(h), JSON.stringify(info)); await this.p.screenshot({ path: (process.env.KYO_DEBUG_PFAD || '/tmp') + '/debug_' + id + '_' + versuch + '.png' }); }
+      await this.p.waitForTimeout(300);
       await this.tipp(h.x, h.y);
       await this.p.waitForTimeout(80);
       const menu = await this.p.$('#kontext.offen');
@@ -103,7 +105,7 @@ class Fahrer {
     throw new Error('Dingmenü: ' + aktion);
   }
   async tuchAuf() { const offen = await this.p.evaluate(() => document.body.classList.contains('tuchOffen')); if (!offen) { await this.tippEl('#knTuch'); await this.p.waitForTimeout(400); } }
-  async dingAuf(id, ziel) { await this.weiter(); await this.insBild(ziel); await this.ding(id, 'Benutzen mit'); const h = await this.hsPos(ziel); await this.tipp(h.x, h.y); await this.weiter(); }
+  async dingAuf(id, ziel) { await this.weiter(); await this.insBild(ziel); await this.ding(id, 'Benutzen mit'); const h = await this.hsPos(ziel); await this.p.waitForTimeout(300); await this.tipp(h.x, h.y); await this.weiter(); }
   async ziehen(id, ziel) { // echtes Ziehen aus dem Tragetuch (nur Maus)
     const h0 = await this.insBild(ziel); await this.tuchAuf();
     const e = await this.p.$('.ding[data-ding="' + id + '"]'); const bb = await e.boundingBox(); const h = await this.insBild(ziel);

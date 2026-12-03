@@ -402,7 +402,7 @@ K.bildschirmPunkt = function (x, y) { const r = cv.getBoundingClientRect(); retu
 function tippen(e) {
   if (K.inSkript() || K.UI.modal()) return;
   // ein Tipp, der gerade ein Gespräch geschlossen hat, soll nicht durch die Szene laufen
-  if (K.UI.gesprZu && performance.now() - K.UI.gesprZu < 350) return;
+  if (K.UI.gesprZu && performance.now() - K.UI.gesprZu < 250) return;
   const p = szenePunkt(e);
   K.UI.menueZu();
   const tol = e.pointerType === 'touch' ? 9 : 4;
