@@ -57,10 +57,25 @@ HINWEIS ZUM INHALT
   Das Spiel zeigt Schwertkämpfe mit Blut, Tote und am Ende eine Seppuku-Szene mit Enthauptung durch den Sekundanten.
   Menü → Einstellungen → „Blut und Härte: aus“ entfernt Blut und blendet die Seppuku-Szene vor dem Schnitt ab.
 
-KÄMPFE
-  Vier Kampfszenen (je 30–40 Sekunden) und Sōans Ende laufen als inszenierte Animation ab, mit Untertiteln zu Ursache und Folge. Jede lässt sich mit
-  „Kampf überspringen“ abbrechen; danach geht es genauso weiter. Keine Reflexprüfung, kein Tod, keine
-  Sackgassen, kein Zeitdruck. Im Menü lassen sich alle Kämpfe dauerhaft überspringen.
+KÄMPFE – SELBST KÄMPFEN
+  Vier Kämpfe in der Geschichte: Brandhof, Kamo-Ufer bei Nacht, Masuyas Lieferhof, Innerer Hof im Regen.
+  Der Gegner verrät seinen Angriff durch seine Haltung:
+    • hebt er die Waffe über den Kopf → „Oben“ (↑ oder nach oben wischen) – abwehren
+    • geht er tief in die Knie → „Unten“ (↓ oder nach unten wischen) – über den Fegeschlag springen
+    • zieht er die Spitze zurück oder greift in den Ärmel → „Seite“ (← → oder seitlich wischen) – ausweichen
+    • hebt er die Waffe und zögert → eine Finte: nichts tun. Wer ruhig bleibt, bekommt eine Lücke.
+  Wer spät und richtig liest, pariert vollkommen; dann leuchtet „Schlag“ (Leertaste oder kurz tippen) für einen
+  Gegenschlag. Jeder Treffer kostet Haltung (die Rauten oben). Wer keine mehr hat, geht in die Knie: noch einmal,
+  als Film ansehen oder einfach weiter – die Geschichte geht in jedem Fall weiter.
+  Innehalten → Einstellungen: Kämpfe selbst kämpfen, als Film ansehen oder überspringen; Schwierigkeit leicht
+  (langsamer, mit Hinweisen), normal oder schwer. Sōans Ende bleibt eine inszenierte Szene.
+
+ZWISCHENSEQUENZEN UND ENTSCHEIDUNGEN
+  Tuschebilder in der Art einer Bildrolle erzählen die Brandnacht, zwei Erinnerungen an Ryōsai, Sōans dreißig
+  Jahre und den Epilog. Antippen blättert weiter, „überspringen“ beendet sie.
+  Manche Entscheidungen bleiben: Wer Tōta nach dem ersten Kampf laufen lässt, muss am Kamo nicht noch einmal
+  gegen ihn kämpfen. Was Jūbei mit Ryōsais Brief tut, ob er für Gonroku aussagt und wie er über seinen Lehrer
+  spricht, verändert Nuis Vertrauen, die Eindrücke im Notizbuch und das Ende.
 
 SPIELDAUER (Schätzung)
   Erster Durchlauf ohne Hilfen: etwa 2½ bis 4 Stunden. Gründlich, mit allen Gesprächen, Nebenfällen und

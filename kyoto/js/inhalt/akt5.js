@@ -199,10 +199,12 @@ async function anhoerung() {
   await sag('kanbei', 'Sie wird nicht zittern.');
   await sag('jubei', 'Und der Träger Gonroku?');
   await sag('beamter', 'Er hat zwei Pfänder unterschlagen.');
+  K.weg('gi');
   await sag('jubei', 'Und kam in der Nacht zurück, um eines davon wiederzubringen. Ich sage für ihn aus. Die Marken liegen hier; die Eigentümer bekommen ihre Pfänder von ihm selbst zurück.');
   await sag('beamter', '… Das Wort eines Rōnin wiegt nicht viel. Aber es wiegt. Er wird die Pfänder zurückbringen und die Gebühren abarbeiten. Bei Sumiya, scheint mir.');
   await sag('gonroku', 'Holzkohle. Natürlich Holzkohle.');
   setF('gestaendnis');
+  await K.Film.spielen('soan');
   await K.Kampf.spielen('k5');
   await epilog();
 }
@@ -247,7 +249,7 @@ async function epilog() {
     { t: '„Öffentlich: Er hat sich geirrt, und er wollte es sagen. Beides soll man über ihn wissen.“', id: 'oeffentlich' },
     { t: '„Im engen Kreis: das Haus Fuyuno, die Gläubiger, wir. Die Stadt muss nicht alles wissen, um das Richtige zu wissen.“', id: 'eng' }
   ]);
-  S.flags.epilog = w;
+  S.flags.epilog = w; K.weg(w === 'oeffentlich' ? 'makoto' : 'jin');
   if (w === 'oeffentlich') {
     await sag('nui', 'Ja. Er hat mir beigebracht, dass man eine Zeichnung nicht schöner macht, als das Stück ist.');
     await K.betreten('gasse', 330, 186, 'r');
@@ -262,9 +264,16 @@ async function epilog() {
     await sag('nui', 'Die Gläubiger haben ihre Pfänder dem Haus Fuyuno zurückgegeben, gegen das, was Masuya zahlen muss. O-Sen hat mir eine Kerze geschickt.');
     await sag('jubei', '*Kein Blatt an einer Ladentür. Ein Brief in einer Nische. Manche Wahrheiten wiegen mehr, wenn man sie nicht ausruft.*');
   }
+  await sag('nui', 'Die achte Schale geht morgen zurück nach Kamigyō. Masuya hat ihren Ausbruch wegschleifen lassen, damit niemand sie erkennt.', { stimmung: 'ernst' });
+  await sag('nui', 'O-Fumi hat mir Scherben geschickt, Lack und ein wenig Gold. Man könnte die Stelle füllen – so, dass man sieht, wo sie war.');
+  const kw = await K.frage([{ t: '„Zeigt her. Wir machen es zusammen.“', id: 'ja' }, { t: '„Lasst sie, wie sie ist. Auch glatt ist sie eine Wahrheit.“', id: 'nein' }]);
+  if (kw === 'ja') { const ok = await K.UI.nahansicht('kintsugi'); if (ok) { S.flags.kintsugi = true; K.vertrauen('kintsugi'); await sag('nui', 'Man sieht es. Gut so.', { stimmung: 'laecheln' }); } }
+  else await sag('nui', 'Vielleicht. Er hätte gesagt: Der Fuß weiß es trotzdem.');
+  if ((S.nuiVertrauen || 0) >= 2) await sag('nui', 'Wenn Ihr ein Gutachten macht – fangt Ihr dann auch beim Fuß an?');
   await sag('nui', 'Was macht Ihr jetzt, Jūbei? Kisten zählen?');
   await sag('jubei', 'Man hat mich gefragt, ob ich ein Gutachten prüfen kann. Ich habe gesagt: nur mit jemandem, der zeichnet.');
   await sag('nui', '… Ich mische die Tusche selbst. Das ist teurer.', { stimmung: 'laecheln' });
+  await K.Film.spielen('epilog');
   S.ende = true;
   K.kein_auto = true;
   await abspann();

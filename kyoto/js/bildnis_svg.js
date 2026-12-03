@@ -11,6 +11,7 @@ function farbe(k) { const p = K.PAL[k]; if (!p) return k; // etwas entsättigen 
   const m = function (c) { return Math.round(c * 0.82 + L * 0.18 + 10); }; return 'rgb(' + m(r) + ',' + m(g) + ',' + m(b) + ')'; }
 const ZUSATZ = {
   jubei: { alter: 1, bart: true, kinn: 'kantig', augen: 'schmal' },
+  ryosai: { alter: 2, kinn: 'lang', augen: 'ruhig', graueSchlaefe: true },
   soan: { alter: 2, kinn: 'lang', augen: 'ruhig', graueSchlaefe: true },
   soanWeiss: { alter: 2, kinn: 'lang', augen: 'ruhig' },
   nui: { kinn: 'oval', augen: 'gross', tusche: true },

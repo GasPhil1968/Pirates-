@@ -74,7 +74,7 @@ const ATMO = {
   aburaya: { licht: [[0.5, 0, 'rgba(200,210,224,0.04)'], [0, 1, 'rgba(8,10,16,0.46)']], vignette: 0.6, dampf: [[161, 138]], flackern: [[230, 68, 14], [258, 68, 14]] },
   ufer: { licht: [[0, 0, 'rgba(214,224,234,0.12)'], [1, 1, 'rgba(30,42,60,0.18)']], vignette: 0.28, glitzern: [[0, 100, 640, 46]], voegel: 'reiher' },
   ufernacht: { licht: [[0, 0, 'rgba(30,40,80,0.22)'], [1, 1, 'rgba(0,0,10,0.4)']], vignette: 0.6, glitzern: [[0, 100, 640, 46, true]], flackern: [[360, 146, 26]] },
-  kamigasse: { schattenband: [146, 18], licht: [[0, 0, 'rgba(224,230,240,0.08)'], [1, 1, 'rgba(14,22,50,0.2)']], vignette: 0.32, laub: [[90, 60, 70, 40], [440, 60, 60, 30]], voegel: true },
+  kamigasse: { schattenband: [146, 18], licht: [[0, 0, 'rgba(224,230,240,0.08)'], [1, 1, 'rgba(14,22,50,0.2)']], vignette: 0.32, laub: [[90, 60, 70, 40], [440, 60, 60, 30]], voegel: 'gaense' },
   vordach: { licht: [[0, 0, 'rgba(228,234,242,0.07)'], [0.5, 1, 'rgba(8,12,30,0.34)']], vignette: 0.5, schacht: [[40, 44, 70, 92, 50], [196, 70, 84, 66, 50]] },
   kueche: { licht: [[0, 0, 'rgba(220,226,234,0.06)'], [1, 1, 'rgba(10,14,32,0.28)']], vignette: 0.4, rauch: [[48, 108], [84, 108], [120, 108]], dampf: [[48, 110], [120, 110]] },
   innenhof: { licht: [[0, 0, 'rgba(120,140,170,0.14)'], [1, 1, 'rgba(8,10,20,0.34)']], vignette: 0.5, ringe: [[20, 166, 60, 6], [230, 172, 70, 6], [300, 206, 60, 6], [60, 204, 40, 6]] },
@@ -101,7 +101,7 @@ L.takt = function (dt, jetzt, raum) {
   teile = teile.filter(function (t) { return t.l > 0; });
   if (teile.length > 500) teile.splice(0, teile.length - 500);
   // Vögel
-  if (A.voegel) { vogelTakt -= dt; if (vogelTakt <= 0) { vogelTakt = 9000 + Math.random() * 14000; const n = A.voegel === 'reiher' ? 1 : 2 + Math.floor(Math.random() * 4), vonL = Math.random() < 0.5, y = 12 + Math.random() * 40; for (let i = 0; i < n; i++) voegel.push({ x: (vonL ? kx - 20 : kx + W + 20) - (vonL ? i * 9 : -i * 9), y: y + (i % 2) * 5 + i * 2, vx: (vonL ? 1 : -1) * (A.voegel === 'reiher' ? 22 : 38 + Math.random() * 10), ph: Math.random() * 6, art: A.voegel }); } }
+  if (A.voegel) { vogelTakt -= dt; if (vogelTakt <= 0) { vogelTakt = 9000 + Math.random() * 14000; const n = A.voegel === 'reiher' ? 1 : A.voegel === 'gaense' ? 7 : 2 + Math.floor(Math.random() * 4), vonL = Math.random() < 0.5, y = 12 + Math.random() * 40; for (let i = 0; i < n; i++) voegel.push({ x: (vonL ? kx - 20 : kx + W + 20) - (A.voegel === 'gaense' ? (vonL ? 1 : -1) * Math.abs(i - 3) * 8 : (vonL ? i * 9 : -i * 9)), y: A.voegel === 'gaense' ? y + Math.abs(i - 3) * 4 : y + (i % 2) * 5 + i * 2, vx: (vonL ? 1 : -1) * (A.voegel === 'reiher' ? 22 : 38 + Math.random() * 10), ph: Math.random() * 6, art: A.voegel }); } }
   voegel.forEach(function (v) { v.x += v.vx * dt / 1000; v.ph += dt / (v.art === 'reiher' ? 260 : 120); v.y += Math.sin(v.ph * 0.3) * 0.05; });
   voegel = voegel.filter(function (v) { return v.x > kx - 60 && v.x < kx + W + 60; });
 };

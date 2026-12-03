@@ -13,6 +13,7 @@ const WEG = arg.weg || 'nui', BIS = +(arg.bis || 9);
   const t0 = Date.now();
   try {
     if (arg.schnell !== '0') await p.evaluate(() => KYO.schnell(true));
+    await p.evaluate((m) => { K.EINST.kampfModus = m; K.EINST.kampfStufe = 'normal'; }, f.kampfModus === 'sehen' ? 'film' : 'kaempfen');
     await f.tippEl('#titelKnoepfe .knopf.haupt');
     await f.weiter();
     await f.bild(out + '/a1_start.png');
@@ -43,6 +44,8 @@ const WEG = arg.weg || 'nui', BIS = +(arg.bis || 9);
     await f.knopf('Krugfuß'); await f.punkt('z4'); await f.knopf('keine der acht'); await f.knopf('Ölscherbe'); await f.knopf('keine der acht');
     await f.bild(out + '/a1_sortieren.png'); await f.fensterZu();
     await f.weiter();
+    await f.waehle(WEG === 'nui' ? 'Lauf. Und such' : 'Matsu, hol die Wache');
+    await f.pruefe(!!(await f.zustand()).flags.wegTota, 'Tōtas Schicksal entschieden (' + (WEG === 'nui' ? 'Mitgefühl' : 'Pflicht') + ')');
     await f.waehle('Sie gehören Nui'); await f.weiter();
     await f.pruefe((await f.zustand()).flags.kampf1, 'Kampf I erreicht und (' + f.kampfModus + ')');
     await f.rede('matsu'); await f.waehle('Der Mann mit dem Messer'); await f.abschied();
@@ -65,6 +68,16 @@ const WEG = arg.weg || 'nui', BIS = +(arg.bis || 9);
     await f.pruefe(await f.hat('ofumiGlaeubiger'), 'O-Fumis Probe bestanden');
     await f.karte('Ryōsais Haus');
     await f.rede('nui'); await f.waehle('Gutachtenbuch'); await f.waehle('Licht'); await f.waehle('zerrissen'); await f.waehle('nichts verschweigen'); await f.abschied();
+    // Ryōsais Geheimkästchen: Reihenfolge aus der Erinnerung „Der Fuß zuerst“ – erst ein Fehlversuch, dann richtig
+    await f.hs('kaesten'); await f.weiter();
+    await f.rede('nui'); await f.waehle('Kästchen mit meinem Namen'); await f.abschied();
+    await f.ding('kaestchen', 'Genau untersuchen'); await f.p.waitForTimeout(300);
+    await f.punkt('leib'); await f.p.waitForTimeout(150);
+    await f.punkt('fuss'); await f.punkt('leib'); await f.punkt('rand'); await f.punkt('glasur');
+    await f.knopf('Den Brief lesen'); await f.bild(out + '/a2_brief.png'); await f.knopf('Weiter');
+    await f.waehle(WEG === 'nui' ? 'Nui soll ihn lesen' : 'Das bleibt zwischen'); await f.weiter();
+    await f.pruefe((await f.zustand()).beweise.indexOf('ryosaiBrief') >= 0, 'Geheimkästchen geöffnet, Brief gelesen');
+    if (WEG === 'nui') { await f.rede('nui'); await f.waehle('Lest selbst'); await f.abschied(); }
     await f.ding('fetzen', 'Ansehen'); await f.weiter();
     // Fetzen sortieren: Ziel 0..5; Start [4,0,5,2,3,1]
     const ord = [4, 0, 5, 2, 3, 1];
@@ -203,7 +216,12 @@ const WEG = arg.weg || 'nui', BIS = +(arg.bis || 9);
     await f.waehle('Habt Ihr Ryōsai getötet'); await f.waehle('Wer hat Euch von der Lampe'); await f.waehle('Wann habt Ihr die Lampe');
     await f.weiter();
     await f.pruefe((await f.zustand()).flags.gestaendnis, 'Geständnis nach der letzten Frage');
-    await f.waehle(arg.epilog === 'eng' ? 'Im engen Kreis' : 'Öffentlich'); await f.weiter();
+    await f.waehle(arg.epilog === 'eng' ? 'Im engen Kreis' : 'Öffentlich');
+    await f.waehle('Zeigt her'); await f.p.waitForTimeout(400);
+    await f.punkt('s0'); await f.knopf('Einsetzen');
+    await f.punkt('s2'); await f.knopf('nach links drehen'); await f.knopf('nach links drehen'); await f.knopf('nach links drehen');
+    await f.bild(out + '/a5_kintsugi.png'); await f.knopf('Einsetzen'); await f.knopf('Fertig'); await f.weiter();
+    await f.pruefe(!!(await f.zustand()).flags.kintsugi, 'Kintsugi: Ausbruch mit dem richtigen Scherben gefüllt');
     await f.p.waitForSelector('.fEnde', { timeout: 10000 });
     await f.bild(out + '/a5_ende.png');
     await f.pruefe(true, 'Ende erreicht');

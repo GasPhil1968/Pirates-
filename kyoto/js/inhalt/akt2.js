@@ -22,7 +22,7 @@ K.raum({
   figuren: function (S) { return S.akt >= 2 && S.akt <= 3 ? [{ id: 'nui', x: 96, y: 188, ansicht: 'r' }] : []; },
   hotspots: [
     { id: 'nui', figur: 'nui', name: 'Nui', rede: function () { return redeNui2(); }, schau: 'Nui reibt Tusche, ohne zu schreiben. Das Geräusch beruhigt sie, sagt sie. Mich auch.' },
-    { id: 'kaesten', name: 'Kästen mit Gutachten', r: [8, 20, 108, 84], hin: [62, 186], blick: 'l', schau: 'Jahrzehnte von Gutachten. Jedes Kästchen trägt einen Namen. Einer davon ist meiner – das Stück, um das wir uns damals gestritten haben.' },
+    { id: 'kaesten', name: 'Kästen mit Gutachten', r: [8, 20, 108, 84], hin: [62, 186], blick: 'l', schau: async function (S) { await sag('jubei', 'Jahrzehnte von Gutachten. Jedes Kästchen trägt einen Namen. Einer davon ist meiner – das Stück, um das wir uns damals gestritten haben.'); if (!S.flags.kaestenGesehen && !S.flags.kaestchenOffen) { S.flags.kaestenGesehen = true; await sag('jubei', '*Daneben ein kleineres Kästchen aus Holz mit eingelegten Mustern. Kein Schloss. Auf dem Deckel mein Name, in seiner Hand.*'); } } },
     { id: 'nische', name: 'Bildnische', r: [130, 26, 110, 92], hin: [186, 186], schau: 'In der Nische eine Rolle: eine einzige Schale in Tusche, ohne Namen. Nuis Strich. Jetzt erkenne ich ihn.' },
     { id: 'haken', name: 'Lampenhaken', r: [168, 18, 18, 30], hin: [176, 186], schau: async function () { await sag('jubei', 'Ein Haken über dem Tisch, daran die Lampe. So hoch, dass kein Funke aufs Papier fällt.'); if (!K.hatB('lampeHaken')) await sag('jubei', '*Ich sollte Nui fragen, ob er das immer so hielt.*'); } },
     { id: 'tisch', name: 'Arbeitstisch', r: [118, 142, 120, 18], hin: [176, 186], schau: 'Tuschestein, Pinsel, ein Stapel leerer Blätter. Der Platz ist aufgeräumt, wie man nach einem Tod aufräumt: zu ordentlich.' },
@@ -34,6 +34,20 @@ K.raum({
 });
 async function redeNui2() {
   return H.gespraech('nui', [
+    { id: 'kaestchen', t: 'Bei den Gutachten steht ein Kästchen mit meinem Namen.', wichtig: true, wenn: function (S) { return S.flags.kaestenGesehen && !K.hat('kaestchen') && !S.flags.kaestchenOffen; }, f: async function () {
+      await sag('nui', 'Das hat er gebaut, als ich klein war. Ein Geheimkästchen, ohne Schloss. Ich habe es nie aufbekommen.', { stimmung: 'ernst' });
+      await sag('nui', 'Vor ein paar Tagen hat er Euren Namen daraufgeschrieben. Er sagte: „Wer den Fuß zuerst ansieht, bekommt es auf.“ Ich dachte, er meint mich.');
+      K.gib('kaestchen');
+      await sag('jubei', '*Den Fuß zuerst. Das hat er mir gesagt, nicht ihr.*');
+    } },
+    { id: 'brief', t: 'Euer Vater hat mir geschrieben. Lest selbst.', wichtig: true, wenn: function (S) { return S.flags.briefWahl === 'makoto' && !S.flags.briefGezeigt; }, f: async function (S) {
+      S.flags.briefGezeigt = true; K.vertrauen('brief');
+      await sag(null, 'Nui liest. Zweimal. Dann faltet sie das Blatt so, wie es gefaltet war.');
+      await sag('nui', 'Dreizehn Jahre. Er hat beim Essen nie über Euch gesprochen. Jetzt weiß ich, warum.', { stimmung: 'ernst' });
+      await sag('nui', '„Sieh weiter hin.“ Das hat er zu mir auch immer gesagt, wenn ich eine Linie schöner machen wollte, als sie war.');
+      await sag('jubei', 'Behaltet ihn, wenn Ihr wollt.');
+      await sag('nui', 'Nein. Er ist an Euch. Aber danke, dass Ihr ihn mir gezeigt habt.', { stimmung: 'laecheln' });
+    } },
     { id: 'buch', t: 'Darf ich das Gutachtenbuch sehen?', wichtig: true, wenn: function () { return !K.hatB('gutachtenbuch'); }, f: async function () {
       await sag('nui', 'Hier. Die acht Schalen stehen im dritten Monat. „Begutachtet im Hause Fuyuno.“ Ich war dabei und habe gezeichnet.');
       await sag('jubei', 'Und hier, im achten Monat: „Bestandsliste des Verwalters bestätigt.“ Ohne Ort.');

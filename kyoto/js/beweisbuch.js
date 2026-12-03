@@ -67,7 +67,7 @@ function abschnitt() { return SPUREN[reiter] ? 'spuren' : reiter; }
 function zeichneMarken() {
   const M = Buch._marken; M.innerHTML = '';
   const l = [['spuren', 'Spuren']];
-  if (!modus) { l.push(['personen', 'Personen'], ['orte', 'Orte'], ['fragen', 'Offene Fragen'], ['theorien', 'Theorien']); if (K.F('tagesuhr')) l.push(['uhr', 'Tagesuhr']); if (K.F('tafel')) l.push(['tafel', 'Acht Schalen']); }
+  if (!modus) { l.push(['personen', 'Personen'], ['orte', 'Orte'], ['fragen', 'Offene Fragen'], ['theorien', 'Theorien'], ['begriffe', 'Begriffe']); if (K.F('tagesuhr')) l.push(['uhr', 'Tagesuhr']); if (K.F('tafel')) l.push(['tafel', 'Acht Schalen']); }
   l.forEach(function (t) {
     const b = UI.el('button', 'bMarke' + (t[0] === abschnitt() ? ' an' : '') + (t[0] === 'uhr' || t[0] === 'tafel' ? ' tafel' : ''), t[1]);
     b.onclick = function () {
@@ -97,8 +97,9 @@ function personen() {
   Object.keys(K.BES).forEach(function (id) {
     const sp = K.BES[id]; if (id === 'jubei' || !sp.name || /^(kunde|torknecht|magd|passantin|moench|wache|helfer|gast|soanWeiss|beamter)$/.test(id)) return;
     const n = sp.name; const bez = K.GS.beweise.filter(function (b) { const B = K.BEWEISE[b]; if (!B) return false; return (B.titel + ' ' + quelleVon(B) + ' ' + (typeof B.text === 'string' ? B.text : '')).indexOf(n) >= 0; });
-    if (bez.length || K.GS.themen[id]) l.push({ id: id, name: n, bez: bez });
+    if (bez.length || K.GS.themen[id] || (id === 'ryosai')) l.push({ id: id, name: n, bez: bez });
   });
+  if (K.notizen) l.unshift({ id: 'jubei', name: 'Ich – Mizuno Jūbei', bez: [] });
   return l;
 }
 function zeichneLinks() {
@@ -145,6 +146,10 @@ function zeichneLinks() {
     const fragen = K.GS.beweise.filter(function (id) { const b = K.BEWEISE[id]; return b && /\?\s*$/.test(b.titel); });
     if (fragen.length) { liste.appendChild(UI.el('h4', null, 'Fragen, die ich mir notiert habe')); fragen.forEach(function (id) { liste.appendChild(eintragKnopf(id)); }); }
     L.appendChild(liste);
+  } else if (ab === 'begriffe') {
+    const liste = UI.el('div', 'bListe bBegriffe');
+    (K.BEGRIFFE || []).forEach(function (bg) { const e = UI.el('button', 'bPerson' + (bg[0] === person ? ' an' : ''), '<span>' + K.esc(bg[0]) + '</span>'); e.onclick = function () { person = bg[0]; zeichneLinks(); zeichneRechts(); }; liste.appendChild(e); });
+    L.appendChild(liste);
   } else if (ab === 'theorien') {
     const liste = UI.el('div', 'bListe bTheorien');
     const schl = K.GS.beweise.filter(function (id) { const b = K.BEWEISE[id]; return b && b.art === 'geschlossen'; }).reverse();
@@ -162,11 +167,19 @@ function zeichneLinks() {
 function zeichneRechts() {
   const R = Buch._rechts; R.innerHTML = '';
   const ab = abschnitt();
+  if (ab === 'begriffe') {
+    const bg = (K.BEGRIFFE || []).find(function (x) { return x[0] === person; });
+    if (!bg) { R.appendChild(UI.el('div', 'bLeer', 'Wörter, die in diesem Kyōto jeder kennt. Tippe links auf eines.')); return; }
+    R.appendChild(UI.el('h3', null, K.esc(bg[0]))); R.appendChild(UI.el('div', 'bText', K.esc(bg[1]))); return;
+  }
   if (ab === 'personen') {
     const P = personen().find(function (p) { return p.id === person; });
     if (!P) { R.appendChild(UI.el('div', 'bLeer', 'Wen ich getroffen habe und was ich über sie weiß. Tippe links auf einen Namen.')); return; }
     const kopf = UI.el('div', 'bPKopf'); if (K.bildnisElement) kopf.appendChild(K.bildnisElement(P.id, null)); kopf.appendChild(UI.el('h3', null, K.esc(P.name))); R.appendChild(kopf);
-    if (!P.bez.length) R.appendChild(UI.el('p', 'bText', 'Gesprochen, aber noch nichts eingetragen.'));
+    const no = K.notizen ? K.notizen(P.id) : [];
+    if (no.length) { const nb = UI.el('div', 'bEindruck'); nb.appendChild(UI.el('h4', null, P.id === 'jubei' ? 'Was ich über mich weiß' : 'Mein Eindruck')); no.forEach(function (n) { nb.appendChild(UI.el('p', n.alt ? 'alt' : '', n.alt ? '<s>' + K.esc(n.t) + '</s>' : K.esc(n.t))); }); R.appendChild(nb); }
+    if (P.id !== 'jubei' && !P.bez.length && !no.length) R.appendChild(UI.el('p', 'bText', 'Gesprochen, aber noch nichts eingetragen.'));
+    if (P.bez.length) R.appendChild(UI.el('h4', 'bEintraegeKopf', 'Einträge'));
     P.bez.forEach(function (id) { const e = eintragKnopf(id); e.onclick = function () { reiter = 'alle'; auswahl = id; delete K.GS.neueBeweise[id]; UI.aufgabenAktualisieren(); alles(); }; R.appendChild(e); });
     return;
   }

@@ -5,6 +5,16 @@
 @font-face { font-family: 'Mincho'; src: url(../fonts/zen-old-mincho-latin-ext-900-normal.woff2) format('woff2'); font-weight: 900; unicode-range: U+0100-024F, U+1E00-1EFF; }
 @font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-kyo.woff2) format('woff2'); font-weight: 900; unicode-range: U+4EAC; }
 @font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-to.woff2) format('woff2'); font-weight: 900; unicode-range: U+90FD; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-0.woff2) format('woff2'); font-weight: 900; unicode-range: U+7B2C,U+7D42; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-1.woff2) format('woff2'); font-weight: 900; unicode-range: U+4E00,U+4E0A; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-2.woff2) format('woff2'); font-weight: 900; unicode-range: U+4E8C; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-3.woff2) format('woff2'); font-weight: 900; unicode-range: U+4E09; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-4.woff2) format('woff2'); font-weight: 900; unicode-range: U+56DB; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-5.woff2) format('woff2'); font-weight: 900; unicode-range: U+4E94; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-6.woff2) format('woff2'); font-weight: 900; unicode-range: U+5E55; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-7.woff2) format('woff2'); font-weight: 900; unicode-range: U+4E0B; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-8.woff2) format('woff2'); font-weight: 900; unicode-range: U+6A2A; }
+@font-face { font-family: 'MinchoKanji'; src: url(../fonts/zen-old-mincho-kanji-9.woff2) format('woff2'); font-weight: 900; unicode-range: U+65AC; }
 :root {
   --mincho: 'Mincho', 'Hiragino Mincho ProN', 'Yu Mincho', Georgia, serif;
   --sans: 'Atkinson', 'Helvetica Neue', Arial, sans-serif;

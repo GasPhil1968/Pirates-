@@ -86,6 +86,7 @@ function lebenMatsu(a, dt) { matsuTakt += dt; if (matsuTakt > 700) { matsuTakt =
 async function intro() {
   K.UI.sperren(true);
   K.blendeSofort(1);
+  await K.Film.spielen('prolog');
   await K.UI.aktKarte(1);
   K.Ton && K.Ton.besen(7);
   await sag(null, 'Schwarz. Man hört einen Besen über Holz kratzen.');
@@ -177,7 +178,7 @@ async function nuiKommt() {
 async function redeNui1() {
   const S = S_();
   return H.gespraech('nui', [
-    { id: 'beileid', t: 'Euer Vater …', f: async function () { await sag('nui', 'Ihr seid Mizuno Jūbei. Ihr habt ihn vor dem ganzen Markt einen Schätzer genannt, der sieht, was er sehen will.', { stimmung: 'ernst' }); await sag('jubei', 'Ich hatte damals recht mit dem Stück. Mit ihm vielleicht nicht.'); await sag('nui', 'Das hat er auch gesagt. Später. Nie zu Euch.'); } },
+    { id: 'beileid', t: 'Euer Vater …', f: async function () { K.vertrauen('beileid'); await sag('nui', 'Ihr seid Mizuno Jūbei. Ihr habt ihn vor dem ganzen Markt einen Schätzer genannt, der sieht, was er sehen will.', { stimmung: 'ernst' }); await sag('jubei', 'Ich hatte damals recht mit dem Stück. Mit ihm vielleicht nicht.'); await sag('nui', 'Das hat er auch gesagt. Später. Nie zu Euch.'); } },
     { id: 'rolle', t: 'Was tragt Ihr da?', f: async function () { await sag('nui', 'Die Zeichnungen der acht Schalen. Von der Seite und von unten, maßgetreu. Ich habe sie im Frühjahr im Haus Fuyuno gemacht.'); await sag('jubei', 'Ihr? Ich dachte immer, Euer Vater …'); await sag('nui', 'Mein Vater hat geschaut. Ich habe gezeichnet. Ich mische auch die Tusche. Das denkt nie jemand.'); K.beweis('nuiZeichnungen'); } },
     { id: 'vergleich', t: 'Lasst mich die Fundstücke mit Euren Zeichnungen vergleichen.', wichtig: true, wenn: function () { return !K.F('sortiert'); }, f: async function (S) {
       if (!S.flags.nuiVertraut) {
@@ -222,11 +223,25 @@ K.KAEMPFE.k1 = {
   ],
   dauer: 7000
 };
+async function totaWahl() {
+  const S = S_();
+  await sag(null, 'Tōta kniet im Staub, das Handgelenk an die Brust gedrückt. Bevor er in der Gasse verschwindet, bekommt Jūbei seinen Ärmel zu fassen.');
+  const w = await K.frage([
+    { t: '„Lauf. Und such dir einen Herrn, der dich nicht für ein paar Kupferstücke verheizt.“', id: 'jin' },
+    { t: '„Matsu, hol die Wache. Er hat am hellen Tag ein Messer gezogen.“', id: 'gi' },
+    { t: '„Wer hat dich geschickt? Sag es, dann lasse ich los.“', id: 'makoto' }
+  ], 'jubei');
+  S.flags.wegTota = w; K.weg(w);
+  if (w === 'jin') { await sag('tota', '… Ihr seid ein seltsamer Rōnin.'); await sag(null, 'Er rennt. An der Ecke sieht er sich einmal um.'); }
+  else if (w === 'gi') { await sag('matsu', 'Die Wache? Die kommt erst, wenn es dunkel ist, Herr!'); await sag(null, 'Tōta reißt sich los und ist fort, bevor Matsu das Tor erreicht.'); await sag('jubei', '*Pflicht ohne Wache ist ein Wort. Gesagt habe ich es trotzdem.*'); }
+  else { await sag('tota', 'Einer, der zahlt. Wie alle.', { stimmung: 'zorn' }); await sag(null, 'Er windet sich los und rennt.'); await sag('jubei', '*Einer, der zahlt. Und Kihei ist eben verschwunden.*'); }
+}
 K.kampf1 = async function () {
   const S = S_(); S.flags.kampfFaellig = false;
   await sag(null, 'Hinter Kiheis Pult ist niemand mehr. Vom Tor her kommen schnelle Schritte.');
   await K.Kampf.spielen('k1');
   setF('kampf1');
+  await totaWahl();
   K.figurWeg('kihei');
   K.AKT.jubei.x = 344; K.AKT.jubei.y = 182; K.AKT.nui.x = 300; K.AKT.nui.y = 188;
   await sag('nui', 'Er wollte die Zeichnungen. Nicht mich. Die Zeichnungen.', { stimmung: 'erschrocken' });

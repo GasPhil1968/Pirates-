@@ -5,12 +5,18 @@ class Fahrer {
   constructor(p, opt) { this.p = p; this.touch = !!opt.touch; this.log = []; this.schritte = 0; this.fehler = []; }
   async tipp(x, y) { if (this.touch) await this.p.touchscreen.tap(x, y); else await this.p.mouse.click(x, y); await this.p.waitForTimeout(40); }
   async tippEl(sel) { const e = await this.p.waitForSelector(sel, { state: 'visible', timeout: 8000 }); await e.scrollIntoViewIfNeeded(); await this.p.waitForTimeout(30); const b = await e.boundingBox(); if (!b) throw new Error('unsichtbar: ' + sel); await this.tipp(b.x + b.width / 2, b.y + b.height / 2); }
-  async zustand() { return this.p.evaluate(() => ({ raum: KYO.raum(), skript: KYO.skript(), akt: KYO.gs().akt, flags: KYO.gs().flags, beweise: KYO.gs().beweise, inv: KYO.gs().inv, gespr: document.getElementById('gespraech').classList.contains('offen'), wahl: document.getElementById('gespraech').classList.contains('wahl'), modal: !!document.querySelector('.modal.offen'), kampf: !!document.getElementById('kampfSkip') })); }
+  async zustand() { return this.p.evaluate(() => ({ raum: KYO.raum(), skript: KYO.skript(), akt: KYO.gs().akt, flags: KYO.gs().flags, beweise: KYO.gs().beweise, inv: KYO.gs().inv, gespr: document.getElementById('gespraech').classList.contains('offen'), duell: !!document.getElementById('duell'), film: !!document.querySelector('#film.offen'), wahl: document.getElementById('gespraech').classList.contains('wahl'), modal: !!document.querySelector('.modal.offen'), kampf: !!document.getElementById('kampfSkip') })); }
   // Gesprächstext weitertippen, bis eine Wahl, ein Fenster oder Ruhe kommt
   async weiter(max) {
     for (let i = 0; i < (max || 400); i++) {
       const z = await this.zustand();
-      if (z.kampf) { if (this.kampfModus === 'skip') { await this.tippEl('#kampfSkip'); this.log.push('Kampf übersprungen'); } else await this.p.waitForTimeout(200); continue; }
+      if (z.film) { await this.tippEl('#filmSkip'); this.log.push('Zwischensequenz übersprungen'); await this.p.waitForTimeout(500); continue; }
+      if (z.kampf) {
+        if (this.kampfModus === 'skip') { await this.tippEl('#kampfSkip'); this.log.push('Kampf übersprungen'); }
+        else if (this.kampfModus === 'kaempfen' && z.duell) await this.kaempfe();
+        else await this.p.waitForTimeout(200);
+        continue;
+      }
       if (z.wahl) return 'wahl';
       if (z.gespr) { const b = await this.p.$('#gespraech'); const bb = await b.boundingBox(); if (bb) await this.tipp(bb.x + 5, bb.y + bb.height - 5); else await this.p.waitForTimeout(30); continue; }
       if (z.modal) return 'modal';
@@ -18,6 +24,16 @@ class Fahrer {
       await this.p.waitForTimeout(50);
     }
     throw new Error('weiter: hängt');
+  }
+  // Selbst kämpfen: liest die verlangte Antwort und tippt den passenden Knopf (wie ein Spieler, der richtig liest)
+  async kaempfe() {
+    for (let i = 0; i < 3000; i++) {
+      const d = await this.p.evaluate(() => KYO.duell());
+      if (!d) return;
+      if (d.verloren) { this.log.push('Kampf verloren – noch einmal'); this.niederlagen = (this.niederlagen || 0) + 1; await this.tippEl('#duell .dEnde button[data-e="nochmal"]'); await this.p.waitForTimeout(300); return; }
+      if (d.erwartet) { const e = await this.p.$('#duell button[data-z="' + d.erwartet + '"]'); const bb = e && await e.boundingBox(); if (bb) await this.tipp(bb.x + bb.width / 2, bb.y + bb.height / 2); this.kampfEingaben = (this.kampfEingaben || 0) + 1; await this.p.waitForTimeout(120); }
+      else await this.p.waitForTimeout(35);
+    }
   }
   async waehle(teil) {
     await this.weiter();

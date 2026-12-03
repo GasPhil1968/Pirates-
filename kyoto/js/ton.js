@@ -127,6 +127,25 @@ T.effekt = function (art) {
   else if (art === 'richtig') { ton(523, 0.2, 'sine', 0.05, t); ton(784, 0.4, 'sine', 0.05, t + 0.1); }
   else if (art === 'papier') { rausch(0.25, 'bandpass', 4000, 0.7, 0.04, t); }
   else if (art === 'tuer') { rausch(0.45, 'bandpass', 500, 2, 0.06, t); }
+  // Hyōshigi: zwei Klapphölzer, dann der beschleunigende Wirbel wie vor einem Akt im Kabuki
+  else if (art === 'hyoshigi') { [0, 0.55, 1.0, 1.3, 1.52, 1.68, 1.8, 1.89, 1.96, 2.02].forEach(function (d, i) { rausch(0.05, 'bandpass', 2400, 4, i < 2 ? 0.35 : 0.2, t + d); ton(1800, 0.04, 'square', i < 2 ? 0.05 : 0.025, t + d); }); }
+  else if (art === 'feuerglocke') { for (let i = 0; i < 7; i++) { const w = t + i * 0.33; [900, 1430, 2350].forEach(function (f, k) { ton(f, 0.7 - k * 0.15, 'triangle', 0.05 / (k + 1), w); }); } }
+  else if (art === 'tempelglocke') { [[82, 7, 0.16], [83.2, 7, 0.1], [166, 5, 0.06], [227, 4, 0.04], [347, 3, 0.03]].forEach(function (q) { ton(q[0], q[1], 'sine', q[2], t); }); rausch(0.15, 'lowpass', 400, 1, 0.1, t); }
+  else if (art === 'perfekt') { T.effekt('klirr'); ton(1320, 0.8, 'sine', 0.04, t + 0.03); ton(1980, 0.9, 'sine', 0.025, t + 0.06); }
+  else if (art === 'kiai') { const f = rausch(0.22, 'bandpass', 700, 2.5, 0.18, t); f.frequency.linearRampToValueAtTime(450, t + 0.2); }
+};
+// Shakuhachi-artige Flöte für Zwischensequenzen: Atemgeräusch, Tonhöhe von unten angeblasen, leichtes Vibrato
+T.floete = function (noten) {
+  if (!ac) return; let t = ac.currentTime + 0.05;
+  (noten || [[392, 2.4], [349, 1.6], [294, 3.2]]).forEach(function (n) {
+    const o = ac.createOscillator(), g = ac.createGain(), l = ac.createOscillator(), lg = ac.createGain();
+    o.type = 'sine'; o.frequency.setValueAtTime(n[0] * 0.94, t); o.frequency.linearRampToValueAtTime(n[0], t + 0.28);
+    l.frequency.value = 5; lg.gain.value = n[0] * 0.01; l.connect(lg); lg.connect(o.frequency);
+    g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(0.06, t + 0.2); g.gain.setValueAtTime(0.06, t + Math.max(0.3, n[1] - 0.35)); g.gain.linearRampToValueAtTime(0.0001, t + n[1]);
+    o.connect(g); g.connect(musikG); o.start(t); l.start(t); o.stop(t + n[1] + 0.05); l.stop(t + n[1] + 0.05);
+    rausch(n[1], 'bandpass', n[0] * 2, 3, 0.018, t, musikG);
+    t += n[1] * 0.94;
+  });
 };
 // Genshichis Lied: Phrasen mit Saitenklang (Biwa, mit Sawari-Schnarren)
 T.biwa = function (phrase) {

@@ -432,7 +432,8 @@ function einstellungen() {
   zeile('Texttempo', [['ruhig', 0.6], ['normal', 1], ['sofort', 9]], function () { return K.EINST.tempo; }, function (v) { K.EINST.tempo = v; });
   zeile('Musik', [['aus', 0], ['leise', 0.35], ['normal', 0.6]], function () { return K.EINST.musik; }, function (v) { K.EINST.musik = v; K.Ton && K.Ton.lautstaerke(); });
   zeile('Geräusche', [['aus', 0], ['leise', 0.45], ['normal', 0.8]], function () { return K.EINST.ton; }, function (v) { K.EINST.ton = v; K.Ton && K.Ton.lautstaerke(); });
-  zeile('Kampfszenen', [['ansehen', false], ['immer überspringen', true]], function () { return K.EINST.kampfAuto; }, function (v) { K.EINST.kampfAuto = v; });
+  zeile('Kämpfe', [['selbst kämpfen', 'kaempfen'], ['als Film', 'film'], ['überspringen', 'aus']], function () { return K.Kampf.modus(); }, function (v) { K.EINST.kampfModus = v; K.EINST.kampfAuto = v === 'aus'; });
+  zeile('Schwierigkeit', [['leicht', 'leicht'], ['normal', 'normal'], ['schwer', 'schwer']], function () { return K.EINST.kampfStufe || 'normal'; }, function (v) { K.EINST.kampfStufe = v; });
   zeile('Blut und Härte', [['an', true], ['aus', false]], function () { return K.EINST.blut !== false; }, function (v) { K.EINST.blut = v; });
   return d;
 }
@@ -447,12 +448,14 @@ UI.aktKarte = function (n) {
     const cv = K.aktBild ? K.aktBild(n) : null;
     const box = el('div', 'akBox');
     if (cv) box.appendChild(cv);
+    if (K.AKT_ZEICHEN) box.appendChild(el('div', 'akKanji', K.AKT_ZEICHEN[n]));
     box.appendChild(el('div', 'akNr', 'Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][n]));
     box.appendChild(el('div', 'akTitel', K.esc(a.titel)));
     if (a.zeile) box.appendChild(el('div', 'akZeile', K.esc(a.zeile)));
+    if (K.AKT_HAIKU && K.AKT_HAIKU[n]) box.appendChild(el('div', 'akHaiku', K.esc(K.AKT_HAIKU[n]).replace(/\n/g, '<br>')));
     box.appendChild(el('div', 'akWeiter', 'Antippen zum Weiterspielen'));
     m.appendChild(box); $('modals').appendChild(m);
-    K.Ton && K.Ton.effekt('gong');
+    K.Ton && K.Ton.effekt('hyoshigi');
     const zu = function () { m.remove(); res(); };
     if (K.schnell) setTimeout(zu, 5); else setTimeout(function () { m.addEventListener('pointerup', zu); }, 600);
   });

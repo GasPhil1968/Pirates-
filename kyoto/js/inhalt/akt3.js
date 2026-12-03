@@ -196,6 +196,7 @@ K.nachtweg = async function () {
   await K.blende(false, 400);
   await K.Kampf.spielen('k2');
   setF('kampf2'); K.figurenNeu();
+  if (K.GS.flags.wegTota === 'jin') await sag('genshichi', 'Einer von ihnen stand die ganze Zeit hinten bei den Booten. Er hat nicht mitgemacht. Er roch nach Kiheis Hof.');
   K.AKT.jubei.x = 340; K.AKT.jubei.y = 186;
   await sag('kanbei', 'Seid Ihr unverletzt, Genshichi?');
   await sag('genshichi', 'Mein Stolz hat einen Kratzer. Die Laute nicht.');

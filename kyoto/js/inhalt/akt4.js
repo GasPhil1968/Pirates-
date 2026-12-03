@@ -120,7 +120,7 @@ async function herkunftStreit() {
     await sag('gast', 'Masuya. Ein Erbstück von deinem Großvater? Du hast mir „Herbstabend“ für zweihundert Kan angeboten.');
     await chiyoErzaehlt(true);
   } else {
-    S.flags.wegNui = true; S.flags.nuiImTee = true; K.figurenNeu();
+    S.flags.wegNui = true; S.flags.nuiImTee = true; K.vertrauen('teeraum'); K.figurenNeu();
     await sag(null, 'Nui kriecht durch den Eingang, die Rolle voran, und legt ein Blatt auf die Matte.');
     await sag('nui', 'Schale Nr. 8 des Hauses Fuyuno, gezeichnet im dritten Monat. Seht den Fuß: ein Ausbruch, halbmondförmig, bei vier Uhr, zwei Fingerbreit lang.');
     await sag('nui', 'Ich habe ihn gezeichnet, weil man mir sagte, man müsse ihn eines Tages wiederfinden können.', { stimmung: 'ernst' });

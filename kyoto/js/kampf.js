@@ -11,10 +11,22 @@ let def, zeit, real, hg, akteure, dinge, schritte, idx, aufl, wackel, blitz, tex
 let kam, kamVon, zeitlupe, stopp, einblendung, dunkel, dunkelZiel, lichter;
 
 function absolut(l) { let t = 0; return l.map(function (s) { if (s.t !== undefined) t = s.t; else t += (s.w || 0); return Object.assign({}, s, { t: t }); }); }
-Kampf.spielen = function (id) {
+Kampf.modus = function () { return K.EINST.kampfModus || (K.EINST.kampfAuto ? 'aus' : 'kaempfen'); };
+Kampf.spielen = async function (id) {
+  let modus = Kampf.modus();
+  for (let n = 0; n < 30; n++) {
+    const r = await einmal(id, modus);
+    if (r === 'nochmal') continue;
+    if (r === 'film') { modus = 'film'; continue; }
+    K.GS.kampf = K.GS.kampf || {}; K.GS.kampf[id] = r;
+    return r;
+  }
+  return 'übersprungen';
+};
+function einmal(id, modus) {
   return new Promise(function (res) {
     def = K.KAEMPFE[id];
-    if (K.EINST.kampfAuto) { res('übersprungen'); return; }
+    if (modus === 'aus') { res('übersprungen'); return; }
     aufl = res; zeit = 0; real = 0; idx = 0; wackel = 0; blitz = 0; teile = []; boegen = []; linien = 0; stopp = 0; zeitlupe = { f: 1, bis: 0 }; einblendung = null;
     dunkel = def.dunkel || 0; dunkelZiel = dunkel; lichter = def.lichter ? def.lichter.slice() : [];
     hg = K.leinwand(def.breite || W, H); const g = K.maler(hg); K.MALEN[def.hg](g, K.GS); if (K.MALEN[def.hg + 'Vorne'] && def.vorne !== false) K.MALEN[def.hg + 'Vorne'](g, K.GS);
@@ -30,6 +42,7 @@ Kampf.spielen = function (id) {
     const hart = K.EINST.blut !== false;
     schritte = absolut(def.schritte.filter(function (s) { return hart ? !s.ohneBlut : !s.nurBlut; }));
     def._dauer = schritte.length ? schritte[schritte.length - 1].t + 300 : def.dauer;
+    D = null;
     kam = { x: def.kamera || 0, y: 0, s: 1 }; kamVon = null;
     Kampf.aktiv = true; K.pause = true; K.UI && K.UI.kino && K.UI.kino(false); document.body.classList.add('imKampf'); document.getElementById('ortsname').classList.remove('da');
     const r = document.getElementById('szeneRahmen');
@@ -39,12 +52,14 @@ Kampf.spielen = function (id) {
     skipEl = document.createElement('button'); skipEl.id = 'kampfSkip'; skipEl.className = 'knopf'; skipEl.textContent = def.skipText || 'Kampf überspringen ▸▸';
     skipEl.onclick = function () { ende('übersprungen'); };
     document.body.appendChild(skipEl);
+    if (modus === 'kaempfen' && def.duell) duellStart();
     K.Ton && K.Ton.kampfMusik(true);
   });
-};
+}
 function ende(art) {
   if (!Kampf.aktiv) return;
   Kampf.aktiv = false; K.pause = false; document.body.classList.remove('imKampf');
+  duellAufraeumen();
   [textEl, titelEl, skipEl].forEach(function (e) { if (e) e.remove(); });
   K.Ton && K.Ton.kampfMusik(false);
   const r = aufl; aufl = null; if (r) r(art);
@@ -66,8 +81,9 @@ Kampf.takt = function (dtReal) {
   if (linien > 0) linien -= dt;
   if (einblendung && real > einblendung.bis) einblendung = null;
   if (def.umgebung) def.umgebung(dt, zeit, teile);
+  if (D) duellTakt();
   zeichnen();
-  if (zeit >= (def._dauer || def.dauer)) ende('gesehen');
+  if (!D && Kampf.aktiv && zeit >= (def._dauer || def.dauer)) ende('gesehen');
 };
 function bewegen(a, dt) {
   if (a.von) { const p = K.clamp((zeit - a.von.t) / a.von.d, 0, 1), e = a.von.linear ? p : (p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2); const ox = a.x; a.x = a.von.x0 + (a.von.x1 - a.von.x0) * e; a.y = a.von.y0 + (a.von.y1 - a.von.y0) * e; if (a.von.staub && Math.abs(a.x - ox) > 0.2 && Math.random() < 0.5) staub(a.x - (a.x > ox ? 4 : -4), a.y, 1); if (p >= 1) a.von = null; }
@@ -221,4 +237,188 @@ function zeichnen() {
   if (blitz > 0) { ctx.globalAlpha = Math.min(1, blitz) * 0.7; ctx.fillStyle = '#fbecc4'; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1; blitz = Math.max(0, blitz - 0.1); }
   ctx.fillStyle = '#0b0b0e'; ctx.fillRect(0, 0, W, 14); ctx.fillRect(0, H - 14, W, 14);
 }
+// ------------------------------------------------------------ Selbst kämpfen
+// Der Gegner verrät seinen Angriff durch seine Haltung (Kamae). Hoher Hieb → oben abwehren, fegender Tiefschlag →
+// darüber springen, Stoß oder Wurf → zur Seite ausweichen, Finte → ruhig bleiben. Wer spät und richtig liest, pariert
+// vollkommen und bekommt eine Lücke für einen Gegenschlag. Jeder Treffer kostet Haltung; wer keine mehr hat, geht in
+// die Knie. Niederlage ist keine Sackgasse: noch einmal, als Film ansehen oder weiter.
+const ANGRIFF = {
+  hoch: { tell: 'k_blockHoch', schlag: 'k_schlagTief', antwort: 'oben', hinweis: 'holt hoch aus' },
+  tief: { tell: 'k_ducken', schlag: 'k_fegen', antwort: 'unten', hinweis: 'geht tief in die Knie' },
+  stoss: { tell: 'k_bereit', schlag: 'k_ausfall', antwort: 'seite', hinweis: 'zieht die Spitze zurück' },
+  finte: { tell: 'k_blockHoch', schlag: null, antwort: null, hinweis: 'hebt die Waffe – und zögert' },
+  wurf: { tell: 'k_werfen', schlag: 'k_werfen', antwort: 'seite', hinweis: 'greift in den Ärmel' }
+};
+const NAME_Z = { oben: 'Oben', unten: 'Unten', seite: 'Seite', schlag: 'Schlag' };
+const STUFE = {
+  leicht: { tell: 1.5, fenster: 0, perfekt: 0.5, luecke: 1000, j: 2, hinweis: true },
+  normal: { tell: 1, fenster: 0.3, perfekt: 0.38, luecke: 720, j: 0, hinweis: false },
+  schwer: { tell: 0.72, fenster: 0.42, perfekt: 0.28, luecke: 480, j: -1, hinweis: false }
+};
+let D = null, duellEl = null;
+function plan(rel, s) { const t = zeit + rel; const neu = Object.assign({}, s, { t: t }); let i = schritte.length; while (i > idx && schritte[i - 1].t > t) i--; schritte.splice(i, 0, neu); }
+function planFolge(rel, liste) { let t = rel; (liste || []).forEach(function (s) { t += s.w || 0; plan(t, s); }); return t; }
+function waehle(m) { const l = []; Object.keys(m).forEach(function (k) { for (let i = 0; i < m[k]; i++) l.push(k); }); return l[Math.floor(Math.random() * l.length)]; }
+function rueck(t, art) { if (!textEl) return; textEl.textContent = t; textEl.style.opacity = 1; textEl.dataset.art = art || ''; clearTimeout(rueck._t); rueck._t = setTimeout(function () { if (textEl && D) textEl.style.opacity = 0; }, 1100); }
+function duellStart() {
+  const c = def.duell, st = STUFE[K.EINST.kampfStufe] || STUFE.normal;
+  const gegner = c.gegner.filter(function (g) { return !g.wenn || g.wenn(K.GS); });
+  D = { c: c, st: st, gegner: gegner, gi: 0, jMax: Math.max(2, (c.haltung || 5) + st.j), phase: 'intro', naechste: 0, ergebnis: null, endeBei: 0, jx: c.jx, gx: c.gx };
+  D.s = c.gx > c.jx ? 1 : -1; D.j = D.jMax;
+  schritte = absolut(typeof c.intro === 'function' ? c.intro(K.GS) : (c.intro || []));
+  D.naechste = (schritte.length ? schritte[schritte.length - 1].t : 0) + 600;
+  gegnerAuf(); duellUI();
+}
+function gegnerAuf() { const g = D.gegner[D.gi]; D.g = g.haltung || 4; D.gMax = D.g; D.folge = (g.folge || []).slice(); D.lehre = g.lehre ? 4 : 0; anzeige(); }
+function austausch() {
+  const g = D.gegner[D.gi], a = akteure[g.a], A0 = D.folge.length ? D.folge.shift() : waehle(g.muster);
+  const A = ANGRIFF[A0], tell = Math.round((g.tell || 950) * D.st.tell);
+  D.art = A0; D.tell = tell; D.treffer = zeit + tell; D.fensterAb = zeit + tell * D.st.fenster; D.eingabe = null; D.phase = 'tell';
+  plan(0, { a: g.a, pose: A.tell, blend: 170 });
+  if (A0 === 'stoss') plan(0, { a: g.a, x: D.gx + D.s * 7, d: 220 });
+  plan(Math.round(tell * 0.25), { funken: [a.x - D.s * 9, a.y - (A0 === 'tief' ? 16 : 38), 2] });
+  if (A0 === 'finte') { plan(Math.round(tell * 0.62), { a: g.a, pose: 'k_bereit', blend: 200 }); D.treffer = zeit + Math.round(tell * 0.62) + 280; }
+  if (D.st.hinweis || D.lehre > 0) { D.lehre--; rueck(g.name + ' ' + A.hinweis + (A.antwort ? ' – ' + NAME_Z[A.antwort] + '!' : ' – warte!'), 'hinweis'); }
+}
+function eingabe(z) {
+  if (!D) return;
+  if (D.phase === 'luecke') { if (z === 'schlag' && zeit >= D.lueckeAb - 150) gegenschlag(); return; }
+  if (D.phase !== 'tell' || D.eingabe) return;
+  D.eingabe = z;
+  const A = ANGRIFF[D.art];
+  if (!A.antwort) { aufloesen(false, zeit < D.fensterAb + D.tell * 0.3 ? 'frueh' : 'falsch'); return; }
+  if (zeit < D.fensterAb) { aufloesen(false, 'frueh'); return; }
+  aufloesen(z === A.antwort, (D.treffer - zeit) <= D.tell * D.st.perfekt ? 'perfekt' : 'gut');
+}
+function aufloesen(ok, art) {
+  const g = D.gegner[D.gi], A = ANGRIFF[D.art], a = akteure[g.a], j = akteure.jubei;
+  D.phase = 'aufl';
+  const bis = Math.max(0, Math.round(D.treffer - zeit));
+  if (D.art === 'finte') {
+    if (ok) { rueck('Ruhig geblieben – eine Lücke!', 'gut'); oeffnen(bis + 60); return; }
+    plan(60, { a: g.a, pose: 'k_ausfall', x: D.gx - D.s * 9, d: 150, ton: 'whoosh' });
+    treffer(1, 200, art === 'frueh' ? 'Zu früh – eine Finte.' : 'Eine Finte. Gelesen, aber zu hastig.');
+    weiter(760); return;
+  }
+  plan(bis, { a: g.a, pose: A.schlag, blend: 90, ton: D.art === 'wurf' ? 'zisch' : 'whoosh' });
+  if (D.art === 'stoss') plan(bis, { a: g.a, x: D.gx - D.s * 10, d: 140 });
+  if (D.art === 'wurf') plan(bis + 110, { staub: [j.x + (ok ? -D.s * 14 : 0), j.y, 4] });
+  if (ok) {
+    if (A.antwort === 'oben') plan(Math.max(0, bis - 70), { a: 'jubei', pose: 'k_blockHoch', blend: 70 });
+    if (A.antwort === 'unten') plan(Math.max(0, bis - 90), { a: 'jubei', pose: 'k_sprung', sprung: [15, 430], blend: 70 });
+    if (A.antwort === 'seite') plan(Math.max(0, bis - 70), { a: 'jubei', pose: 'k_ducken', x: D.jx - D.s * 12, d: 170 });
+    const perfekt = art === 'perfekt';
+    plan(bis, { ton: perfekt ? 'perfekt' : (A.antwort === 'oben' ? (g.klang || 'klirr') : 'whoosh'), funken: A.antwort === 'oben' ? [(j.x + a.x) / 2, j.y - 36, perfekt ? 24 : 10] : null, stopp: perfekt ? 90 : 30 });
+    rueck(perfekt ? 'Vollkommen!' : A.antwort === 'oben' ? 'Pariert.' : A.antwort === 'unten' ? 'Übersprungen.' : 'Ausgewichen.', 'gut');
+    D.g -= 1; anzeige();
+    if (D.g <= 0) { besiegt(bis + 240); return; }
+    if (perfekt) { plan(bis + 60, { a: g.a, pose: 'k_getroffen', blend: 80 }); oeffnen(bis + 90); }
+    else weiter(bis + 460);
+  } else {
+    treffer(g.wucht || 1, bis + 30, art === 'frueh' ? 'Zu früh.' : art === 'verpasst' ? 'Getroffen.' : 'Falsch gelesen.');
+    weiter(bis + 680);
+  }
+}
+function treffer(n, wann, txt) {
+  const j = akteure.jubei, g = D.gegner[D.gi];
+  plan(wann, { a: 'jubei', pose: 'k_getroffen', blend: 60, wackel: 5, ton: 'schlag', blut: g.klinge ? [j.x, j.y - 30, 8, -D.s, def.boden || 192] : null });
+  D.j -= n; rueck(txt, 'schlecht'); anzeige();
+  if (D.j <= 0) niederlage(wann + 320);
+}
+function oeffnen(wann) { D.phase = 'luecke'; D.lueckeAb = zeit + wann; D.lueckeBis = D.lueckeAb + D.st.luecke; }
+function gegenschlag() {
+  const g = D.gegner[D.gi], a = akteure[g.a], j = akteure.jubei, c = D.c;
+  D.phase = 'aufl'; duellEl.classList.remove('luecke');
+  plan(0, { a: 'jubei', pose: c.jSchlag || 'k_ausfall', x: D.jx + D.s * 9, d: 130, ton: 'kiai', blend: 70 });
+  plan(130, { a: g.a, pose: 'k_getroffen', ton: c.jKlang || 'schlag', staub: [a.x, a.y, 6], stopp: 80, bogen: [(j.x + a.x) / 2, j.y - 30, 15, D.s > 0 ? -1.3 : 1.8, D.s > 0 ? 0.7 : 3.9] });
+  rueck('Getroffen!', 'gut');
+  D.g -= 1; anzeige();
+  if (D.g <= 0) besiegt(380); else weiter(560);
+}
+function weiter(wann) {
+  if (D.phase === 'verloren') return;
+  const g = D.gegner[D.gi];
+  plan(wann, { a: 'jubei', pose: 'k_bereit', x: D.jx, d: 240, blend: 160 });
+  plan(wann, { a: g.a, pose: 'k_bereit', x: D.gx, d: 240, blend: 160 });
+  if (D.phase !== 'verloren') { D.phase = 'pause'; D.naechste = zeit + wann + 380 + Math.random() * 420; }
+}
+function besiegt(wann) {
+  const g = D.gegner[D.gi];
+  D.phase = 'aufl';
+  plan(wann, { a: 'jubei', pose: 'k_bereit', x: D.jx, d: 260, blend: 200 });
+  let t = planFolge(wann, g.ab || [{ a: g.a, pose: 'k_knie', ton: 'fall' }]);
+  D.gi++;
+  if (D.gi < D.gegner.length) {
+    const n = D.gegner[D.gi]; t = planFolge(t + 500, n.auftritt || []);
+    gegnerAuf(); D.phase = 'pause'; D.naechste = zeit + t + 500;
+  } else {
+    t = planFolge(t + 300, typeof D.c.finale === 'function' ? D.c.finale(K.GS) : D.c.finale);
+    D.phase = 'finale'; D.ergebnis = 'gewonnen'; D.endeBei = zeit + t + 700;
+    duellEl.classList.add('fertig');
+  }
+}
+function niederlage(wann) {
+  const g = D.gegner[D.gi];
+  D.phase = 'verloren';
+  plan(wann, { a: 'jubei', pose: 'k_knie', blend: 220, ton: 'fall' });
+  plan(wann + 200, { a: g.a, pose: 'k_bereit', x: D.gx, d: 300 });
+  D.verlorenAb = zeit + wann + 900;
+}
+function zeigeNiederlage() {
+  D.endeGezeigt = true;
+  const e = duellEl.querySelector('.dEnde');
+  e.innerHTML = '<p>Jūbei geht in die Knie.</p>';
+  [['nochmal', 'Noch einmal'], ['film', 'Als Film ansehen'], ['verloren', 'Weiter']].forEach(function (o) { const b = document.createElement('button'); b.className = 'knopf' + (o[0] === 'nochmal' ? ' an' : ''); b.dataset.e = o[0]; b.textContent = o[1]; b.onclick = function (ev) { ev.stopPropagation(); ende(o[0]); }; e.appendChild(b); });
+  duellEl.classList.add('verloren');
+}
+function pips(n, m) { let s = ''; for (let i = 0; i < m; i++) s += '<i class="' + (i < n ? 'voll' : '') + '"></i>'; return s; }
+function anzeige() {
+  if (!duellEl) return;
+  const g = D.gegner[Math.min(D.gi, D.gegner.length - 1)];
+  duellEl.querySelector('.dJ .dPips').innerHTML = pips(D.j, D.jMax);
+  duellEl.querySelector('.dG .dName').textContent = g.name;
+  duellEl.querySelector('.dG .dPips').innerHTML = pips(Math.max(0, D.gi < D.gegner.length ? D.g : 0), D.gMax);
+}
+function duellUI() {
+  const r = document.getElementById('szeneRahmen');
+  duellEl = document.createElement('div'); duellEl.id = 'duell';
+  duellEl.innerHTML = '<div class="dLeiste dJ"><span class="dName">Jūbei</span><span class="dPips"></span></div><div class="dLeiste dG"><span class="dName"></span><span class="dPips"></span></div>' +
+    '<div class="dKnoepfe"><div class="dAbwehr"><button data-z="oben"><b>上</b><span>Oben</span><i>↑</i></button><button data-z="unten"><b>下</b><span>Unten</span><i>↓</i></button><button data-z="seite"><b>横</b><span>Seite</span><i>←</i></button></div><button data-z="schlag" class="dSchlag"><b>斬</b><span>Schlag</span><i>Leertaste</i></button></div><div class="dEnde"></div>';
+  r.appendChild(duellEl);
+  duellEl.querySelectorAll('.dKnoepfe button').forEach(function (b) { b.addEventListener('pointerdown', function (e) { e.preventDefault(); e.stopPropagation(); eingabe(b.dataset.z); b.classList.add('an'); setTimeout(function () { b.classList.remove('an'); }, 170); }); });
+  let w0 = null;
+  duellEl.addEventListener('pointerdown', function (e) { if (e.target.closest('button')) return; w0 = [e.clientX, e.clientY]; });
+  duellEl.addEventListener('pointerup', function (e) { if (!w0 || e.target.closest('button')) return; const dx = e.clientX - w0[0], dy = e.clientY - w0[1]; w0 = null; if (Math.hypot(dx, dy) < 26) { eingabe('schlag'); return; } if (Math.abs(dy) > Math.abs(dx)) eingabe(dy < 0 ? 'oben' : 'unten'); else eingabe('seite'); });
+  document.addEventListener('keydown', duellTaste, true);
+  textEl.classList.add('imDuell');
+  anzeige();
+}
+function duellTaste(e) {
+  if (!D) return; const k = e.key;
+  const z = (k === 'ArrowUp' || k === 'w' || k === 'W') ? 'oben' : (k === 'ArrowDown' || k === 's' || k === 'S') ? 'unten' : (k === 'ArrowLeft' || k === 'ArrowRight' || k === 'a' || k === 'A' || k === 'd' || k === 'D') ? 'seite' : (k === ' ' || k === 'Enter') ? 'schlag' : null;
+  if (z) { e.preventDefault(); e.stopPropagation(); eingabe(z); }
+}
+function duellTakt() {
+  if (D.phase === 'intro' && idx >= schritte.length && zeit >= D.naechste - 300) D.phase = 'pause';
+  if (D.phase === 'pause' && zeit >= D.naechste && idx >= schritte.length) austausch();
+  else if (D.phase === 'tell' && !D.eingabe && zeit >= D.treffer) { if (!ANGRIFF[D.art].antwort) aufloesen(true, 'ruhig'); else aufloesen(false, 'verpasst'); }
+  else if (D.phase === 'luecke' && zeit > D.lueckeBis) { duellEl.classList.remove('luecke'); weiter(0); }
+  if (duellEl) duellEl.classList.toggle('luecke', D.phase === 'luecke' && zeit >= D.lueckeAb - 150);
+  if (D.phase === 'verloren' && zeit >= D.verlorenAb && !D.endeGezeigt) zeigeNiederlage();
+  if (D.endeBei && zeit >= D.endeBei) ende(D.ergebnis);
+}
+function duellAufraeumen() {
+  document.removeEventListener('keydown', duellTaste, true);
+  if (duellEl) { duellEl.remove(); duellEl = null; }
+  D = null;
+}
+// Zustand für Prüfläufe: was jetzt die richtige Antwort wäre (nur zum Testen)
+Kampf.duellZustand = function () {
+  if (!D) return null;
+  const A = ANGRIFF[D.art] || {};
+  const fenster = D.phase === 'tell' && !D.eingabe && zeit >= D.fensterAb + 40 && zeit <= D.treffer - 30;
+  const luecke = D.phase === 'luecke' && zeit >= D.lueckeAb && zeit <= D.lueckeBis - 40;
+  return { phase: D.phase, art: D.art, erwartet: luecke ? 'schlag' : (fenster ? A.antwort : null), j: D.j, g: D.g, gegner: D.gi, verloren: !!D.endeGezeigt };
+};
+
 })(K);
