@@ -440,6 +440,7 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 #sub.narr span { font: italic 500 clamp(15px, calc(var(--u) * 5.6), 25px)/1.4 var(--f-quiet); color: var(--washi2); }
 #cbar { position: absolute; right: calc(var(--u) * 4); top: calc(var(--u) * 2); display: none; z-index: 13; color: var(--washi3); }
 #cbar .act { font-size: 13px; min-height: 36px; opacity: .78; }
+#cbar { gap: 18px; }
 #cbar .act:hover { opacity: 1; }
 
 /* ---------------------------------------------------------------- Kreuzverhör (Fassung 2.0)
@@ -516,3 +517,36 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 @keyframes bxIn { from { opacity: 0; } to { opacity: 1; } }
 #wrap.short .card.akt .hk, .card.akt .hk { }
 @media (max-height: 420px) { .card.akt .zk b { font-size: 24px; } .card.akt .zk b.end { font-size: 19px; } .card.akt .k2 { font-size: 24px; } .card.akt .hk { font-size: 15px; margin-top: 8px; } }
+
+/* ---- Kino: „Zwischensequenzen“ im Hauptmenü und unter „Innehalten“ – ein Programmheft in Akten, zwei Spalten wo Platz ist */
+.panel.kino { width: min(980px, calc(var(--Wf, 100vw) * .94)); max-height: 92%; }
+.panel.kino .kintro { margin: -8px 0 6px; font-size: 14px; color: var(--ash); }
+.panel.kino .kwarn { margin: -8px 0 6px; font-size: 14px; color: var(--washi3); }
+.krow:disabled { cursor: default; opacity: .5; }
+.krow:disabled:hover { background: none; }
+.krow:disabled:hover::after { display: none; }
+/* weiche Kante unten, solange noch mehr folgt */
+.panel.kino .scroll.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 30px), rgba(0,0,0,.25)); mask-image: linear-gradient(to bottom, #000 calc(100% - 30px), rgba(0,0,0,.25)); }
+.panel.kino .scroll { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); column-gap: 20px; align-content: start; }
+.kgrp { grid-column: 1 / -1; display: flex; align-items: baseline; gap: 12px; margin: 10px 0 2px; padding: 0 6px 4px; font: 600 13px/1.2 var(--f-title); letter-spacing: .14em; text-transform: uppercase; color: var(--washi3); box-shadow: inset 0 -1px 0 var(--line); }
+.kgrp:first-child { margin-top: 2px; }
+.kgrp .kz { font: 700 15px/1 var(--f-title); letter-spacing: .08em; color: var(--ash); text-transform: none; }
+.krow { width: 100%; min-width: 0; box-shadow: none; padding: 6px; gap: 12px; }
+.krow .kimg { width: 104px; height: 47px; object-fit: cover; flex: none; background: var(--char); box-shadow: 0 0 0 1px rgba(233,234,230,.14); transition: filter .2s; }
+.krow .kimg.none { background: linear-gradient(160deg, var(--char), #0d0f13); }
+.krow .ktx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.krow b { font: 700 15px/1.2 var(--f-title); color: var(--washi); }
+.krow small { font: italic 500 13.5px/1.25 var(--f-quiet); color: var(--ash); }
+.krow.neu .kimg { filter: saturate(.5) brightness(.82); }
+.krow.neu:hover .kimg, .krow.neu:focus-visible .kimg { filter: none; }
+.krow.last { background: rgba(233,234,230,.05); }
+.krow.last::after { content: ''; position: absolute; left: -10px; top: 12px; bottom: 12px; width: 2px; background: var(--shu2); }
+#wrap.short .panel.kino .kintro { display: none; }
+#wrap.short .panel.kino .scroll { grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); column-gap: 16px; }
+#wrap.short .kgrp { margin: 8px 0 0; padding-bottom: 3px; font-size: 11.5px; }
+#wrap.short .kgrp .kz { font-size: 13px; }
+#wrap.short .krow { padding: 5px 4px; gap: 10px; }
+#wrap.short .krow .kimg { width: 84px; height: 38px; }
+#wrap.short .krow b { font-size: 14px; }
+#wrap.short .krow small { font-size: 12.5px; }
+

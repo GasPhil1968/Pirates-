@@ -2,7 +2,7 @@
 
 Die Kurzlösung zeigt einen vollständigen Weg. Alternativen stehen in Klammern, Fehlversuche mit eigener Reaktion sind mit ✗ markiert.
 
-Zwischensequenzen und Kämpfe laufen als Film ab: Tippen springt zur nächsten Einstellung, „Überspringen“ (oder Esc) beendet sie. Nach einem Kampf geht die Geschichte von selbst weiter. Alles Gesehene lässt sich unter „Szenen ansehen“ wieder abspielen. Jeder Akt beginnt mit einer Aktkarte (第一幕 … 第五幕) und einem Haiku.
+Zwischensequenzen und Kämpfe laufen als Film ab: Tippen springt zur nächsten Einstellung, „Überspringen“ (oder Esc) beendet sie. Nach einem Kampf geht die Geschichte von selbst weiter. Alle Filme und Kämpfe lassen sich unter „Zwischensequenzen“ (Titelbild und Innehalten) noch einmal ansehen. Jeder Akt beginnt mit einer Aktkarte (第一幕 … 第五幕) und einem Haiku.
 
 ## Akt I – Die leere Bahre (Laden in der Gegenwart, Bühne im Burghof)
 1. **Maske im Laden:** Mit Tada reden, die Hängerolle lesen und die Maske vom Tresen nehmen. Maske → Ansehen öffnet die Innenseite. Die Pflöcke werden von **rechts nach links** gelesen: rechts Welle, Mitte Mond, links Kiefer. (✗ von links gelesen: „Die Maserung läuft gegen die Schrift.“) Danach erscheint das Zeichen Mond über drei Wellen.

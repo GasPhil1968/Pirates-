@@ -577,6 +577,47 @@ function playCine(id, replay) {
 G.playCine = playCine;
 G.cineNext = function () { if (cine) FS.CINE.next(cine); };
 G.cineSkip = function () { if (cine) FS.CINE.skip(cine); };
+// ---- Kino (Hauptmenü „Zwischensequenzen“ und Innehalten): Filme und Kämpfe als Wiederholung, ohne Folgen für den Spielstand
+let kinoStop = false, kinoOn = false;
+G.kinoOn = function () { return kinoOn; };
+// Abspielen nur vom Titelbild oder aus der ruhenden Welt – nie über ein laufendes Gespräch, einen Kampf oder eine Szene
+G.kinoFrei = function () { return !kinoOn && (mode === 'title' || (mode === 'play' && !busy && !fight && !moment && !cine)); };
+G.playKino = async function (list, onItem) {
+  if (!G.kinoFrei()) return false;
+  const was = mode; kinoOn = true; kinoStop = false;
+  try {
+    for (let i = 0; i < list.length && !kinoStop; i++) {
+      const id = list[i]; if (onItem) onItem(id, i);
+      if (FS.CINES && FS.CINES[id]) await playCine(id, true); else if (FIGHTS[id]) await playFight(id, true);
+      mode = was;
+    }
+  } finally {
+    kinoOn = false; mode = was;
+    if (was === 'title') { FS.UI.title(); FS.audio.music('titel'); }
+    else if (room) FS.audio.music(typeof room.music === 'function' ? room.music(S(), GS) : room.music);
+  }
+  return true;
+};
+G.kinoStop = function () { kinoStop = true; if (cine) FS.CINE.skip(cine); else if (fight) { G.fightSkip(); G.fightFinish('ok'); } };
+// Länge eines Kampfs in Sekunden, wie man ihn sieht: mit Zeitlupe, Trefferstopps und gemalten Einschnitten
+G.fightLen = function (id) {
+  const def = FIGHTS[id]; if (!def) return 0; let s = 0;
+  for (let t = 0; t < def.dur; t += 0.05) s += 0.05 / Math.max(0.05, slowAt(def, t));
+  (def.fx || []).forEach(function (q) { if (q[1] === 'hit') s += q[2] && q[2].ms ? q[2].ms / 1000 : 0.11; });
+  (def.inserts || []).forEach(function (q) { const I = FS.INSERTS && FS.INSERTS[q.id]; s += q.dur || (I ? I.dur : 0); });
+  return s;
+};
+// Standbild eines Kampfs zur Zeit t – ohne Ton, Einschnitte, Erschütterung und ohne den laufenden Zustand anzufassen
+G.fightStill = function (id, t) {
+  const def = FIGHTS[id]; if (!def || fight) return null;
+  const save = fb.d.slice(), keep = [shake, flash, lastDt], fired = {}, insDone = {};
+  (def.fx || []).forEach(function (q, i) { fired[i] = 1; }); (def.inserts || []).forEach(function (q, i) { insDone[i] = 1; });
+  fight = { id: id, def: def, tt: Math.min(def.dur, t), t: t, freeze: 0, speed: 1, fired: fired, pos: {}, insDone: insDone, still: true };
+  lastDt = 0; let out = null;
+  try { drawFight(); out = new Img(W, SH); out.d.set(fb.d); } catch (e) { report(e); }
+  finally { fb.d.set(save); fight = null; shake = keep[0]; flash = keep[1]; lastDt = keep[2]; }
+  return out;
+};
 G.playCineGallery = function (id) { if (mode !== 'play' && mode !== 'title') return; const was = mode; playCine(id, true).then(function () { mode = was; if (was === 'title') FS.UI.title(); }); };
 G.playFightGallery = function (id) { if (mode !== 'play' && mode !== 'title') return; const was = mode; playFight(id, true).then(function () { mode = was; if (was === 'title') FS.UI.title(); }); };
 G.fightTime = function () { return fight ? fight.t : -1; };
@@ -647,7 +688,7 @@ G.startNew = async function (act) {
   busy++; try { await fadeTo(0, 500); if (a.intro) await a.intro(API); await actCard(GS.act); if (a.begin) await a.begin(API); if (room && room.enter) await room.enter(API, a.entry); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); }
   autosave();
 };
-G.toTitle = function () { loadTok++; mode = 'title'; room = null; fight = null; moment = null; busy = 0; timers.length = 0; closeStack = []; FS.UI.reset(); FS.UI.title(); FS.audio.music('titel'); FS.audio.ambience(null); };
+G.toTitle = function () { loadTok++; kinoOn = false; mode = 'title'; room = null; fight = null; moment = null; busy = 0; timers.length = 0; closeStack = []; FS.UI.reset(); FS.UI.title(); FS.audio.music('titel'); FS.audio.ambience(null); };
 
 // ------------------------------------------------------------------ Hauptschleife
 const ERR = FS.ERRORS = [];

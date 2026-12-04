@@ -6,7 +6,7 @@
    – Untertitel (sub: [von, bis, Text, Sprecher]), Geräusche (sfx), Musikwechsel, Blitze,
    – einen Übergang hinein (trans: 'cut' | 'fade' | 'ink' | 'white') und optional hinaus (out: 'fade' | 'white').
    Registriert mit FS.cine(id, def), abgespielt über G.playCine(id) bzw. im Skript mit A.film(id).
-   Tippen: nächste Einstellung. „Überspringen“ oder Esc: Sequenz beenden. Gesehene Sequenzen landen in der Galerie. */
+   Tippen: nächste Einstellung. „Überspringen“ oder Esc: Sequenz beenden. Alle Sequenzen stehen im Kino („Zwischensequenzen“), gesehene ohne Vorgriff-Hinweis. */
 (function (FS) {
 'use strict';
 const F = FS.F, W = 320, H = 144;
@@ -69,5 +69,18 @@ CINE.render = function (fb, st, dtMs) {
   if (key !== st.subKey) { st.subKey = key; if (FS.UI && FS.UI.cineSub) FS.UI.cineSub(cur ? { text: cur[2], who: cur[3] || null } : null); }
 };
 CINE.post = function (st) { return { bg: st.bg, kx: st.kx, dim: st.dim, white: st.white }; };
+// Für das Kino-Menü: Länge einer Sequenz in Sekunden und ein Standbild (eine typische Einstellung, ohne Ton und Untertitel)
+CINE.len = function (id) { const d = CINES[id]; return d ? d.shots.reduce(function (a, s) { return a + (s.dur || 0); }, 0) : 0; };
+CINE.still = function (id) {
+  const def = CINES[id]; if (!def || !def.shots.length) return null;
+  const th = def.thumb || [Math.floor(def.shots.length / 2), 0.6], i = Math.min(def.shots.length - 1, th[0]), sh = def.shots[i];
+  const t = sh.dur * (th[1] == null ? 0.6 : th[1]), k = Math.min(1, t / sh.dur), fb = new FS.Img(W, H, F.k0);
+  const bg = sh.paint ? sh.paint({ G: FS.GS, shot: sh }) : null;
+  const kx = sh.pan ? Math.round(sh.pan[0] + (sh.pan[1] - sh.pan[0]) * (sh.lin ? k : ease(k))) : 0;
+  if (bg) fb.copyFrom(bg, kx, 0);
+  const st = { def: def, G: FS.GS, i: i, t: t, fired: {}, kx: kx, still: true };
+  try { if (sh.draw) sh.draw(fb, t, { k: k, kx: kx, G: FS.GS, dur: sh.dur, st: st }); } catch (e) { FS.report && FS.report(e); }
+  return fb;
+};
 CINE.list = function () { return Object.keys(CINES).filter(function (k) { return !CINES[k].hidden; }).map(function (k) { return { id: k, title: CINES[k].title || k, act: CINES[k].act || 0 }; }); };
 })(FS);

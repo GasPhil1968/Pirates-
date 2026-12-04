@@ -17,7 +17,8 @@ async function open(opts = {}) {
     b, ctx, p, errs, touch, seenCine: new Set(), fights: [], vhCount: 0,
     async tapAt(x, y) { if (touch) await p.touchscreen.tap(x, y); else { await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(30); await p.mouse.up(); } await p.waitForTimeout(80); },
     async closeTray() { if (await p.locator('#tray.on').count()) { await p.locator('#b-beutel').click(); await p.waitForTimeout(200); } },
-    async canvasPt(fx, fy) { const r = await p.locator('#world').boundingBox(); return [r.x + fx * r.width, r.y + fy * r.height]; },
+    // Bildpunkt (Anteil an Breite/Höhe der Welt) → Bildschirmpunkt; im gedrehten Hochkant-Bild liegt die Welt um 90° gedreht
+    async canvasPt(fx, fy) { const r = await p.locator('#world').boundingBox(); const rot = await p.evaluate(() => document.getElementById('wrap').classList.contains('rotated')); return rot ? [r.x + r.width * (1 - fy), r.y + r.height * fx] : [r.x + fx * r.width, r.y + fy * r.height]; },
     async st() { return p.evaluate(() => FSDBG.state()); },
     async idle(max = 60000) {
       const t0 = Date.now();
@@ -83,13 +84,16 @@ async function open(opts = {}) {
     async fight(skip) {
       for (let i = 0; i < 300; i++) { const s = await D.st(); if (s.mode === 'fight') break; if (s.mode === 'cine') { D.seenCine.add(String(s.cine).split(':')[0]); await D.skipCine(); } else if (s.speaking) await p.keyboard.press('Space'); await p.waitForTimeout(100); }
       D.fights.push((await D.st()).fight);
+      // Kino-Knöpfe gehören nicht in die Geschichte: „Alle beenden“ und „Weiter“ wären hier ein Fehler
+      const kino = await p.evaluate(() => !!(FS.G.kinoOn && FS.G.kinoOn()));
+      if (!kino && await p.locator('#f-stop').isVisible()) D.errs.push('„Alle beenden“ im Story-Kampf sichtbar: ' + D.fights[D.fights.length - 1]);
       if (skip) await p.locator('#f-skip').click().catch(() => {});
       // In der Geschichte läuft ein Kampf als Zwischensequenz von selbst weiter; „Weiter“ gibt es nur in der Galerie
-      for (let i = 0; i < 1300; i++) { const s = await D.st(); if (s.mode !== 'fight') break; if (i === 25) await D.shot('kampf_' + Date.now() % 100000); if (await p.locator('#f-go').isVisible()) { await p.locator('#f-go').click(); break; } await p.waitForTimeout(100); }
+      for (let i = 0; i < 1300; i++) { const s = await D.st(); if (s.mode !== 'fight') break; if (i === 25) await D.shot('kampf_' + Date.now() % 100000); if (await p.locator('#f-go').isVisible()) { if (!kino) D.errs.push('„Weiter“ im Story-Kampf sichtbar: ' + D.fights[D.fights.length - 1]); await p.locator('#f-go').click(); break; } await p.waitForTimeout(100); }
       await p.waitForTimeout(200); return D.idle();
     },
     loc(sel) { const l = p.locator(sel); l.tip = function () { return touch ? l.tap() : l.click(); }; return l; },
-    async skipCine() { const b = p.locator('#c-skip'); if (await b.isVisible()) await b.click().catch(() => {}); else await p.keyboard.press('Escape'); await p.waitForTimeout(250); },
+    async skipCine() { if (await p.locator('#c-stop').isVisible() && !(await p.evaluate(() => !!(FS.G.kinoOn && FS.G.kinoOn())))) D.errs.push('„Alle beenden“ im Story-Film sichtbar'); const b = p.locator('#c-skip'); if (await b.isVisible()) await b.click().catch(() => {}); else await p.keyboard.press('Escape'); await p.waitForTimeout(250); },
     // Kreuzverhör: map = { Aussagenummer (ab 0): Beweis-ID ('i:…' Beutel, 'c:…' Notizbuch) }
     async vhState() { if (!(await p.locator('#dbox.vh').count())) return null; const h = await p.locator('#vhbar .vh-info .n').first().textContent(); const m = h.match(/(\d+)\s*\/\s*(\d+)/); return { i: +m[1] - 1, n: +m[2], done: (await p.locator('#dtext .vh-t.done').count()) > 0 }; },
     async vhGo(i) { for (let k = 0; k < 12; k++) { await D.idle(); const v = await D.vhState(); if (!v) throw new Error('kein Kreuzverhör offen'); if (v.i === i) return v; await D.loc('#vhbar button[data-k="next"]').tip(); await p.waitForTimeout(150); } throw new Error('Aussage nicht erreicht: ' + i); },

@@ -27,7 +27,7 @@ function closeUp(id, expr, s, extra) { return Object.assign({ paint: function ()
 function wet(b, y0) { for (let y = y0; y < H; y++) for (let x = 0; x < W; x++) if (hash(x >> 2, y) > 0.86) b.px(x, y, FS.UP[b.get(x, y)]); }
 
 // ================================================================== AKT I · Die Flutnacht
-FS.cine('flutnacht', { title: 'I · Die Flutnacht', act: 1, tone: 'memory', music: 'nacht', shots: [
+FS.cine('flutnacht', { title: 'I · Die Flutnacht', thumb: [5, 0.6], act: 1, tone: 'memory', music: 'nacht', shots: [
   { dur: 6.6, pan: [320, 0], trans: 'fade', flash: [0.9, 4.2], sfx: [[0, 'hyoshigi'], [0.8, 'donner'], [4.1, 'donner']],
     paint: function () { const b = C.img(640, 144); C.sky(b, 0, 0, 640, 100, 'storm', { clouds: 3, band: 0.18, pow: 0.75 }); C.hills(b, 0, 640, 84, 22, 'n1 n2 n3 g1', 5, 0.009);
       FS.WORLD.titleCastle(b, 472, 80); C.roofs(b, 0, 640, 98, 'n1 n2 n3', 10, 11, true); C.roofs(b, 0, 640, 106, 'k1 n1 n2', 13, 17, true);
@@ -64,7 +64,7 @@ FS.cine('flutnacht', { title: 'I · Die Flutnacht', act: 1, tone: 'memory', musi
 ] });
 
 // ================================================================== AKT II · Kaedes Mann
-FS.cine('kaede', { title: 'II · Kaede zählt', act: 2, tone: 'memory', music: 'nacht', shots: [
+FS.cine('kaede', { title: 'II · Kaede zählt', thumb: [3, 0.6], act: 2, tone: 'memory', music: 'nacht', shots: [
   { dur: 6.2, trans: 'fade', paint: roomBg('kueche', 2, {}, FS.LUT.night), sfx: [[0, 'glocke']],
     draw: function (fb, t) { C.fig(fb, 'yasuda', t < 3 ? 'hilt' : 'stand', 'R', 1.55, 116, 130, { t: t }); C.fig(fb, 'kaede', 'stand', 'L', 1.45, 214, 130, { dir: 'L', t: t }); FS.lantern(fb, 194, 82, 8, 10, true); FS.glow(fb, 198, 88, 20, t, 1.2); },
     sub: [[0.4, 3.4, '„Das Tor braucht mich heute Nacht. Zähl die Säcke, Kaede.“', 'Yasuda-taichō'], [3.5, 6.0, '„Morgen zählen wir zusammen.“', 'Yasuda-taichō']] },
@@ -80,7 +80,7 @@ FS.cine('kaede', { title: 'II · Kaede zählt', act: 2, tone: 'memory', music: '
 ] });
 
 // ================================================================== AKT II · Kiris Lehrer
-FS.cine('lehrer', { title: 'II · Der Meister schnitzt die Augen zuletzt', act: 2, tone: 'memory', music: 'werkstatt', shots: [
+FS.cine('lehrer', { title: 'II · Der Meister schnitzt die Augen zuletzt', thumb: [1, 0.6], act: 2, tone: 'memory', music: 'werkstatt', shots: [
   { dur: 5.2, trans: 'fade', paint: roomBg('werkstatt', 2, {}), sfx: [[0.2, 'meissel'], [1.4, 'meissel']],
     draw: function (fb, t) { C.fig(fb, 'meister', 'reachLow', 'R', 1.45, 160, 126, { t: t }); C.fig(fb, 'kiriJung', 'stand', 'R', 1.1, 112, 126, { t: t }); },
     sub: [[0.4, 4.8, 'Vor Jahren. Kiri, zwölf. Ihr Meister schnitzt die Maske für den jungen Fürsten.']] },
@@ -98,7 +98,7 @@ FS.cine('lehrer', { title: 'II · Der Meister schnitzt die Augen zuletzt', act: 
 function summerBank(withWater) { return function () { const b = C.img(480, 144); C.sky(b, 0, 0, 480, 70, 'summer', { band: 0.2, clouds: 2 }); C.hills(b, 0, 480, 66, 18, 'p2 p3 p4 m3', 4, 0.01);
   for (let y = 66; y < 96; y++) for (let x = 0; x < 480; x++) b.px(x, y, ramp(R('p2 p3 p4 p5 m4'), 0.45 + ((y - 66) % 5 === 0 ? -0.18 : 0) + (FS.noise(x * 0.04, y * 0.3) - 0.5) * 0.2, x, y));
   for (let y = 96; y < 144; y++) for (let x = 0; x < 480; x++) b.px(x, y, ramp(R('t2 t3 t4 t5 t6'), 0.5 + (y - 96) / 140 + Math.sin(x * 0.1 + y * 0.6) * 0.05, x, y)); return b; }; }
-FS.cine('hanazawa', { title: 'III · Hanazawa', act: 3, tone: 'summer', music: 'liebe', shots: [
+FS.cine('hanazawa', { title: 'III · Hanazawa', thumb: [1, 0.6], act: 3, tone: 'summer', music: 'liebe', shots: [
   { dur: 5.2, trans: 'white', pan: [0, 150], paint: summerBank(), sfx: [[0, 'glocke'], [0.6, 'zikade'], [3, 'zikade']],
     draw: function (fb, t, v) { C.water(fb, 0, 100, W, 34, t, 'summer', v.kx); },
     sub: [[0.5, 4.8, 'Hanazawa. Der Sommer, in dem wir vierzehn waren.']] },
@@ -116,7 +116,7 @@ FS.cine('hanazawa', { title: 'III · Hanazawa', act: 3, tone: 'summer', music: '
 ] });
 
 // ================================================================== AKT IV · Die Wahrheit der Flutnacht
-FS.cine('wahrheit', { title: 'IV · Was Daigo vom Turm sah', act: 4, tone: 'memory', music: 'nacht', shots: [
+FS.cine('wahrheit', { title: 'IV · Was Daigo vom Turm sah', thumb: [0, 0.6], act: 4, tone: 'memory', music: 'nacht', shots: [
   { dur: 5.2, trans: 'ink', sfx: [[0.2, 'donner']], paint: function () { const b = C.img(); C.sky(b, 0, 0, W, 40, 'storm', { band: 0.3 }); for (let y = 40; y < H; y++) { const k = (y - 40) / 104; for (let x = 0; x < W; x++) { const u = (x - 160) / (60 + k * 200); b.px(x, y, (Math.abs(u) > 1) ? ramp(R('k0 k1 n0'), 0.3, x, y) : FS.tex.stone(Math.round(x / (0.6 + k)), y, R('k1 g0 g1 g2'))); } } return b; },
     draw: function (fb, t) { C.fig(fb, 'tadaoki', 'point', 'L', 0.7, 150, 96, { dir: 'L', lut: night }); const rx = 168 + t * 28; C.fig(fb, 'ren', C.runPose('ren', t), 'R', 0.7, rx, 98, { lut: night, t: t }); [124, 196].forEach(function (x) { C.torch(fb, x, 74, t, 0.5, { noPole: true }); });
       fb.rect(0, 118, W, 6, F.b1); fb.hl(0, W - 1, 118, F.b3); FS.glow(fb, 160, 74, 50, t, 0.9); C.figRim(fb, 'daigo', 'stand', 'B', 2.4, 56, 196, { light: 'R', rim: F.n5, rim2: F.n4, t: t }); C.rain(fb, t, { n: 80, c: F.n4, c2: F.n3 }); },
@@ -142,7 +142,7 @@ FS.cine('wahrheit', { title: 'IV · Was Daigo vom Turm sah', act: 4, tone: 'memo
 ] });
 
 // ================================================================== AKT V · Morgengrauen am Tor
-FS.cine('morgen', { title: 'V · Morgengrauen', act: 5, tone: 'dawn', music: 'finale', shots: [
+FS.cine('morgen', { title: 'V · Morgengrauen', thumb: [1, 0.55], act: 5, tone: 'dawn', music: 'finale', shots: [
   { dur: 5.4, trans: 'fade', pan: [0, 150], sfx: [[0, 'hyoshigi'], [1, 'kraehe']], paint: function () { const b = C.img(480, 144); C.sky(b, 0, 0, 480, 96, 'dawn', { band: 0.2, clouds: 5 }); C.kasumi(b, [[30, 250, 40, 6], [280, 470, 58, 7]], 'v2 q2 q3'); C.hills(b, 0, 480, 84, 20, 'n1 n2 v1 g2', 6, 0.01); FS.WORLD.titleCastle(b, 360, 78); C.roofs(b, 0, 480, 98, 'n1 n2 n3', 11, 31, true); C.roofs(b, 0, 480, 106, 'k1 n1 n2', 13, 37, false); C.gate(b, 120, 118, 0.5, { open: true, beyond: 'q2 q3 q4' }); C.ground(b, 0, 116, 480, 28, 'k1 n0 n1', { v: 0.2 }); return b; },
     draw: function (fb, t, v) { for (let i = 0; i < 4; i++) { const ph = (t * 0.9 + i * 1.3) % 30, x = Math.round(40 + ph * 14 + i * 9), y = Math.round(26 + i * 4 + Math.sin(ph) * 2), fl = Math.floor(t * 5 + i) % 2; fb.px(x, y, F.k1); fb.px(x - 1, y - fl, F.k1); fb.px(x + 1, y - fl, F.k1); fb.px(x - 2, y - 1 + fl, F.k1); fb.px(x + 2, y - 1 + fl, F.k1); } },
     sub: [[0.5, 5.0, 'Morgengrauen. Der Tag, an dem der Fürst sterben soll.']] },
@@ -154,7 +154,7 @@ FS.cine('morgen', { title: 'V · Morgengrauen', act: 5, tone: 'dawn', music: 'fi
 ] });
 
 // ================================================================== AKT V · Suginos Rechnung
-FS.cine('sugino', { title: 'V · Suginos Rechnung', act: 5, tone: 'winter', music: 'nacht', shots: [
+FS.cine('sugino', { title: 'V · Suginos Rechnung', thumb: [0, 0.6], act: 5, tone: 'winter', music: 'nacht', shots: [
   { dur: 5.6, trans: 'ink', paint: function () { const b = C.img(); C.sky(b, 0, 0, W, 80, 'winter', { band: 0.15 }); C.hills(b, 0, W, 76, 12, 'g2 g3 g4 g5', 2, 0.02); C.ground(b, 0, 96, W, 48, 'g4 g5 g6 l0', { v: 0.5, n: 0.15 }); [[40, 70], [230, 80]].forEach(function (q) { FS.sc.roof(b, q[0], q[0] + 60, q[1] - 10, q[1] + 8, 'g4 g5 g6', 1); b.rect(q[0] + 6, q[1] + 8, 48, 20, F.c1); }); return b; },
     draw: function (fb, t) { C.fig(fb, 'suginoJung', 'seiza', 'R', 1.3, 150, 128, { t: t }); fb.rect(160, 118, 22, 4, F.c2); for (let i = 0; i < 9; i++) fb.px(163 + i * 2, 117, (Math.floor(t * 3) + i) % 4 ? F.w3 : F.w4); C.snow(fb, t, { n: 70 }); },
     sub: [[0.4, 5.2, '„Ihr zählt Reis in Ballen. Ich habe ihn als Kind in Körnern gezählt.“', 'Sugino']] },

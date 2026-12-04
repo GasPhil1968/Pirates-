@@ -202,6 +202,8 @@ UI.canvas.addEventListener('pointerleave', function () { ring.classList.remove('
 window.addEventListener('pointerdown', function (e) { if (speechQ && !e.target.closest('#dbox') && !e.target.closest('.menu') && !e.target.closest('.reg') && !e.target.closest('.fold') && !e.target.closest('#modal') && !e.target.closest('#book') && e.target !== UI.canvas) UI.skipSpeech(); }, true);
 document.addEventListener('keydown', function (e) {
   if (G.mode() === 'cine') { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); G.cineNext(); } if (e.key === 'Escape') G.cineSkip(); return; }
+  // Kampf im Kino: Esc überspringt, am Ende geht es zurück in die Liste (kein Innehalten mitten in der Wiedergabe)
+  if (G.mode() === 'fight' && G.kinoOn()) { if (e.key === 'Escape') { if (G.fightDone()) G.fightFinish('ok'); else G.fightSkip(); } return; }
   if (vhPick && !modal.classList.contains('on')) { if (e.key === 'ArrowLeft') { vhPick('prev'); return; } if (e.key === 'ArrowRight') { vhPick('next'); return; } }
   if (e.key === ' ' || e.key === 'Enter') { if (document.activeElement && document.activeElement.tagName === 'BUTTON' && !speechQ) return; e.preventDefault(); UI.skipSpeech(); }
   if (e.key === 'ArrowDown' && dbox.classList.contains('on')) dtext.scrollBy({ top: 40, behavior: 'smooth' });
@@ -448,12 +450,14 @@ UI.fightControls = function (on, replay) { fightOn = on; fightReplay = !!replay;
 function upFight() {
   if (!fightOn) return; const done = G.fightDone();
   $('f-skip').style.display = done ? 'none' : '';
-  $('f-again').style.display = done && fightReplay ? '' : 'none'; $('f-go').style.display = done && fightReplay ? '' : 'none';
-  // In der Geschichte ist der Kampf eine Zwischensequenz: kurz stehen lassen, dann geht es weiter
-  if (done && !fightReplay && !fightAuto) fightAuto = setTimeout(function () { fightAuto = null; if (fightOn && G.fightDone()) G.fightFinish('ok'); }, 1500);
+  const kette = fightReplay && kinoKette;
+  $('f-again').style.display = done && fightReplay && !kette ? '' : 'none'; $('f-go').style.display = done && fightReplay && !kette ? '' : 'none';
+  $('f-stop').style.display = kette ? '' : 'none';
+  // In der Geschichte (und in der Kino-Kette) ist der Kampf eine Zwischensequenz: kurz stehen lassen, dann geht es weiter
+  if (done && (!fightReplay || kette) && !fightAuto) fightAuto = setTimeout(function () { fightAuto = null; if (fightOn && G.fightDone()) G.fightFinish('ok'); }, 1500);
 }
 $('f-skip').addEventListener('click', function () { G.fightSkip(); });
-UI.cineControls = function (on) { $('cbar').style.display = on ? 'flex' : 'none'; if (on) { dbox.classList.remove('on', 'more'); closeMenus(); hideTray(); hideLoc(); } else UI.cineSub(null); };
+UI.cineControls = function (on) { $('cbar').style.display = on ? 'flex' : 'none'; $('c-stop').style.display = on && kinoKette ? '' : 'none'; if (on) { dbox.classList.remove('on', 'more'); closeMenus(); hideTray(); hideLoc(); } else UI.cineSub(null); };
 UI.cineSub = function (s) {
   const e = $('sub'); if (!s || !s.text) { e.classList.remove('on'); return; }
   $('sub-who').textContent = s.who || ''; $('sub-txt').textContent = s.text; e.classList.toggle('narr', !s.who);
@@ -461,6 +465,8 @@ UI.cineSub = function (s) {
 };
 UI.cineShot = function () { };
 $('c-skip').addEventListener('click', function (e) { e.stopPropagation(); G.cineSkip(); });
+$('c-stop').addEventListener('click', function (e) { e.stopPropagation(); G.kinoStop(); });
+$('f-stop').addEventListener('click', function (e) { e.stopPropagation(); G.kinoStop(); });
 $('f-again').addEventListener('click', function () { G.fightReplay(); });
 $('f-go').addEventListener('click', function () { G.fightFinish('ok'); });
 fold.addEventListener('click', function () { UI.menu(); });
@@ -508,28 +514,90 @@ UI.settings = function () {
   row(p, [['Vollbild', function () { const d = document.documentElement; try { if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen(); } catch (e) { } }], ['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]);
   openModal(p);
 };
-UI.gallery = function () {
-  const p = panel('Szenen ansehen'), sc = el('div', 'scroll'); let g = {}, z = {}; try { g = JSON.parse(FS.rd('fsm.galerie') || '{}'); z = JSON.parse(FS.rd('fsm.szenen') || '{}'); } catch (e) { }
-  const names = { k1: 'I · Schatten auf dem Wandschirm', k2: 'III · Der falsche Sieger', k3a: 'IV · Vor den Zeugen', k3b: 'IV · Durch den Rauch', k4: 'V · Am offenen Tor', k5: 'V · Schatten vom Dach', k6: 'V · Das Urteil', k7: 'V · Daigos letzter Gang' };
-  const list = [];
-  (FS.CINE ? FS.CINE.list() : []).forEach(function (c) { list.push({ k: c.id, t: c.title, act: c.act, cine: true, seen: !!z[c.id] }); });
-  Object.keys(names).forEach(function (k) { list.push({ k: k, t: names[k], act: ({ I: 1, III: 3, IV: 4, V: 5 })[names[k].split(' ')[0]] || 0, cine: false, seen: !!g[k] }); });
-  list.sort(function (a, b) { return a.act - b.act; });
-  list.forEach(function (q) { const b = entry(q.t, function () { if (!q.seen) return; closeModal(); $('title').classList.remove('on'); layout(); if (q.cine) G.playCineGallery(q.k); else G.playFightGallery(q.k); }, q.seen ? (q.cine ? 'Szene' : 'Kampf') : 'noch nicht gesehen'); b.disabled = !q.seen; b.classList.add('slotrow'); sc.appendChild(b); });
-  p.appendChild(sc); row(p, [['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]); openModal(p);
+// ------------------------------------------------------------------ Kino: alle Zwischensequenzen und Kämpfe der Geschichte
+// Hauptmenü und Innehalten. Alles ist abspielbar; was im Spiel noch nicht erreicht ist, kündigt einmal je Sitzung einen Vorgriff an.
+// Abgespielt wird als Wiederholung (ohne Folgen für den Spielstand); danach geht es zurück in die Liste.
+const KINO = [['flutnacht', 1], ['k1', 1], ['kaede', 2], ['lehrer', 2], ['hanazawa', 3], ['k2', 3], ['wahrheit', 4], ['k3a', 4, 'eine von zwei Fassungen'], ['k3b', 4, 'eine von zwei Fassungen'],
+  ['morgen', 5], ['k4', 5], ['k5', 5], ['sugino', 5], ['k7', 5, 'nur in einem Zweig'], ['k6', 5]];
+const KAMPF = { k1: 'Schatten auf dem Wandschirm', k2: 'Der falsche Sieger', k3a: 'Vor den Zeugen', k3b: 'Durch den Rauch', k4: 'Am offenen Tor', k5: 'Schatten vom Dach', k6: 'Das Urteil', k7: 'Daigos letzter Gang' };
+const KSTILL = { k1: 5.8, k2: 3.2, k3a: 2.5, k3b: 4.2, k4: 7.05, k5: 4.6, k6: 5.4, k7: 5.4 };   // Zeitpunkt des Standbilds je Kampf
+const KZ = ['', '第一幕', '第二幕', '第三幕', '第四幕', '第五幕'], KR = ['', 'I', 'II', 'III', 'IV', 'V'];
+const stills = {};
+let vorgriffOk = false, kinoKette = false, kinoLast = null;
+function kinoItems() {
+  let g = {}, z = {}; try { g = JSON.parse(FS.rd('fsm.galerie') || '{}'); z = JSON.parse(FS.rd('fsm.szenen') || '{}'); } catch (e) { }
+  return KINO.filter(function (q) { return (FS.CINES && FS.CINES[q[0]]) || (FS.FIGHTS && FS.FIGHTS[q[0]]); }).map(function (q) {
+    const cine = !!(FS.CINES && FS.CINES[q[0]]);
+    return { k: q[0], act: q[1], note: q[2] || '', cine: cine, seen: !!(cine ? z[q[0]] : g[q[0]]),
+      t: cine ? String(FS.CINES[q[0]].title || q[0]).replace(/^[IVX]+ · /, '') : (KAMPF[q[0]] || q[0]),
+      len: cine ? FS.CINE.len(q[0]) : G.fightLen(q[0]) };
+  });
+}
+function mmss(sek) { sek = Math.round(sek); return Math.floor(sek / 60) + ':' + String(sek % 60).padStart(2, '0'); }
+function kinoStill(id) {
+  if (id in stills) return stills[id];
+  let img = null; try { img = FS.CINES && FS.CINES[id] ? FS.CINE.still(id) : G.fightStill(id, KSTILL[id] || 3); } catch (e) { img = null; }
+  if (!img) { if (G.mode() === 'fight' || G.mode() === 'cine') return null; stills[id] = null; return null; }
+  try { const c = document.createElement('canvas'); c.width = img.w; c.height = img.h; const x = c.getContext('2d'), d = x.createImageData(img.w, img.h); FS.toRGBA(img, d.data); x.putImageData(d, 0, 0); stills[id] = c.toDataURL('image/jpeg', 0.84); }
+  catch (e) { stills[id] = null; }
+  return stills[id];
+}
+UI.kino = function () {
+  const items = kinoItems(), p = panel('Zwischensequenzen', 'kino'), sc = el('div', 'scroll'), frei = G.kinoFrei();
+  if (frei) p.appendChild(el('p', 'quiet kintro', 'Die Filme und Kämpfe der Geschichte, in ihrer Reihenfolge. Nach jedem geht es hierher zurück.'));
+  else p.appendChild(el('p', 'quiet kwarn', 'Mitten in einem Gespräch oder einer Szene lässt sich nichts abspielen. Danach ist alles hier.'));
+  const imgs = []; let act = 0, focus = null;
+  items.forEach(function (q) {
+    if (q.act !== act) { act = q.act; const a = FS.ACTS && FS.ACTS[act]; sc.appendChild(el('div', 'kgrp', '<span class="kz" aria-hidden="true">' + KZ[act] + '</span><span>Akt ' + KR[act] + (a && a.title ? ' · ' + esc(a.title) : '') + '</span>')); }
+    const b = el('button', 'slotrow krow' + (q.seen ? '' : ' neu')); b.dataset.k = q.k; b.disabled = !frei;
+    const im = document.createElement('img'); im.alt = ''; im.className = 'kimg'; im.setAttribute('aria-hidden', 'true'); b.appendChild(im); imgs.push([im, q.k]);
+    b.appendChild(el('span', 'ktx', '<b>' + esc(q.t) + '</b><small>' + (q.cine ? 'Film' : 'Kampf') + '\u00a0· ' + mmss(q.len) + (q.note ? '\u00a0· ' + esc(q.note) : '') + (q.seen ? '' : '\u00a0· noch nicht erreicht') + '</small>'));
+    b.addEventListener('click', function (e) { e.stopPropagation(); kinoPlay([q.k], [q]); });
+    sc.appendChild(b); if (q.k === kinoLast) focus = b;
+  });
+  p.appendChild(sc);
+  const total = items.reduce(function (s, q) { return s + q.len; }, 0);
+  row(p, [['Alle der Reihe nach · ' + Math.round(total / 60) + ' Min.', function () { kinoPlay(items.map(function (q) { return q.k; }), items); }], ['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]);
+  if (!frei) p.querySelector('.row button').disabled = true;
+  openModal(p);
+  const mehr = function () { sc.classList.toggle('more', sc.scrollTop + sc.clientHeight < sc.scrollHeight - 6); };
+  sc.addEventListener('scroll', mehr, { passive: true }); setTimeout(mehr, 30);
+  if (focus) setTimeout(function () { focus.scrollIntoView({ block: 'center' }); focus.classList.add('last'); focus.focus({ preventScroll: true }); mehr(); }, 40);
+  // Standbilder nach und nach zeichnen: Die Liste ist sofort da, die Bilder folgen
+  let n = 0;
+  (function next() {
+    if (n >= imgs.length || !imgs[0][0].isConnected) return;
+    const q = imgs[n++], u = kinoStill(q[1]);
+    if (u) q[0].src = u; else q[0].classList.add('none');
+    setTimeout(next, 0);
+  })();
 };
+UI.gallery = UI.kino;
+function kinoPlay(ids, items) {
+  if (!G.kinoFrei()) { UI.kino(); return; }
+  if (!vorgriffOk && items.some(function (q) { return !q.seen; })) {
+    const p = panel('Vorgriff');
+    p.appendChild(el('p', '', ids.length > 1 ? 'Darunter sind Szenen, die du im Spiel noch nicht erreicht hast. Sie verraten, wie die Geschichte weitergeht.' : '„' + esc(items[0].t) + '“ hast du im Spiel noch nicht erreicht. Die Szene verrät, wie die Geschichte weitergeht.'));
+    row(p, [['Trotzdem ansehen', function () { vorgriffOk = true; kinoPlay(ids, items); }, true], ['Zurück', UI.kino]]);
+    openModal(p); return;
+  }
+  closeModal(); $('title').classList.remove('on'); layout();
+  kinoKette = ids.length > 1;
+  G.playKino(ids, function (id) { kinoLast = id; }).then(function (ok) { kinoKette = false; if (ok) UI.kino(); });
+}
 UI.menu = function () {
+  if (G.kinoOn()) return;
   closeMenus(); hideTray(); const p = panel('Innehalten', 'pause'), sc = el('div', 'scroll');
   const g1 = el('div', 'grp1');
   [['Weiterspielen', closeModal], ['Ein Wink', UI.hint], ['Notizbuch', function () { closeModal(); FS.BOOK.open(); }], ['Gesprächsverlauf', UI.logPanel], ['Alle Stellen zeigen', function () { closeModal(); setTimeout(showMarks, 120); }]].forEach(function (q) { g1.appendChild(entry(q[0], q[1])); });
   sc.appendChild(g1); sc.appendChild(el('div', 'sep')); const g2 = el('div', 'grid2');
-  [['Speichern', function () { UI.saveMenu('speichern'); }], ['Laden', function () { UI.saveMenu('laden'); }], ['Einstellungen', UI.settings], ['Szenen ansehen', UI.gallery], ['Bedienung', UI.help], ['Zum Titelbild', function () { closeModal(); G.autosave(); UI.inkWipe().then(function () { G.toTitle(); UI.inkReveal(); }); }]].forEach(function (q) { g2.appendChild(entry(q[0], q[1])); });
+  [['Speichern', function () { UI.saveMenu('speichern'); }], ['Laden', function () { UI.saveMenu('laden'); }], ['Einstellungen', UI.settings], ['Zwischensequenzen', UI.kino], ['Bedienung', UI.help], ['Zum Titelbild', function () { closeModal(); G.autosave(); UI.inkWipe().then(function () { G.toTitle(); UI.inkReveal(); }); }]].forEach(function (q) { g2.appendChild(entry(q[0], q[1])); });
   sc.appendChild(g2); p.appendChild(sc); p.appendChild(el('p', 'quiet', 'Spielzeit ' + fmtTime(FS.GS.ms) + ' · gespeichert wird bei jedem Ortswechsel'));
   openModal(p, 'left');
 };
 UI.help = function () {
   const p = panel('Bedienung'), sc = el('div', 'scroll');
-  ['<b>Tippen auf den Boden:</b> Ren geht hin. <b>Auf Ding oder Person:</b> ein Zettel mit den Handlungen, die dort Sinn ergeben. Ausgänge: einmal tippen.', '<b>Dicht beieinander?</b> Das Spiel fragt „Welches?“.', '<b>Alle Stellen zeigen:</b> lange auf die Welt drücken – oder Taste H.', '<b>Beutel:</b> Gegenstand antippen → Detailansicht (Betrachten, Benutzen, Benutzen mit …, Kombinieren). Oder den Gegenstand nach oben ins Bild auf ein Ziel ziehen.', '<b>Gespräche:</b> Lange Texte scrollen im Dialogstreifen (Wischen, Mausrad, Pfeiltasten). Antippen blättert weiter. „Verlauf“ oder Taste L zeigt das Gespräch noch einmal.', '<b>Notizbuch</b> (Taste N): Personen, Orte, Spuren, offene Fragen, Fährten und Vermutungen – so, wie Ren den Fall versteht.', '<b>Innehalten</b> (Esc, auf dem Handy das Eselsohr oben links): Ein Wink (gestufte Hilfe), Speichern, Laden, Einstellungen.', '<b>Kämpfe:</b> ansehen, überspringen oder wiederholen; später im Menü noch einmal.', '<b>Speichern:</b> drei Plätze und automatisch bei jedem Ortswechsel.'].forEach(function (t) { sc.appendChild(el('p', '', t)); });
+  ['<b>Tippen auf den Boden:</b> Ren geht hin. <b>Auf Ding oder Person:</b> ein Zettel mit den Handlungen, die dort Sinn ergeben. Ausgänge: einmal tippen.', '<b>Dicht beieinander?</b> Das Spiel fragt „Welches?“.', '<b>Alle Stellen zeigen:</b> lange auf die Welt drücken – oder Taste H.', '<b>Beutel:</b> Gegenstand antippen → Detailansicht (Betrachten, Benutzen, Benutzen mit …, Kombinieren). Oder den Gegenstand nach oben ins Bild auf ein Ziel ziehen.', '<b>Gespräche:</b> Lange Texte scrollen im Dialogstreifen (Wischen, Mausrad, Pfeiltasten). Antippen blättert weiter. „Verlauf“ oder Taste L zeigt das Gespräch noch einmal.', '<b>Notizbuch</b> (Taste N): Personen, Orte, Spuren, offene Fragen, Fährten und Vermutungen – so, wie Ren den Fall versteht.', '<b>Innehalten</b> (Esc, auf dem Handy das Eselsohr oben links): Ein Wink (gestufte Hilfe), Speichern, Laden, Einstellungen.', '<b>Zwischensequenzen und Kämpfe</b> laufen als Film: Antippen springt weiter, „Überspringen“ beendet. Unter „Zwischensequenzen“ (Titelbild und Innehalten) lässt sich alles noch einmal ansehen.', '<b>Speichern:</b> drei Plätze und automatisch bei jedem Ortswechsel.'].forEach(function (t) { sc.appendChild(el('p', '', t)); });
   p.appendChild(sc); row(p, [['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]); openModal(p);
 };
 UI.credits = function () {
@@ -560,7 +628,7 @@ UI.title = function () {
   add('Neues Spiel', go(function () { return G.startNew(1); }), !G.slotInfo('auto'));
   add('Laden', function () { UI.saveMenu('laden'); });
   add('Akt wählen', function () { const p = panel('Akt wählen'), sc = el('div', 'scroll'); [1, 2, 3, 4, 5].forEach(function (n) { const b = entry('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][n], function () { closeModal(); go(function () { return G.startNew(n); })(); }, FS.ACTS[n] ? FS.ACTS[n].title : ''); b.dataset.act = n; b.classList.add('slotrow'); sc.appendChild(b); }); p.appendChild(sc); p.appendChild(el('p', 'quiet', 'Spätere Akte beginnen mit einem vorbereiteten Stand.')); row(p, [['Zurück', closeModal]]); openModal(p); });
-  add('Szenen ansehen', UI.gallery);
+  add('Zwischensequenzen', UI.kino);
   add('Einstellungen', UI.settings);
   add('Mitwirkende', UI.credits);
   t.appendChild(m);

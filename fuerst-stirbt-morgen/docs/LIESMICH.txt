@@ -30,10 +30,15 @@ BEDIENUNG
     Das Buch ordnet nur, was Ren weiß – schließen muss man selbst.
   • Innehalten (Esc): Weiterspielen, Ein Wink (gestufte Hilfe: Anstoß, deutlicher, Lösung), Notizbuch,
     Gesprächsverlauf, Alle Stellen zeigen, Speichern (3 Plätze), Laden, Einstellungen (Texttempo, Musik, Geräusche,
-    intime Szenen, Bild „gemalt“ oder „Pixelraster“, Hochkant-Verhalten, Vollbild), Szenen ansehen, Bedienung, Titelbild.
+    intime Szenen, Bild „gemalt“ oder „Pixelraster“, Hochkant-Verhalten, Vollbild), Zwischensequenzen, Bedienung, Titelbild.
   • Zwischensequenzen und Kämpfe laufen als Film mit Untertiteln. Tippen springt zur nächsten Einstellung,
     „Überspringen“ (oder Esc) beendet sie – mit demselben Ergebnis. Nach einem Kampf geht die Geschichte von selbst
-    weiter. Unter „Szenen ansehen“ (Menü und Titelbild) lassen sich alle gesehenen Szenen und Kämpfe wieder abspielen.
+    weiter.
+  • Menüpunkt „Zwischensequenzen“ (Titelbild und Innehalten): alle sieben Filme und acht Kämpfe der Geschichte, nach
+    Akten geordnet, mit Standbild und Länge. Antippen spielt ab, danach geht es zurück in die Liste. „Alle der Reihe
+    nach“ zeigt alles am Stück (etwa 7 Minuten), „Alle beenden“ bricht ab, Esc überspringt. Was man im Spiel noch
+    nicht erreicht hat, ist markiert; vor dem ersten Vorgriff fragt das Spiel einmal nach. Ansehen ändert nichts am
+    Spielstand. Mitten in einem Gespräch oder einer Szene ist die Liste gesperrt – erst zu Ende sprechen.
   • Kreuzverhör: Eine Aussage nach der anderen steht im Gesprächsstreifen. ‹ und › (oder die Pfeiltasten) blättern,
     „Nachhaken“ fragt nach, „Beweis vorlegen“ öffnet Beutel und Notizbuch-Spuren nebeneinander. Wer einen Satz mit dem
     richtigen Beweis widerlegt, bekommt den Stempel 矛盾 („Widerspruch“). Raten kostet Geduld (drei Rauten); ist sie

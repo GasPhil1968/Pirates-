@@ -11,7 +11,7 @@
 | Klick auf Boden: Gang; Klick auf Ding: Menü mit sinnvollen Verben; Figur geht zum Standpunkt und dreht sich zum Ziel | genauso; nur wirksame Verben erscheinen; „Welches?“ bei dicht beieinanderliegenden Zielen |
 | Kamera folgt horizontal in breiten Räumen | genauso (Bühne, Steg, Galerie, Tor sind breiter als der Schirm) |
 | Inventar: antippen, kombinieren, ziehen | genauso; Ziehen auf Hotspot, Figur oder anderes Ding |
-| Gespräche mit Porträts, gestufte Tipps, Aufgaben, Zeigen, Spielstände | genauso, dazu zwei Kreuzverhöre (Akt II, Akt V), Notizbuch, Galerie für Kämpfe und Zwischensequenzen |
+| Gespräche mit Porträts, gestufte Tipps, Aufgaben, Zeigen, Spielstände | genauso, dazu zwei Kreuzverhöre (Akt II, Akt V), Notizbuch, Kino („Zwischensequenzen“) für Filme und Kämpfe |
 | Ton im Browser erzeugt, Service Worker für offline | WebAudio-Synthese (Koto, Shakuhachi, Taiko, Shamisen), `sw.js` mit Inhaltsprüfsumme |
 
 Alle Figuren, Orte, Rätsel, Dialoge, Grafiken, Musikstücke und Animationen sind neu.
@@ -91,7 +91,9 @@ Hat der Raum eines geladenen Stands eine `resume`-Funktion, läuft sie nach dem 
 
 ## 7. Fassung 2.0 – Zwischensequenzen, Kämpfe, Rätsel, Japan
 
-**Zwischensequenzen** (`engine/cine.js`, Bilder in `art/cineart.js`, Abläufe in `content/cines.js`). Eine Sequenz ist eine Liste von Einstellungen: gemalter Hintergrund (darf breiter als der Schirm sein), Kamerafahrt, eine bewegte, pixelscharfe Ebene (Figuren, Regen, Großaufnahmen), Untertitel mit Sprecher, Geräusche, Musikwechsel, Blitz, Erschütterung und Übergang (Schnitt, Blende, Tusche, Weiß). Breitbildbalken, Farbton je Sequenz (Erinnerung, Sommer, Winter, Morgengrauen). Tippen springt weiter, „Überspringen“ beendet. Gesehene Sequenzen landen in „Szenen ansehen“.
+**Zwischensequenzen** (`engine/cine.js`, Bilder in `art/cineart.js`, Abläufe in `content/cines.js`). Eine Sequenz ist eine Liste von Einstellungen: gemalter Hintergrund (darf breiter als der Schirm sein), Kamerafahrt, eine bewegte, pixelscharfe Ebene (Figuren, Regen, Großaufnahmen), Untertitel mit Sprecher, Geräusche, Musikwechsel, Blitz, Erschütterung und Übergang (Schnitt, Blende, Tusche, Weiß). Breitbildbalken, Farbton je Sequenz (Erinnerung, Sommer, Winter, Morgengrauen). Tippen springt weiter, „Überspringen“ beendet.
+
+**Kino** („Zwischensequenzen“ auf dem Titelbild und unter „Innehalten“, `UI.kino` in `ui.js`, `G.playKino` in `engine.js`). Ein Programmheft in Akten: sieben Filme und acht Kämpfe in der Reihenfolge der Geschichte (Kämpfe k3a/k3b als „eine von zwei Fassungen“, k7 „nur in einem Zweig“), je mit Standbild (`CINE.still`: eine typische Einstellung, `thumb` in der Sequenz; `G.fightStill`: ein Kampfbild ohne Ton und ohne Spielzustand) und Länge (`CINE.len`, `G.fightLen` mit Zeitlupe, Trefferstopps und Einschnitten). Abgespielt wird als Wiederholung ohne Folgen für den Spielstand; danach öffnet sich die Liste wieder, das zuletzt Gesehene ist markiert. „Alle der Reihe nach“ spielt alles am Stück, Kämpfe gehen dabei von selbst weiter, „Alle beenden“ bricht ab. Alles ist abspielbar; was im Spiel noch nicht erreicht ist (`fsm.szenen`, `fsm.galerie`), ist gedämpft markiert, und vor dem ersten Vorgriff einer Sitzung fragt das Spiel einmal nach. Abgespielt wird nur vom Titelbild oder aus der ruhenden Welt (`G.kinoFrei`): Wer mitten in einem Gespräch, einem Kampf oder einer Szene innehält, sieht die Liste mit einem Hinweis, aber gesperrt – ein Film über einem laufenden Gespräch würde dessen Textstreifen verdecken. Während der Wiedergabe öffnet sich „Innehalten“ nicht (`UI.menu` prüft `G.kinoOn`), Esc überspringt auch Kämpfe.
 
 | Sequenz | Akt | Erzählt | Figur entwickelt sich |
 | --- | --- | --- | --- |
