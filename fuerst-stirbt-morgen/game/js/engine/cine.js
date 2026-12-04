@@ -6,7 +6,7 @@
    – Untertitel (sub: [von, bis, Text, Sprecher]), Geräusche (sfx), Musikwechsel, Blitze,
    – einen Übergang hinein (trans: 'cut' | 'fade' | 'ink' | 'white') und optional hinaus (out: 'fade' | 'white').
    Registriert mit FS.cine(id, def), abgespielt über G.playCine(id) bzw. im Skript mit A.film(id).
-   Tippen: nächste Einstellung. „Überspringen“ oder Esc: Sequenz beenden. Alle Sequenzen stehen im Kino („Zwischensequenzen“), gesehene ohne Vorgriff-Hinweis. */
+   Tippen: nächste Einstellung. „Überspringen“ oder Esc: Sequenz beenden. Alle Sequenzen stehen von Anfang an im Kino („Zwischensequenzen“). */
 (function (FS) {
 'use strict';
 const F = FS.F, W = 320, H = 144;

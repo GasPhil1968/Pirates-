@@ -515,7 +515,7 @@ UI.settings = function () {
   openModal(p);
 };
 // ------------------------------------------------------------------ Kino: alle Zwischensequenzen und Kämpfe der Geschichte
-// Hauptmenü und Innehalten. Alles ist abspielbar; was im Spiel noch nicht erreicht ist, kündigt einmal je Sitzung einen Vorgriff an.
+// Hauptmenü und Innehalten. Alles ist von Anfang an frei – auch was man im Spiel noch nicht erreicht hat, ohne Rückfrage.
 // Abgespielt wird als Wiederholung (ohne Folgen für den Spielstand); danach geht es zurück in die Liste.
 const KINO = [['flutnacht', 1], ['k1', 1], ['kaede', 2], ['lehrer', 2], ['hanazawa', 3], ['k2', 3], ['wahrheit', 4], ['k3a', 4, 'eine von zwei Fassungen'], ['k3b', 4, 'eine von zwei Fassungen'],
   ['morgen', 5], ['k4', 5], ['k5', 5], ['sugino', 5], ['k7', 5, 'nur in einem Zweig'], ['k6', 5]];
@@ -523,12 +523,11 @@ const KAMPF = { k1: 'Schatten auf dem Wandschirm', k2: 'Der falsche Sieger', k3a
 const KSTILL = { k1: 5.8, k2: 3.2, k3a: 2.5, k3b: 4.2, k4: 7.05, k5: 4.6, k6: 5.4, k7: 5.4 };   // Zeitpunkt des Standbilds je Kampf
 const KZ = ['', '第一幕', '第二幕', '第三幕', '第四幕', '第五幕'], KR = ['', 'I', 'II', 'III', 'IV', 'V'];
 const stills = {};
-let vorgriffOk = false, kinoKette = false, kinoLast = null;
+let kinoKette = false, kinoLast = null;
 function kinoItems() {
-  let g = {}, z = {}; try { g = JSON.parse(FS.rd('fsm.galerie') || '{}'); z = JSON.parse(FS.rd('fsm.szenen') || '{}'); } catch (e) { }
   return KINO.filter(function (q) { return (FS.CINES && FS.CINES[q[0]]) || (FS.FIGHTS && FS.FIGHTS[q[0]]); }).map(function (q) {
     const cine = !!(FS.CINES && FS.CINES[q[0]]);
-    return { k: q[0], act: q[1], note: q[2] || '', cine: cine, seen: !!(cine ? z[q[0]] : g[q[0]]),
+    return { k: q[0], act: q[1], note: q[2] || '', cine: cine,
       t: cine ? String(FS.CINES[q[0]].title || q[0]).replace(/^[IVX]+ · /, '') : (KAMPF[q[0]] || q[0]),
       len: cine ? FS.CINE.len(q[0]) : G.fightLen(q[0]) };
   });
@@ -544,20 +543,20 @@ function kinoStill(id) {
 }
 UI.kino = function () {
   const items = kinoItems(), p = panel('Zwischensequenzen', 'kino'), sc = el('div', 'scroll'), frei = G.kinoFrei();
-  if (frei) p.appendChild(el('p', 'quiet kintro', 'Die Filme und Kämpfe der Geschichte, in ihrer Reihenfolge. Nach jedem geht es hierher zurück.'));
+  if (frei) p.appendChild(el('p', 'quiet kintro', 'Alle Filme und Kämpfe der Geschichte, von Anfang an frei. Spätere Akte verraten, wie der Fall ausgeht.'));
   else p.appendChild(el('p', 'quiet kwarn', 'Mitten in einem Gespräch oder einer Szene lässt sich nichts abspielen. Danach ist alles hier.'));
   const imgs = []; let act = 0, focus = null;
   items.forEach(function (q) {
     if (q.act !== act) { act = q.act; const a = FS.ACTS && FS.ACTS[act]; sc.appendChild(el('div', 'kgrp', '<span class="kz" aria-hidden="true">' + KZ[act] + '</span><span>Akt ' + KR[act] + (a && a.title ? ' · ' + esc(a.title) : '') + '</span>')); }
-    const b = el('button', 'slotrow krow' + (q.seen ? '' : ' neu')); b.dataset.k = q.k; b.disabled = !frei;
+    const b = el('button', 'slotrow krow'); b.dataset.k = q.k; b.disabled = !frei;
     const im = document.createElement('img'); im.alt = ''; im.className = 'kimg'; im.setAttribute('aria-hidden', 'true'); b.appendChild(im); imgs.push([im, q.k]);
-    b.appendChild(el('span', 'ktx', '<b>' + esc(q.t) + '</b><small>' + (q.cine ? 'Film' : 'Kampf') + '\u00a0· ' + mmss(q.len) + (q.note ? '\u00a0· ' + esc(q.note) : '') + (q.seen ? '' : '\u00a0· noch nicht erreicht') + '</small>'));
-    b.addEventListener('click', function (e) { e.stopPropagation(); kinoPlay([q.k], [q]); });
+    b.appendChild(el('span', 'ktx', '<b>' + esc(q.t) + '</b><small>' + (q.cine ? 'Film' : 'Kampf') + '\u00a0· ' + mmss(q.len) + (q.note ? '\u00a0· ' + esc(q.note) : '') + '</small>'));
+    b.addEventListener('click', function (e) { e.stopPropagation(); kinoPlay([q.k]); });
     sc.appendChild(b); if (q.k === kinoLast) focus = b;
   });
   p.appendChild(sc);
   const total = items.reduce(function (s, q) { return s + q.len; }, 0);
-  row(p, [['Alle der Reihe nach · ' + Math.round(total / 60) + ' Min.', function () { kinoPlay(items.map(function (q) { return q.k; }), items); }], ['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]);
+  row(p, [['Alle der Reihe nach · ' + Math.round(total / 60) + ' Min.', function () { kinoPlay(items.map(function (q) { return q.k; })); }], ['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]);
   if (!frei) p.querySelector('.row button').disabled = true;
   openModal(p);
   const mehr = function () { sc.classList.toggle('more', sc.scrollTop + sc.clientHeight < sc.scrollHeight - 6); };
@@ -573,14 +572,8 @@ UI.kino = function () {
   })();
 };
 UI.gallery = UI.kino;
-function kinoPlay(ids, items) {
+function kinoPlay(ids) {
   if (!G.kinoFrei()) { UI.kino(); return; }
-  if (!vorgriffOk && items.some(function (q) { return !q.seen; })) {
-    const p = panel('Vorgriff');
-    p.appendChild(el('p', '', ids.length > 1 ? 'Darunter sind Szenen, die du im Spiel noch nicht erreicht hast. Sie verraten, wie die Geschichte weitergeht.' : '„' + esc(items[0].t) + '“ hast du im Spiel noch nicht erreicht. Die Szene verrät, wie die Geschichte weitergeht.'));
-    row(p, [['Trotzdem ansehen', function () { vorgriffOk = true; kinoPlay(ids, items); }, true], ['Zurück', UI.kino]]);
-    openModal(p); return;
-  }
   closeModal(); $('title').classList.remove('on'); layout();
   kinoKette = ids.length > 1;
   G.playKino(ids, function (id) { kinoLast = id; }).then(function (ok) { kinoKette = false; if (ok) UI.kino(); });

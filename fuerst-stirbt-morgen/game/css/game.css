@@ -537,8 +537,6 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 .krow .ktx { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .krow b { font: 700 15px/1.2 var(--f-title); color: var(--washi); }
 .krow small { font: italic 500 13.5px/1.25 var(--f-quiet); color: var(--ash); }
-.krow.neu .kimg { filter: saturate(.5) brightness(.82); }
-.krow.neu:hover .kimg, .krow.neu:focus-visible .kimg { filter: none; }
 .krow.last { background: rgba(233,234,230,.05); }
 .krow.last::after { content: ''; position: absolute; left: -10px; top: 12px; bottom: 12px; width: 2px; background: var(--shu2); }
 #wrap.short .panel.kino .kintro { display: none; }

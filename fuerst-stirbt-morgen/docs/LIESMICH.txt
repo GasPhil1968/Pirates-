@@ -36,9 +36,10 @@ BEDIENUNG
     weiter.
   • Menüpunkt „Zwischensequenzen“ (Titelbild und Innehalten): alle sieben Filme und acht Kämpfe der Geschichte, nach
     Akten geordnet, mit Standbild und Länge. Antippen spielt ab, danach geht es zurück in die Liste. „Alle der Reihe
-    nach“ zeigt alles am Stück (etwa 7 Minuten), „Alle beenden“ bricht ab, Esc überspringt. Was man im Spiel noch
-    nicht erreicht hat, ist markiert; vor dem ersten Vorgriff fragt das Spiel einmal nach. Ansehen ändert nichts am
-    Spielstand. Mitten in einem Gespräch oder einer Szene ist die Liste gesperrt – erst zu Ende sprechen.
+    nach“ zeigt alles am Stück (etwa 7 Minuten), „Alle beenden“ bricht ab, Esc überspringt. Alles ist von Anfang an
+    frei, auch was man im Spiel noch nicht erreicht hat – spätere Akte verraten allerdings, wie der Fall ausgeht.
+    Ansehen ändert nichts am Spielstand. Mitten in einem Gespräch oder einer Szene ist die Liste gesperrt – erst zu
+    Ende sprechen.
   • Kreuzverhör: Eine Aussage nach der anderen steht im Gesprächsstreifen. ‹ und › (oder die Pfeiltasten) blättern,
     „Nachhaken“ fragt nach, „Beweis vorlegen“ öffnet Beutel und Notizbuch-Spuren nebeneinander. Wer einen Satz mit dem
     richtigen Beweis widerlegt, bekommt den Stempel 矛盾 („Widerspruch“). Raten kostet Geduld (drei Rauten); ist sie

@@ -1,4 +1,20 @@
-# Prüfbericht – Fassung 2.1 (Zwischensequenzen im Hauptmenü)
+# Prüfbericht – Fassung 2.1.1 (alle Zwischensequenzen von Anfang an frei)
+
+## Was sich geändert hat
+- Unter „Zwischensequenzen“ ist alles von Anfang an frei: Kein Eintrag ist mehr gedämpft oder als „noch nicht erreicht“ beschriftet, und vor Szenen aus späteren Akten fragt das Spiel nicht mehr nach („Vorgriff“ entfällt). Der Einleitungssatz der Liste sagt stattdessen: „Alle Filme und Kämpfe der Geschichte, von Anfang an frei. Spätere Akte verraten, wie der Fall ausgeht.“
+- Unverändert: Mitten in einem Gespräch oder einer Szene bleibt die Liste gesperrt (mit Hinweis), weil die Geschichte darunter weiterliefe – Sätze blättern nach ihrer Lesezeit von selbst weiter.
+
+## Geprüft für 2.1.1
+Umgebung wie bei 2.1: Chromium (Playwright) unter Linux; Desktop 1280 × 800, Geräteemulation iPhone 13 quer, iPhone 13 hochkant (gedreht) und iPad Pro 11 quer mit Touch, nur über die Oberfläche bedient. **Nicht geprüft:** echte Geräte, Safari, Firefox, Ton.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Kino (`pt_kino.js`) auf allen vier Profilen, frischer Browser ohne gesehene Szenen | 15 Einträge, keiner gedämpft oder gesperrt, „noch nicht erreicht“ steht nirgends · „Hanazawa“ (Akt III) und „Schatten vom Dach“ (Akt V) starten sofort ohne Rückfrage · alle übrigen Schritte aus 2.1 (Esc, Rückkehr, Reihe mit „Alle beenden“, aus dem Spiel heraus mit unverändertem Spielstand, Sperre mitten im Gespräch) unverändert ✓, keine Konsolenfehler |
+| Akt I am Desktop (`pt_act1.js`) | „Die Flutnacht“, Kampf k1, keine Konsolenfehler, keine Kino-Knöpfe in der Geschichte ✓ |
+| Offline (`pt_offline.js`) | Cache fsm-2.1.1-d4966af2b0 mit 50 Einträgen, offline neu geladen und gespielt, keine Seitenfehler ✓ |
+| Einzeldatei für den Browser-Link | Fassung 2.1.1, 15 Einträge mit Standbild, ein Film und ein Kampf abgespielt, zurück in die Liste, keine Seitenfehler ✓ |
+
+# Frühere Prüfung – Fassung 2.1 (Zwischensequenzen im Hauptmenü)
 
 ## Was sich geändert hat
 - **Menüpunkt „Zwischensequenzen“** auf dem Titelbild und unter „Innehalten“. Er ersetzt „Szenen ansehen“, das nur schon Gesehenes zeigte und bis dahin ausgegraut war. Die Liste ist ein Programmheft in Akten (第一幕 … 第五幕 mit Akttitel): alle sieben Filme und acht Kämpfe in der Reihenfolge der Geschichte, jeder Eintrag mit Standbild, Art (Film oder Kampf) und Länge. Die zwei Fassungen des Kampfs in Akt IV und Daigos letzter Gang („nur in einem Zweig“) sind gekennzeichnet.

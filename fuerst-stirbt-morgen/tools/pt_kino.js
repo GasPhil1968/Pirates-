@@ -1,4 +1,4 @@
-// Kino im Hauptmenü („Zwischensequenzen“): Liste, Standbilder, Vorgriff-Hinweis, Abspielen und Rückkehr, Kette mit „Alle beenden“,
+// Kino im Hauptmenü („Zwischensequenzen“): Liste, Standbilder, alles von Anfang an frei, Abspielen und Rückkehr, Kette mit „Alle beenden“,
 // dazu derselbe Weg aus „Innehalten“ im laufenden Spiel. Alles nur über die Oberfläche.
 const { open } = require('./driver');
 const TAG = process.env.TAG || 'kino';
@@ -19,22 +19,21 @@ const TAG = process.env.TAG || 'kino';
     const ohne = await p.locator('#modal .krow .kimg.none').count();
     console.log('Standbilder fertig, ohne Bild:', ohne, '| Knöpfe:', (await p.locator('#modal .row .act').allTextContents()).join(' / '));
     await D.shot(TAG + '_liste');
-    // 2. Noch nicht erreichter Film → Vorgriff-Hinweis → ansehen → überspringen → zurück in der Liste
-    await tip('#modal .krow[data-k="hanazawa"]'); await p.waitForTimeout(250);
-    const hinweis = await p.locator('#modal .panel h2').textContent();
-    console.log('Hinweis vor ungesehenem Film:', hinweis);
-    await D.shot(TAG + '_vorgriff');
-    await tip('#modal .row .act:has-text("Trotzdem ansehen")');
-    await warte(async () => (await st()).mode === 'cine', 5000, 'Film startet');
+    // Alles von Anfang an frei: nichts gedämpft, nichts als „noch nicht erreicht“ beschriftet, nichts gesperrt
+    const zu = await p.locator('#modal .krow.neu, #modal .krow:disabled').count(), txt = (await p.locator('#modal .panel.kino').textContent()) || '';
+    console.log('Frisches Spiel, nichts gesehen: gedämpft/gesperrt', zu, '| „noch nicht erreicht“ im Text', txt.includes('noch nicht erreicht'), '| Einleitung:', await p.locator('#modal .kintro').textContent().catch(() => '–'));
+    // 2. Film aus Akt III (im Spiel noch nicht erreicht) → startet sofort ohne Rückfrage → überspringen → zurück in der Liste
+    await tip('#modal .krow[data-k="hanazawa"]');
+    await warte(async () => (await st()).mode === 'cine', 5000, 'Film startet ohne Rückfrage');
+    console.log('Rückfrage vor dem Film:', (await p.locator('#modal .panel').count()) ? await p.locator('#modal .panel h2').textContent() : 'keine');
     await p.waitForTimeout(1600); await D.shot(TAG + '_film');
     console.log('Film läuft:', (await st()).cine, '| „Alle beenden“ sichtbar:', await p.locator('#c-stop').isVisible());
     await tip('#c-skip');
     await warte(async () => (await offen()) > 0, 8000, 'zurück in der Liste');
     console.log('Nach dem Film: Modus', (await st()).mode, '| Liste offen, zuletzt gesehen markiert:', await p.locator('#modal .krow.last').getAttribute('data-k'));
-    // 3. Kampf einzeln: läuft, am Ende „Weiter“ → zurück in der Liste (kein zweiter Hinweis in dieser Sitzung)
-    await tip('#modal .krow[data-k="k5"]'); await p.waitForTimeout(300);
-    console.log('Zweiter Hinweis?', (await p.locator('#modal .panel h2').count()) ? await p.locator('#modal .panel h2').textContent() : 'nein');
-    await warte(async () => (await st()).mode === 'fight', 5000, 'Kampf startet');
+    // 3. Kampf aus Akt V einzeln: startet sofort, Esc überspringt, am Ende zurück in der Liste
+    await tip('#modal .krow[data-k="k5"]');
+    await warte(async () => (await st()).mode === 'fight', 5000, 'Kampf startet ohne Rückfrage');
     await p.waitForTimeout(2500); await D.shot(TAG + '_kampf');
     // Esc im Kino-Kampf: überspringt (kein Innehalten-Menü), am Ende führt Esc zurück in die Liste
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
@@ -70,7 +69,6 @@ const TAG = process.env.TAG || 'kino';
     await p.keyboard.press('Escape'); await p.waitForTimeout(300);
     await tip('#modal .entry:has-text("Zwischensequenzen")'); await p.waitForTimeout(300);
     await tip('#modal .krow[data-k="flutnacht"]'); await p.waitForTimeout(250);
-    if (await p.locator('#modal .row .act:has-text("Trotzdem ansehen")').count()) await tip('#modal .row .act:has-text("Trotzdem ansehen")');
     await warte(async () => (await st()).mode === 'cine', 5000, 'Film im Spiel');
     await tip('#c-skip'); await warte(async () => (await offen()) > 0, 8000, 'Liste im Spiel');
     await tip('#modal .row .act:has-text("Zurück")'); await p.waitForTimeout(300);

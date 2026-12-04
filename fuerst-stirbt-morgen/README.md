@@ -44,7 +44,7 @@ node tools/pt_full.js                          # Gesamtdurchlauf Titelbild → A
 node tools/pt_saveload.js                      # Speichern/Laden nach der Entscheidung in Akt IV
 node tools/pt_resume.js                        # Spielstand mitten im Kreuzverhör vor dem Hof → Neuladen → geht dort weiter
 node tools/pt_finale.js                        # Finale Akt V: nach jedem Speicherpunkt neu laden → genau der nächste Schritt kommt
-node tools/pt_kino.js                          # „Zwischensequenzen“: Liste, Standbilder, Vorgriff, Abspielen, Kette, aus dem Spiel heraus
+node tools/pt_kino.js                          # „Zwischensequenzen“: Liste, alles frei, Standbilder, Abspielen, Kette, aus dem Spiel heraus
 node tools/pt_offline.js                       # Offline-Neustart über den Service Worker
 node tools/scene_shots.js                      # Prüfbilder: Kämpfe als Wiederholung, Nachtszenen
 node tools/cine_shots.js                       # Prüfbilder: jede Einstellung jeder Zwischensequenz (CINES=lehrer,kaede für eine Auswahl)
