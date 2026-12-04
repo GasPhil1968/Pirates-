@@ -139,10 +139,32 @@ function beenden() {
   el.classList.add('weg'); K.Ton && K.Ton.musikDaempfen && K.Ton.musikDaempfen(false);
   setTimeout(function () { el.remove(); el = null; const r = aufl; aufl = null; if (r) r(); }, 450);
 }
-F.spielen = function (id) {
+// Gesehene Zwischensequenzen merken (über alle Spielstände hinweg); vom Epilog auch die Fassung, die man gesehen hat
+const GESEHEN = 'kyoto.filme';
+F.liste = function () { try { return JSON.parse(localStorage.getItem(GESEHEN) || '{}') || {}; } catch (e) { return {}; } };
+F.merken = function (id, S) {
+  const l = F.liste();
+  l[id] = id === 'epilog' ? { epilog: S.flags && S.flags.epilog, vertrauen: S.nuiVertrauen || 0, weg: S.weg || {}, kintsugi: !!(S.flags && S.flags.kintsugi) } : true;
+  try { localStorage.setItem(GESEHEN, JSON.stringify(l)); } catch (e) { /* ohne Speicher: dann eben nicht */ }
+};
+// Zustand für eine Wiedergabe aus dem Menü: beim Epilog die gemerkte Fassung
+F.zustandFuer = function (id) { const e = F.liste()[id]; if (id === 'epilog' && e && typeof e === 'object') return { flags: { epilog: e.epilog, kintsugi: e.kintsugi }, nuiVertrauen: e.vertrauen, weg: e.weg || {} }; return K.GS; };
+F.ausMenue = function (id) { return F.spielen(id, F.zustandFuer(id), true); };
+// Standbild einer Szene für die Übersicht im Hauptmenü
+F.vorschau = function (id, c, szene) {
+  const f = K.FILME[id]; if (!f) return;
+  const S = F.zustandFuer(id), fm = typeof f === 'function' ? f(S) : f, sz = fm.szenen[Math.min(szene || 0, fm.szenen.length - 1)];
+  const x = c.getContext('2d'), w = c.width, h = c.height;
+  x.setTransform(1, 0, 0, 1, 0, 0); x.fillStyle = '#07080c'; x.fillRect(0, 0, w, h);
+  x.save(); sz.malen(x, w, h, 2600, 0.4, Z, S); x.restore();
+  const vg = x.createRadialGradient(w / 2, h * 0.55, h * 0.3, w / 2, h * 0.55, h); vg.addColorStop(0, 'rgba(0,0,0,0)'); vg.addColorStop(1, 'rgba(4,5,9,.6)'); x.fillStyle = vg; x.fillRect(0, 0, w, h);
+};
+F.titel = function (id) { const f = K.FILME[id]; if (!f) return ''; return (typeof f === 'function' ? f(F.zustandFuer(id)) : f).titel || ''; };
+F.spielen = function (id, S2, ausMenue) {
   const f = K.FILME[id]; if (!f || K.schnell || lauf) return Promise.resolve();
+  if (!ausMenue) F.merken(id, S2 || K.GS);
   return new Promise(function (res) {
-    aufl = res; film = typeof f === 'function' ? f(K.GS) : f;
+    aufl = res; film = typeof f === 'function' ? f(S2 || K.GS) : f;
     try { if (document.fonts) { document.fonts.load('900 40px MinchoKanji', '終'); document.fonts.load('900 40px Mincho', 'Fuß'); } } catch (e) { /* egal */ }
     el = document.createElement('div'); el.id = 'film'; el.className = 'offen';
     el.innerHTML = '<canvas></canvas><div class="fTitel"></div><div class="fText"></div><button id="filmSkip">überspringen</button>';

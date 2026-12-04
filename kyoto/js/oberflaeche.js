@@ -474,9 +474,32 @@ UI.titel = function () {
   knopf('Neues Spiel', function () { weg(); K.Ton && K.Ton.start(); K.neuesSpielStarten(); }, auto ? '' : 'haupt');
   knopf('Laden', function () { UI.spielstaende('laden'); });
   knopf('Einstellungen', function () { UI.einstellungenZeigen(); });
+  knopf('Zwischensequenzen', function () { UI.filmGalerie(); }, 'leise');
   knopf('Spielanleitung', function () { UI.anleitung(); }, 'leise');
   knopf('Mitwirkende', function () { UI.mitwirkende(); }, 'leise');
   $('titelFassung').textContent = 'Fassung ' + K.VERSION;
+};
+// Zwischensequenzen ansehen: jede erscheint, sobald man sie im Spiel gesehen hat (zwei verraten den Täter)
+const FILMLISTE = [['prolog', 3, 'vor Akt I'], ['fuss', 1, 'vor Akt II'], ['markt', 1, 'vor Akt III'], ['soan', 2, 'in Akt V'], ['epilog', 0, 'am Ende']];
+UI.filmGalerie = function () {
+  const d = el('div', 'galerie'), gesehen = K.Film.liste(), frei = [];
+  const raster = el('div', 'gRaster');
+  FILMLISTE.forEach(function (z, i) {
+    const id = z[0], offen = !!gesehen[id];
+    const b = el('button', 'gEintrag' + (offen ? '' : ' zu'));
+    b.dataset.film = id;
+    const cv = document.createElement('canvas'); cv.width = 320; cv.height = 180;
+    if (offen) { try { K.Film.vorschau(id, cv, z[1]); } catch (e) { /* Standbild ist Zier */ } frei.push(id); }
+    b.appendChild(cv);
+    b.appendChild(el('span', 'gText', '<b>' + (offen ? K.esc(K.Film.titel(id)) : 'Noch nicht gesehen') + '</b><i>' + ['Erste', 'Zweite', 'Dritte', 'Vierte', 'Fünfte'][i] + ' Zwischensequenz · ' + K.esc(z[2]) + '</i>'));
+    if (offen) b.onclick = function () { K.Ton && K.Ton.start && K.Ton.start(); K.Film.ausMenue(id); };
+    else b.disabled = true;
+    raster.appendChild(b);
+  });
+  d.appendChild(raster);
+  d.appendChild(el('p', 'klein gHinweis', frei.length ? frei.length + ' von ' + FILMLISTE.length + ' gesehen. Eine Zwischensequenz erscheint hier, sobald du sie im Spiel gesehen hast; der Epilog in der Fassung deines letzten Endes.' : 'Noch keine gesehen. Eine Zwischensequenz erscheint hier, sobald du sie im Spiel gesehen hast.'));
+  if (frei.length > 1) { const alle = el('button', 'knopf an', 'Alle nacheinander ansehen'); alle.onclick = async function () { K.Ton && K.Ton.start && K.Ton.start(); for (const id of frei) await K.Film.ausMenue(id); }; d.appendChild(alle); }
+  UI.fenster('fFilme', 'Zwischensequenzen', d);
 };
 UI.mitwirkende = function () {
   UI.fenster('fMit', 'Mitwirkende', '<div class="mitwirkende"><h3>Die achte Schale von Kyōto</h3><p>Ein Detektivadventure im Herbst 1586</p>' +
@@ -502,6 +525,7 @@ UI.init = function () {
   $('knBuch').onclick = function () { if (!gesperrt) K.Buch.oeffnen(); };
   $('knMenue').onclick = function () { if (!UI.modal() || !gesperrt) UI.menueZeigen(); };
   document.addEventListener('keydown', function (e) {
+    if (K.Film && K.Film.aktiv && K.Film.aktiv()) return;
     if ($('titel').classList.contains('offen') && !document.querySelector('.modal.offen')) return;
     const k = e.key.toLowerCase();
     if (e.key === 'Escape') {

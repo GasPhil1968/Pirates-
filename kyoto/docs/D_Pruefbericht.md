@@ -118,3 +118,7 @@ Zusätzlich:
 - Die Figuren der Zwischensequenzen sind bewusst schlichte Tuschesilhouetten; die Räume sind die bekannten Pixelbilder.
 - Der Prüffahrer trifft in den Duellen den Beginn des Zeitfensters, nicht den „vollkommenen“ Moment – Lücken und Gegenschläge entstehen dabei vor allem nach erkannten Finten. Die Feinabstimmung der Schwierigkeit für Menschen ist geschätzt, nicht mit Testspielern gemessen.
 - Kein Test auf echten Geräten.
+
+## Nachtrag Fassung 2.1.0 – Zwischensequenzen im Hauptmenü
+- Hauptmenü → „Zwischensequenzen“: Übersicht mit Standbildern. Jede Sequenz erscheint, sobald man sie im Spiel gesehen hat (gespeichert über alle Spielstände hinweg); noch nicht gesehene bleiben verschlossen und ohne Titel, weil zwei davon den Täter verraten. Der Epilog läuft in der Fassung des zuletzt erreichten Endes. „Alle nacheinander ansehen“ spielt die freigeschalteten in der Reihenfolge der Geschichte.
+- Geprüft: frisches Profil → fünf verschlossen; freigeschaltet → Titel und Standbilder; Epilog aus dem Menü in der gemerkten Fassung („eng“, mit Gold); Esc beendet nur die Sequenz, die Übersicht bleibt offen; Prolog per Antippen bis zum Ende geblättert, zurück in der Übersicht. Desktop und iPhone quer, 0 Fehler.

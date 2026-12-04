@@ -257,10 +257,10 @@ body.tuchVoll .tuchPfeil { display: block; }
 .fAnleitung .fInhalt p, .fAnleitung .fInhalt li { line-height: 1.55; }
 
 /* Dunkle Tafel: Einstellungen, Spielstände, Mitwirkende */
-.fEinst .fenster, .fPlaetze .fenster, .fMit .fenster, .fHilfe .fenster, .fAufgaben .fenster { width: min(560px, 94vw); color: var(--hell); background: var(--gewebe), linear-gradient(170deg, rgba(26,32,48,.97), rgba(16,19,28,.97)); box-shadow: 0 0 0 1px rgba(150,164,196,.16), var(--schatten); }
-:is(.fEinst, .fPlaetze, .fMit, .fHilfe, .fAufgaben) :is(.fKopf h2) { color: var(--elfenbein); border-bottom-color: var(--linieHell); }
-:is(.fEinst, .fPlaetze, .fMit, .fHilfe, .fAufgaben) :is(.fZu, .klein) { color: var(--hellLeise); }
-:is(.fEinst, .fPlaetze, .fMit, .fHilfe, .fAufgaben) .fZu:hover { color: var(--elfenbein); }
+.fEinst .fenster, .fPlaetze .fenster, .fMit .fenster, .fHilfe .fenster, .fAufgaben .fenster, .fFilme .fenster { width: min(560px, 94vw); color: var(--hell); background: var(--gewebe), linear-gradient(170deg, rgba(26,32,48,.97), rgba(16,19,28,.97)); box-shadow: 0 0 0 1px rgba(150,164,196,.16), var(--schatten); }
+:is(.fEinst, .fPlaetze, .fMit, .fHilfe, .fAufgaben, .fFilme) :is(.fKopf h2) { color: var(--elfenbein); border-bottom-color: var(--linieHell); }
+:is(.fEinst, .fPlaetze, .fMit, .fHilfe, .fAufgaben, .fFilme) :is(.fZu, .klein) { color: var(--hellLeise); }
+:is(.fEinst, .fPlaetze, .fMit, .fHilfe, .fAufgaben, .fFilme) .fZu:hover { color: var(--elfenbein); }
 :is(.fHilfe, .fAufgaben) h3 { color: var(--indigo4); }
 :is(.fHilfe, .fAufgaben) .hBox { border-left-color: var(--linieHell); }
 :is(.fHilfe, .fAufgaben) .aufgaben li::before { background: var(--hellLeise); }
@@ -277,6 +277,19 @@ body.tuchVoll .tuchPfeil { display: block; }
 .eWahl .knopf.an { color: var(--elfenbein); background: none; clip-path: none; }
 .eWahl .knopf.an::after { left: 10px; right: 10px; width: auto; background: var(--zinnober2); opacity: 1; }
 
+/* Zwischensequenzen im Hauptmenü: Standbilder wie kleine Rollenbilder */
+.fFilme .fenster { width: min(880px, 96vw); }
+.gRaster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 200px), 1fr)); gap: 14px; margin: 4px 0 10px; }
+.gEintrag { display: flex; flex-direction: column; gap: 6px; text-align: left; color: var(--hell); }
+.gEintrag canvas { width: 100%; aspect-ratio: 16 / 9; display: block; box-shadow: 0 0 0 1px rgba(150,164,196,.18), 0 6px 14px rgba(0,0,0,.4); transition: box-shadow .18s, transform .18s; }
+.gEintrag:hover:not(:disabled) canvas { box-shadow: 0 0 0 1px rgba(236,238,237,.6), 0 8px 18px rgba(0,0,0,.5); transform: translateY(-2px); }
+.gEintrag .gText b { display: block; font-family: var(--mincho); font-weight: 900; font-size: calc(var(--fs) * .84); letter-spacing: .06em; color: var(--elfenbein); }
+.gEintrag .gText i { display: block; font-family: var(--mincho); font-weight: 600; font-style: normal; font-size: calc(var(--fs) * .64); letter-spacing: .08em; color: var(--hellLeise); }
+.gEintrag.zu { cursor: default; }
+.gEintrag.zu canvas { background: repeating-linear-gradient(135deg, rgba(150,164,196,.06) 0 6px, transparent 6px 12px), #0b0d14; }
+.gEintrag.zu .gText b { color: var(--hellLeise); font-weight: 600; }
+.gHinweis { margin: 2px 0 8px; }
+@media (max-height: 500px) { .gRaster { grid-template-columns: repeat(5, 1fr); gap: 8px; } .gEintrag .gText i { display: none; } }
 /* Innehalten: Indigo-Anthrazit-Lavierung, Schrift gebrochen weiß, die Szene bleibt sichtbar */
 .modal.pause { background: radial-gradient(70% 90% at 50% 50%, rgba(14,18,30,.55), rgba(8,10,16,.86)); -webkit-backdrop-filter: blur(2px) saturate(.6); backdrop-filter: blur(2px) saturate(.6); }
 .pause .fenster { width: min(420px, 92vw); background: none; box-shadow: none; color: var(--hell); overflow: visible; }
