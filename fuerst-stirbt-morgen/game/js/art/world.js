@@ -34,6 +34,17 @@ WORLD.setRoom = function (id, G) {
   cur = gradeCache[key]; curKey = key; particles = null;
 };
 const FILM = buildGrade({ lift: [6, 8, 16], gain: [0.96, 0.98, 1.0], sat: 0.82, con: 1.12 }, null);
+// Farbstimmungen der Zwischensequenzen: Erinnerung entsättigt und kühl, Sommer hell und luftig (nicht gelb), Nacht Indigo
+const CINE_TONES = {
+  film: buildGrade({ lift: [6, 8, 16], gain: [0.96, 0.98, 1.0], sat: 0.84, con: 1.12 }, null),
+  memory: buildGrade({ lift: [16, 18, 26], gain: [0.9, 0.93, 0.98], sat: 0.5, con: 1.0 }, null),
+  night: buildGrade({ lift: [2, 6, 20], gain: [0.76, 0.84, 1.02], sat: 0.72, con: 1.12 }, null),
+  dawn: buildGrade({ lift: [10, 8, 18], gain: [0.95, 0.92, 0.98], sat: 0.86, con: 1.06 }, null),
+  summer: buildGrade({ lift: [12, 14, 16], gain: [0.99, 1.01, 0.98], sat: 0.78, con: 0.96 }, null),
+  winter: buildGrade({ lift: [14, 16, 22], gain: [0.9, 0.94, 1.0], sat: 0.45, con: 1.04 }, null)
+};
+let cineG = null;
+WORLD.cineTone = function (name) { cineG = CINE_TONES[name] || CINE_TONES.film; };
 const TITLE = buildGrade({ lift: [4, 6, 14], gain: [0.96, 0.98, 1.02], sat: 0.9, con: 1.08 }, null);
 // ------------------------------------------------------------------ Hintergrund als ruhige Tuschefläche
 // Der statische Hintergrund eines Raums wird einmal kantenerhaltend geglättet (Sigma-Filter, drei Durchgänge,
@@ -83,6 +94,8 @@ WORLD.post = function (out, o) {
   if (o.casters && o.bg) shadows(out, o);
   WORLD.grade(out, mode);
   lights(out, o);
+  // Abblende und Weißblitz der Zwischensequenzen
+  if (o.dim > 0 || o.white > 0) { const d = 1 - Math.min(1, o.dim || 0), w = Math.min(1, o.white || 0); for (let i = 0; i < out.length; i += 4) { out[i] = out[i] * d + (255 - out[i] * d) * w; out[i + 1] = out[i + 1] * d + (255 - out[i + 1] * d) * w; out[i + 2] = out[i + 2] * d + (250 - out[i + 2] * d) * w; } }
 };
 // ------------------------------------------------------------------ Kontaktschatten: weich, nach Lichtrichtung versetzt, nur auf dem Untergrund
 function shadows(out, o) {
@@ -117,18 +130,19 @@ function staticLights(img) {   // leuchtende Laternenkörper im Hintergrundbild 
 function lights(out, o) {
   const list = [], t = o.t || 0;
   if (o.bg) { const kx = o.kx | 0; staticLights(o.bg).forEach(function (l, i) { const x = l.x - kx; if (x > -60 && x < W + 60) list.push({ x: x, y: l.y, r: l.r, s: l.s * (0.92 + Math.sin(t * 5.3 + i * 1.7) * 0.05 + Math.sin(t * 11.7 + i) * 0.03) }); }); }
-  FS.LIGHTS.forEach(function (l, i) { list.push({ x: l.x, y: l.y, r: l.r, s: l.s * (0.9 + Math.sin(t * 6.1 + i * 2.3) * 0.06) }); });
+  FS.LIGHTS.forEach(function (l, i) { list.push({ x: l.x, y: l.y, r: l.r, cool: l.cool, s: l.s * (l.cool ? 1 : (0.9 + Math.sin(t * 6.1 + i * 2.3) * 0.06)) }); });
   FS.LIGHTS.length = 0;
   list.forEach(function (l) {
     const R = Math.max(18, l.r * 2.3), s = Math.min(1.6, l.s) * 0.5;
     for (let y = Math.max(0, Math.floor(l.y - R)); y < Math.min(H, l.y + R); y++) for (let x = Math.max(0, Math.floor(l.x - R)); x < Math.min(W, l.x + R); x++) {
       const d = Math.hypot(x - l.x, (y - l.y) * 1.1) / R; if (d >= 1) continue; const f = (1 - d) * (1 - d) * s, i = (y * W + x) * 4;
-      out[i] += f * (out[i] * 0.9 + 46); out[i + 1] += f * (out[i + 1] * 0.42 + 22); out[i + 2] += f * (4 - out[i + 2] * 0.14);
+      if (l.cool) { out[i] += f * (out[i] * 0.3 + 12); out[i + 1] += f * (out[i + 1] * 0.42 + 20); out[i + 2] += f * (out[i + 2] * 0.62 + 34); }
+      else { out[i] += f * (out[i] * 0.9 + 46); out[i + 1] += f * (out[i + 1] * 0.42 + 22); out[i + 2] += f * (4 - out[i + 2] * 0.14); }
     }
   });
 }
 WORLD.grade = function (out, mode) {
-  const g = mode === 'fight' || mode === 'moment' ? FILM : (mode === 'title' ? TITLE : cur);
+  const g = mode === 'cine' ? (cineG || CINE_TONES.film) : (mode === 'fight' || mode === 'moment' ? FILM : (mode === 'title' ? TITLE : cur));
   if (!g) return; const L0 = g.L[0], L1 = g.L[1], L2 = g.L[2], s = g.sat, vig = mode !== 'closeup';
   for (let i = 0, p = 0; i < out.length; i += 4, p++) {
     let r = L0[out[i]], gg = L1[out[i + 1]], b = L2[out[i + 2]];
@@ -254,6 +268,7 @@ function banner(b, x, y0, y1, t, ph) {   // Nobori: senkrechte Fahne am Mast, we
   for (let y = y0; y < y1; y++) { const k = (y - y0) / (y1 - y0), sw = Math.round(Math.sin(t * 2.2 + ph + k * 3) * 2 * k); for (let i = 1; i <= 8; i++) b.px(x + i + sw, y, FS.ramp(R('k1 i0 i1 i2'), 0.55 - i * 0.03 + (i === 1 ? -0.2 : 0), x + i, y)); }
   for (let k = 0; k < 3; k++) { const y = y0 + 6 + k * 9; b.rect(x + 3 + Math.round(Math.sin(t * 2.2 + ph + (y - y0) / (y1 - y0) * 3) * 2 * (y - y0) / (y1 - y0)), y, 3, 4, F.w1); }
 }
+WORLD.titleCastle = function (b, cx, base) { titleCastle(b, cx, base); };
 WORLD.titleBase = function () { if (!tBase) tBase = paintTitleBase(); return tBase; };
 FS.drawTitle = function (fb, t) {
   if (!tBase) tBase = paintTitleBase();

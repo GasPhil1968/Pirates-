@@ -428,3 +428,91 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 /* Notizbuch auf dem Handy: Schließen sitzt rechts in der Bändchenleiste, nicht über dem Text */
 .nb.one .nbclose { top: 0; bottom: auto; right: 4px; color: var(--washi2); min-height: 40px; z-index: 4; }
 .nb.one .tabs { padding-right: 96px; }
+
+/* ---------------------------------------------------------------- Zwischensequenzen: Kino-Untertitel, dezentes Überspringen */
+#sub { position: absolute; left: 7%; right: 7%; bottom: calc(7% + 2px); text-align: center; pointer-events: none; opacity: 0; z-index: 12; }
+#sub.on { animation: subIn .35s ease-out forwards; }
+@keyframes subIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+/* weicher Tuschehof hinter dem Untertitel: lesbar auch auf hellem Kies, Schnee oder Papier */
+#sub::before { content: ''; position: absolute; left: 6%; right: 6%; top: -38%; bottom: -42%; z-index: -1; background: radial-gradient(closest-side, rgba(8,10,16,.62), rgba(8,10,16,.34) 55%, rgba(8,10,16,0)); }
+#sub b { display: block; margin-bottom: 2px; font: 600 clamp(10px, calc(var(--u) * 3.2), 13px)/1.2 var(--f-title); letter-spacing: .22em; text-transform: uppercase; color: #a9b3c9; text-shadow: 0 1px 4px rgba(0,0,0,.9); }
+#sub span { display: inline; font: 500 clamp(14px, calc(var(--u) * 5.2), 23px)/1.4 var(--f-text); color: var(--washi); text-shadow: 0 0 1px #000, 0 1px 2px #000, 0 0 12px rgba(0,0,0,.85); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+#sub.narr span { font: italic 500 clamp(15px, calc(var(--u) * 5.6), 25px)/1.4 var(--f-quiet); color: var(--washi2); }
+#cbar { position: absolute; right: calc(var(--u) * 4); top: calc(var(--u) * 2); display: none; z-index: 13; color: var(--washi3); }
+#cbar .act { font-size: 13px; min-height: 36px; opacity: .78; }
+#cbar .act:hover { opacity: 1; }
+
+/* ---------------------------------------------------------------- Kreuzverhör (Fassung 2.0)
+   Die Aussage steht im Gesprächsfeld; die vier Handlungen hängen als Register an seiner Oberkante.
+   Beweise wählt man auf einer dunklen Lacktafel. Ein Treffer setzt einen Zinnoberstempel. */
+#vhbar { position: absolute; right: 18px; top: -31px; display: none; gap: 3px; z-index: 3; }
+#dbox.vh #vhbar { display: flex; }
+.vh-b { height: 31px; min-width: 40px; padding: 0 14px 1px; font: 600 13px/1 var(--f-title); letter-spacing: .1em; color: var(--washi); background: var(--grain), linear-gradient(180deg, #27304a, #191e2b); clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%); cursor: pointer; }
+.vh-b.nav { padding: 0 12px 2px; font-size: 18px; color: var(--washi2); }
+.vh-b.hot { color: #f7f0ea; background: var(--grain), linear-gradient(180deg, #b8402a, #8f2c1d); }
+.vh-b:hover, .vh-b:focus-visible { filter: brightness(1.2); outline: none; }
+/* Nummer der Aussage und Geduld: stiller Reiter links neben den Knöpfen */
+.vh-info { display: inline-flex; align-items: center; gap: 10px; height: 31px; margin-right: 5px; padding: 0 14px 1px; font: 600 11px/1 var(--f-title); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap; color: var(--washi3); background: rgba(15,18,27,.88); clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 100%, 0 100%); pointer-events: none; }
+.vh-info .g { display: inline-flex; align-items: center; gap: 4px; }
+.vh-info em { font-style: normal; margin-right: 5px; }
+.vh-info i { display: inline-block; width: 7px; height: 7px; margin-left: 3px; transform: rotate(45deg); box-shadow: inset 0 0 0 1px var(--washi3); }
+.vh-info i.on { background: var(--washi); box-shadow: none; }
+.vh-info.hid { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }   /* bleibt für Vorleseprogramme */
+#vhbar.narrow { right: 8px; gap: 2px; }
+#vhbar.narrow .vh-b { min-width: 28px; padding: 0 8px 1px; font-size: 12px; letter-spacing: .04em; }
+#vhbar.narrow .vh-b.nav { padding: 0 8px 2px; font-size: 16px; }
+#dname .vh-nm { display: inline-flex; align-items: center; gap: 3px; margin-left: 8px; vertical-align: 1px; }
+#dname .vh-nm i { display: inline-block; width: 6px; height: 6px; margin-left: 2px; transform: rotate(45deg); box-shadow: inset 0 0 0 1px var(--washi3); }
+#dname .vh-nm i.on { background: var(--washi); box-shadow: none; }
+#dtext .vh-t { margin: 0; font: 500 calc(var(--dfs, 16px) * 1.04)/1.34 var(--f-text); color: var(--ink); }
+#dtext .vh-t q { quotes: '„' '“'; }
+#dtext .vh-t.done q { color: var(--ink3); text-decoration: line-through; text-decoration-color: rgba(177,58,37,.55); text-decoration-thickness: 2px; }
+#dtext .vh-wid { display: inline-block; margin: 0 0 0 6px; vertical-align: 2px; padding: 2px 8px 3px; font: 700 11px/1 var(--f-title); letter-spacing: .24em; text-transform: uppercase; color: #f4ede8; background: var(--shu); transform: rotate(-2deg); }
+.panel.evid { width: min(640px, calc(var(--Wf, 100vw) * .92)); }
+.panel .vh-q { margin: -6px 0 12px; font: italic 500 17px/1.4 var(--f-quiet); color: var(--washi3); }
+.panel .vh-q::before { content: '„'; } .panel .vh-q::after { content: '“'; }
+.evgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; padding: 2px; }
+.ev { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 6px 9px; text-align: left; color: var(--washi2); background: rgba(233,234,230,.035); box-shadow: inset 0 0 0 1px var(--line); cursor: pointer; transition: background .15s; }
+.ev img { width: 32px; height: 32px; image-rendering: pixelated; flex: none; }
+.ev .k { flex: none; width: 28px; height: 28px; margin: 2px; display: grid; place-items: center; font: 700 15px/1 var(--f-title); color: #f2ece8; background: var(--indigo3); transform: rotate(-3deg); box-shadow: inset 0 0 0 1.5px rgba(242,236,232,.28); }
+.ev .nm { font: 500 14px/1.22 var(--f-text); }
+.ev:hover, .ev:focus-visible { background: rgba(233,234,230,.08); outline: none; }
+.ev.on { background: rgba(233,234,230,.13); color: var(--washi); box-shadow: inset 0 0 0 1px var(--washi3), inset 3px 0 0 var(--shu); }
+.ev.on .k { background: var(--shu); }
+.evinfo { margin-top: 10px; padding-top: 9px; min-height: 48px; box-shadow: inset 0 1px 0 var(--line); }
+.evinfo b { display: block; margin-bottom: 2px; font: 700 15px/1.25 var(--f-title); color: var(--washi); letter-spacing: .04em; }
+.evinfo span { font: 500 14px/1.45 var(--f-text); color: var(--washi3); }
+/* flache Schirme (Handy quer): kompakte Beweisauswahl – Zitat höchstens zwei Zeilen, Namen einzeilig, Erklärung einzeilig */
+#wrap.short .panel.evid h2 { margin-bottom: 4px; }
+#wrap.short .panel .vh-q { margin: -4px 0 6px; font-size: 13px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#wrap.short .evgrid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px; }
+#wrap.short .ev { min-height: 34px; padding: 3px 7px; gap: 7px; }
+#wrap.short .ev img { width: 24px; height: 24px; }
+#wrap.short .ev .k { width: 22px; height: 22px; font-size: 12px; margin: 1px; }
+#wrap.short .ev .nm { font-size: 12px; line-height: 1.12; min-width: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+#wrap.short .evinfo { margin-top: 6px; padding-top: 5px; min-height: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#wrap.short .evinfo b { display: inline; margin: 0 8px 0 0; font-size: 13px; }
+#wrap.short .evinfo span { font-size: 13px; }
+#dbox.vh #dlog { display: none; }
+.panel .row button:disabled { opacity: .38; cursor: default; filter: none; }
+#vhstamp { position: absolute; left: 50%; top: 40%; z-index: 46; display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * 2); opacity: 0; pointer-events: none; transform: translate(-50%, -50%); }
+#vhstamp .seal { display: flex; flex-direction: column; align-items: center; gap: calc(var(--u) * .6); padding: calc(var(--u) * 3) calc(var(--u) * 2.8); font: 700 calc(var(--u) * 13)/1 var(--f-title); color: #f6eee9; background: var(--grain), linear-gradient(160deg, #c0442c, #9a2f1f); clip-path: polygon(2% 1%, 97% 0, 100% 4%, 99% 96%, 96% 100%, 3% 99%, 0 95%, 1% 5%); box-shadow: inset 0 0 0 calc(var(--u) * .9) rgba(246,238,233,.5); transform: rotate(-6deg); }
+#vhstamp .seal b { display: block; font: inherit; }
+#vhstamp .w { font: 700 calc(var(--u) * 4.4)/1 var(--f-title); letter-spacing: .34em; text-transform: uppercase; color: var(--washi); text-shadow: 0 1px 2px #000, 0 0 14px rgba(0,0,0,.8); }
+#vhstamp.on { animation: stampIn 1.8s cubic-bezier(.2,.9,.25,1) both; }
+@keyframes stampIn { 0% { opacity: 0; transform: translate(-50%, -50%) scale(1.9); } 11% { opacity: 1; transform: translate(-50%, -50%) scale(.95); } 17% { transform: translate(-50%, -50%) scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -50%) scale(1); } }
+@media (prefers-reduced-motion: reduce) { #vhstamp.on { animation-duration: 1.4s; animation-timing-function: linear; } }
+
+/* Aktkarte (2.0): senkrechtes Zeichen 第二幕 links, Titel und Haiku rechts. Kein Rahmen, nur Tusche und ein roter Siegelpunkt. */
+.card.akt { flex-direction: row; gap: clamp(22px, 4.5vw, 54px); text-align: left; }
+.card.akt .zk { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 6px clamp(14px, 2.4vw, 24px) 6px 0; box-shadow: inset -1px 0 0 var(--line); animation: zkIn 1.1s cubic-bezier(.2,.8,.2,1) both; }
+.card.akt .zk b { font: 700 clamp(26px, 5vw, 44px)/1.04 var(--f-title); color: var(--washi); }
+.card.akt .zk b.end { margin-top: 6px; padding: 4px 5px 6px; font-size: clamp(20px, 3.8vw, 34px); color: #f4ede8; background: var(--shu); transform: rotate(-3deg); }
+.card.akt .bx { max-width: min(30em, 62vw); animation: bxIn 1.3s .15s ease-out both; }
+.card.akt .k2 { margin-top: 8px; }
+.card.akt .k2::after { margin: 14px 0 0; width: 56%; }
+.card.akt .hk { margin-top: 14px; font: italic 500 clamp(16px, 2.3vw, 21px)/1.55 var(--f-quiet); color: var(--washi3); white-space: pre-line; }
+@keyframes zkIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes bxIn { from { opacity: 0; } to { opacity: 1; } }
+#wrap.short .card.akt .hk, .card.akt .hk { }
+@media (max-height: 420px) { .card.akt .zk b { font-size: 24px; } .card.akt .zk b.end { font-size: 19px; } .card.akt .k2 { font-size: 24px; } .card.akt .hk { font-size: 15px; margin-top: 8px; } }

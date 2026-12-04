@@ -14,6 +14,7 @@ const { act3, act4, act5 } = require('./pt_act345');
     await act5(D); const st = await D.st(); console.log('Abspann erreicht, Modus', st.mode, Math.round((Date.now() - t0) / 1000) + 's');
     const end = await D.p.evaluate(() => localStorage.getItem('fsm.enden')); console.log('Enden', end);
   } catch (e) { console.log('FEHLER', e.message.slice(0, 700)); await D.shot('fehler_full'); console.log(JSON.stringify(await D.st()).slice(0, 400)); }
+  console.log('Zwischensequenzen:', [...D.seenCine].join(', ') || '–', '| Kämpfe:', D.fights.join(', ') || '–', '| Kreuzverhöre:', D.vhCount);
   console.log(D.errs.join('\n') || 'keine Konsolenfehler');
   await D.b.close();
 })();

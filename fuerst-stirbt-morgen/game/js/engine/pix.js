@@ -256,5 +256,5 @@ FS.water = function (fb, x0, y0, w, h, t, R, kam) {   // bewegtes Wasser (dynami
 };
 FS.rain = function (fb, t, o) { o = o || {}; const n = o.n || 80, h = o.h || 144; for (let i = 0; i < n; i++) { const x = Math.floor((FS.hash(i, 1) * 360 + t * 40) % 340) - 10, y = Math.floor((FS.hash(i, 2) * h + t * (o.speed || 220)) % h); fb.line(x, y, x - 1, y + 4, i % 3 ? (o.c || F.n4) : (o.c2 || F.n5)); } };
 FS.LIGHTS = [];   // Lichtquellen dieses Bildes (Bildschirmkoordinaten), werden in world.js als warme Lichtinseln gerechnet
-FS.glow = function (fb, cx, cy, r, t, s) { if (FS.LIGHTS.length < 24) FS.LIGHTS.push({ x: cx, y: cy, r: r, s: s === undefined ? 1 : s, t: t || 0 }); };
+FS.glow = function (fb, cx, cy, r, t, s, kind) { if (FS.LIGHTS.length < 24) FS.LIGHTS.push({ x: cx, y: cy, r: r, s: s === undefined ? 1 : s, t: t || 0, cool: kind === 'cool' }); };
 })(FS);

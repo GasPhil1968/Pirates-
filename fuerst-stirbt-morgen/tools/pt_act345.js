@@ -61,6 +61,10 @@ async function act5(D) {
   if ((await D.st()).mode === 'fight') await D.fight(!!process.env.SKIP);
   await D.idle(); console.log('Anschlag', await D.flag('a5.anschlag'));
   await D.useOn('staebchen', 'bahre');
+  // Kreuzverhör vor dem Hof: Suginos vier Aussagen widerlegen (einmal nachhaken, einmal daneben)
+  await D.vhPress(0); await D.vhPresent(1, 'c:mantel'); await D.shot('a5_verhoer');
+  await D.verhoer({ 0: 'c:plan', 1: ['c:knoten', 'i:sackfaden', 'c:zettel'], 2: ['c:bestellbuch', 'i:bestellung'], 3: ['c:erlass', 'i:urkunde', 'i:halburkunde'] });
+  console.log('Verhör Akt V', await D.flag('a5.verhoer'));
   const [z, r, t] = ENDE.split(',');
   await D.idle(); await D.choice(z);
   if (z !== 'still') { await D.choice(process.env.DAIGO || 'halten'); if ((await D.st()).mode === 'fight') { await D.fight(!!process.env.SKIP); await D.idle(); } }
@@ -82,6 +86,7 @@ if (require.main === module) (async () => {
     await act5(D);
     const st = await D.st(); console.log('Ende erreicht, Modus', st.mode, 'Ende', st.ending, 'Nächte', JSON.stringify(st.night), 'Herzen', JSON.stringify(st.heart), 'Zeugnis', st.zeugnis, 'Daigo tot', !!st.flags.daigoTot, 'Urteil', !!st.flags['a5.urteil'], 'Reis', st.reis, 'Zeit', st.zeit);
   } catch (e) { console.log('FEHLER', e.message.slice(0, 700)); await D.shot('fehler'); }
+  console.log('Zwischensequenzen:', [...D.seenCine].join(', ') || '–', '| Kämpfe:', D.fights.join(', ') || '–', '| Kreuzverhöre:', D.vhCount);
   console.log(D.errs.join('\n') || 'keine Konsolenfehler');
   await D.b.close();
 })();

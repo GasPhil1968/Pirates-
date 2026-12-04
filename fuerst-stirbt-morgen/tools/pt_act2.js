@@ -14,6 +14,9 @@ async function act2(D) {
     // Kiri
     await plan(D, 'werkstatt'); await D.shot('a2_werkstatt');
     await D.useOn('maske', 'kiri');
+    // Meister Jōuns Kästchen (Wandschirm, Gedicht, Reihenfolge), Pflöcke und Brief an Kiri – mit Rückblende
+    await D.kasten(); await D.useOn('pfloecke', 'kiri');
+    console.log('Kästchen offen', await D.flag('a2.kastenOffen'), 'Pflöcke bei Kiri', await D.flag('a2.pfloeckeDa'));
     // Suzu: Trommelhaut
     await plan(D, 'garderobe'); await D.shot('a2_garderobe');
     await D.hot('suzu', 'rede'); await D.say('sugino'); await D.say('trommel'); await D.say('ende');
@@ -53,8 +56,11 @@ async function act2(D) {
     await plan(D, 'tor'); await D.shot('a2_tor');
     // Nachweis bei Kaede (erst falsch)
     await plan(D, 'kueche');
-    await D.useOn('zettel', 'kaede'); await D.say('falsch');
-    await D.useOn('zettel', 'kaede'); await D.say('papier'); await D.say('pegel');
+    await D.useOn('zettel', 'kaede');
+    await D.vhPress(0);                      // nachhaken
+    await D.vhPresent(0, 'i:maske');          // falscher Beweis: kostet Geduld
+    await D.shot('a2_verhoer');
+    await D.verhoer({ 0: 'i:bestellung', 1: 'c:pegel' });
     await D.idle();
 }
 module.exports = { startAct, plan, act2 };
@@ -67,6 +73,7 @@ if (require.main === module) (async () => {
     const s = await D.st(); console.log('Akt', s.act, 'Raum', s.room, 'Flags beweis/mantel/rep', s.flags['a2.beweis'], s.flags['a2.mantel'], s.flags['maskeRepariert']);
     await D.shot('a2_ende');
   } catch (e) { console.log('FEHLER', e.message.slice(0, 600)); await D.shot('fehler'); }
+  console.log('Zwischensequenzen:', [...D.seenCine].join(', ') || '–', '| Kämpfe:', D.fights.join(', ') || '–', '| Kreuzverhöre:', D.vhCount);
   console.log(D.errs.join('\n') || 'keine Konsolenfehler');
   await D.b.close();
 })();

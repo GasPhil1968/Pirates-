@@ -47,7 +47,8 @@ ACT5.torNpcs = function (S, G) {
 };
 ACT5.torEnter = async function (A) {
   if (A.erstmals('a5.start')) {
-    await A.erz('Morgengrauen. Das Flusstor. Hier hat alles angefangen.');
+    await A.film('morgen');   // Zwischensequenz: der Morgen, an dem der Fürst sterben soll
+    await A.erz('Das Flusstor. Hier hat alles angefangen.');
     await A.erz('Vor dem Tor: Reiswagen, hoch beladen, angeblich Opfergaben für die Ahnen. Jenseits des Tors ein Holzstoß. Davor die Bahre, der Deckel mit Pflöcken verschlossen.');
     await A.sagt('sugino', 'Der Fürst ist in der Nacht gestorben, friedlich, wie er es geprobt hat. Wir bringen ihn hinaus, und mit ihm die Gaben für die Ahnen. Öffnet das Tor!');
     await A.sag('Und Daigo steht im Tor. Wie ich damals.');
@@ -183,15 +184,20 @@ ACT5.augen = async function (A) {
     await A.sagt('kaede', 'Du darfst.');
     A.notiz('Sugino ist entlarvt: Unter allen Blicken blieb die Maske nur Holz. Ich habe sie zurück.');
     A.aufgabe(); A.sichern();
-    await A.erz('Ein Ziegel klappert auf dem Torbau. Oben, gegen die Morgensonne, ein schwarzer Umriss.');
-    await A.kampf('k5');
-    A.set('a5.anschlag'); A.refresh();
-    await A.sagt('ayame', 'Einer von Suginos Iga-Leuten. Er sollte seinen Herrn zum Schweigen bringen, bevor er redet. Shinobi räumen hinter sich auf.');
-    await A.sagt('sugino', '(zitternd) Sie … sie sollten mich wegbringen. Nicht … nicht umbringen.');
-    await A.sag('Deine eigenen Schatten wollten dich töten, Ukon. Du hast sie gut ausgesucht.');
-    A.notiz('Ein Schattenkrieger sprang vom Torbau, um Sugino zu töten. Ayame hat ihn mit Shuriken vertrieben.');
-    await A.sag('Jetzt die Bahre.');
+    await ACT5.anschlag(A);
   }
+};
+// Der Shinobi vom Torbau (läuft auch nach dem Laden eines Stands von direkt nach der Entlarvung)
+ACT5.anschlag = async function (A) {
+  await A.erz('Ein Ziegel klappert auf dem Torbau. Oben, gegen die Morgensonne, ein schwarzer Umriss.');
+  await A.kampf('k5');
+  A.set('a5.anschlag'); A.refresh();
+  await A.sagt('ayame', 'Einer von Suginos Iga-Leuten. Er sollte seinen Herrn zum Schweigen bringen, bevor er redet. Shinobi räumen hinter sich auf.');
+  await A.sagt('sugino', '(zitternd) Sie … sie sollten mich wegbringen. Nicht … nicht umbringen.');
+  await A.sag('Deine eigenen Schatten wollten dich töten, Ukon. Du hast sie gut ausgesucht.');
+  A.notiz('Ein Schattenkrieger sprang vom Torbau, um Sugino zu töten. Ayame hat ihn mit Shuriken vertrieben.');
+  A.sichern();
+  await A.sag('Jetzt die Bahre.');
 };
 async function dlgSugino5(A) {
   if (A.f('a5.entlarvt')) { await A.sagt('sugino', '(schluchzend, diesmal echt) Ich habe nur verkauft, was sonst verfault wäre. In der Trauerzeit. Für das Haus.'); return A.sag('Für dein Haus.'); }
@@ -244,36 +250,73 @@ ACT5.aufstehen = async function (A) {
   await A.sagt('suzu', '(leise, zu mir) Wenn er gleich wieder aufsteht, spiel einfach weiter.');
   await A.sagt('tadamasa', 'Ich habe drei Jahre lang um einen Bruder getrauert, der ermordet wurde, und eine Beerdigung geprobt, die mein Schwager ernst meinte. Ich bin fertig mit Proben. Hayami Ren. Tritt vor. Und sag dem Hof, was du weißt.');
   A.sichern();
+  await ACT5.vorDemHof(A);
+};
+// Suginos Verteidigung vor dem Hof: Kreuzverhör, dann seine Rechnung als Zwischensequenz, dann Rens Zeugnis
+ACT5.vorDemHof = async function (A) {
+  if (!A.f('a5.verhoer')) {
+    await A.sagt('sugino', 'Tono! Hört nicht auf einen Rōnin, der vor drei Jahren davongelaufen ist. Ich habe diesem Haus dreißig Jahre gedient. Hört mich an!');
+    await A.sagt('tadamasa', 'Gut. Sprich, Ukon. Und du, Ren: Widersprich ihm. Aber nur mit Beweisen. Dieser Hof hat genug Geschichten gehört.');
+    let runde = 0;
+    while (!(await FS.RAETSEL.sugino(A))) {
+      runde++;
+      if (runde >= 3) { await A.sagt('tadamasa', 'Genug. Ich habe gesehen, wie er im Torschatten verschwinden wollte. Ein Unschuldiger flieht nicht vor seinem Fürsten.'); break; }
+    }
+    await A.sagt('sugino', '(lacht leise) Dreißig Jahre habe ich gezählt. Und ein Rōnin mit einer Maske zählt schneller.');
+    await A.film('sugino');
+    await A.sagt('tadamasa', 'Genug, Ukon. Ich habe genug gehört.');
+    A.set('a5.verhoer'); A.sichern();   // erst nach seiner Rechnung erledigt – ein Stand davor zeigt sie nach dem Laden noch
+  }
   await ACT5.entscheiden(A);
 };
+// Wird ein Spielstand mitten im Finale geladen (automatisch gesichert wird nach der Entlarvung, an der Bahre, nach dem
+// Verhör und nach jeder Entscheidung), geht die Szene an genau dieser Stelle weiter – nichts läuft doppelt, nichts bleibt offen.
+FS.ROOMS.tor.resume = async function (A) {
+  const G = A.G;
+  if (G.act !== 5) return;
+  if (A.f('a5.entlarvt') && !A.f('a5.anschlag') && !A.f('a5.bahreOffen')) return ACT5.anschlag(A);
+  if (!A.f('a5.bahreOffen')) return;
+  if (!A.f('a5.urteil')) await A.erz('Der Hof wartet. Tadamasa sitzt aufrecht auf seiner Bahre, Sugino kniet gefesselt im Kies.');
+  else if (G.zeit) await A.erz('Es ist dunkel. Der Hof kniet noch vor dem Schirm. Ich stehe im Torschatten, die Maske in der Hand.');
+  await ACT5.vorDemHof(A);
+};
+// Rens Zeugnis, Daigos Bitte, der Reis, das Urteil, die Zeit. Jeder Schritt, der in einem Spielstand schon entschieden ist,
+// wird übersprungen – so setzt „Fortsetzen“ an der richtigen Stelle ein.
 ACT5.entscheiden = async function (A) {
   const G = A.G;
-  const beweis = B(G) ? 'den Erlass mit dem Siegel des alten Fürsten' : 'die Aussagen von Kotarō, Bunzō und Tome, dazu die halbe Urkunde';
-  const z = await A.entscheidung('Welches Zeugnis legt Ren ab?', [
-    { k: 'ganz', t: 'Die ganze Wahrheit', d: 'Suginos Morde und Verkäufe. Daigos verschwiegener Befehl. Kaedes heimliche Ausgaben auf die Namen der Toten. Alles, mit allen Namen.' },
-    { k: 'daigo', t: 'Sugino – und Daigos Schweigen', d: 'Suginos Verbrechen und Daigos falsches Zeugnis kommen ans Licht. Kaede und die Familien, die sie fütterte, bleiben ungenannt.' },
-    { k: 'still', t: 'Nur Sugino', d: 'Ren nennt nur den Kanzler. Daigo und Kaede tragen ihre Schuld weiter still. Am Tor bleibt Ren für manche der Mann, der ging.' }
-  ], 'Ren hat ' + beweis + '. Der Hof hört zu, und Tadamasa wird nach diesem Zeugnis richten.');
-  G.zeugnis = z; A.sichern();
-  if (z === 'ganz') { await A.sagt('daigo', 'Er sagt die Wahrheit. Ich habe vor drei Jahren gelogen. Damit er lebt. Ich nehme jede Strafe.'); await A.sagt('kaede', 'Und ich habe Reis auf Tote gebucht. Damit Lebende essen.'); await A.erz('Hinter Kaede tritt Ochika Haruno aus der Menge. Dann ein Fischer. Dann zehn, zwanzig. „Sie hat uns gefüttert“, sagen sie, einer nach dem anderen.'); }
-  if (z === 'daigo') { await A.sagt('daigo', 'Er sagt die Wahrheit. Ich habe gelogen, damit er lebt. Ich nehme jede Strafe.'); await A.erz('Kaede sieht mich an. Sie sagt nichts. Ihre Finger zählen an ihrem Ärmel etwas ab, das ich nicht sehen kann. Dann nickt sie, kaum sichtbar.'); }
-  if (z === 'still') { await A.erz('Ich nenne den Kanzler, seine Zettel, seine Toten, seine Boote. Daigo steht neben mir und schweigt. Kaede auch. Ihr Schweigen ist lauter als der Herold.'); }
-  if (z !== 'still') await ACT5.daigoSeppuku(A);
-  const r = await A.entscheidung('Wem vertraut Ren den Reis und die Beweise an?', [
-    { k: 'kaede', t: 'Kaede', d: 'Sie kennt jeden Ballen und jede Familie. Sie wird gerecht verteilen – und nachrechnen, bis niemand mehr hungert.' },
-    { k: 'tadamasa', t: 'Tadamasa-sama', d: 'Der Fürst muss zeigen, dass er regieren kann, nicht nur proben. Öffnet er die Speicher selbst, glaubt ihm die Stadt vielleicht wieder.' },
-    { k: 'familien', t: 'Die Familien am Fluss (über Tome)', d: 'Direkt zu denen, die hungern, ohne Siegel und Listen. Schnell, laut, ungeordnet – und niemand kann es wieder verschwinden lassen.' }
-  ]);
-  G.reis = r; A.set('a5.reisZurueck'); A.refresh(); A.sichern();
-  await A.erz('Die Reiswagen wenden. Zum ersten Mal seit drei Jahren rollen sie in die Stadt hinein statt aus ihr hinaus.');
-  await ACT5.urteil(A);
-  await A.erz('Es ist dunkel geworden. Alle sehen noch auf den Schirm, hinter dem eben ein Kanzler gestorben ist. Niemand sieht zu mir. Ich stehe im Torschatten, mit der Maske in der Hand. Dort, wo ich vor drei Jahren stand.');
-  const t = await A.entscheidung('In welcher Zeit will Ren leben?', [
-    { k: 'bleiben', t: 'Hier bleiben', d: 'In der Burgstadt, am Tor, bei den Menschen, die ihn jetzt kennen. Die Maske bleibt im Wasser des Grabens zurück – und wandert durch die Jahrhunderte.' },
-    { k: 'gehen', t: 'In die Gegenwart gehen', d: 'Ungesehen, jetzt, wo alle auf den Schirm starren. Die Maske fällt zurück ins Wasser am Tor. Drüben wartet ein kleines Theater – und ein Antiquitätenhändler mit Fragen, die Ren jetzt beantworten kann.' }
-  ], 'Niemand sieht hin. Es wäre so leicht.');
-  G.zeit = t; A.sichern();
-  const id = t === 'gehen' ? 'zeit' : (z === 'still' ? 'siegel' : 'tor');
+  let z = G.zeugnis;
+  if (!z) {
+    const beweis = B(G) ? 'den Erlass mit dem Siegel des alten Fürsten' : 'die Aussagen von Kotarō, Bunzō und Tome, dazu die halbe Urkunde';
+    z = await A.entscheidung('Welches Zeugnis legt Ren ab?', [
+      { k: 'ganz', t: 'Die ganze Wahrheit', d: 'Suginos Morde und Verkäufe. Daigos verschwiegener Befehl. Kaedes heimliche Ausgaben auf die Namen der Toten. Alles, mit allen Namen.' },
+      { k: 'daigo', t: 'Sugino – und Daigos Schweigen', d: 'Suginos Verbrechen und Daigos falsches Zeugnis kommen ans Licht. Kaede und die Familien, die sie fütterte, bleiben ungenannt.' },
+      { k: 'still', t: 'Nur Sugino', d: 'Ren nennt nur den Kanzler. Daigo und Kaede tragen ihre Schuld weiter still. Am Tor bleibt Ren für manche der Mann, der ging.' }
+    ], 'Ren hat ' + beweis + '. Der Hof hört zu, und Tadamasa wird nach diesem Zeugnis richten.');
+    G.zeugnis = z; A.sichern();
+    if (z === 'ganz') { await A.sagt('daigo', 'Er sagt die Wahrheit. Ich habe vor drei Jahren gelogen. Damit er lebt. Ich nehme jede Strafe.'); await A.sagt('kaede', 'Und ich habe Reis auf Tote gebucht. Damit Lebende essen.'); await A.erz('Hinter Kaede tritt Ochika Haruno aus der Menge. Dann ein Fischer. Dann zehn, zwanzig. „Sie hat uns gefüttert“, sagen sie, einer nach dem anderen.'); }
+    if (z === 'daigo') { await A.sagt('daigo', 'Er sagt die Wahrheit. Ich habe gelogen, damit er lebt. Ich nehme jede Strafe.'); await A.erz('Kaede sieht mich an. Sie sagt nichts. Ihre Finger zählen an ihrem Ärmel etwas ab, das ich nicht sehen kann. Dann nickt sie, kaum sichtbar.'); }
+    if (z === 'still') { await A.erz('Ich nenne den Kanzler, seine Zettel, seine Toten, seine Boote. Daigo steht neben mir und schweigt. Kaede auch. Ihr Schweigen ist lauter als der Herold.'); }
+  }
+  if (z !== 'still' && !G.daigoWahl) await ACT5.daigoSeppuku(A);
+  if (!G.reis) {
+    const r = await A.entscheidung('Wem vertraut Ren den Reis und die Beweise an?', [
+      { k: 'kaede', t: 'Kaede', d: 'Sie kennt jeden Ballen und jede Familie. Sie wird gerecht verteilen – und nachrechnen, bis niemand mehr hungert.' },
+      { k: 'tadamasa', t: 'Tadamasa-sama', d: 'Der Fürst muss zeigen, dass er regieren kann, nicht nur proben. Öffnet er die Speicher selbst, glaubt ihm die Stadt vielleicht wieder.' },
+      { k: 'familien', t: 'Die Familien am Fluss (über Tome)', d: 'Direkt zu denen, die hungern, ohne Siegel und Listen. Schnell, laut, ungeordnet – und niemand kann es wieder verschwinden lassen.' }
+    ]);
+    G.reis = r; A.set('a5.reisZurueck'); A.refresh(); A.sichern();
+    await A.erz('Die Reiswagen wenden. Zum ersten Mal seit drei Jahren rollen sie in die Stadt hinein statt aus ihr hinaus.');
+  }
+  if (!A.f('a5.urteil')) await ACT5.urteil(A);
+  if (!G.zeit) {
+    await A.erz('Es ist dunkel geworden. Alle sehen noch auf den Schirm, hinter dem eben ein Kanzler gestorben ist. Niemand sieht zu mir. Ich stehe im Torschatten, mit der Maske in der Hand. Dort, wo ich vor drei Jahren stand.');
+    const t = await A.entscheidung('In welcher Zeit will Ren leben?', [
+      { k: 'bleiben', t: 'Hier bleiben', d: 'In der Burgstadt, am Tor, bei den Menschen, die ihn jetzt kennen. Die Maske bleibt im Wasser des Grabens zurück – und wandert durch die Jahrhunderte.' },
+      { k: 'gehen', t: 'In die Gegenwart gehen', d: 'Ungesehen, jetzt, wo alle auf den Schirm starren. Die Maske fällt zurück ins Wasser am Tor. Drüben wartet ein kleines Theater – und ein Antiquitätenhändler mit Fragen, die Ren jetzt beantworten kann.' }
+    ], 'Niemand sieht hin. Es wäre so leicht.');
+    G.zeit = t; A.sichern();
+  }
+  const id = G.zeit === 'gehen' ? 'zeit' : (z === 'still' ? 'siegel' : 'tor');
   await A.ende(id);
 };
 
@@ -286,7 +329,6 @@ ACT5.daigoSeppuku = async function (A) {
     { k: 'halten', t: 'Daigo aufhalten', d: 'Ren fällt ihm in den Arm. Daigo muss weiterleben – mit der Schande, mit der Verbannung und mit Ren als Freund. Er wird es ihm vielleicht nie verzeihen.' },
     { k: 'kaishaku', t: 'Sein Kaishakunin sein', d: 'Ren achtet Daigos Entscheidung und steht ihm bei, wie es der Brauch verlangt: Wenn Daigo den Schnitt gesetzt hat, beendet Ren den Schmerz mit einem Hieb. Daigo stirbt mit Ehre. Ren verliert seinen Bruder.' }
   ], 'Daigo hat gelogen, um Ren zu retten. Jetzt bittet er um einen ehrenvollen Tod.');
-  A.G.daigoWahl = d;
   if (d === 'halten') {
     await A.erz('Ich bin bei ihm, bevor die Klinge seine Haut berührt. Meine Hand um sein Handgelenk. Er ist stärker als ich. Er lässt es trotzdem zu.');
     await A.sag('Du hast drei Jahre für mich gelogen. Jetzt lebst du für mich. Das ist meine Forderung, Daigo. Du kannst sie nicht ablehnen. Ich habe dich im Kies besiegt.');
@@ -305,6 +347,7 @@ ACT5.daigoSeppuku = async function (A) {
     await A.sagt('tadamasa', 'Sōma Daigo stirbt als Samurai dieses Hauses. Seine Lüge ist bezahlt. Schreibt es auf, Bunzō. In einer Fassung.');
     A.notiz('Daigo hat am Tor Seppuku begangen. Ich war sein Kaishakunin.');
   }
+  A.G.daigoWahl = d;   // erst jetzt erledigt: ein Stand mitten in der Szene fragt nach dem Laden noch einmal
   A.sichern();
 };
 ACT5.urteil = async function (A) {
@@ -320,16 +363,17 @@ ACT5.urteil = async function (A) {
   FS.FIGHTS.k6.actors.kai.cast = kai === 'hoefling' ? 'wache' : kai;
   await A.erz('Am Abend. Vor dem Tor steht ein weißer Schirm, von hinten mit Fackeln beleuchtet. Der Hof kniet davor. Was hinter dem Papier geschieht, sieht man als Schatten.');
   await A.kampf('k6');
-  A.set('a5.urteil'); A.sichern();
+  A.set('a5.urteil');
   await A.erz('Rot sickert durch das Papier, langsam, wie Tinte. Niemand spricht. Dann verneigt sich der ganze Hof, zuerst Kaede, dann alle anderen.');
   if (kai === 'ren') await A.sag('Ich hatte gedacht, ich würde etwas fühlen. Triumph. Erleichterung. Ich fühle nur das Gewicht der Klinge.');
   if (kai === 'daigo') await A.sagt('daigo', 'Es ist vorbei, Tadaoki-sama. Es ist vorbei, Yasuda-taichō.');
   A.notiz('Sugino Ukon hat am Tor Seppuku begangen. Kaishakunin: ' + ({ ren: 'ich', daigo: 'Daigo', hoefling: 'ein Wächter des Fürsten' }[kai]) + '.');
+  A.sichern();
 };
 ACT5.after = async function (A) { };
 
-FS.act(5, { title: 'Der Eid am offenen Tor', room: 'tor', entry: 'plan',
-  setup: function (G) { Object.assign(G.flags, { 'p0.geloest': true, 'p0.gereist': true, 'a1.fertig': true, 'a1.staebchen': true, 'a2.mantel': true, 'a2.beweis': true, maskeRepariert: true, 'a2.faden': true, 'a2.sackGesehen': true, 'a3.duell': true, 'a3.absicht': true, 'a3.ende': true, spiegelGenommen: true, 'a3.jubel': true, 'a4.sig': { gefahr: 'fuchs', frei: 'kranich', licht: 'faust' }, 'a4.brueder': true, 'a4.kampf': true, 'a4.ende': true, 'a4.archiv': true }); G.wahl4 = 'zeugen'; G.inv = ['futter', 'staebchen', 'spiegel', 'sackfaden', 'halburkunde']; G.heart = { kiri: 1, ayame: 2, suzu: 2, kaede: 1 }; },
+FS.act(5, { title: 'Der Eid am offenen Tor', haiku: 'Morgengrauen, kalt –\nalle Augen auf dem Tor,\nniemand sieht mehr weg.', room: 'tor', entry: 'plan',
+  setup: function (G) { Object.assign(G.flags, { 'p0.geloest': true, 'p0.gereist': true, 'a1.fertig': true, 'a1.staebchen': true, 'a2.mantel': true, 'a2.beweis': true, maskeRepariert: true, 'a2.faden': true, 'a2.sackGesehen': true, 'a3.duell': true, 'a3.absicht': true, 'a3.ende': true, spiegelGenommen: true, 'a3.jubel': true, 'a4.sig': { gefahr: 'fuchs', frei: 'kranich', licht: 'faust' }, 'a4.brueder': true, 'a4.kampf': true, 'a4.ende': true, 'a4.archiv': true, 'a4.planGelesen': true, 'a4.erlassGesehen': true, 'a2.bestellung': true, wasserzeichen: true, pegelGezaehlt: true, widerspruchPapier: true, widerspruchFluss: true, 'a2.vierzig': true, 'a2.kiriMaske': true, 'a2.kastenFrei': true, 'a2.kastenOffen': true, 'a2.pfloeckeGenommen': true, 'a2.pfloeckeDa': true, 'a2.leimDa': true, 'a2.ordnung': true }); G.wahl4 = 'zeugen'; G.inv = ['futter', 'staebchen', 'spiegel', 'sackfaden', 'halburkunde']; G.heart = { kiri: 1, ayame: 2, suzu: 2, kaede: 1 }; },
   begin: async function (A) { }
 });
 FS.tasks([

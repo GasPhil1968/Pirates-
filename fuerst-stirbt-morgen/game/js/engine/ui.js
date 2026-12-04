@@ -186,6 +186,7 @@ UI.canvas.addEventListener('pointermove', function (e) { if (downAt && Math.hypo
 UI.canvas.addEventListener('pointerup', function (e) {
   clearTimeout(pressTm); if (pressed) { pressed = false; downAt = null; return; }
   if (!downAt) return; const d = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null; if (d > 14) return;
+  if (G.mode() === 'cine') { G.cineNext(); return; }
   closeMenus(); if (dlgOpen) return; if (tray.classList.contains('on')) { hideTray(); return; }
   const f = worldFrac(e.clientX, e.clientY); const p = G.toRoom(f[0], f[1]); const lp = local(e.clientX, e.clientY);
   G.tapWorld(p[0], p[1], lp[0], lp[1]);
@@ -200,6 +201,8 @@ UI.canvas.addEventListener('pointermove', function (e) {
 UI.canvas.addEventListener('pointerleave', function () { ring.classList.remove('on'); hname.style.display = 'none'; });
 window.addEventListener('pointerdown', function (e) { if (speechQ && !e.target.closest('#dbox') && !e.target.closest('.menu') && !e.target.closest('.reg') && !e.target.closest('.fold') && !e.target.closest('#modal') && !e.target.closest('#book') && e.target !== UI.canvas) UI.skipSpeech(); }, true);
 document.addEventListener('keydown', function (e) {
+  if (G.mode() === 'cine') { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); G.cineNext(); } if (e.key === 'Escape') G.cineSkip(); return; }
+  if (vhPick && !modal.classList.contains('on')) { if (e.key === 'ArrowLeft') { vhPick('prev'); return; } if (e.key === 'ArrowRight') { vhPick('next'); return; } }
   if (e.key === ' ' || e.key === 'Enter') { if (document.activeElement && document.activeElement.tagName === 'BUTTON' && !speechQ) return; e.preventDefault(); UI.skipSpeech(); }
   if (e.key === 'ArrowDown' && dbox.classList.contains('on')) dtext.scrollBy({ top: 40, behavior: 'smooth' });
   if (e.key === 'ArrowUp' && dbox.classList.contains('on')) dtext.scrollBy({ top: -40, behavior: 'smooth' });
@@ -307,6 +310,9 @@ function firstHint() {
 }
 // Ortskarte: nie zusammen mit einer Aktkarte. Beginnt eine Aktkarte, wird die Ortskarte unterbrochen und danach gezeigt.
 let locPending = null;
+// Ortsschild und Ortskarte verschwinden, sobald ein Kampf, eine Zwischensequenz oder eine Nahansicht das Bild übernimmt
+function hideLoc() { const loc = $('loc'); clearTimeout(loc._tm); clearTimeout(loc._t2); loc.classList.remove('on'); Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (c) { c.remove(); }); locPending = null; }
+const locFrei = function () { const m = G.mode(); return m !== 'fight' && m !== 'cine' && m !== 'closeup'; };
 function showLocCard(name, sub, room) {
   Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (c) { c.remove(); });
   locPending = { name: name, sub: sub, room: room };
@@ -325,10 +331,10 @@ UI.roomName = function (name, id) {
   if (card) seen[key] = 1;
   const roomNow = id, tries = { n: 0 };
   const show = function () {   // nie gleichzeitig mit einer Aktkarte: warten, bis sie verschwunden ist
-    if (G.state().room !== roomNow) return;
+    if (G.state().room !== roomNow || !locFrei()) return;
     if (wrap.querySelector('.card') && tries.n++ < 20) { loc._t2 = setTimeout(show, 300); return; }
     if (card) showLocCard(name, d.sub, roomNow);
-    loc._t2 = setTimeout(function () { loc.classList.add('on'); loc._tm = setTimeout(function () { loc.classList.remove('on'); }, 4200); }, card ? 2100 : 0);
+    loc._t2 = setTimeout(function () { if (G.state().room !== roomNow || !locFrei()) return; loc.classList.add('on'); loc._tm = setTimeout(function () { loc.classList.remove('on'); }, 4200); }, card ? 2450 : 0);   // erst wenn die große Ortskarte (2,3 s) verschwunden ist
   };
   show();
 };
@@ -345,10 +351,16 @@ function row(p, list) { const r = el('div', 'row'); list.forEach(function (q) { 
 UI.doc = function (title, text, o) {
   return new Promise(function (res) { const p = panel(title, 'doc', '印'); const sc = el('div', 'scroll'); String(text).split('\n\n').forEach(function (par) { sc.appendChild(el('p', '', esc(par))); }); p.appendChild(sc); row(p, [['Schließen', closeModal]]); openModal(p); modal._res = res; });
 };
-UI.card = function (k2, k3, ms) {
+UI.card = function (k2, k3, ms, ex) {
   return new Promise(function (res) {
     const c = el('div', 'card'), act = /^Akt [IV]+$/.test(String(k2));
-    if (act) { c.appendChild(el('div', 'mk')); c.appendChild(el('div', 'k1', esc(k2))); c.appendChild(el('div', 'k2', esc(k3 || ''))); }
+    if (act && ex && ex.kanji) {
+      c.classList.add('akt');
+      const zk = el('div', 'zk'); zk.setAttribute('aria-hidden', 'true'); Array.from(ex.kanji).forEach(function (ch, i, l) { zk.appendChild(el('b', i === l.length - 1 ? 'end' : '', esc(ch))); });
+      const bx = el('div', 'bx'); bx.appendChild(el('div', 'k1', esc(k2))); bx.appendChild(el('div', 'k2', esc(k3 || '')));
+      if (ex.haiku) bx.appendChild(el('div', 'hk', esc(ex.haiku)));
+      c.appendChild(zk); c.appendChild(bx);
+    } else if (act) { c.appendChild(el('div', 'mk')); c.appendChild(el('div', 'k1', esc(k2))); c.appendChild(el('div', 'k2', esc(k3 || ''))); }
     else { c.appendChild(el('div', 'k2', esc(k2))); if (k3) c.appendChild(el('div', 'k3', esc(k3))); }
     const lp = stage.querySelector('.loccard') && locPending; Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (q) { q.remove(); }); $('loc').classList.remove('on');
     wrap.appendChild(c); let done = false; const fin = function () { if (done) return; done = true; c.style.transition = 'opacity .35s'; c.style.opacity = '0'; setTimeout(function () { c.remove(); if (lp && G.state().room === lp.room) setTimeout(function () { showLocCard(lp.name, lp.sub, lp.room); }, 250); res(); }, 360); };
@@ -362,6 +374,65 @@ UI.bigChoice = function (frage, opts, text) {
     p.appendChild(sc); openModal(p); modal._sticky = true;
   });
 };
+// ------------------------------------------------------------------ Kreuzverhör: Aussage im Gesprächsfeld, Beweiswahl, Stempel
+const vhbar = el('div'); vhbar.id = 'vhbar'; dbox.appendChild(vhbar);   // Register am oberen Rand des Gesprächsfelds
+let vhPick = null;
+UI.aussage = function (o) {
+  return new Promise(function (res) {
+    closeMenus(); dlgOpen = true; if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
+    showBox({ name: o.name, id: o.id, expr: o.done ? 's' : '' }); dbox.classList.add('vh');
+    let marks = ''; for (let i = 0; i < o.max; i++) marks += '<i class="' + (i < o.geduld ? 'on' : '') + '"></i>';
+    // Nummer und Geduld stehen als stiller Reiter neben den Knöpfen – der Streifen gehört ganz der Aussage (auf dem Handy zwei Zeilen)
+    dtext.innerHTML = '<p class="vh-t' + (o.done ? ' done' : '') + '"><q>' + esc(o.text) + '</q>' + (o.done ? ' <span class="vh-wid">widerlegt</span>' : '') + '</p>';
+    dtext.scrollTop = 0; updMore();
+    if (o.first) { LOG.push({ who: o.name, text: o.text }); if (LOG.length > 300) LOG.shift(); }
+    vhbar.innerHTML = '';
+    // schmaler Streifen (Handy hochkant mit gedrehtem Bild): kürzere Knöpfe, die Geduld steht am Namensreiter
+    const narrow = dbox.offsetWidth < 560; vhbar.classList.toggle('narrow', narrow);
+    const info = el('span', 'vh-info', '<span class="n">' + (L.phone ? '' : 'Aussage ') + (o.idx + 1) + ' / ' + o.n + '</span><span class="g">' + (L.phone ? '' : '<em>' + esc(o.gedLabel) + '</em>') + marks + '</span>');
+    info.setAttribute('role', 'status'); info.setAttribute('aria-label', 'Aussage ' + (o.idx + 1) + ' von ' + o.n + '. ' + o.gedLabel + ': ' + o.geduld + ' von ' + o.max + '.');
+    if (narrow) { info.classList.add('hid'); $('dname').insertAdjacentHTML('beforeend', '<span class="vh-nm" title="' + esc(o.gedLabel) + '">' + marks + '</span>'); }
+    vhbar.appendChild(info);
+    const finish = function (k) { vhPick = null; dlgOpen = false; dbox.classList.remove('vh'); vhbar.innerHTML = ''; dtext.innerHTML = ''; hideBoxSoon(); res(k); };
+    vhPick = finish;
+    [['prev', '‹', 'Vorige Aussage'], ['press', 'Nachhaken'], ['present', narrow ? 'Beweis' : 'Beweis vorlegen'], ['next', '›', 'Nächste Aussage']].forEach(function (q) {
+      if (q[0] === 'present' && o.done) return;
+      const b = el('button', 'vh-b' + (q[0] === 'present' ? ' hot' : '') + (q[2] ? ' nav' : ''), esc(q[1])); b.dataset.k = q[0];
+      if (q[2]) { b.title = q[2]; b.setAttribute('aria-label', q[2]); }
+      b.addEventListener('click', function (ev) { ev.stopPropagation(); finish(q[0]); });
+      vhbar.appendChild(b);
+    });
+  });
+};
+UI.beweisWahl = function (o) {
+  return new Promise(function (res) {
+    const p = panel(o.title || 'Beweis vorlegen', 'evid');
+    if (o.text) p.appendChild(el('p', 'vh-q', esc(o.text)));
+    const sc = el('div', 'scroll'), grid = el('div', 'evgrid'); sc.appendChild(grid);
+    const info = el('div', 'evinfo', '<b>Was hält Ren dagegen?</b><span>Ein Ding aus dem Beutel oder eine Spur aus dem Notizbuch.</span>');
+    let sel = null, go = null;
+    o.list.forEach(function (e) {
+      const c = el('button', 'ev ' + (e.kind === 'c' ? 'clue' : 'item')); c.dataset.ev = e.id;
+      c.innerHTML = (e.img ? '<img src="' + e.img + '" alt="">' : '<span class="k" aria-hidden="true">' + esc(e.k || '証') + '</span>') + '<span class="nm">' + esc(e.name) + '</span>';
+      c.addEventListener('click', function () { sel = e.id; Array.prototype.forEach.call(grid.children, function (x) { x.classList.toggle('on', x === c); }); info.innerHTML = '<b>' + esc(e.name) + '</b><span>' + esc(e.desc || '') + '</span>'; if (go) go.disabled = false; });
+      grid.appendChild(c);
+    });
+    if (!o.list.length) grid.appendChild(el('p', 'quiet', 'Ren hat nichts, was er vorlegen könnte.'));
+    p.appendChild(sc); p.appendChild(info);
+    const done = function (v) { modal._res = null; modal._sticky = false; closeModal(); res(v); };
+    const r = row(p, [['Zurück', function () { done(null); }], ['Vorlegen', function () { if (sel) done(sel); }, true]]);
+    r.firstChild.dataset.k = 'zurueck'; go = r.lastChild; go.dataset.k = 'vorlegen'; go.disabled = true;
+    openModal(p, 'evid'); modal._sticky = true; modal._res = function () { res(null); };
+  });
+};
+UI.stempel = function (k, word) {
+  return new Promise(function (res) {
+    let s = $('vhstamp'); if (!s) { s = el('div'); s.id = 'vhstamp'; s.setAttribute('aria-live', 'assertive'); fx.appendChild(s); }
+    s.innerHTML = '<span class="seal" aria-hidden="true">' + Array.from(k).map(function (c) { return '<b>' + esc(c) + '</b>'; }).join('') + '</span><span class="w">' + esc(word) + '</span>';
+    s.classList.remove('on'); void s.offsetWidth; s.classList.add('on');
+    setTimeout(res, 1150); setTimeout(function () { s.classList.remove('on'); }, 1800);
+  });
+};
 UI.logPanel = function () {
   const p = panel('Gesprächsverlauf', 'paper log'); const sc = el('div', 'scroll');
   LOG.slice(-120).forEach(function (l) { const d = el('div', 'line' + (l.narr ? ' narr' : '') + (l.choice ? ' me' : '')); d.innerHTML = (l.who ? '<b>' + esc(l.who) + (l.choice ? ' · Antwort' : '') + '</b>' : '') + esc(l.text); sc.appendChild(d); });
@@ -369,13 +440,27 @@ UI.logPanel = function () {
   p.appendChild(sc); row(p, [['Schließen', closeModal]]); openModal(p, 'log'); setTimeout(function () { sc.scrollTop = sc.scrollHeight; }, 30);
 };
 function ctlVis(on) { ctl.style.visibility = fold.style.visibility = on ? '' : 'hidden'; }
-UI.closeupBar = function (on, name) { $('nahbar').style.display = on ? 'flex' : 'none'; $('nahname').textContent = name || ''; ctlVis(!on || L.mode === 'below'); if (on) hideTray(); };
+UI.closeupBar = function (on, name) { $('nahbar').style.display = on ? 'flex' : 'none'; $('nahname').textContent = name || ''; ctlVis(!on || L.mode === 'below'); if (on) { hideTray(); hideLoc(); } };
 UI.hideBar = function (on) { ctlVis(!on); tray.style.visibility = on ? 'hidden' : ''; lower.style.opacity = on ? '.4' : ''; if (on) { hideTray(); closeMenus(); } };
 $('nahzu').addEventListener('click', function () { G.closeCloseup(); });
-let fightOn = false;
-UI.fightControls = function (on) { fightOn = on; $('fightbar').style.display = on ? 'flex' : 'none'; if (on) { dbox.classList.remove('on', 'more'); closeMenus(); } upFight(); };
-function upFight() { if (!fightOn) return; const done = G.fightDone(); $('f-skip').style.display = done ? 'none' : ''; $('f-again').style.display = done ? '' : 'none'; $('f-go').style.display = done ? '' : 'none'; }
+let fightOn = false, fightReplay = false, fightAuto = null;
+UI.fightControls = function (on, replay) { fightOn = on; fightReplay = !!replay; clearTimeout(fightAuto); fightAuto = null; $('fightbar').style.display = on ? 'flex' : 'none'; if (on) { dbox.classList.remove('on', 'more'); closeMenus(); hideLoc(); } upFight(); };
+function upFight() {
+  if (!fightOn) return; const done = G.fightDone();
+  $('f-skip').style.display = done ? 'none' : '';
+  $('f-again').style.display = done && fightReplay ? '' : 'none'; $('f-go').style.display = done && fightReplay ? '' : 'none';
+  // In der Geschichte ist der Kampf eine Zwischensequenz: kurz stehen lassen, dann geht es weiter
+  if (done && !fightReplay && !fightAuto) fightAuto = setTimeout(function () { fightAuto = null; if (fightOn && G.fightDone()) G.fightFinish('ok'); }, 1500);
+}
 $('f-skip').addEventListener('click', function () { G.fightSkip(); });
+UI.cineControls = function (on) { $('cbar').style.display = on ? 'flex' : 'none'; if (on) { dbox.classList.remove('on', 'more'); closeMenus(); hideTray(); hideLoc(); } else UI.cineSub(null); };
+UI.cineSub = function (s) {
+  const e = $('sub'); if (!s || !s.text) { e.classList.remove('on'); return; }
+  $('sub-who').textContent = s.who || ''; $('sub-txt').textContent = s.text; e.classList.toggle('narr', !s.who);
+  e.classList.remove('on'); void e.offsetWidth; e.classList.add('on');
+};
+UI.cineShot = function () { };
+$('c-skip').addEventListener('click', function (e) { e.stopPropagation(); G.cineSkip(); });
 $('f-again').addEventListener('click', function () { G.fightReplay(); });
 $('f-go').addEventListener('click', function () { G.fightFinish('ok'); });
 fold.addEventListener('click', function () { UI.menu(); });
@@ -424,9 +509,13 @@ UI.settings = function () {
   openModal(p);
 };
 UI.gallery = function () {
-  const p = panel('Kämpfe ansehen'), sc = el('div', 'scroll'); let g = {}; try { g = JSON.parse(FS.rd('fsm.galerie') || '{}'); } catch (e) { }
+  const p = panel('Szenen ansehen'), sc = el('div', 'scroll'); let g = {}, z = {}; try { g = JSON.parse(FS.rd('fsm.galerie') || '{}'); z = JSON.parse(FS.rd('fsm.szenen') || '{}'); } catch (e) { }
   const names = { k1: 'I · Schatten auf dem Wandschirm', k2: 'III · Der falsche Sieger', k3a: 'IV · Vor den Zeugen', k3b: 'IV · Durch den Rauch', k4: 'V · Am offenen Tor', k5: 'V · Schatten vom Dach', k6: 'V · Das Urteil', k7: 'V · Daigos letzter Gang' };
-  Object.keys(names).forEach(function (k) { const b = entry(names[k], function () { if (!g[k]) return; closeModal(); $('title').classList.remove('on'); layout(); G.playFightGallery(k); }, g[k] ? '' : 'noch nicht gesehen'); b.disabled = !g[k]; b.classList.add('slotrow'); sc.appendChild(b); });
+  const list = [];
+  (FS.CINE ? FS.CINE.list() : []).forEach(function (c) { list.push({ k: c.id, t: c.title, act: c.act, cine: true, seen: !!z[c.id] }); });
+  Object.keys(names).forEach(function (k) { list.push({ k: k, t: names[k], act: ({ I: 1, III: 3, IV: 4, V: 5 })[names[k].split(' ')[0]] || 0, cine: false, seen: !!g[k] }); });
+  list.sort(function (a, b) { return a.act - b.act; });
+  list.forEach(function (q) { const b = entry(q.t, function () { if (!q.seen) return; closeModal(); $('title').classList.remove('on'); layout(); if (q.cine) G.playCineGallery(q.k); else G.playFightGallery(q.k); }, q.seen ? (q.cine ? 'Szene' : 'Kampf') : 'noch nicht gesehen'); b.disabled = !q.seen; b.classList.add('slotrow'); sc.appendChild(b); });
   p.appendChild(sc); row(p, [['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]); openModal(p);
 };
 UI.menu = function () {
@@ -434,7 +523,7 @@ UI.menu = function () {
   const g1 = el('div', 'grp1');
   [['Weiterspielen', closeModal], ['Ein Wink', UI.hint], ['Notizbuch', function () { closeModal(); FS.BOOK.open(); }], ['Gesprächsverlauf', UI.logPanel], ['Alle Stellen zeigen', function () { closeModal(); setTimeout(showMarks, 120); }]].forEach(function (q) { g1.appendChild(entry(q[0], q[1])); });
   sc.appendChild(g1); sc.appendChild(el('div', 'sep')); const g2 = el('div', 'grid2');
-  [['Speichern', function () { UI.saveMenu('speichern'); }], ['Laden', function () { UI.saveMenu('laden'); }], ['Einstellungen', UI.settings], ['Kämpfe ansehen', UI.gallery], ['Bedienung', UI.help], ['Zum Titelbild', function () { closeModal(); G.autosave(); UI.inkWipe().then(function () { G.toTitle(); UI.inkReveal(); }); }]].forEach(function (q) { g2.appendChild(entry(q[0], q[1])); });
+  [['Speichern', function () { UI.saveMenu('speichern'); }], ['Laden', function () { UI.saveMenu('laden'); }], ['Einstellungen', UI.settings], ['Szenen ansehen', UI.gallery], ['Bedienung', UI.help], ['Zum Titelbild', function () { closeModal(); G.autosave(); UI.inkWipe().then(function () { G.toTitle(); UI.inkReveal(); }); }]].forEach(function (q) { g2.appendChild(entry(q[0], q[1])); });
   sc.appendChild(g2); p.appendChild(sc); p.appendChild(el('p', 'quiet', 'Spielzeit ' + fmtTime(FS.GS.ms) + ' · gespeichert wird bei jedem Ortswechsel'));
   openModal(p, 'left');
 };
@@ -471,7 +560,7 @@ UI.title = function () {
   add('Neues Spiel', go(function () { return G.startNew(1); }), !G.slotInfo('auto'));
   add('Laden', function () { UI.saveMenu('laden'); });
   add('Akt wählen', function () { const p = panel('Akt wählen'), sc = el('div', 'scroll'); [1, 2, 3, 4, 5].forEach(function (n) { const b = entry('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][n], function () { closeModal(); go(function () { return G.startNew(n); })(); }, FS.ACTS[n] ? FS.ACTS[n].title : ''); b.dataset.act = n; b.classList.add('slotrow'); sc.appendChild(b); }); p.appendChild(sc); p.appendChild(el('p', 'quiet', 'Spätere Akte beginnen mit einem vorbereiteten Stand.')); row(p, [['Zurück', closeModal]]); openModal(p); });
-  add('Kämpfe ansehen', UI.gallery);
+  add('Szenen ansehen', UI.gallery);
   add('Einstellungen', UI.settings);
   add('Mitwirkende', UI.credits);
   t.appendChild(m);
@@ -480,7 +569,7 @@ UI.title = function () {
   layout();
 };
 UI.offline = function () { const o = $('offmark'); if (o) o.textContent = 'Offline bereit ✓'; };
-UI.reset = function () { closeMenus(); if (speechQ) { clearTimeout(speechQ.tm); speechQ = null; } dlgOpen = false; dbox.classList.remove('on', 'more'); held = null; $('held').classList.remove('on'); modal.classList.remove('on'); modal.innerHTML = ''; modal._sticky = false; layer.innerHTML = ''; $('title').classList.remove('on'); $('nahbar').style.display = 'none'; $('fightbar').style.display = 'none'; $('inspect').classList.remove('on'); if (FS.BOOK) FS.BOOK.close(); layout(); Array.prototype.forEach.call(wrap.querySelectorAll('.card'), function (c) { c.remove(); }); UI.hideBar(false); };
+UI.reset = function () { closeMenus(); if (speechQ) { clearTimeout(speechQ.tm); speechQ = null; } dlgOpen = false; vhPick = null; vhbar.innerHTML = ''; dbox.classList.remove('on', 'more', 'vh'); held = null; $('held').classList.remove('on'); modal.classList.remove('on'); modal.innerHTML = ''; modal._sticky = false; layer.innerHTML = ''; $('title').classList.remove('on'); $('nahbar').style.display = 'none'; $('fightbar').style.display = 'none'; $('inspect').classList.remove('on'); if (FS.BOOK) FS.BOOK.close(); layout(); Array.prototype.forEach.call(wrap.querySelectorAll('.card'), function (c) { c.remove(); }); UI.hideBar(false); };
 UI.tick = function (dt) { upFight(); if (FS.BOOK) FS.BOOK.tick(dt || 16); };
 layout();
 })(FS);

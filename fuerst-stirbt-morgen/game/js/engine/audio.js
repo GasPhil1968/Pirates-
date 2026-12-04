@@ -120,6 +120,11 @@ A.sfx = function (n, p) {
     case 'klopf': tone(t, 300, 0.06, 0.25, 'triangle'); tone(t + 0.18, 300, 0.06, 0.25, 'triangle'); break;
     case 'klick': tone(t, 1200, 0.03, 0.1, 'square'); break;
     case 'tee': noise(t, 0.8, 2500, 3, 0.06, 'bandpass'); break;
+    // Zwischensequenzen
+    case 'hyoshigi': { [0, 0.42, 0.7, 0.88, 0.99, 1.07, 1.12].forEach(function (d, i) { tone(t + d, 1900 + i * 30, 0.05, 0.22, 'square'); noise(t + d, 0.04, 3200, 3, 0.3, 'bandpass'); }); break; }
+    case 'donner': { const fl = noise(t, 2.4, 160, 0.6, 0.38, 'lowpass'); fl.frequency.exponentialRampToValueAtTime(70, t + 2.2); noise(t + 0.05, 0.4, 900, 0.8, 0.12, 'bandpass'); break; }
+    case 'puls': for (let i = 0; i < 2; i++) { tone(t + i * 0.7, 58, 0.16, 0.5, 'sine'); tone(t + i * 0.7 + 0.18, 52, 0.14, 0.32, 'sine'); } break;
+    case 'zikade': { for (let i = 0; i < 14; i++) tone(t + i * 0.06, 4600 + (i % 3) * 300, 0.05, 0.03, 'sawtooth'); break; }
     // Klangkulisse der Viertel (leise, vereinzelt)
     case 'shishi': tone(t, 380, 0.09, 0.22, 'triangle'); tone(t, 190, 0.2, 0.12, 'sine'); noise(t + 0.6, 0.6, 1400, 0.7, 0.03, 'bandpass'); break;
     case 'furin': INS.kane(t, 2093, 0.18, sfxGain); INS.kane(t + 0.13, 2637, 0.12, sfxGain); break;

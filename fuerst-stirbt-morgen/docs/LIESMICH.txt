@@ -1,5 +1,5 @@
 DER FÜRST STIRBT ERST MORGEN
-Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 1.4
+Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.0
 Für Erwachsene: Intrige, blutige Schwertkämpfe, Shinobi, Seppuku und Enthauptung (als Schattenspiel hinter einem
 Papierschirm), erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“ stellbar). Ren kann nicht sterben und nicht steckenbleiben.
 
@@ -30,9 +30,24 @@ BEDIENUNG
     Das Buch ordnet nur, was Ren weiß – schließen muss man selbst.
   • Innehalten (Esc): Weiterspielen, Ein Wink (gestufte Hilfe: Anstoß, deutlicher, Lösung), Notizbuch,
     Gesprächsverlauf, Alle Stellen zeigen, Speichern (3 Plätze), Laden, Einstellungen (Texttempo, Musik, Geräusche,
-    intime Szenen, Bild „gemalt“ oder „Pixelraster“, Hochkant-Verhalten, Vollbild), Kämpfe ansehen, Bedienung, Titelbild.
-  • Kämpfe sind Teil der Geschichte: ansehen, „Überspringen“ oder „Nochmal ansehen“. Überspringen führt zum selben
-    Ergebnis. Im Menü und auf dem Titelbild lassen sich gesehene Kämpfe jederzeit wieder abspielen.
+    intime Szenen, Bild „gemalt“ oder „Pixelraster“, Hochkant-Verhalten, Vollbild), Szenen ansehen, Bedienung, Titelbild.
+  • Zwischensequenzen und Kämpfe laufen als Film mit Untertiteln. Tippen springt zur nächsten Einstellung,
+    „Überspringen“ (oder Esc) beendet sie – mit demselben Ergebnis. Nach einem Kampf geht die Geschichte von selbst
+    weiter. Unter „Szenen ansehen“ (Menü und Titelbild) lassen sich alle gesehenen Szenen und Kämpfe wieder abspielen.
+  • Kreuzverhör: Eine Aussage nach der anderen steht im Gesprächsstreifen. ‹ und › (oder die Pfeiltasten) blättern,
+    „Nachhaken“ fragt nach, „Beweis vorlegen“ öffnet Beutel und Notizbuch-Spuren nebeneinander. Wer einen Satz mit dem
+    richtigen Beweis widerlegt, bekommt den Stempel 矛盾 („Widerspruch“). Raten kostet Geduld (drei Rauten); ist sie
+    aufgebraucht, beginnt man neu – was schon widerlegt ist, bleibt widerlegt.
+  • Rätselkästchen und andere Nahansichten: Teile direkt antippen. „‹ Zurück“ verlässt die Nahansicht.
+
+NEU IN FASSUNG 2.0
+  • Sieben Zwischensequenzen erzählen, was die Figuren antreibt: die Flutnacht, Kaedes Nächte mit dem Reis, Kiris
+    Lehrjahre bei Meister Jōun, Ren und Daigo als Jungen in Hanazawa, die Flutnacht aus Daigos Sicht, der Morgen am
+    Tor und Suginos Kindheit vor den verschlossenen Speichern.
+  • Die Kämpfe sind lange, gefilmte Schwertkämpfe mit Großaufnahmen und laufen ohne Klick bis zum Ende.
+  • Neue Rätsel: Meister Jōuns Rätselkästchen (Himitsu-bako) in der Werkstatt und zwei Kreuzverhöre – Kaede in
+    Akt II, Sugino vor dem Hof in Akt V.
+  • Jeder Akt beginnt mit einer Aktkarte (第一幕 … 第五幕), einem Haiku und den Klanghölzern des Theaters.
 
 SPIELSTÄNDE
   • Automatisch gespeichert wird bei jedem Ortswechsel und nach jeder großen Entscheidung („Fortsetzen“ auf dem
@@ -42,8 +57,8 @@ SPIELSTÄNDE
     die App auf dem Home-Bildschirm ist davon nicht betroffen.
 
 SPIELDAUER (Schätzung)
-  Erster Durchgang etwa 2½ bis 3½ Stunden, gründlich mit allen Nebengesprächen, Beziehungsszenen und
-  Fehlversuchen etwa 4 Stunden. Drei Enden, dazu Varianten nach der Wahl in Akt IV, nach Rens Zeugnis, nach dem,
+  Erster Durchgang etwa 3 bis 4 Stunden, gründlich mit allen Nebengesprächen, Beziehungsszenen und
+  Fehlversuchen etwa 5 Stunden. Drei Enden, dazu Varianten nach der Wahl in Akt IV, nach Rens Zeugnis, nach dem,
   dem er den Reis anvertraut, und nach der Frau, der er nahegekommen ist – oder der Freundschaft.
 
 DATEIEN

@@ -188,13 +188,7 @@ function drawFlood(fb, t, m) {
 FS.ACT1.reise = async function (A) {
   A.set('p0.gereist'); A.sfx('zeit'); await A.pose('peek', 600);
   await A.blitz(400); await A.blende(1, 900); A.weg('maske_alt');
-  await A.moment(drawFlood, async function (A2) {
-    await A2.erz('Vor drei Jahren. Die Nacht des Hochwassers.');
-    await A2.erz('„Verlass das Tor, Ren. Hol die Familien aus dem Wasser. Das ist ein Befehl.“ Das waren die letzten Worte meines Herrn an mich.');
-    await A2.erz('Ich trug Kinder durch den Fluss, bis ich meine Arme nicht mehr spürte. Als ich zurückkam, war das Tor leer. Blut am Pfosten. Eine Maske im Wasser.');
-    await A2.erz('Fackeln kamen. Ich duckte mich ins Dunkel und hielt mir die Maske vors Gesicht. Und dann stand ich auf einer Bühne, vierhundert Jahre später.');
-    await A2.erz('Vor Gericht hat Daigo, mein Waffenbruder, ausgesagt, er habe mich meinen Posten verlassen sehen. Den Befehl hat er verschwiegen.');
-  });
+  await A.film('flutnacht');   // Zwischensequenz: die Flutnacht, vom Befehl am Tor bis zum Gericht
   await A.gehZu('buehne', 'ankunft');
 };
 
@@ -532,7 +526,7 @@ async function dlgMatsuzo1(A) {
 }
 
 // ================================================================== Akt-Definition, Aufgaben, Tipps
-FS.act(1, { title: 'Die leere Bahre', room: 'laden', entry: null,
+FS.act(1, { title: 'Die leere Bahre', haiku: 'Regen auf dem Tor –\neine Maske treibt im Fluss,\nniemand sieht ihr nach.', room: 'laden', entry: null,
   begin: async function (A) { } });
 FS.tasks([
   { act: 1, text: 'Die Maske im Laden untersuchen.', done: function (G) { return G.flags['p0.geloest']; } },

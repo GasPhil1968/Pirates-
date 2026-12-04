@@ -41,5 +41,6 @@ async function act1(D) {
 module.exports = { act1 };
 if (require.main === module) (async () => {
   const D = await open({ device: process.env.DEV || undefined }); try { await act1(D); if (process.env.MIT2) { const { act2 } = require('./pt_act2'); await act2(D); console.log('Akt II fertig', (await D.st()).act); } } catch (e) { console.log('FEHLER', e.message); await D.shot('fehler'); }
+  console.log('Zwischensequenzen:', [...D.seenCine].join(', ') || '–', '| Kämpfe:', D.fights.join(', ') || '–', '| Kreuzverhöre:', D.vhCount);
   console.log(D.errs.join('\n') || 'keine Konsolenfehler'); await D.b.close();
 })();

@@ -14,7 +14,7 @@ function leaves(fb, t, n, col) { for (let i = 0; i < n; i++) { const x = (FS.has
   c.camTo(0, 140, 72, 1.25).wait(0.6);
   c.key('m', 0.5, 'push', 128).key('k', 0.5, 'stagger', 152).wait(0.5);
   c.free('k', [[0.4, 'run', 350, { run: true, d: 'R' }]]).wide(0.6);
-  c.key('r', 0.4, 'hilt').wait(0.4).draw(['r', 'm']);
+  c.key('r', 0.4, 'hilt').wait(0.4).mark('zieh').draw(['r', 'm']);
   c.standoff('m', 'r', 2.2, { zoom: 1.5 });
   c.wide(0.3).approach('m', 'r', 60, 1.0);
   c.cut('m', 'r', 'high', { shake: true }).cut('r', 'm', 'low').cut('m', 'r', 'thrust');
@@ -33,6 +33,8 @@ function leaves(fb, t, n, col) { for (let i = 0; i < n; i++) { const x = (FS.has
   c.key('r', 0.6, 'sheath').key('r', 1.4, 'stand').wait(1.6);
   const out = c.build();
   const tc = out.marks.cut + 0.42, tf = out.marks.flee;
+  // Einschnitte: Rens Hand am Griff; das Ärmelfutter mit dem Zeichen der alten Wache reißt ab
+  out.inserts = [{ t: out.marks.zieh, id: 'griff', sfx: 'zieh' }, { t: tc + 0.05, id: 'futter' }];
   out.fx.push([tc, 'sfx', 'treffer'], [tf - 0.6, 'mark', { x: 120, y: 40 }, 0.8]);
   FS.fight('k1', Object.assign({}, OLD.k1, out, {
     front: function (fb, t) {
@@ -47,7 +49,7 @@ function duel(o) {
   const c = FS.Choreo(Object.assign({ d: { cast: 'daigo', x: 110, y: 128, d: 'R' }, r: { cast: 'ren', x: 210, y: 128, d: 'L' } }, o.extra || {}));
   c.camOn(0, 'd', 'r', 1.15).wait(0.4);
   c.key('d', 0.7, 'bow').key('r', 0.7, 'bow').wait(0.8).key('d', 0.6, 'stand').key('r', 0.6, 'stand').wait(0.6);
-  c.draw(['d', 'r']);
+  c.mark('zieh').draw(['d', 'r']);
   c.standoff('d', 'r', 2.4, { zoom: 1.7 });
   c.eyes('ren', 'daigo', 2.2);
   c.wide(0.3).wait(0.5);
@@ -90,6 +92,8 @@ function duel(o) {
   react(out, 'h2', [[m.renWund - 0.2, sit], [m.renWund + 0.1, 'seizaBow'], [m.renWund + 1.3, sit], [m.fall + 1.8, sit], [m.fall + 2.4, 'cheer']]);
   out.fx.push([m.fall + 2.4, 'sfx', 'jubel'], [m.renWund + 0.1, 'sfx', 'raunen']);
   const tf = m.fall;
+  // Einschnitte: Griff, gezogene Klinge, ein Tropfen im Kies, das zerteilte Ahornblatt – und Daigos Hand, die das Schwert loslässt
+  out.inserts = [{ t: m.zieh, id: 'griff', sfx: 'zieh' }, { t: m.zieh + 0.02, id: 'klinge', sfx: 'klinge' }, { t: m.renWund + 0.08, id: 'tropfen' }, { t: m.pass - 0.02, id: 'blatt', sfx: 'hieb' }, { t: m.fall + 0.15, id: 'loslassen' }];
   FS.fight('k2', Object.assign({}, OLD.k2, out, {
     front: function (fb, t) {
       leaves(fb, t, 10, F.r4);
@@ -106,6 +110,8 @@ function duel(o) {
   react(out, 'k', [[m.renWund - 0.1, 'stand'], [m.renWund + 0.1, 'hipHand'], [m.fall + 0.8, 'hipHand'], [m.fall + 1.4, 'stand']]);
   out.fx.push([m.fall + 3.2, 'mark', { x: 104, y: 112 }, 1.2]);
   const tf = m.fall;
+  // Einschnitte: Griff, Klinge, Tropfen – und diesmal hält Daigos Hand das Schwert fest
+  out.inserts = [{ t: m.zieh, id: 'griff', sfx: 'zieh' }, { t: m.zieh + 0.02, id: 'klinge', sfx: 'klinge' }, { t: m.renWund + 0.08, id: 'tropfen' }, { t: m.fall + 0.15, id: 'festhalten' }];
   FS.fight('k4', Object.assign({}, OLD.k4, out, {
     front: function (fb, t) {
       leaves(fb, t, 6, F.q3);
@@ -146,6 +152,7 @@ function ninjasDrop(c, list) { list.forEach(function (q) { c.free(q[0], [[q[1], 
   if (c.t < 17) c.wait(17 - c.t);
   const out = c.build();
   out.fx.push([9.0, 'mark', { x: 58, y: 80 }, 0.8], [3.0, 'sfx', 'feuer'], [8.8, 'sfx', 'fall'], [8.8, 'shake']);
+  out.inserts = [{ t: 0.3, id: 'oel', sfx: 'feuer' }];
   FS.fight('k3a', Object.assign({}, OLD.k3a, out, {
     front: function (fb, t) {
       if (t > 8.2) { const k = Math.min(1, (t - 8.2) / 0.6); fb.thick(40, 30 + k * 70, 96, 40 + k * 64, 2, F.b2); if (k > 0.9) for (let i = 0; i < 12; i++) fb.px(Math.round(46 + FS.hash(i, 91) * 50), Math.round(98 - FS.hash(i, 92) * 14 * Math.random()), F.o4); }
@@ -180,6 +187,7 @@ function ninjasDrop(c, list) { list.forEach(function (q) { c.free(q[0], [[q[1], 
   if (c.t < 16) c.wait(16 - c.t);
   const out = c.build(), tu = out.marks.urk;
   out.fx.push([2.7, 'spark', { x: 230, y: 92 }], [3.0, 'spray', { x: 214, y: 92, a: -2.6 }, 0.6], [5.2, 'spark', { x: 232, y: 90 }], [7.4, 'spray', { x: 240, y: 92, a: -0.3 }, 0.6], [7.45, 'hit', { ms: 90 }], [7.5, 'mark', { x: 246, y: 78 }, 0.8], [6.8, 'mark', { x: 306, y: 78 }, 1.0], [9.3, 'shuriken', { x0: 244, y0: 88, x1: 210, y1: 90 }, 0.3], [9.6, 'spray', { x: 208, y: 92, a: -2.5 }, 0.6], [3.0, 'sfx', 'feuer']);
+  out.inserts = [{ t: 0.3, id: 'oel', sfx: 'feuer' }];
   FS.fight('k3b', Object.assign({}, OLD.k3b, out, {
     front: function (fb, t) { if (t > tu) { const p = FS.G.fightPos(); const rp = p && p.r; if (rp) { fb.rect(Math.round(rp[0] - 4), 92, 7, 4, F.w3); fb.px(Math.round(rp[0] - 2), 94, F.r3); } } }
   }));
@@ -193,7 +201,7 @@ function ninjasDrop(c, list) { list.forEach(function (q) { c.free(q[0], [[q[1], 
   });
   c.camTo(0, 232, 50, 2.0).wait(1.2).fxAt(0, 'mark', { x: 232, y: 6 }, 0.9);
   c.wide(0.3).key('n', 0.6, 'leap', 250, { y: 118, ease: 'in' }).fxAt(0.2, 'rush', { dir: 1 }, 0.5).key('a', 0.4, 'run', 150, { run: true }).wait(0.6);
-  c.key('a', 0.2, 'throwS').fxAt(0.2, 'shuriken', { x0: 150, y0: 94, x1: 248, y1: 92 }, 0.25).fxAt(0.45, 'spark', { x: 248, y: 92 });
+  c.mark('wurf').key('a', 0.2, 'throwS').fxAt(0.2, 'shuriken', { x0: 150, y0: 94, x1: 248, y1: 92 }, 0.25).fxAt(0.45, 'spark', { x: 248, y: 92 });
   c.key('n', 0.3, 'strike', 252, { y: 126 }).key('n', 0.5, 'stagger', 244).key('s', 0.4, P({ sit: 1, lean: -0.4, lF: [1.5, 1.6], lB: [0.4, 2.9], aF: [1.8, 0.4], aB: [1.6, 0.4], head: -0.3 }), 272).key('k', 0.4, 'arms').wait(0.6);
   c.free('r', [[1.0, 'run', 140, { run: true }], [1.25, 'guard', 140]]).dash('a', 'n', 24, 0.4);
   c.camOn(0.2, 'a', 'n', 1.5).cut('n', 'a', 'high', { shake: true }).flurry('a', 'n', 4, { kinds: ['high', 'low', 'thrust', 'side'] });
@@ -202,6 +210,7 @@ function ninjasDrop(c, list) { list.forEach(function (q) { c.free(q[0], [[q[1], 
   c.key('n', 0.3, 'throwS').fxAt(0.3, 'smoke', { x: c.A.n.x, y: 110, r: 36 }, 1.6).fxAt(0.3, 'sfx', 'platsch').key('n', 1.2, 'run', 360, { run: true, d: 'R' }).wait(1.6);
   c.key('a', 0.4, P({ aF: [0.9, 1.6], aB: [0.85, 1.7], head: 0.12 })).key('r', 0.4, 'ready').wait(1.6);
   const out = c.build();
+  out.inserts = [{ t: out.marks.wurf + 0.2, id: 'shuriken' }];
   FS.fight('k5', Object.assign({}, OLD.k5, out, { front: function (fb, t) { if (t > 6) for (let i = 0; i < 8; i++) fb.px(Math.round(222 + FS.hash(i, 51) * 22), Math.round(124 + FS.hash(i, 52) * 6), F.r2); } }));
 })();
 })(FS);

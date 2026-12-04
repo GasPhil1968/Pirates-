@@ -11,7 +11,7 @@
 | Klick auf Boden: Gang; Klick auf Ding: Menü mit sinnvollen Verben; Figur geht zum Standpunkt und dreht sich zum Ziel | genauso; nur wirksame Verben erscheinen; „Welches?“ bei dicht beieinanderliegenden Zielen |
 | Kamera folgt horizontal in breiten Räumen | genauso (Bühne, Steg, Galerie, Tor sind breiter als der Schirm) |
 | Inventar: antippen, kombinieren, ziehen | genauso; Ziehen auf Hotspot, Figur oder anderes Ding |
-| Gespräche mit Porträts, gestufte Tipps, Aufgaben, Zeigen, Spielstände | genauso, dazu Beweisführung (Akt II), Notizbuch, Kampf-Galerie |
+| Gespräche mit Porträts, gestufte Tipps, Aufgaben, Zeigen, Spielstände | genauso, dazu zwei Kreuzverhöre (Akt II, Akt V), Notizbuch, Galerie für Kämpfe und Zwischensequenzen |
 | Ton im Browser erzeugt, Service Worker für offline | WebAudio-Synthese (Koto, Shakuhachi, Taiko, Shamisen), `sw.js` mit Inhaltsprüfsumme |
 
 Alle Figuren, Orte, Rätsel, Dialoge, Grafiken, Musikstücke und Animationen sind neu.
@@ -57,8 +57,8 @@ Räume (15): Laden Tada (Gegenwart, Abend/Nacht) · Bühne im Burghof (breit; Pr
 4. *Der ehrliche Augenzeuge:* Matsuzō schwört. Im Morgenlicht zeigen die Matten Druckstellen. Kissen auf die Abdrücke legen, Schirm auf die Kerbe schieben, sich auf Matsuzōs Platz setzen: Nahansicht mit Ärmelstickerei, Gesicht und Füße verdeckt. Neue Frage: „Wer hatte während des Umbaus den Mantel in der Hand?“ Antwort: Sugino.
 5. *Weg A Papier:* Lieferzettel (von Kaede oder aus Bunzōs Papierkorb) gegen Ayames Laterne halten zeigt das Wasserzeichen „Mondhase“. Ayame verrät erst, wer es kauft, wenn Ren ihr sachlich etwas Gleichwertiges bietet (Bunzōs Schriftprobe) oder sie flirtend „liest“. Ergebnis: Mondhase-Papier gibt es erst seit dem Frühling, Käufer ist Suginos Schreibstube.
 6. *Weg B Fluss:* Am Steg schlägt ein leeres Boot an den Pfosten. Säcke mit dem „Witwenknoten“. Mit Tomes Boot zum Hof im Hochwasser: Familie Haruno bekam Reis in Säcken mit diesem Knoten. Tomes Knotenschnur zeigt mit rotem Faden das Laternenfest; von dort zählen bis zum dicksten Knoten = höchster Pegel = 9. Tag des 10. Monats, an dem laut Zettel die Fähre fuhr.
-7. *Die Unstimmigkeit beweisen* (Beweisführung bei Kaede): Zettel datiert auf den 9. Tag des 10. Monats im Vorjahr, Papier erst seit Frühling, Fähre am Hochwassertag unmöglich. Kaede legt ihr echtes Buch offen und gesteht ihre heimlichen Ausgaben.
-8. *Die Reparatur:* Kiri braucht Hautleim (Nikawa), aus der alten, gerissenen Trommelhaut in Suzus Garderobe gekocht in Kaedes Küche, und Rens Angabe der Reihenfolge. Danach ist die Maske ganz.
+7. *Die Unstimmigkeit beweisen* (**Kreuzverhör** bei Kaede): Kaede liest drei Sätze aus dem Buch; Ren widerlegt sie mit Gegenständen oder Notizbuch-Spuren. Zettel datiert auf den 9. Tag des 10. Monats im Vorjahr → Papier erst seit Frühling; Fähre am selben Tag → höchster Pegel; *(freiwillig)* vierzig Ballen an die Witwe → ein Sack mit Kaedes eigenem Knoten. Kaede legt ihr echtes Buch offen und gesteht ihre heimlichen Ausgaben (Rückblende „Kaede zählt“).
+8. *Die Reparatur:* Kiri braucht Hautleim (Nikawa), aus der alten, gerissenen Trommelhaut in Suzus Garderobe gekocht in Kaedes Küche, Rens Angabe der Reihenfolge und Pflöcke aus dem Holz der Maske. Die liegen im **Himitsu-bako** ihres toten Meisters Jōun: vier Wächter-Plättchen, ein Gedicht der Jahreszeiten auf dem Deckel, ein Wandschirm, der Wächter und Jahreszeiten verbindet. Im Kästchen liegt auch Jōuns Brief: „Flick sie so, dass man es sieht. Ein Riss, den man versteckt, bricht wieder.“ Rückblende „Der Meister schnitzt die Augen zuletzt“. Danach ist die Maske ganz.
 
 **Akt III – Der falsche Sieger**
 9. *Das Siegesgedicht:* In Bunzōs Schreibstube liegt ein fertiges Gedicht auf Rens Sieg. Gonsuke trägt Suginos Text im Ärmel. Ablenkung durch Suzu (sie macht Suginos Stimme nach), wenn Ren mit ihr flirtet oder ihr sachlich die Rückgabe ihrer Spielerlaubnis anbietet. Dann Gedicht in Gonsukes Ärmel tauschen. Folge: Der Hof jubelt Ren zu. Ohne Tausch bleibt der Hof kühl; das ist keine Sackgasse.
@@ -72,7 +72,7 @@ Räume (15): Laden Tada (Gegenwart, Abend/Nacht) · Bühne im Burghof (breit; Pr
 **Akt V – Der Eid am offenen Tor**
 14. *Durchs Tor:* Shinkichi verweigert den Durchgang wie in Akt I. Lösung: Tomes Zeugnis (A) oder der Erlass mit dem Siegel (B); jeweils zusätzlich der Satz seines Vaters, den Ren richtigstellt. B: Bunzō vom Konvoiwagen befreien (Seil, Messer aus der Werkstatt).
 15. **Kampf 4** gegen Daigo, gleiche Bildkomposition wie Akt III; diesmal hält er das Schwert am Boden fest.
-16. *Alle Augen:* Sugino mit Maske will ungesehen fliehen. Spiegel aus der Garderobe in die Morgensonne halten, Gonsuke zum Ausrufen bringen, Gong schlagen. Sobald alle hinsehen, steht Sugino maskiert und lächerlich da. Danach die Bahre öffnen: Tadamasa lebt.
+16. *Alle Augen:* Sugino mit Maske will ungesehen fliehen. Spiegel aus der Garderobe in die Morgensonne halten, Gonsuke zum Ausrufen bringen, Gong schlagen. Sobald alle hinsehen, steht Sugino maskiert und lächerlich da. Danach die Bahre öffnen: Tadamasa lebt. **Kreuzverhör vor dem Hof:** Sugino verteidigt sich mit vier Sätzen (List mit Zustimmung des Fürsten, leere Speicher, Kaedes Buchungen, Haupthaus in der Flutnacht); Ren widerlegt sie mit Plan, Knoten, Bestellbuch und Erlass. Rückblende „Suginos Rechnung“.
 17. *Entscheidungen:* Zeugnis (ganze oder schützende Wahrheit), Namen (Daigo, Kaede), Reis und Beweise an Kaede, Tadamasa oder die Flussfamilien, Zeit (bleiben oder gehen).
 
 ## 5. Enden
@@ -86,3 +86,28 @@ Räume (15): Laden Tada (Gegenwart, Abend/Nacht) · Bühne im Burghof (breit; Pr
 ## 6. Speicher- und Zustandsmodell
 
 `GS = { akt, raum, pos, flags{}, inv[], herz{kiri,ayame,suzu,kaede}, nacht{}, wahl4:'zeugen'|'urkunde', zeugnis, name, reis, zeit, notizen[], tippStufe{}, spielMs }`. Autosave bei jedem Raumwechsel und nach jeder großen Entscheidung, dazu drei manuelle Plätze. Kampfszenen setzen ihren Endzustand über eine eigene `ende(GS)`-Funktion, die beim Ansehen und beim Überspringen identisch aufgerufen wird.
+
+Hat der Raum eines geladenen Stands eine `resume`-Funktion, läuft sie nach dem Einblenden als gewöhnliches Skript weiter (das Laden wartet nicht auf sie). Bisher hat nur das Tor in Akt V eine: Ein Stand von direkt nach der Entlarvung spielt den Anschlag vom Torbau; ein Stand an der offenen Bahre setzt beim Verhör, beim Zeugnis, bei Daigos Bitte, beim Reis, beim Urteil oder bei der Zeitwahl ein – je nachdem, was er schon enthält (`a5.verhoer`, `zeugnis`, `daigoWahl`, `reis`, `a5.urteil`, `zeit`). Schon Entschiedenes wird nicht noch einmal gefragt, schon Gesehenes nicht wiederholt.
+
+## 7. Fassung 2.0 – Zwischensequenzen, Kämpfe, Rätsel, Japan
+
+**Zwischensequenzen** (`engine/cine.js`, Bilder in `art/cineart.js`, Abläufe in `content/cines.js`). Eine Sequenz ist eine Liste von Einstellungen: gemalter Hintergrund (darf breiter als der Schirm sein), Kamerafahrt, eine bewegte, pixelscharfe Ebene (Figuren, Regen, Großaufnahmen), Untertitel mit Sprecher, Geräusche, Musikwechsel, Blitz, Erschütterung und Übergang (Schnitt, Blende, Tusche, Weiß). Breitbildbalken, Farbton je Sequenz (Erinnerung, Sommer, Winter, Morgengrauen). Tippen springt weiter, „Überspringen“ beendet. Gesehene Sequenzen landen in „Szenen ansehen“.
+
+| Sequenz | Akt | Erzählt | Figur entwickelt sich |
+| --- | --- | --- | --- |
+| Die Flutnacht | I | Befehl am Tor, Kinder durch den Fluss, das leere Tor, die Maske im Wasser, der Sprung auf die Bühne, Daigos Aussage vor Gericht | Ren: die Schuld, mit der er lebt |
+| Kaede zählt | II | die Nacht, in der ihr Mann ans Tor ging und nicht zurückkam; wie sie begann, Fehlendes den Toten zuzuschreiben | Kaede: Trauer wird zu stillem Widerstand („Fällst du siebenmal, steh achtmal auf.“) |
+| Der Meister schnitzt die Augen zuletzt | II | Kiri als Lehrling bei Jōun, das Kästchen, der Satz vom Warten | Kiri: Ungeduld wird zu sichtbarer Reparatur |
+| Hanazawa | III | Ren und Daigo als Jungen auf dem Ochsen im Fluss – „Ich lass nicht los.“ | Daigo: das Versprechen hinter seinem Schweigen |
+| Was Daigo vom Turm sah | IV | die Flutnacht aus Daigos Sicht | Daigo: warum er log |
+| Morgengrauen | V | der Morgen, an dem der Fürst sterben soll | Ren: Rückkehr ans Tor |
+| Suginos Rechnung | V | Sugino als hungerndes Kind vor vollen, verschlossenen Speichern – „Wer zählt, der herrscht.“ | Sugino: woher sein Rechnen kommt |
+
+**Kämpfe als Film.** Die Kämpfe sind lange, choreografierte Sequenzen (`choreo.js`, `fights2.js`) mit Kamerafahrten, Zeitlupe, Schlieren und gemalten Großaufnahmen (Griff ans Schwert, Klinge, Blutstropfen, fallendes Blatt, die Hand, die loslässt oder festhält, Lampenöl, Wurfstern). In der Geschichte laufen sie ohne Eingabe ab und gehen danach von selbst weiter; „Weiter“ und „Noch einmal“ gibt es nur beim Wiederansehen in der Galerie. Die Endzustände (`ende()`) sind unverändert, Ansehen und Überspringen führen zum selben Spielstand.
+
+**Kreuzverhör** (`content/raetsel.js`, Oberfläche in `ui.js`). Eine Aussage nach der anderen steht im Dialogstreifen, darüber die Reiter ‹ · Nachhaken · Beweis vorlegen · › und ein stiller Reiter mit Nummer und Geduld (auf schmalen Streifen stehen die Geduld-Rauten am Namensreiter, damit die Aussage selbst den Platz bekommt). „Beweis vorlegen“ zeigt Gegenstände aus dem Beutel und Spuren aus dem Notizbuch nebeneinander. Ein Treffer setzt einen Zinnoberstempel 矛盾 („Widerspruch“) mit Klanghölzern, ein Fehlgriff kostet Geduld (drei Rauten) und bekommt eine eigene Entgegnung. Fortschritt wird im Spielstand gehalten (`vh.<id>`), widerlegte Sätze bleiben widerlegt. Akt II: Kaede, drei Sätze (einer freiwillig). Akt V: Sugino vor dem Hof, vier Sätze; nach drei Abbrüchen entscheidet Tadamasa, damit es keine Sackgasse gibt. Ein Spielstand mitten in der Szene setzt über `room.resume` vor dem Hof wieder ein.
+
+**Himitsu-bako.** Ein Rätselkästchen aus Yosegi-Holzmosaik im Regal der Werkstatt (Nahansicht `kasten`): vier Plättchen mit den Wächtern der Himmelsrichtungen (Schildkröte mit Schlange, Vogel, weißer Tiger, Drache), auf dem Deckel ein Gedicht der Jahreszeiten (Winter, Sommer, Herbst, Frühling). Der Wandschirm in der Werkstatt (Nahansicht `byobu`, vier Silberblatt-Tafeln) ordnet jedem Wächter Jahreszeit und Himmelsrichtung zu. Lösung: in der Reihenfolge des Gedichts drücken. Falsche Folgen setzen das Kästchen zurück; nach drei Fehlern ein Wink.
+
+**Japan.** Aktkarten mit senkrechtem Aktzeichen (第一幕 … 第五幕), Titel und einem Haiku je Akt; Hyōshigi-Klanghölzer zum Aktbeginn und beim Widerspruch. Kanji nur dort, wo sie etwas bedeuten (Aktzahl, Siegel der Spuren, Stempel, 待 im Deckel). Die Kanji-Schrift ist eine Teilmenge von Shippori Mincho (57 Zeichen, OFL).
+

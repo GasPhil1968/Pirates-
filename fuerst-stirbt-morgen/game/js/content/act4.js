@@ -266,7 +266,7 @@ ACT4.brueder = async function (A) {
   await A.sagt('daigo', 'Ich bin Hauptmann der Torwache. Ich habe zu allem einen Schlüssel. Nur zu dieser Kette nicht.');
   await A.npcGeste('daigo', 'jaw', 900);
   await A.sagt('daigo', 'Hör zu. Beide. Ich war auf dem Turm, in der Flutnacht. Ich habe gesehen, wie Sugino Euren Bruder niedergestochen hat, Tono. Und Yasuda-taichō, als der dazwischenging.');
-  await A.sagt('daigo', 'Euer Bruder lag im Wasser, verwundet. Er hatte die Maske in der Hand. Ich habe mich abgewandt, eine Herzschlaglänge, weil ich es nicht mehr ansehen konnte. Als ich wieder hinsah, war er fort. Nur die Maske trieb im Wasser.');
+  await A.film('wahrheit');   // Zwischensequenz: die Flutnacht aus Daigos Sicht
   await A.sagt('daigo', 'Eine Stunde später kamst du, Ren. Du hast die Maske aus dem Wasser gefischt. Und dann warst auch du fort.');
   await A.sag('Und vor Gericht hast du gesagt, ich hätte meinen Posten verlassen. Ohne den Befehl.');
   await A.sagt('daigo', 'Sugino hat alle gesucht, die in jener Nacht etwas gesehen hatten. Hätte ich den Befehl erwähnt, hätte er geglaubt, der Fürst habe dich eingeweiht. Dann hätte er dich getötet. Einen Feigling verbannt man. Einen Mitwisser begräbt man.');
@@ -374,8 +374,8 @@ ACT4.dlgTome = async function (A) { await A.sagt('tome', 'Mm. Kinder versteckt. 
 ACT4.kuecheEnter = async function (A) { };
 ACT4.dlgKaede = async function (A) { await A.sagt('kaede', 'Es ist Nacht. Wer nachts in meine Küche kommt, will entweder Reis oder Ärger. Morgen bekommst du beides.'); };
 
-FS.act(4, { title: 'Die Nacht der zwei Brüder', room: 'galerie', entry: 'plan',
-  setup: function (G) { Object.assign(G.flags, { 'p0.geloest': true, 'p0.gereist': true, 'a1.fertig': true, 'a1.staebchen': true, 'a2.mantel': true, 'a2.beweis': true, maskeRepariert: true, wasserzeichen: true, pegelGezaehlt: true, 'a2.bestellung': true, 'a2.kaedeFutter': true, 'a2.ende': true, 'a2.faden': true, 'a2.sackGesehen': true, 'a3.forderung': true, 'a3.duell': true, 'a3.absicht': true, 'a3.treffpunkt': true, 'a3.ende': true, spiegelGenommen: true, 'a3.getauscht': true, 'a3.jubel': true }); G.inv = ['maske', 'futter', 'staebchen', 'zettel', 'knotenschnur', 'bestellung', 'spiegel', 'sackfaden']; G.heart = { kiri: 1, ayame: 2, suzu: 2, kaede: 1 }; },
+FS.act(4, { title: 'Die Nacht der zwei Brüder', haiku: 'Papierwand im Mond –\nein Schatten zeigt den Kranich,\nder andre die Faust.', room: 'galerie', entry: 'plan',
+  setup: function (G) { Object.assign(G.flags, { 'p0.geloest': true, 'p0.gereist': true, 'a1.fertig': true, 'a1.staebchen': true, 'a2.mantel': true, 'a2.beweis': true, maskeRepariert: true, wasserzeichen: true, pegelGezaehlt: true, 'a2.bestellung': true, 'a2.kaedeFutter': true, 'a2.ende': true, 'a2.faden': true, 'a2.sackGesehen': true, 'a3.forderung': true, 'a3.duell': true, 'a3.absicht': true, 'a3.treffpunkt': true, 'a3.ende': true, spiegelGenommen: true, 'a3.getauscht': true, 'a3.jubel': true, 'a2.vierzig': true, widerspruchPapier: true, widerspruchFluss: true, 'a2.kiriMaske': true, 'a2.kastenFrei': true, 'a2.kastenOffen': true, 'a2.pfloeckeGenommen': true, 'a2.pfloeckeDa': true, 'a2.leimDa': true, 'a2.ordnung': true }); G.inv = ['maske', 'futter', 'staebchen', 'zettel', 'knotenschnur', 'bestellung', 'spiegel', 'sackfaden']; G.heart = { kiri: 1, ayame: 2, suzu: 2, kaede: 1 }; },
   begin: async function (A) { }
 });
 FS.tasks([

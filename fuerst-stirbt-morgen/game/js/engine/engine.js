@@ -35,10 +35,10 @@ const fb = new Img(W, SH, 0); FS.fb = fb;
 let room = null, bg = null, layers = [], dirty = true, camX = 0, gt = 0, lastT = 0;
 let busy = 0, mode = 'title';    // title | play | closeup | moment | fight
 let showHot = 0, fade = 0, fadeTarget = 0, fadeRes = null, shake = 0, flash = 0;
-let moment = null, fight = null, closeStack = [];
+let moment = null, fight = null, cine = null, closeStack = [];
 const timers = [];
 const ACT = {}; FS.ACTORS = ACT;
-G.state = function () { return { room: room && room.id, busy: busy > 0, mode: mode, camX: camX, fight: fight ? fight.id : null, moment: !!moment }; };
+G.state = function () { return { room: room && room.id, busy: busy > 0, mode: mode, camX: camX, fight: fight ? fight.id : null, moment: !!moment, cine: cine ? cine.def.id + ':' + cine.i : null }; };
 
 class Actor {
   constructor(id, o) { this.id = id; this.cast = FS.CAST[o.cast || id]; this.x = o.x || 160; this.y = o.y || 120; this.dir = o.dir || 'R'; this.anim = o.anim || 'stand'; this.t = 0; this.path = null; this.walkPh = 0; this.visible = o.visible !== false; this.res = null; this.gest = null; this.pose = o.pose || null; this.talking = false; this.scaleMul = o.scale || 1; this.lut = o.lut || null; this.flip = 0; this.zOff = o.z || 0; this.silhouette = false; }
@@ -192,6 +192,7 @@ let camLock = null;
 
 // ------------------------------------------------------------------ Zeichnen
 function drawFrame() {
+  if (cine) { FS.CINE.render(fb, cine, lastDt); if (cine && cine.shake) shake = Math.max(shake, 40); return; }
   if (mode === 'title') { if (FS.drawTitle) FS.drawTitle(fb, gt / 1000); return; }
   if (fight) { drawFight(); return; }
   if (moment) { fb.d.fill(F.k0); moment.draw(fb, (gt - moment.t0) / 1000, moment); return; }
@@ -416,6 +417,7 @@ const API = {
   nah: function (id) { return openCloseup(id); },
   nahZu: function () { return closeCloseup(); },
   moment: function (draw, script) { return runMoment(draw, script); },
+  film: function (id) { return playCine(id); },
   kampf: function (id) { return playFight(id); },
   greif: async function (hoehe) { const n = hoehe === 'tief' ? 'reachLow' : (hoehe === 'hoch' ? 'reachHigh' : 'reachMid'); ren.pose = FS.POSES[n]; await wait(420); ren.pose = null; },
   aufgabe: function () { FS.UI.taskPing(); },
@@ -482,6 +484,14 @@ function blitActor(f, e, t, lut) {
 }
 function drawFight() {
   const f = fight, def = f.def;
+  // Einschnitte: gemalte Großaufnahmen an Schlüsselmomenten; die Kampfzeit steht währenddessen still
+  if (f.ins) {
+    f.ins.el += lastDt / 1000; const I = FS.INSERTS && FS.INSERTS[f.ins.id];
+    if (!I || f.ins.el >= f.ins.dur) f.ins = null;
+    else { fb.copyFrom(I.img(), 0, 0); I.draw(fb, f.ins.el, {}); fb.rect(0, 0, W, 10, F.k0); fb.rect(0, SH - 10, W, 10, F.k0); return; }
+  }
+  if (def.inserts && !f.insDone) f.insDone = {};
+  if (def.inserts) for (let i = 0; i < def.inserts.length; i++) { const q = def.inserts[i]; if (!f.insDone[i] && f.tt >= q.t && f.tt < q.t + 0.5) { f.insDone[i] = 1; const I = FS.INSERTS && FS.INSERTS[q.id]; if (I) { f.ins = { id: q.id, el: 0, dur: q.dur || I.dur }; if (q.sfx) FS.audio.sfx(q.sfx); fb.copyFrom(I.img(), 0, 0); I.draw(fb, 0, {}); fb.rect(0, 0, W, 10, F.k0); fb.rect(0, SH - 10, W, 10, F.k0); return; } } else if (f.tt >= q.t + 0.5) f.insDone[i] = 1; }
   // Zeit: Zeitlupe, Trefferstopp, Überspringen
   if (f.freeze > 0) f.freeze -= lastDt / 1000; else f.tt = Math.min(def.dur, f.tt + lastDt / 1000 * f.speed * slowAt(def, f.tt));
   const t = f.tt; f.t = t;
@@ -545,26 +555,48 @@ function playFight(id, replay) {
     return how;
   });
 }
-G.fightSkip = function () { if (!fight) return; fight.tt = fight.def.dur; fight.freeze = 0; };
+G.fightSkip = function () { if (!fight) return; fight.tt = fight.def.dur; fight.freeze = 0; fight.ins = null; fight.insDone = {}; (fight.def.inserts || []).forEach(function (q, i) { fight.insDone[i] = 1; }); };
 G.fightDone = function () { if (!fight) return false; return fight.t >= fight.def.dur; };
-G.fightReplay = function () { if (!fight) return; fight.tt = 0; fight.freeze = 0; fight.fired = {}; };
+G.fightReplay = function () { if (!fight) return; fight.tt = 0; fight.freeze = 0; fight.fired = {}; fight.ins = null; fight.insDone = {}; };
 G.fightFinish = function (how) { if (fight && fight.res) { const r = fight.res; fight.res = null; r(how || 'ok'); } };
+// ------------------------------------------------------------------ Zwischensequenzen (cine.js)
+function playCine(id, replay) {
+  const def = FS.CINES && FS.CINES[id]; if (!def) return Promise.resolve();
+  return new Promise(function (res) {
+    const prev = mode; mode = 'cine';
+    cine = FS.CINE.start(def, GS, res); cine.prev = prev; cine.replay = !!replay; cine.fadePrev = fade; fade = 0; fadeTarget = 0; fadeRes = null;
+    FS.UI.hideBar(true); FS.UI.cineControls(true, replay);
+    if (def.music) FS.audio.music(def.music);
+  }).then(function () {
+    const prev = cine ? cine.prev : 'play', fp = cine ? cine.fadePrev : 0; cine = null; mode = prev === 'cine' ? 'play' : prev; fade = fp; fadeTarget = fp;
+    FS.UI.cineControls(false); FS.UI.hideBar(false);
+    if (!replay) { GS.seen['cine:' + id] = 1; try { const g = JSON.parse(rd('fsm.szenen') || '{}'); g[id] = 1; wr('fsm.szenen', JSON.stringify(g)); } catch (e) { } if (def.end) def.end(GS); }
+    dirty = true; if (room) { G.refresh(); FS.audio.music(typeof room.music === 'function' ? room.music(S(), GS) : room.music); }
+  });
+}
+G.playCine = playCine;
+G.cineNext = function () { if (cine) FS.CINE.next(cine); };
+G.cineSkip = function () { if (cine) FS.CINE.skip(cine); };
+G.playCineGallery = function (id) { if (mode !== 'play' && mode !== 'title') return; const was = mode; playCine(id, true).then(function () { mode = was; if (was === 'title') FS.UI.title(); }); };
 G.playFightGallery = function (id) { if (mode !== 'play' && mode !== 'title') return; const was = mode; playFight(id, true).then(function () { mode = was; if (was === 'title') FS.UI.title(); }); };
 G.fightTime = function () { return fight ? fight.t : -1; };
 G.videoStart = function (id) { const def = FIGHTS[id]; if (!def) return false; fight = { id: id, def: def, tt: 0, freeze: 0, speed: 1, fired: {}, pos: {}, video: true, prev: mode }; mode = 'fight'; return def.dur; };
 G.videoStep = function (dtSec) {   // für tools/fight_video.js: genau ein Bild weiter, in Echtzeit inkl. Zeitlupe und Trefferstopp
   if (!fight || !fight.video) return null; lastDt = dtSec * 1000; if (shake > 0) shake -= lastDt; if (flash > 0) flash -= lastDt; drawFight();
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   return { t: fight.tt, done: fight.tt >= fight.def.dur && fight.freeze <= 0 };
 };
 G.endVideo = function () { if (fight && fight.video) { mode = fight.prev; fight = null; } };
 
 // ------------------------------------------------------------------ Akte, Aufgaben, Tipps
+// Aktkarte: „Akt II“, Titel, das Zeichen 第二幕 und ein Haiku; dazu die Holzklappern (Hyōshigi) wie vor dem Vorhang im Theater
+const AKTZ = ['', '第一幕', '第二幕', '第三幕', '第四幕', '第五幕'];
+function actCard(n) { const a = ACTS[n]; FS.audio.sfx('hyoshigi'); return FS.UI.card('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][n], a.title, a.haiku ? 5200 : 3200, { kanji: AKTZ[n], haiku: a.haiku }); }
 async function startAct(n, fromScript) {
   const a = ACTS[n]; if (!a) return; GS.act = n;
   if (fromScript) busy = Math.max(0, busy - 1);
-  try { await FS.UI.card('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][n], a.title, 3200); if (fromScript && a.room) await gotoRoom(a.room, a.entry, { noSave: true }); if (a.begin) { busy++; try { await a.begin(API); } finally { busy = Math.max(0, busy - 1); } } }
+  try { await actCard(n); if (fromScript && a.room) await gotoRoom(a.room, a.entry, { noSave: true }); if (a.begin) { busy++; try { await a.begin(API); } finally { busy = Math.max(0, busy - 1); } } }
   finally { if (fromScript) busy++; }
   autosave();
 }
@@ -593,16 +625,29 @@ G.slotInfo = function (slot) { try { const r = rd('fsm.save.' + slot); if (!r) r
 G.load = async function (slot) {
   let d; try { d = JSON.parse(rd('fsm.save.' + slot)); } catch (e) { return false; } if (!d || !d.GS) return false;
   const g = Object.assign(newGame(), d.GS); setGS(g); mode = 'play'; fight = null; moment = null; closeStack = []; timers.length = 0; busy = 0; FS.UI.reset();
-  loadRoom(g.room, g.pos); FS.UI.renderInv(); FS.UI.hideBar(false); fade = 1; await fadeTo(0, 400); return true;
+  loadRoom(g.room, g.pos); FS.UI.renderInv(); FS.UI.hideBar(false); fade = 1;
+  // Szenen, die über einen Speicherpunkt hinweg laufen, setzen nach dem Laden wieder ein (z. B. das Finale in Akt V).
+  // Nicht abwarten: Das Laden ist mit dem Einblenden fertig, die Szene läuft danach wie jedes andere Skript weiter.
+  const res = room.resume, rid = room.id, tok = ++loadTok;
+  if (res) busy++;
+  await fadeTo(0, 400);
+  if (res) {
+    (async function () {
+      try { if (tok === loadTok && room && room.id === rid && mode === 'play') await res(API); } catch (e) { report(e); }
+      finally { if (tok === loadTok) { busy = Math.max(0, busy - 1); G.refresh(); } }
+    })();
+  }
+  return true;
 };
+let loadTok = 0;
 G.startNew = async function (act) {
-  setGS(newGame()); mode = 'play'; busy = 0; timers.length = 0; FS.UI.reset();
+  loadTok++; setGS(newGame()); mode = 'play'; busy = 0; timers.length = 0; FS.UI.reset();
   const a = ACTS[act || 1]; if (a.setup) a.setup(GS, API); GS.act = act || 1;
   loadRoom(a.room, a.entry); FS.UI.renderInv(); FS.UI.hideBar(false); fade = 1;
-  busy++; try { await fadeTo(0, 500); if (a.intro) await a.intro(API); await FS.UI.card('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][GS.act], a.title, 3200); if (a.begin) await a.begin(API); if (room && room.enter) await room.enter(API, a.entry); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); }
+  busy++; try { await fadeTo(0, 500); if (a.intro) await a.intro(API); await actCard(GS.act); if (a.begin) await a.begin(API); if (room && room.enter) await room.enter(API, a.entry); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); }
   autosave();
 };
-G.toTitle = function () { mode = 'title'; room = null; fight = null; moment = null; busy = 0; timers.length = 0; closeStack = []; FS.UI.reset(); FS.UI.title(); FS.audio.music('titel'); FS.audio.ambience(null); };
+G.toTitle = function () { loadTok++; mode = 'title'; room = null; fight = null; moment = null; busy = 0; timers.length = 0; closeStack = []; FS.UI.reset(); FS.UI.title(); FS.audio.music('titel'); FS.audio.ambience(null); };
 
 // ------------------------------------------------------------------ Hauptschleife
 const ERR = FS.ERRORS = [];
@@ -622,7 +667,7 @@ function frame(now) {
     drawFrame();
   } catch (e) { report(e); }
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null }); postFx(imgData.data);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null }); postFx(imgData.data);
   ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   FS.UI.tick(dt);
   requestAnimationFrame(frame);

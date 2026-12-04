@@ -14,7 +14,7 @@ async function open(opts = {}) {
   await p.reload(); await p.waitForTimeout(600);
   const touch = !!opts.device;
   const D = {
-    b, ctx, p, errs, touch,
+    b, ctx, p, errs, touch, seenCine: new Set(), fights: [], vhCount: 0,
     async tapAt(x, y) { if (touch) await p.touchscreen.tap(x, y); else { await p.mouse.move(x, y); await p.mouse.down(); await p.waitForTimeout(30); await p.mouse.up(); } await p.waitForTimeout(80); },
     async closeTray() { if (await p.locator('#tray.on').count()) { await p.locator('#b-beutel').click(); await p.waitForTimeout(200); } },
     async canvasPt(fx, fy) { const r = await p.locator('#world').boundingBox(); return [r.x + fx * r.width, r.y + fy * r.height]; },
@@ -25,6 +25,7 @@ async function open(opts = {}) {
         if (Date.now() - t0 > max) throw new Error('Zeitüberschreitung: ' + JSON.stringify(await D.st()).slice(0, 300));
         const s = await D.st();
         if (s.errors.length) throw new Error('Spielfehler: ' + s.errors[0]);
+        if (s.mode === 'cine') { D.seenCine.add(String(s.cine).split(':')[0]); await D.skipCine(); continue; }
         const card = await p.locator('.card').count();
         if (card) { await p.locator('.card').first().click({ force: true }).catch(() => {}); await p.waitForTimeout(150); continue; }
         if (s.modal && !s.dlg && (await p.locator('#modal .panel.doc').count())) { await p.locator('#modal .panel.doc .act').first().click(); await p.waitForTimeout(120); continue; }
@@ -79,7 +80,39 @@ async function open(opts = {}) {
     },
     async findSlot(item) { if (await p.locator('#b-beutel').isVisible() && !(await p.locator('#tray.on').count())) { await p.locator('#b-beutel').click(); await p.waitForTimeout(250); } const slot = p.locator('.slot[data-item="' + item + '"]'); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-l').click().catch(() => {}); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-r').click().catch(() => {}); return slot; },
     async itemAction(item, label) { await D.idle(); const slot = await D.findSlot(item); const bb = await slot.boundingBox(); await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150); await p.locator('#inspect button[data-v="' + ({ Ansehen: 'Betrachten', Betrachte: 'Betrachten' }[label] || label) + '"]').click(); await p.waitForTimeout(150); return D.idle(); },
-    async fight(skip) { for (let i = 0; i < 200; i++) { const s = await D.st(); if (s.mode === 'fight') break; await p.waitForTimeout(100); } if (skip) await p.locator('#f-skip').click(); await p.locator('#f-go').waitFor({ state: 'visible', timeout: 120000 }); await D.shot('kampf_' + Date.now() % 100000); await p.locator('#f-go').click(); await p.waitForTimeout(200); return D.idle(); },
+    async fight(skip) {
+      for (let i = 0; i < 300; i++) { const s = await D.st(); if (s.mode === 'fight') break; if (s.mode === 'cine') { D.seenCine.add(String(s.cine).split(':')[0]); await D.skipCine(); } else if (s.speaking) await p.keyboard.press('Space'); await p.waitForTimeout(100); }
+      D.fights.push((await D.st()).fight);
+      if (skip) await p.locator('#f-skip').click().catch(() => {});
+      // In der Geschichte läuft ein Kampf als Zwischensequenz von selbst weiter; „Weiter“ gibt es nur in der Galerie
+      for (let i = 0; i < 1300; i++) { const s = await D.st(); if (s.mode !== 'fight') break; if (i === 25) await D.shot('kampf_' + Date.now() % 100000); if (await p.locator('#f-go').isVisible()) { await p.locator('#f-go').click(); break; } await p.waitForTimeout(100); }
+      await p.waitForTimeout(200); return D.idle();
+    },
+    loc(sel) { const l = p.locator(sel); l.tip = function () { return touch ? l.tap() : l.click(); }; return l; },
+    async skipCine() { const b = p.locator('#c-skip'); if (await b.isVisible()) await b.click().catch(() => {}); else await p.keyboard.press('Escape'); await p.waitForTimeout(250); },
+    // Kreuzverhör: map = { Aussagenummer (ab 0): Beweis-ID ('i:…' Beutel, 'c:…' Notizbuch) }
+    async vhState() { if (!(await p.locator('#dbox.vh').count())) return null; const h = await p.locator('#vhbar .vh-info .n').first().textContent(); const m = h.match(/(\d+)\s*\/\s*(\d+)/); return { i: +m[1] - 1, n: +m[2], done: (await p.locator('#dtext .vh-t.done').count()) > 0 }; },
+    async vhGo(i) { for (let k = 0; k < 12; k++) { await D.idle(); const v = await D.vhState(); if (!v) throw new Error('kein Kreuzverhör offen'); if (v.i === i) return v; await D.loc('#vhbar button[data-k="next"]').tip(); await p.waitForTimeout(150); } throw new Error('Aussage nicht erreicht: ' + i); },
+    async vhPress(i) { await D.vhGo(i); await D.loc('#vhbar button[data-k="press"]').tip(); await p.waitForTimeout(200); return D.idle(); },
+    async vhPresent(i, ev) { await D.vhGo(i); await D.loc('#vhbar button[data-k="present"]').tip(); await p.waitForTimeout(250); const da = await D.loc('.ev').evaluateAll(l => l.map(e => e.dataset.ev)); const pick = [].concat(ev).find(x => da.includes(x)); if (!pick) throw new Error('Beweis fehlt: ' + [].concat(ev).join('|') + ' / da: ' + da.join(' ')); if (pick !== [].concat(ev)[0]) console.log('Kreuzverhör: statt ' + [].concat(ev)[0] + ' vorgelegt: ' + pick); const c = D.loc('.ev[data-ev="' + pick + '"]'); await c.tip(); await p.waitForTimeout(100); await D.loc('#modal button[data-k="vorlegen"]').tip(); await p.waitForTimeout(300); return D.idle(); },
+    async verhoer(map) {
+      D.vhCount++;
+      for (let n = 0; n < 40; n++) {
+        await D.idle(); const v = await D.vhState(); if (!v) return D.idle();
+        const ev = map[v.i];
+        if (ev && !v.done) await D.vhPresent(v.i, ev); else { await D.loc('#vhbar button[data-k="next"]').tip(); await p.waitForTimeout(150); }
+      }
+      throw new Error('Kreuzverhör endet nicht');
+    },
+    // Meister Jōuns Kästchen: Wandschirm ansehen, einmal falsch drücken, dann Schildkröte, Vogel, Tiger, Drache; Deckel; Inhalt nehmen
+    async kasten() {
+      await D.hot('byobu', 'schau'); await D.hot('tafel0', 'schau'); await D.closeNah();
+      await D.hot('kaestchen', 'benutze'); await D.hot('deckel', 'schau');
+      await D.hot('feld0', 'benutze');
+      for (const f of ['feld2', 'feld3', 'feld0', 'feld1']) await D.hot(f, 'benutze');
+      await D.hot('deckel', 'benutze'); await D.hot('innen', 'nimm');
+      return D.closeNah();
+    },
     async closeNah() { await D.idle(); if (await p.locator('#nahzu').isVisible()) { await p.locator('#nahzu').click(); await p.waitForTimeout(600); } return D.idle(); },
     async closeModal() { const b = p.locator('#modal button', { hasText: /Schließen|Weiterspielen/ }); if (await b.count()) await b.first().click(); await p.waitForTimeout(150); },
     async choice(k) { await p.locator('#modal .opt2[data-k="' + k + '"]').click(); await p.waitForTimeout(200); return D.idle(); },

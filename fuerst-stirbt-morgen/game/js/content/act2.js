@@ -230,7 +230,8 @@ FS.room({
   ],
   talk: { kiri: { rede: function (A) { return A.G.act >= 3 && FS.ACT3 && FS.ACT3.dlgKiri ? FS.ACT3.dlgKiri(A) : dlgKiri2(A); }, with: {
     maske: function (A) { return kiriMaske(A); },
-    leim: async function (A) { if (!A.f('a2.kiriMaske')) return A.sagt('kiri', 'Leim? Danke. Wofür?'); A.weg('leim'); A.set('a2.leimDa'); await A.sagt('kiri', 'Hirschhaut-Leim. Gut gekocht. Du hast Talent für Dinge, die stinken.'); if (!A.f('a2.ordnung')) await A.sagt('kiri', 'Jetzt fehlt nur noch die Reihenfolge der Pflöcke. Du hast gesagt, du hättest sie gesehen. Sag sie mir.'); else return reparatur(A); },
+    leim: async function (A) { if (!A.f('a2.kiriMaske')) return A.sagt('kiri', 'Leim? Danke. Wofür?'); A.weg('leim'); A.set('a2.leimDa'); await A.sagt('kiri', 'Hirschhaut-Leim. Gut gekocht. Du hast Talent für Dinge, die stinken.'); return weiter(A); },
+    pfloecke: async function (A) { await FS.RAETSEL.kiriPfloecke(A); return weiter(A); },
     trommelhaut: 'Kiri: „Roh nützt mir die Haut nichts. Die muss gekocht werden. Ich habe hier keinen Herd, ich habe hier Holz. Holz und Feuer vertragen sich schlecht.“',
     futter: async function (A) { await A.sagt('kiri', 'Mond über drei Wellen, gestickt. Ich habe das Zeichen für die Maske des alten Fürsten geschnitzt. Die Wache hat es nachgestickt. Schlecht.'); } } } }
 });
@@ -244,8 +245,16 @@ async function kiriMaske(A) {
   await A.sagt('kiri', 'Pflöcke statt Leim allein, ja, so würde ich das machen. Aber ich habe sie nicht repariert. Daran würde ich mich erinnern. Ich erinnere mich an jeden Span, den ich je verloren habe.');
   await A.sagt('kiri', 'Du hast etwas gesehen, das ich noch nicht gemacht habe. Entweder lügst du, oder du hast seltsame Augen.');
   await A.sag('Seltsame Augen. Und eine seltsame Maske.');
-  await A.sagt('kiri', 'Gut. Dann mache ich die Reparatur, die du gesehen hast. Bring mir Leim. Hirschhaut-Leim, gekocht. Meiner ist alle.');
-  A.set('a2.kiriLeim'); A.notiz('Kiri erkennt die Maske als ihre Arbeit. Sie will die Reparatur machen, die ich in der Gegenwart gesehen habe. Dazu braucht sie gekochten Hautleim – und die Reihenfolge der Pflöcke.'); A.aufgabe();
+  await A.sagt('kiri', 'Gut. Dann mache ich die Reparatur, die du gesehen hast. Dafür brauche ich drei Dinge.');
+  await A.sagt('kiri', 'Leim. Hirschhaut-Leim, gekocht, meiner ist alle. Und die Reihenfolge der Pflöcke, die du gesehen haben willst.');
+  A.set('a2.kiriLeim'); A.notiz('Kiri erkennt die Maske als ihre Arbeit. Sie will die Reparatur machen, die ich in der Gegenwart gesehen habe. Dazu braucht sie gekochten Hautleim, die Reihenfolge der Pflöcke – und Pflöcke aus dem Holz der Maske.');
+  await FS.RAETSEL.kiriPfloeckeFrage(A);
+}
+async function weiter(A) {
+  if (A.f('maskeRepariert')) return;
+  if (FS.RAETSEL.kiriBereit(A)) return reparatur(A);
+  const l = FS.RAETSEL.kiriFehlt(A);
+  await A.sagt('kiri', 'Gut. Jetzt brauche ich noch ' + l.join(' und ') + '.');
 }
 async function ordnung(A) {
   await A.sagt('kiri', 'Also. Drei Pflöcke. Was stand rechts?');
@@ -277,6 +286,9 @@ async function dlgKiri2(A) {
       { t: 'Kannst du dir diese Maske ansehen?', k: 'maske', when: A.hat('maske') && !A.f('a2.kiriMaske') },
       { t: 'Ich weiß jetzt die Reihenfolge der Pflöcke.', k: 'ordnung', when: A.f('a2.kiriMaske') && !A.f('a2.ordnung') },
       { t: 'Woher bekomme ich Hirschhaut-Leim?', k: 'leim', when: A.f('a2.kiriLeim') && !A.f('a2.leimDa') && !A.hat('leim') },
+      { t: 'Pflöcke aus demselben Holz – wo finde ich die?', k: 'pfl', when: A.f('a2.kiriMaske') && !A.f('a2.kastenFrei') && !A.f('maskeRepariert') },
+      { t: 'Wie bekommt man das Kästchen deines Meisters auf?', k: 'kasten', when: A.f('a2.kastenFrei') && !A.f('a2.kastenOffen') },
+      { t: 'Die Pflöcke aus dem Kästchen. Und ein Brief für dich.', k: 'pfl2', when: A.hat('pfloecke') },
       { t: 'Wer bezahlt dich eigentlich?', k: 'geld' },
       { t: 'Was schnitzt du gerade?', k: 'gerade', when: A.f('maskeRepariert') },
       { t: 'Du hast schöne Hände. Und gefährliche.', k: 'flirt', heart: 1, when: !A.f('a2.kiriFlirt') },
@@ -284,7 +296,10 @@ async function dlgKiri2(A) {
     ]);
     if (k === 'ende') return;
     if (k === 'maske') await kiriMaske(A);
-    if (k === 'ordnung') { if (await ordnung(A) && A.f('a2.leimDa')) await reparatur(A); else if (A.f('a2.ordnung')) await A.sagt('kiri', 'Gut. Jetzt bring mir den Leim.'); }
+    if (k === 'ordnung') { if (await ordnung(A)) await weiter(A); }
+    if (k === 'pfl') await FS.RAETSEL.kiriPfloeckeFrage(A);
+    if (k === 'kasten') { await A.sagt('kiri', 'Wenn ich das wüsste. Mein Meister sagte nur: Das Kästchen hört auf Gedichte, nicht auf Finger.'); await A.sagt('kiri', 'Und er hat stundenlang vor dem Wandschirm da gesessen. Vier Tiere, vier Jahreszeiten. Erklärt hat er mir den auch nie.'); }
+    if (k === 'pfl2') { await FS.RAETSEL.kiriPfloecke(A); await weiter(A); }
     if (k === 'leim') { await A.sagt('kiri', 'Aus einer alten Hirschhaut. Trommeln haben welche. Gerissene Trommeln hat jeder, der laut ist. Frag die Schauspielerin.'); await A.sagt('kiri', 'Kochen musst du sie selbst. Lange, in Wasser, auf einem richtigen Herd. Nicht hier, hier brennt sonst alles.'); }
     if (k === 'geld') { await A.sagt('kiri', 'Niemand. Der Hof schuldet mir seit drei Jahren das Geld für zwölf Masken. Der Kanzler sagt, in der Trauerzeit zahlt man nicht. Bei ihm ist immer Trauerzeit.'); await A.sagt('kiri', 'Ich will nach Kyōto. Ein Meister dort sucht jemanden für die großen Masken. Aber wer nicht bezahlt wird, kommt nicht weit.'); }
     if (k === 'gerade') { await A.sagt('kiri', 'Ein Gesicht ohne Augen. Ich weiß noch nicht, wessen. Vielleicht deins. Du hast ein Gesicht, das zwei Dinge gleichzeitig denkt.'); await A.npcGeste('kiri', 'blow', 900); }
@@ -598,13 +613,8 @@ async function beweis(A) {
     const fehlt = []; if (!A.f('wasserzeichen') || !A.hat('bestellung')) fehlt.push('wann der Zettel geschrieben wurde'); if (!A.f('pegelGezaehlt')) fehlt.push('ob die Fähre an dem Tag fahren konnte');
     return A.sag('Mir fehlt noch: ' + fehlt.join(' und ') + '.');
   }
-  await A.sagt('kaede', 'Also. Beweise es. Kurz.');
-  await A.sagt('kaede', 'Wann wurde dieser Zettel geschrieben?');
-  let k = await A.wahl([{ t: 'Am 9. Tag des 10. Monats im Vorjahr, wie es draufsteht.', k: 'falsch' }, { t: 'Frühestens in diesem Frühling. Das Papier – Mondhase – gibt es erst seit diesem Frühling.', k: 'papier' }, { t: 'Nach der Fähre. Das sieht man an der Tinte.', k: 'tinte' }]);
-  if (k !== 'papier') { FS.audio.sfx('fehl'); await A.sagt('kaede', k === 'falsch' ? 'Dann hättest du nichts. Denk an das Papier.' : 'Tinte sieht man nichts an. Papier schon.'); return; }
-  await A.sagt('kaede', 'Und die Übergabe? Laut Zettel per Fähre.');
-  k = await A.wahl([{ t: 'Unmöglich. Tomes Knotenschnur: Am 9. Tag des 10. Monats war der höchste Pegel. Da fuhr keine Fähre.', k: 'pegel' }, { t: 'Die Fähre fuhr, aber leer.', k: 'leer' }, { t: 'Die Empfänger sind tot. Das reicht.', k: 'tot' }]);
-  if (k !== 'pegel') { FS.audio.sfx('fehl'); await A.sagt('kaede', k === 'tot' ? 'Tote stehen auf vielen Listen. Auch auf meinen. Das beweist nichts gegen ihn.' : 'Leer? Du rätst. Ich will Wasser sehen.'); return; }
+  await A.sagt('kaede', 'Gut. Ich lese dir vor, was im Buch steht. Satz für Satz. Wo es lügt, zeigst du es mir – mit etwas, das ich anfassen kann.');
+  if (!(await FS.RAETSEL.kaede(A))) return;
   A.set('a2.beweis');
   await A.sagt('kaede', '…');
   await A.npcGeste('kaede', 'abacus', 1200);
@@ -612,6 +622,8 @@ async function beweis(A) {
   await A.sagt('kaede', 'Und er hat die Toten benutzt, die ich zuerst benutzt habe.');
   await A.sag('Du?');
   await A.sagt('kaede', 'Seit zwei Jahren gebe ich heimlich aus. Einen Sack hier, einen dort. Ich verbuche ihn auf Ertrunkene, weil Tote keine Fragen stellen und Lebende sonst verhungern. Mein Knoten. Meine Laterne.');
+  if (A.f('a2.vhSack')) await A.sagt('kaede', 'Den Knoten hast du ja schon erkannt. Natürlich hast du.');
+  await A.film('kaede');
   await A.sagt('kaede', 'Sugino hat es entdeckt. Er hat nichts gesagt. Er hat einfach weitergemacht. Mit vierzig Ballen statt einem Sack. Und wenn du das öffentlich machst, hängen sie mich zuerst. Und dann holen sie sich die Familien, die ich gefüttert habe.');
   await A.doku('Kaedes zweites Buch (Auszug)', 'Haruno, Ochika – 1 Sack (Knoten)\nKinder Matsumoto – ½ Sack\nTome, Fähre – 1 Sack, zurückgewiesen, wieder hingestellt\n…\nVerbucht auf: Kumazō, Tōbei, Ryōhei – ertrunken.');
   A.notiz('Kaede hat gestanden: Sie gibt seit zwei Jahren heimlich Reis aus und verbucht ihn auf Tote. Sugino hat ihre Methode im großen Stil übernommen. Eine volle Aufklärung gefährdet sie und die Familien.');
@@ -679,7 +691,7 @@ async function dlgShinkichi2(A) {
 }
 
 // ================================================================== Akt II: Definition, Aufgaben, Tipps
-FS.act(2, { title: 'Reis für die Toten', room: 'buehne', entry: 'rechts',
+FS.act(2, { title: 'Reis für die Toten', haiku: 'Ein Sack für die Nacht,\nauf den Namen der Toten –\nein Kind schläft heut satt.', room: 'buehne', entry: 'rechts',
   setup: function (G) { Object.assign(G.flags, { 'p0.geloest': true, 'p0.gereist': true, 'a1.probe1': true, 'a1.probe2': true, 'a1.kampf': true, 'a1.futterImSpalt': true, 'a1.futter': true, 'a1.staebchen': true, 'a1.fertig': true, 'a1.sicht': true, 'a1.sahKlappe': true }); G.inv = ['maske', 'futter', 'staebchen']; G.heart.suzu = 1; },
   begin: async function (A) { await A.erz('Am nächsten Morgen. Die Stadt redet von nichts anderem: Der Fürst hat sich zurückgezogen, um sich auf seinen Tod vorzubereiten. Der Kanzler regiert. Die Speicher bleiben zu.'); await A.sag('Zwei Fragen: Wohin ist der Fürst verschwunden? Und wohin verschwindet der Reis?'); A.aufgabe(); }
 });
@@ -696,8 +708,8 @@ FS.hints([
   { act: 2, id: 'h2b', title: 'Ein Lieferzettel', when: function (G) { return G.inv.indexOf('zettel') < 0 && !G.flags['a2.korb'] && !G.flags['a2.kaedeFutter']; }, steps: ['Wer in den Speichern zählt, hat Zettel. Zwei Menschen kommen infrage: die Speicherverwalterin und der Schreiber am Steg.', 'Kaede vertraut dir, wenn du ihr etwas zeigst, das ihr Mann trug. Oder: Bunzōs Papierkorb am Steg – wenn Bunzō nicht hinsieht.', 'Zeig Kaede das Ärmelfutter. Oder schick Bunzō mit einem Trick weg (Gespräch) und durchsuch seinen Papierkorb.'] },
   { act: 2, id: 'h2c', title: 'Das Papier', when: function (G) { return G.inv.indexOf('zettel') >= 0 && !G.flags['a2.bestellung']; }, steps: ['Papier erzählt mehr als Tinte. Wo gibt es helles Licht und jemanden, der Papier kennt?', 'Halt den Zettel gegen Ayames Laterne. Dann frag sie, wer dieses Papier kauft.', 'Flirte mit Ayame, indem du sie „liest“ (ein Bogen mehr) – oder bring ihr Bunzōs Schriftprobe aus seinem Papierkorb am Steg.'] },
   { act: 2, id: 'h2d', title: 'Der Fluss', when: function (G) { return !G.flags['pegelGezaehlt']; }, steps: ['Der Zettel nennt eine Fährfahrt. Wer weiß, wann eine Fähre fahren konnte?', 'Tome führt ein Pegeltagebuch aus Knoten. Iss erst ihre Suppe.', 'Nimm Tomes Knotenschnur und benutze sie (zählen). Der dickste Knoten liegt am 9. Tag des 10. Monats.'] },
-  { act: 2, id: 'h2e', title: 'Der Nachweis', when: function (G) { return !G.flags['a2.beweis'] && G.flags['pegelGezaehlt'] && G.flags['a2.bestellung']; }, steps: ['Du hast zwei Widersprüche. Wer muss sie hören?', 'Kaede verwaltet die Speicher. Gib ihr den Zettel.', 'Antworte: Das Papier gibt es erst seit dem Frühling; am 9. Tag des 10. Monats war der höchste Pegel.'] },
-  { act: 2, id: 'h2f', title: 'Die Maske', when: function (G) { return !G.flags['maskeRepariert']; }, steps: ['Die Maske ist gerissen. Wer hat sie geschnitzt?', 'Kiri braucht gekochten Hirschhaut-Leim und die Reihenfolge der Pflöcke, die du im Laden gesehen hast. Eine gerissene Trommel hat Suzu, einen Herd hat Kaede.', 'Trommelhaut bei Suzu holen, an Kaedes Herd kochen, Leim zu Kiri. Reihenfolge: rechts Welle, Mitte Mond, links Kiefer.'] }
+  { act: 2, id: 'h2e', title: 'Der Nachweis', when: function (G) { return !G.flags['a2.beweis'] && G.flags['pegelGezaehlt'] && G.flags['a2.bestellung']; }, steps: ['Du hast zwei Widersprüche. Wer muss sie hören?', 'Kaede verwaltet die Speicher. Sag ihr, dass du den Zettel widerlegen kannst.', 'Im Kreuzverhör: Beim Datum legst du Ayames Bestellbuch vor (Mondhase gibt es erst seit dem Frühling), bei der Fähre Tomes Knotenschnur (Hochwasser).'] },
+  { act: 2, id: 'h2f', title: 'Die Maske', when: function (G) { return !G.flags['maskeRepariert']; }, steps: ['Die Maske ist gerissen. Wer hat sie geschnitzt?', 'Kiri braucht gekochten Hirschhaut-Leim, die Reihenfolge der Pflöcke, die du im Laden gesehen hast, und Pflöcke aus dem Holz der Maske. Eine gerissene Trommel hat Suzu, einen Herd hat Kaede, die Pflöcke liegen im Kästchen ihres Meisters.', 'Trommelhaut bei Suzu holen, an Kaedes Herd kochen, Leim zu Kiri. Reihenfolge: rechts Welle, Mitte Mond, links Kiefer. Das Kästchen öffnen und Kiri die Pflöcke geben.'] }
 ]);
 })(FS);
 /* Das alte Burgtor: Malfunktion (Akt II verwehrt, Akt V Morgengrauen mit Konvoi und Trauerzug) */

@@ -15,17 +15,22 @@ Das Spiel ist eine eigene Entwicklung. Als Referenz für Bedienung und Technik d
 | `game/js/engine/pix.js` | Palette mit Rampen, Bayer-Dithering, Bildpuffer, Lichtfelder, Texturen |
 | `game/js/engine/figure.js` | Prozedurales Figuren-Rig: Posen, Gewänder, Frisuren, Schwert, Seiten-/Front-/Rückansicht, Gesten |
 | `game/js/engine/audio.js` | WebAudio-Synthese: Koto, Shakuhachi, Shamisen, Taiko, Gong; 11 Stücke, Kulissen, Geräusche |
-| `game/js/engine/engine.js` | Zustand, Räume, Wegsuche (A*), Kamera, Akteure, Hotspots, Verben, Inventar, Skript-API, Nahansichten, Momente, Kampfabspieler, Speichern/Laden |
+| `game/js/engine/engine.js` | Zustand, Räume, Wegsuche (A*), Kamera, Akteure, Hotspots, Verben, Inventar, Skript-API, Nahansichten, Momente, Kampf- und Szenenabspieler, Aktkarten, Speichern/Laden (mit Wiedereinstieg mitten in einer Szene) |
+| `game/js/engine/cine.js` | Zwischensequenzen: Einstellungen mit gemaltem Hintergrund, Kamerafahrt, bewegter Ebene, Untertiteln, Geräuschen, Übergängen, Blitz und Erschütterung |
 | `game/js/engine/ui.js` | Oberfläche im Gestaltungssystem „Sumi, Indigo, Washi“: Layout (Welt füllt den Schirm; auf Tablet/Desktop liegt alles Bedienbare auf einem dunklen Tuch unter dem Bild, auf dem Handy nur zwei schmale Register und ein Eselsohr; gedrehter Hochkant-Modus), Dialogstreifen fester Höhe mit Innen-Scrollen, Verlauf als eigenes Dokument, Porträt mit Mimik, Antworten, Kontextzettel, Beutel mit Detailansicht, Tafeln (Pause als Spalte über Indigo-Lavierung, Speichern, Einstellungen), Langdruck für „alle Stellen“, Tusche-Übergänge, Titelbild |
 | `game/js/engine/book.js` | Notizbuch: Doppelseite (Desktop) bzw. eine Scrollseite (Handy), Lesebändchen, „neu“-Markierung, Meldung neuer Spuren |
 | `game/js/art/world.js` | Atmosphäre: kühle Farbstimmung je Viertel und Tageszeit, Hintergrund-Glättung (gecacht), Nebel mit Transparenz, lokale warme Lichtinseln an Laternen und Feuer (statt Sepiafilter), weiche Kontaktschatten, Vögel, Glühwürmchen, Staub, Blätter, Raumausstattung, Passanten, Vordergrund-Schilf, Titelbild |
 | `game/js/content/districts.js` | Viertel von Mizuhara (Name, Tageszeit, Wetter, Farbstimmung, Klangkulisse) und Statisten-Garderobe |
 | `game/js/content/notebook.js` | Inhalt des Notizbuchs: Personen, Orte, Spuren, Fragen, Vermutungen, Widersprüche – alles an Spielstand-Flags gebunden |
+| `game/js/content/cines.js`, `game/js/art/cineart.js` | Die sieben Zwischensequenzen (Rückblenden mit Charakterentwicklung) und ihre Bildbibliothek, dazu die gemalten Großaufnahmen der Kämpfe |
+| `game/js/content/raetsel.js` | Kreuzverhör (Akt II Kaede, Akt V Sugino), Meister Jōuns Rätselkästchen (Himitsu-bako) mit Wandschirm, zugehörige Spuren, Tipps und Aufgaben |
 | `game/css/game.css`, `game/fonts/` | Gestaltungssystem „Sumi, Indigo, Washi“: Tusche/Anthrazit, Indigo, kühles Washi, dunkles Holz, sehr wenig Zinnober; je Oberfläche ein eigenes Material (Dialog, Verlauf, Notizbuch, Beutel, Pause); Typografie Shippori Mincho + Cormorant Garamond (OFL) |
 | `game/js/art/` | Besetzung (`cast.js`), Porträts, Gegenstandssymbole, Kulissen-Helfer und Titelbild |
-| `game/js/content/` | Gegenstände, je Akt eine Datei mit Räumen, Dialogen, Aufgaben und Tipps, Kämpfe (`fights.js`), Enden (`endings.js`) |
+| `game/js/content/` | Gegenstände, je Akt eine Datei mit Räumen, Dialogen, Aufgaben und Tipps, Kämpfe (`fights.js`, lange filmische Fassung in `choreo.js` + `fights2.js`), Enden (`endings.js`) |
 | `docs/` | A Bauplan (Auflösung, Zeitreiseregel, Rätselabhängigkeiten, Enden) · B Lösungsweg · C Spielzeit · D Prüfbericht · LIESMICH |
 | `tools/` | Testfahrer und Durchläufe (Playwright, nur über die Oberfläche), Prüfbilder, Symbolerzeugung, Build |
+
+**Fassung 2.0:** sieben Zwischensequenzen mit Rückblenden, die die Figuren entwickeln (Ren, Kaede, Kiri, Daigo, Sugino); Kämpfe als lange, gefilmte Sequenzen, die in der Geschichte von selbst weiterlaufen; neue Rätsel (Himitsu-bako, zwei Kreuzverhöre mit Beweisen aus Beutel und Notizbuch); Aktkarten mit 第一幕 … 第五幕, Haiku und Hyōshigi-Klanghölzern.
 
 Inhalte sind von der Engine getrennt. Jeder Akt lässt sich über „Akt wählen“ mit einem vorbereiteten Stand starten, damit man einen fehlerhaften Rätselzweig gezielt prüfen kann.
 
@@ -33,17 +38,20 @@ Inhalte sind von der Engine getrennt. Jeder Akt lässt sich über „Akt wählen
 ```
 python3 -m http.server 8822 --directory game &
 node tools/pt_act1.js                          # Akt I über die Oberfläche (DEV="iPad Pro 11 landscape" MIT2=1 für Touch + Akt II)
-node tools/pt_act2.js                          # Akt II
+node tools/pt_act2.js                          # Akt II mit Rätselkästchen und Kreuzverhör
 FROM=3 node tools/pt_act345.js                 # Akte III–V; WAHL4=urkunde, ENDE=still,tadamasa,bleiben, SKIP=1, FLIRT=1 LETZTE=ayame
 node tools/pt_full.js                          # Gesamtdurchlauf Titelbild → Abspann
 node tools/pt_saveload.js                      # Speichern/Laden nach der Entscheidung in Akt IV
+node tools/pt_resume.js                        # Spielstand mitten im Kreuzverhör vor dem Hof → Neuladen → geht dort weiter
+node tools/pt_finale.js                        # Finale Akt V: nach jedem Speicherpunkt neu laden → genau der nächste Schritt kommt
 node tools/pt_offline.js                       # Offline-Neustart über den Service Worker
 node tools/scene_shots.js                      # Prüfbilder: Kämpfe aus der Galerie, Nachtszenen
+node tools/cine_shots.js                       # Prüfbilder: jede Einstellung jeder Zwischensequenz (CINES=lehrer,kaede für eine Auswahl)
 node tools/ui_shots.js                         # Oberflächen-Prüfbilder (DEV="iPhone 13" / "iPhone 13 landscape" / "iPad Pro 11 landscape")
 node tools/dlg_qa.js                           # Dialogstreifen: Höhe, Scrollen, Auswahl, Verlauf (misst Anteil an der Bildhöhe)
 node tools/room_shots.js                       # alle Räume im jeweiligen Akt (Bildprüfung)
 node tools/ui_shots2.js                        # Altersabfrage, Abend, Nacht mit Dialog, große Entscheidung, Kampf
-python3 tools/build.py 1.4.0                   # version.js, sw.js mit Prüfsumme, Netlify-ZIP und Quellstand-ZIP
+python3 tools/build.py 2.0.0                   # version.js, sw.js mit Prüfsumme, Netlify-ZIP und Quellstand-ZIP
 ```
 Die Testskripte lesen über `window.FSDBG` nur Positionen und Zustände. Sie klicken und ziehen wie ein Spieler.
 

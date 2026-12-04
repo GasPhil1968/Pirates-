@@ -198,7 +198,10 @@ ACT3.privat = async function (A) {
   await A.sagt('daigo', 'Und er ging mitten in den Fluss.');
   await A.sag('Mit uns beiden. Und Okiku hat –');
   await A.sagt('daigo', '– dem Ochsen applaudiert.');
+  await A.film('hanazawa');   // Zwischensequenz: Ren und Daigo als Jungen – „Ich lass nicht los.“
   await A.erz('Wir lachen. Unwillkürlich, wie damals, mit vierzehn, nass bis auf die Knochen. Dann ist es still. Sehr still.');
+  await A.sagt('daigo', 'Ich hab damals gesagt, ich lass nicht los. Weißt du noch?');
+  await A.sag('Und du hast losgelassen. Am Ufer. Als ich längst stand.');
   await A.npcGeste('daigo', 'jaw', 1200);
   const k = await A.wahl([{ t: 'Sag es noch einmal, Daigo. Damit ich es glaube.', k: 'du' }, { t: 'Ich nehme die Forderung an. Zur Stunde der Schlange.', k: 'ich' }]);
   if (k === 'du') { await A.sagt('daigo', '…'); await A.sagt('daigo', 'Hayami Ren. Ich fordere dich.'); await A.sagt('daigo', 'Diesmal ist es kein Ochse.'); }
@@ -239,8 +242,8 @@ ACT3.duell = async function (A) {
   else if (k === 'stolz') { await A.sag('Für einen Augenblick schmeckt der Beifall süß. Zu süß.'); A.set('a3.beifall'); }
   A.aufgabe();
 };
-FS.act(3, { title: 'Der falsche Sieger', room: 'duellhof', entry: 'plan',
-  setup: function (G) { Object.assign(G.flags, { 'p0.geloest': true, 'p0.gereist': true, 'a1.probe1': true, 'a1.probe2': true, 'a1.kampf': true, 'a1.futter': true, 'a1.staebchen': true, 'a1.fertig': true, 'a2.mantel': true, 'a2.beweis': true, maskeRepariert: true, wasserzeichen: true, pegelGezaehlt: true, 'a2.bestellung': true, 'a2.kaedeFutter': true, 'a2.ende': true, 'a2.suzuStimme': true, 'a2.gegessen': true, 'a2.schnur': true }); G.inv = ['maske', 'futter', 'staebchen', 'zettel', 'knotenschnur', 'bestellung']; G.heart = { kiri: 1, ayame: 1, suzu: 2, kaede: 1 }; },
+FS.act(3, { title: 'Der falsche Sieger', haiku: 'Geharkter Kies glänzt –\nwer zuerst sein Schwert loslässt,\nhat dem Freund vertraut.', room: 'duellhof', entry: 'plan',
+  setup: function (G) { Object.assign(G.flags, { 'p0.geloest': true, 'p0.gereist': true, 'a1.probe1': true, 'a1.probe2': true, 'a1.kampf': true, 'a1.futter': true, 'a1.staebchen': true, 'a1.fertig': true, 'a2.mantel': true, 'a2.beweis': true, maskeRepariert: true, wasserzeichen: true, pegelGezaehlt: true, 'a2.bestellung': true, 'a2.kaedeFutter': true, 'a2.ende': true, 'a2.suzuStimme': true, 'a2.gegessen': true, 'a2.schnur': true, 'a2.faden': true, 'a2.sackGesehen': true, 'a2.vierzig': true, widerspruchPapier: true, widerspruchFluss: true, 'a2.kiriMaske': true, 'a2.kastenFrei': true, 'a2.kastenOffen': true, 'a2.pfloeckeGenommen': true, 'a2.pfloeckeDa': true, 'a2.leimDa': true, 'a2.ordnung': true }); G.inv = ['maske', 'futter', 'staebchen', 'zettel', 'knotenschnur', 'bestellung', 'sackfaden']; G.heart = { kiri: 1, ayame: 1, suzu: 2, kaede: 1 }; },
   begin: async function (A) { }
 });
 
