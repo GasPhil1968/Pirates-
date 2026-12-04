@@ -122,3 +122,6 @@ Zusätzlich:
 ## Nachtrag Fassung 2.1.0 – Zwischensequenzen im Hauptmenü
 - Hauptmenü → „Zwischensequenzen“: Übersicht mit Standbildern. Jede Sequenz erscheint, sobald man sie im Spiel gesehen hat (gespeichert über alle Spielstände hinweg); noch nicht gesehene bleiben verschlossen und ohne Titel, weil zwei davon den Täter verraten. Der Epilog läuft in der Fassung des zuletzt erreichten Endes. „Alle nacheinander ansehen“ spielt die freigeschalteten in der Reihenfolge der Geschichte.
 - Geprüft: frisches Profil → fünf verschlossen; freigeschaltet → Titel und Standbilder; Epilog aus dem Menü in der gemerkten Fassung („eng“, mit Gold); Esc beendet nur die Sequenz, die Übersicht bleibt offen; Prolog per Antippen bis zum Ende geblättert, zurück in der Übersicht. Desktop und iPhone quer, 0 Fehler. Vollständiger Durchlauf danach (Desktop, Nui-Weg): 31/31, 0 Seitenfehler; offline geprüft; Artefakt-Fassung mit fünf Einträgen, 0 Fehler.
+
+## Nachtrag Fassung 2.1.1 – alle Zwischensequenzen von Anfang an
+- Im Hauptmenü sind alle fünf Zwischensequenzen sofort ansehbar (Wunsch des Herausgebers); gesehene tragen den Zusatz „gesehen“. Ein Hinweis warnt, dass „Dreißig Jahre“ und der Epilog den Ausgang verraten. Der Epilog läuft in der Fassung des letzten Endes; ohne erreichtes Ende in der Fassung „öffentlich, mit Gold, Nui vertraut ihm“.

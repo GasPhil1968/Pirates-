@@ -479,26 +479,27 @@ UI.titel = function () {
   knopf('Mitwirkende', function () { UI.mitwirkende(); }, 'leise');
   $('titelFassung').textContent = 'Fassung ' + K.VERSION;
 };
-// Zwischensequenzen ansehen: jede erscheint, sobald man sie im Spiel gesehen hat (zwei verraten den Täter)
+// Zwischensequenzen ansehen: alle fünf von Anfang an; der Epilog in der Fassung des letzten Endes (sonst einer festen)
 const FILMLISTE = [['prolog', 3, 'vor Akt I'], ['fuss', 1, 'vor Akt II'], ['markt', 1, 'vor Akt III'], ['soan', 2, 'in Akt V'], ['epilog', 0, 'am Ende']];
 UI.filmGalerie = function () {
-  const d = el('div', 'galerie'), gesehen = K.Film.liste(), frei = [];
+  const d = el('div', 'galerie'), gesehen = K.Film.liste();
   const raster = el('div', 'gRaster');
   FILMLISTE.forEach(function (z, i) {
-    const id = z[0], offen = !!gesehen[id];
-    const b = el('button', 'gEintrag' + (offen ? '' : ' zu'));
+    const id = z[0];
+    const b = el('button', 'gEintrag');
     b.dataset.film = id;
     const cv = document.createElement('canvas'); cv.width = 320; cv.height = 180;
-    if (offen) { try { K.Film.vorschau(id, cv, z[1]); } catch (e) { /* Standbild ist Zier */ } frei.push(id); }
+    try { K.Film.vorschau(id, cv, z[1]); } catch (e) { /* Standbild ist Zier */ }
     b.appendChild(cv);
-    b.appendChild(el('span', 'gText', '<b>' + (offen ? K.esc(K.Film.titel(id)) : 'Noch nicht gesehen') + '</b><i>' + ['Erste', 'Zweite', 'Dritte', 'Vierte', 'Fünfte'][i] + ' Zwischensequenz · ' + K.esc(z[2]) + '</i>'));
-    if (offen) b.onclick = function () { K.Ton && K.Ton.start && K.Ton.start(); K.Film.ausMenue(id); };
-    else b.disabled = true;
+    b.appendChild(el('span', 'gText', '<b>' + K.esc(K.Film.titel(id)) + '</b><i>' + ['Erste', 'Zweite', 'Dritte', 'Vierte', 'Fünfte'][i] + ' Zwischensequenz · ' + K.esc(z[2]) + (gesehen[id] ? ' · gesehen' : '') + '</i>'));
+    b.onclick = function () { K.Ton && K.Ton.start && K.Ton.start(); K.Film.ausMenue(id); };
     raster.appendChild(b);
   });
   d.appendChild(raster);
-  d.appendChild(el('p', 'klein gHinweis', frei.length ? frei.length + ' von ' + FILMLISTE.length + ' gesehen. Eine Zwischensequenz erscheint hier, sobald du sie im Spiel gesehen hast; der Epilog in der Fassung deines letzten Endes.' : 'Noch keine gesehen. Eine Zwischensequenz erscheint hier, sobald du sie im Spiel gesehen hast.'));
-  if (frei.length > 1) { const alle = el('button', 'knopf an', 'Alle nacheinander ansehen'); alle.onclick = async function () { K.Ton && K.Ton.start && K.Ton.start(); for (const id of frei) await K.Film.ausMenue(id); }; d.appendChild(alle); }
+  d.appendChild(el('p', 'klein gHinweis', 'Achtung: „Dreißig Jahre“ und der Epilog verraten, wie der Fall ausgeht. Der Epilog läuft in der Fassung deines letzten Endes' + (gesehen.epilog ? '.' : ' – solange du noch keines erreicht hast, in der Fassung „öffentlich, mit Gold“.')));
+  const alle = el('button', 'knopf an', 'Alle nacheinander ansehen');
+  alle.onclick = async function () { K.Ton && K.Ton.start && K.Ton.start(); for (const z of FILMLISTE) await K.Film.ausMenue(z[0]); };
+  d.appendChild(alle);
   UI.fenster('fFilme', 'Zwischensequenzen', d);
 };
 UI.mitwirkende = function () {

@@ -148,7 +148,13 @@ F.merken = function (id, S) {
   try { localStorage.setItem(GESEHEN, JSON.stringify(l)); } catch (e) { /* ohne Speicher: dann eben nicht */ }
 };
 // Zustand für eine Wiedergabe aus dem Menü: beim Epilog die gemerkte Fassung
-F.zustandFuer = function (id) { const e = F.liste()[id]; if (id === 'epilog' && e && typeof e === 'object') return { flags: { epilog: e.epilog, kintsugi: e.kintsugi }, nuiVertrauen: e.vertrauen, weg: e.weg || {} }; return K.GS; };
+F.zustandFuer = function (id) {
+  const e = F.liste()[id];
+  if (id !== 'epilog') return K.GS;
+  if (e && typeof e === 'object') return { flags: { epilog: e.epilog, kintsugi: e.kintsugi }, nuiVertrauen: e.vertrauen, weg: e.weg || {} };
+  // noch kein Ende erreicht: die Fassung „öffentlich, mit Gold, Nui vertraut ihm“
+  return { flags: { epilog: 'oeffentlich', kintsugi: true }, nuiVertrauen: 2, weg: { makoto: 1 } };
+};
 F.ausMenue = function (id) { return F.spielen(id, F.zustandFuer(id), true); };
 // Standbild einer Szene für die Übersicht im Hauptmenü
 F.vorschau = function (id, c, szene) {
