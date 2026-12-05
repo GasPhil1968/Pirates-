@@ -1,5 +1,5 @@
 DER FÜRST STIRBT ERST MORGEN
-Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.2
+Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.3
 Für Erwachsene: Intrige, blutige Schwertkämpfe, Shinobi, Seppuku und Enthauptung (als Schattenspiel hinter einem
 Papierschirm), erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“ stellbar). Ren kann nicht sterben und nicht steckenbleiben.
 
@@ -20,14 +20,19 @@ BEDIENUNG
   • Tablet und Computer: Über dem Bild liegt nichts. Beutel, „Notizbuch“ und „Innehalten“ liegen unter dem Bild.
   • Handy: Oben rechts hängen zwei schmale Register – „Notizbuch“ und „Beutel“. Das Eselsohr in der Ecke oben links
     öffnet „Innehalten“. Hochkant gehalten bittet das Spiel ums Drehen – oder „Quer weiterspielen“ legt das Bild quer.
-  • Beutel: Gegenstand antippen → Detailansicht (Betrachten, Benutzen, Benutzen mit …, Kombinieren, Zurück).
-    Oder den Gegenstand nach oben ins Bild auf ein Ziel ziehen bzw. auf einen anderen Gegenstand.
+  • Beutel: Gegenstand antippen – er ist in der Hand (Schild oben: „worauf?“, am Computer hängt er am Zeiger).
+    Ziel antippen benutzt ihn, eine Person bekommt ihn gezeigt. Laufen geht weiter, der Gegenstand bleibt in der Hand,
+    auch nach einem Fehlversuch. Anderen Gegenstand antippen = kombinieren; noch einmal antippen, × oder Rechtsklick
+    = ablegen. Ansehen: lange drücken, Rechtsklick oder „Ansehen“ im Schild. Auf dem Handy schließt sich die Leiste
+    von selbst. Voller Beutel: wischen oder ‹ ›. Ziehen ins Bild oder auf einen anderen Gegenstand geht weiterhin.
   • Gespräche: Was eine Figur im Bild sagt, steht über ihrem Kopf, in ihrer Stimmfarbe, mit einem Zipfel zu ihr hin.
     Lange Sätze kommen in Stücken (› zeigt, dass es weitergeht); Antippen blättert weiter. Solange jemand spricht,
-    treten Beutel, Register und Ortsname zurück. Antworten zur Wahl, Erzähler, Stimmen ohne sichtbare Figur und das
-    Kreuzverhör stehen im flachen Papierstreifen mit Porträt; lange Texte scrollen dort. „Verlauf“ (oder Taste L) zeigt
+    treten Beutel, Register und Ortsname zurück. Antworten erscheinen auf einer dunklen Tafel neben den Figuren:
+    rote Raute = neu, hohle Raute = schon gefragt (Tasten 1–9). „Zeigen“ in der Tafel oder ein Gegenstand aus dem
+    Beutel zeigt ihn der Figur; danach geht das Gespräch an derselben Stelle weiter. Erzähler, Stimmen ohne sichtbare
+    Figur und das Kreuzverhör stehen im dunklen Band mit Porträt; lange Texte scrollen dort. „Verlauf“ (oder Taste L) zeigt
     alles noch einmal. Wer alles im Streifen lesen möchte: Einstellungen → Gespräche → „im Streifen“. ♥ = Flirt.
-  • Gegenstand in der Hand („Benutzen mit …“): Alle Stellen, auf die er passen könnte, sind markiert und benannt,
+  • Gegenstand in der Hand: Alle Stellen, auf die er passen könnte, sind markiert und benannt,
     bis er benutzt oder mit × abgelegt ist. Lange auf die Welt drücken (oder Taste H) zeigt alle Stellen mit Namen.
   • Notizbuch (Taste N): Der Fall (Fährten, offene Fragen, Vermutungen, Widersprüche) · Personen · Orte (mit Skizze)
     · Spuren · Fragen · Randnotizen. Widerlegte Vermutungen werden durchgestrichen, Neues trägt eine rote Raute.

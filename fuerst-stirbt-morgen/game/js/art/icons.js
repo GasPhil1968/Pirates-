@@ -12,7 +12,12 @@ function mask(b, repaired, aged) {
 const DRAW = {
   maske_alt: function (b) { mask(b, true, true); },
   maske: function (b, G) { mask(b, G && G.flags.maskeRepariert, false); },
-  staebchen: function (b) { b.line(5, 20, 18, 3, F.b4); b.line(7, 21, 20, 4, F.b5); b.line(5, 20, 7, 21, F.b2); b.ellipse(7, 18, 3, 2, F.w4); b.px(6, 17, F.l1); },
+  // Totenstäbchen: ein Paar heller Stäbchen, leicht gespreizt, an den Spitzen Reiskörner – wie sie im Altar-Reis steckten
+  staebchen: function (b) {
+    [[7, 0], [12, 1]].forEach(function (q) { const x0 = q[0], k = q[1]; for (let y = 2; y <= 21; y++) { const x = x0 + Math.round((y - 2) * (k ? 0.18 : 0.08)); b.px(x, y, F.c5); b.px(x + 1, y, y < 8 ? F.b5 : F.c4); if (y > 15) b.px(x + 1, y, F.b4); } });
+    b.hl(7, 9, 2, F.b4); b.hl(12, 14, 2, F.b4);
+    [[8, 20], [10, 21], [14, 19], [16, 21], [13, 22]].forEach(function (p) { b.px(p[0], p[1], F.l0); });
+  },
   futter: function (b) { b.poly([[3, 6], [20, 4], [21, 18], [5, 20]], function (x, y) { return ramp(R('n1 n2 n3 n4'), 0.4 + hash(x, y) * 0.3, x, y); }); b.ellipse(12, 12, 4, 4, F.y3); b.ellipse(12, 11, 2, 1, F.y5); b.hl(9, 15, 14, F.y2); b.hl(10, 14, 15, F.y2); b.line(19, 4, 22, 2, F.n2); },
   kissen: function (b) { b.poly([[3, 12], [12, 7], [21, 12], [12, 18]], function (x, y) { return ramp(R('r1 r2 r3 r4'), 0.6 - (y - 7) / 20, x, y); }); b.px(12, 12, F.y4); b.hl(4, 20, 13, F.r1); },
   zettel: function (b) { b.rect(5, 3, 14, 18, F.w3); b.rect(6, 4, 12, 16, F.w4); for (let y = 6; y < 18; y += 3) b.vl(15 - (y % 6), 5, 17, F.k2); b.rect(7, 15, 3, 3, F.r3); },

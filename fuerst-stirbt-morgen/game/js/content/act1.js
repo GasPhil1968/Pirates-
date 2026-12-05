@@ -210,15 +210,22 @@ function paintBuehne(S, G) {
   sc.roof(b, 168, 376, 0, 12, 'k1 g0 g1 g2', 0); sc.pillar(b, 176, 0, 104, 6); sc.pillar(b, 362, 0, 104, 6);
   // Bühnenpodest
   for (let y = 98; y < 126; y++) for (let x = 176; x < 368; x++) b.px(x, y, tex.planksH(x, y, R('c0 c1 c2 c3 c4'), 4, 8));
-  b.hl(176, 367, 125, F.b1); b.rect(176, 126, 192, 18, F.k1);
+  // Vorderkante des Podests (zwei Pixel Stufe) und davor fester Dielenboden: wer vor der Bühne geht, steht auf Holz, nicht im Schwarz
+  b.hl(176, 367, 125, F.b1); b.rect(176, 126, 192, 2, F.k1); sc.boards(b, 176, 368, 128, 144, 'b0 b1 b2 b3', 80); b.hl(176, 367, 128, F.b0);
   // Bodenklappe am Kopfende der Bahre
   b.rect(244, 112, 16, 6, act >= 2 || G.flags['a1.probe2'] ? F.c4 : F.c2); b.hl(244, 259, 112, F.b1); b.hl(244, 259, 117, F.b1); if (G.flags['a1.probe2']) b.px(252, 114, F.y5);
   // Bahre
   b.rect(256, 104, 48, 8, F.b2); b.rect(256, 102, 48, 3, F.w3); b.hl(256, 303, 101, F.w4); [258, 300].forEach(function (x) { b.rect(x, 110, 3, 8, F.b1); });
   // Totenaltar mit Reisschale und Stäbchen
-  b.rect(318, 100, 22, 4, F.k2); b.rect(320, 104, 2, 12, F.k2); b.rect(336, 104, 2, 12, F.k2);
-  b.ellipse(326, 98, 4, 2.5, F.w4); if (!G.flags['a1.staebchen']) { b.vl(325, 90, 97, F.b4); b.vl(327, 91, 97, F.b4); }
-  b.vl(334, 92, 99, F.r3); b.px(334, 91, F.o4);
+  // Totenaltar – Blickpunkt der Szene: schwarzer Lacktisch, weißes Tuch, Ahnentafel, Kerze; die beiden Stäbchen hell und senkrecht
+  // im Reis (je ein heller und ein dunkler Pixel), damit sie auch auf einem kleinen Schirm als Paar lesbar sind – wie im Beutel.
+  b.rect(316, 100, 26, 2, F.w3); b.rect(316, 102, 26, 3, F.k1); b.rect(318, 102, 22, 5, F.w2); b.hl(318, 339, 106, F.w1);
+  b.rect(318, 105, 2, 11, F.k1); b.rect(338, 105, 2, 11, F.k1); b.hl(316, 341, 99, F.k2);
+  b.rect(319, 84, 6, 15, F.k1); b.rect(320, 85, 4, 13, F.k2); b.vl(322, 87, 95, F.y3); b.rect(318, 98, 8, 2, F.k1);
+  b.ellipse(331, 97, 5, 2.4, F.w3); b.hl(327, 335, 98, F.w1); b.ellipse(331, 95.4, 3.6, 1.8, F.l0); b.px(330, 95, F.w4);
+  if (!G.flags['a1.staebchen']) { [329, 332].forEach(function (x) { b.vl(x, 84, 95, F.w4); b.vl(x + 1, 84, 95, F.b2); b.px(x, 84, F.l0); }); }
+  b.rect(336, 97, 3, 2, F.g2); b.vl(337, 90, 96, F.r3); b.px(337, 89, F.o5);
+  b.vl(340, 93, 99, F.w4); b.px(340, 92, F.o5); b.px(340, 91, F.o4);
   // Hängeschirm (Rolle) über der Bahre
   b.rect(234, 22, 80, 4, F.b2);
   // Zuschauerbereich (rechts): Tatami, Kissen, Laternen
@@ -233,6 +240,13 @@ function paintBuehne(S, G) {
   // Bodendielen Hinterbühne
   sc.boards(b, 0, 176, 104, 144, 'b0 b1 b2 b3', 80);
   b.hl(0, 175, 104, F.k1);
+  // Ausgang links: Gang zur Garderobe – dunkle Öffnung mit Indigo-Noren, ein Streifen Licht fällt auf die Dielen
+  b.rect(0, 44, 15, 62, F.k0); sc.noren(b, 0, 44, 15, 26, 'i1 i2 i3 i4'); b.vl(15, 40, 105, F.b2); b.hl(0, 15, 43, F.b2);
+  for (let x = 0; x < 22; x++) b.px(x, 105 + (x >> 3), F.b4);
+  // Ausgang rechts: Lücke zum mondhellen Burghof, Trittsteine führen hinaus
+  for (let y = 58; y < 144; y++) for (let x = 470; x < BW; x++) b.px(x, y, y < 100 ? ramp(R('n2 n3 n4'), 0.3 + (y - 58) / 120, x, y) : ramp(R('g1 g2 g3'), 0.35 + FS.hash(x, y) * 0.25, x, y));
+  b.vl(469, 56, 143, F.b1); b.vl(468, 56, 143, F.b2);
+  [[474, 112], [477, 124], [473, 137]].forEach(function (p) { b.ellipse(p[0], p[1], 4, 1.6, F.g5); b.hl(p[0] - 3, p[0] + 3, p[1] + 1, F.g3); });
   // Dielenritze mit Futter
   if (G.flags['a1.futterImSpalt'] && !G.flags['a1.futter']) { b.hl(118, 134, 132, F.k0); b.hl(118, 134, 133, F.k0); b.px(126, 132, F.y4); b.px(127, 132, F.n4); }
   else b.hl(118, 134, 132, F.k1);
@@ -241,7 +255,8 @@ function paintBuehne(S, G) {
   FS.lantern(b, 196, 30, 10, 13, true); FS.lantern(b, 344, 30, 10, 13, true);
   // Licht
   if (nightish) {
-    FS.light(b, FS.lf.sum(FS.lf.circle(270, 60, 140, 100, 1.4), FS.lf.circle(380, 98, 40, 30, 1.2), FS.lf.circle(466, 98, 40, 30, 1.2), FS.lf.hband(0, 170, -2.2, -0.6)));
+    // eine Lichtinsel über Bahre und Altar (Blickpunkt), die Hinterbühne bleibt im Halbdunkel, der Hof kühl
+    FS.light(b, FS.lf.sum(FS.lf.circle(300, 92, 110, 62, 1.6), FS.lf.circle(270, 50, 150, 90, 0.6), FS.lf.circle(380, 98, 40, 30, 1.2), FS.lf.circle(466, 98, 40, 30, 1.2), FS.lf.hband(0, 170, -2.2, -0.6)));
     sc.warm(b, FS.lf.circle(270, 70, 170, 120, 0.5));
   } else {
     FS.light(b, FS.lf.sum(FS.lf.hband(0, 170, -1.8, -0.2), FS.lf.circle(420, 120, 80, 40, 0.8)));
@@ -260,6 +275,11 @@ function screenLayer(S, G) {  // Faltschirm zwischen Hinter- und Hauptbühne (Vo
     FS.light(l, FS.lf.hband(140, 185, -1.2, 0.6));
     out.push({ img: l, y: 200 });
   }
+  // Vordergrund: Behang über der Hauptbühne rahmt das Bild und gibt Tiefe (liegt nur oben, nie über Köpfen)
+  const dr = new Img(BW, 144);
+  for (let x = 166; x < 378; x++) { const sag = Math.round(3 + 3 * Math.sin((x - 166) / 212 * Math.PI * 3) ** 2); for (let y = 0; y < 6 + sag; y++) dr.px(x, y, ramp(R('i0 i1 i2 i3'), 0.55 - y / 22 + ((x >> 2) % 2 ? 0.06 : 0), x, y)); dr.px(x, 6 + sag, F.k0); }
+  [[214, 6], [272, 7], [330, 6]].forEach(function (m) { dr.ring(m[0] + 0.5, m[1] + 0.5, 2.6, 1, F.w3); });
+  out.push({ img: dr, y: 300 });
   if (G.flags['a1.haengeschirm']) { const h = new Img(BW, 144); sc.screenPanel(h, 236, 26, 76, 86, 'moon'); out.push({ img: h, y: 119 }); }
   // Requisitenwagen
   const w = new Img(BW, 144), wx = G.flags['a1.wagen'] ? 136 : 100;
@@ -276,9 +296,9 @@ FS.room({
   walk: [[[6, 108], [474, 108], [474, 140], [6, 140]]],
   blocked: function (S, G) { const bl = []; if (G.act === 1 && !G.flags['a1.kampf']) bl.push([146, 100, 340, 44]); const wx = G.flags['a1.wagen'] ? 136 : 100; bl.push([wx, 110, 34, 9]); if (G.act !== 1) bl.push([256, 108, 48, 6]); return bl; },
   scale: function (y) { return 0.9 + (y - 110) * 0.004; },
-  paint: paintBuehne, layers: screenLayer,
-  figLut: function (x, y, S, G) { if (x < 150) return G.act === 1 ? -2 : -1; return null; },
-  anim: function (fb, v) { [[380, 98], [466, 98]].forEach(function (p) { FS.glow(fb, p[0] - v.kx, p[1], 10, v.t, 0.8); }); FS.glow(fb, 334 - v.kx, 91, 4, v.t * 3, 0.9); for (let i = 0; i < 10; i++) { const k = ((v.t * 0.4 + i / 10) % 1), y = 90 - k * 40, x = 334 + Math.sin(k * 9 + v.t) * (2 + k * 5) - v.kx; if (FS.bayer(Math.round(x), Math.round(y)) < 0.6 - k * 0.5) fb.px(Math.round(x), Math.round(y), F.g4); } if (v.G.act === 1) { FS.glow(fb, 201 - v.kx, 36, 14, v.t, 0.6); FS.glow(fb, 349 - v.kx, 36, 14, v.t, 0.6); } },
+  paint: paintBuehne, layers: screenLayer, smooth: 'fein',
+  figLut: function (x, y, S, G) { if (x < 150) return -1; return null; },   // Hinterbühne: im Halbschatten, aber lesbar (Ren bleibt die hellste Figur seiner Umgebung)
+  anim: function (fb, v) { [[380, 98], [466, 98]].forEach(function (p) { FS.glow(fb, p[0] - v.kx, p[1], 10, v.t, 0.8); }); FS.glow(fb, 337 - v.kx, 89, 4, v.t * 3, 0.9); FS.glow(fb, 340 - v.kx, 92, 7, v.t * 2, 0.9); for (let i = 0; i < 10; i++) { const k = ((v.t * 0.4 + i / 10) % 1), y = 88 - k * 40, x = 337 + Math.sin(k * 9 + v.t) * (2 + k * 5) - v.kx; if (FS.bayer(Math.round(x), Math.round(y)) < 0.6 - k * 0.5) fb.px(Math.round(x), Math.round(y), F.g4); } if (v.G.act === 1) { FS.glow(fb, 201 - v.kx, 36, 14, v.t, 0.6); FS.glow(fb, 349 - v.kx, 36, 14, v.t, 0.6); } },
   npcs: function (S, G) {
     const f = G.flags, l = [];
     if (G.act === 1) {
@@ -286,7 +306,7 @@ FS.room({
       l.push({ id: 'kotaro', x: f['a1.kampf'] ? 108 : 36, y: 128, dir: 'R' });
       l.push({ id: 'sugino', x: 228, y: 120, dir: 'R', pose: f['a1.probe2'] ? null : 'seiza' });
       if (!f['a1.probe2']) l.push({ id: 'tadamasa', x: 290, y: 106, dir: 'R', pose: f['a1.aufgesetzt'] && !f['a1.haengeschirm'] ? 'sitBier' : 'lyingUp', z: 2 });
-      l.push({ id: 'gonsuke', x: 350, y: 126, dir: 'L' });
+      l.push({ id: 'gonsuke', x: 355, y: 126, dir: 'L' });   // steht neben, nicht vor dem Altar
       if (!f['a1.probe2']) { l.push({ key: 'dame1', id: 'hofdame', x: 212, y: 116, dir: 'R', pose: 'seiza', hot: false }); }
       l.push({ id: 'matsuzo', x: 392, y: 124, dir: 'L', pose: f['a1.probe2'] ? null : 'seiza' });
       if (f['a1.probe2']) l.push({ key: 'hoefling1', id: 'hoefling', x: 430, y: 130, dir: 'L', hot: false });

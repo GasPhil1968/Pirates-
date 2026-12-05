@@ -337,8 +337,10 @@ async function takeExit(h) {
 }
 async function combine(a, b) {
   if (busy) return; busy++;
-  try { const k = [a, b].sort().join('+'); if (COMBOS[k]) await runHandler(COMBOS[k], { key: 'combo:' + k }); else { FS.audio.sfx('fehl'); const fa = ITEMS[a] && ITEMS[a].failWith && ITEMS[a].failWith[b]; await API.sag(fa || pick(DEF.mit).replace('%a', itemName(a)).replace('%b', itemName(b))); } if (room && FS.afterAction && mode !== 'title') await FS.afterAction(API); }
+  let ok = false;
+  try { const k = [a, b].sort().join('+'); if (COMBOS[k]) { ok = typeof COMBOS[k] === 'function'; await runHandler(COMBOS[k], { key: 'combo:' + k }); } else { FS.audio.sfx('fehl'); const fa = ITEMS[a] && ITEMS[a].failWith && ITEMS[a].failWith[b]; await API.sag(fa || pick(DEF.mit).replace('%a', itemName(a)).replace('%b', itemName(b))); } if (room && FS.afterAction && mode !== 'title') await FS.afterAction(API); }
   catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); FS.UI.renderInv(); }
+  return ok;
 }
 G.combine = combine;
 async function lookItem(id) { if (busy) return; busy++; try { const it = ITEMS[id]; await runHandler(typeof it.look === 'function' ? it.look : (it.look || 'Nichts Besonderes.'), { key: 'look:' + id }); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); } }
@@ -351,10 +353,37 @@ G.tapWorld = function (rx, ry, sx, sy) {
   if (busy) { FS.UI.skipSpeech(); return; }
   const x = rx + (room && room.noRen ? 0 : 0), hs = hitHotspots(x, ry);
   const held = FS.UI.heldItem();
-  if (held) { FS.UI.holdItem(null); if (hs.length) { if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, function (h) { doVerb('benutze', h, held); }); else doVerb('benutze', hs[0], held); } else API.sag('Damit ins Leere zu fuchteln bringt nichts.'); return; }
+  // Gegenstand in der Hand: ein Ziel antippen benutzt ihn; ein Tipp auf freien Boden geht dorthin und behält ihn in der Hand.
+  // Scheitert der Versuch (keine Handlung, nur ein Satz), liegt er danach wieder in der Hand – das nächste Ziel ist ein Tipp.
+  if (held) {
+    if (!hs.length) { if (!room.noRen) { const t = G.nearestWalk(x, ry); walkActor(ren, t[0], t[1]); } return; }
+    const go = function (h) { useHeld(h, held); };
+    if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, go); else go(hs[0]);
+    return;
+  }
   if (!hs.length) { if (room.noRen) return; const t = G.nearestWalk(x, ry); walkActor(ren, t[0], t[1]); return; }
   const open = function (h) { const v = verbsFor(h); if (v.length === 1) doVerb(v[0], h); else if (h.exit && v.length === 2) doVerb('geh', h); else FS.UI.verbMenu(sx, sy, h, v, function (vb) { doVerb(vb, h); }); };
   if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, open); else open(hs[0]);
+};
+function handlerFor(h, item) { const it = ITEMS[item]; if (h.with && h.with[item] !== undefined) return h.with[item]; if (it && it.on && it.on[h.id] !== undefined) return it.on[h.id]; return undefined; }
+// Erfolg = es gibt eine Handlung (Funktion) für genau dieses Paar; bloße Sätze und Fehlversuche gelten als „nicht gepasst“
+function useHeld(h, item) {
+  const hw = handlerFor(h, item), ok = typeof hw === 'function';
+  FS.UI.holdItem(null); if (h.npc) FS.UI.shown(item);
+  return doVerb('benutze', h, item).then(function () { FS.UI.shown(null); if (!ok && mode === 'play' && GS.inv.indexOf(item) >= 0) FS.UI.holdItem(item, 'nope'); });
+}
+G.useHeld = useHeld;
+// Im Gespräch einen Gegenstand vorzeigen: dieselbe Reaktion wie beim Antippen der Figur mit dem Gegenstand, ohne das Gespräch zu verlassen
+G.showItemTo = async function (npc, item) {
+  const def = room && room.talk && room.talk[npc]; const h = Object.assign({ id: npc, npc: npc }, def || {});
+  const it = ITEMS[item], ctx = { key: npc + ':benutze:' + item, h: h, item: item }, hw = handlerFor(h, item);
+  GS.seen['z:' + npc + ':' + item] = 1; FS.UI.shown(item);
+  try {
+    if (hw !== undefined) await runHandler(hw, ctx);
+    else if (h.wrong) await runHandler(h.wrong, ctx);
+    else if (it && it.fail) await runHandler(it.fail, ctx);
+    else { FS.audio.sfx('fehl'); await API.sag(pick(DEF.mit).replace('%a', itemName(item)).replace('%b', hsName(h))); }
+  } catch (e) { report(e); } finally { FS.UI.shown(null); FS.UI.renderInv(); }
 };
 G.dropItem = function (id, rx, ry, sx, sy) { if (busy || mode === 'title') return; const hs = hitHotspots(rx, ry); if (!hs.length) { API.sag('Da ist nichts, woran ich ' + itemName(id) + ' benutzen könnte.'); return; } if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, function (h) { doVerb('benutze', h, id); }); else doVerb('benutze', hs[0], id); };
 G.hoverInfo = function (rx, ry) { if (!room || busy || (mode !== 'play' && mode !== 'closeup')) return null; const hs = hitHotspots(rx, ry); if (!hs.length) return null; const r = hsRect(hs[0]); if (!r) return null; return { fx: (r[0] + r[2] / 2 - camX) / W, fy: Math.max(0.06, Math.min(0.94, (r[1] + r[3] / 2) / SH)), name: hsName(hs[0]), exit: !!hs[0].exit }; };
@@ -380,6 +409,8 @@ async function say(id, text, o) {
   finally { if (a) a.talking = false; }
 }
 // Kopfposition der sprechenden Figur (Anteil am Bild) – die Sprechzeile folgt ihr, falls sie sich bewegt
+// Wo stehen die sichtbaren Figuren? (Anteile am Bild; für die Platzwahl der Antworttafel)
+G.actorBoxes = function () { const out = []; if (mode !== 'play') return out; Object.keys(ACT).forEach(function (k) { const a = ACT[k]; if (!a.visible || !a.cast) return; const h = a.lastH || a.cast.H * scaleAt(a.y), w = Math.max(10, h * 0.42), p = G.toScreen(a.x - w / 2, a.y - h); out.push({ id: k, fx: p[0], fy: p[1], fw: w / W, fh: h / SH }); }); return out; };
 G.speakerPos = function (id) { return id && mode === 'play' ? speakerPos(id) : null; };
 
 // ------------------------------------------------------------------ Skript-API
@@ -639,7 +670,7 @@ G.videoStart = function (id) { const def = FIGHTS[id]; if (!def) return false; f
 G.videoStep = function (dtSec) {   // für tools/fight_video.js: genau ein Bild weiter, in Echtzeit inkl. Zeitlupe und Trefferstopp
   if (!fight || !fight.video) return null; lastDt = dtSec * 1000; if (shake > 0) shake -= lastDt; if (flash > 0) flash -= lastDt; drawFight();
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null, fine: !!(room && room.smooth === 'fein') }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   return { t: fight.tt, done: fight.tt >= fight.def.dur && fight.freeze <= 0 };
 };
 G.endVideo = function () { if (fight && fight.video) { mode = fight.prev; fight = null; } };
@@ -722,7 +753,7 @@ function frame(now) {
     drawFrame();
   } catch (e) { report(e); }
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null }); postFx(imgData.data);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null, fine: !!(room && room.smooth === 'fein') }); postFx(imgData.data);
   ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   FS.UI.tick(dt);
   requestAnimationFrame(frame);

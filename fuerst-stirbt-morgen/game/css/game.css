@@ -571,3 +571,117 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 #wrap.short .krow b { font-size: 14px; }
 #wrap.short .krow small { font-size: 12.5px; }
 
+
+/* ================================================================= Fassung 2.3: Beutel, Gespräche, Bild
+   Alles, was über der Welt liegt, ist dunkel und schmal (Anthrazit/Indigo, gebrochenes Weiß, Zinnober nur als Zeichen).
+   Keine Cremeflächen mehr: Gesprächsband, Antworttafel, Kontextzettel, Namensschild und Spurkarte teilen ein Material.
+   Unterschieden wird über Form und Ort: Gespräch = Band mit Namensreiter · Antworten = Tafel mit ◆ · Beutel = Tuchleiste
+   mit Fächern · Notizbuch = helles Handpapier im Indigo-Einband (bleibt das einzige Papier). */
+:root { --pane: rgba(15,18,25,.9); --pane2: rgba(24,31,48,.92); --paneLine: rgba(233,234,230,.1); }
+
+/* Gesprächsband (Erzähler, Stimmen von außerhalb, Kreuzverhör): dunkel, passt sich dem Text an */
+#dbox { color: var(--washi); }
+#dbox::before { background: var(--grain), linear-gradient(180deg, var(--pane2), var(--pane)); clip-path: none; box-shadow: 0 0 0 1px var(--paneLine), 0 6px 18px rgba(0,0,0,.35); border-radius: 2px; }
+#dbox.narr::before { background: var(--grain), linear-gradient(180deg, rgba(14,16,22,.9), rgba(10,12,16,.88)); }
+#dtext { right: 76px; top: 10px; bottom: 8px; color: var(--washi2); }
+#dbox.por #dtext { left: calc(var(--por, 64px) + 22px); }
+#dpor { left: 10px; top: 8px; bottom: auto; width: var(--por, 64px); height: calc(var(--por, 64px) * 1.16); }
+#dpor canvas { clip-path: none; box-shadow: 0 0 0 1px var(--paneLine); }
+#dmore { border-color: var(--washi3); }
+#dlog { color: var(--ash); top: 4px; }
+#dlog:hover { color: var(--washi); }
+#dname { top: -10px; background: var(--indigo3); }
+#dtext .vh-t { color: var(--washi); }
+#dtext .vh-t.done q { color: var(--ash); }
+
+/* Antworttafel: im Bild, nah bei Ren, weg von den Gesichtern */
+#wahl { position: absolute; z-index: 24; display: none; flex-direction: column; padding: 6px 4px 4px; color: var(--washi);
+  background: var(--grain), linear-gradient(180deg, var(--pane2), var(--pane)); box-shadow: 0 0 0 1px var(--paneLine), 0 8px 22px rgba(0,0,0,.42); border-radius: 2px; }
+#wahl.on { display: flex; animation: wahlIn .18s ease-out; }
+@keyframes wahlIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+#wahl.arming { pointer-events: none; }
+#wahl .wk { display: flex; align-items: center; gap: 8px; padding: 0 2px 4px 8px; box-shadow: inset 0 -1px 0 var(--paneLine); margin-bottom: 2px; }
+#wahl .wp { width: 26px; height: 30px; flex: none; overflow: hidden; }
+#wahl .wp canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+#wahl .wk b { font: 600 12px/1 var(--f-title); letter-spacing: .16em; color: var(--washi3); }
+#dlg { overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; scrollbar-width: none; flex: 1 1 auto; min-height: 0; }
+#dlg::-webkit-scrollbar { display: none; }
+#wahl .opt { display: block; width: 100%; text-align: left; min-height: 40px; padding: 7px 10px 7px 26px; font: 500 var(--dfs, 16px)/1.28 var(--f-text); color: var(--washi); position: relative; }
+#wahl .opt::before { content: ''; position: absolute; left: 10px; top: calc(7px + .64em); width: 5px; height: 5px; margin-top: -3px; transform: rotate(45deg); background: var(--shu2); }
+#wahl .opt.asked { color: var(--ash); }
+#wahl .opt.asked::before { background: none; box-shadow: inset 0 0 0 1px var(--ash); }
+#wahl .opt.exit { margin-top: 3px; box-shadow: inset 0 1px 0 var(--paneLine); font-family: var(--f-quiet); font-style: italic; font-size: calc(var(--dfs, 16px) * 1.08); color: var(--washi3); }
+#wahl .opt.exit::before { background: none; width: 6px; height: 6px; border-left: 1.5px solid var(--washi3); border-bottom: 1.5px solid var(--washi3); transform: rotate(45deg); }
+#wahl .opt:hover, #wahl .opt:focus-visible { background: linear-gradient(90deg, rgba(233,234,230,.08), transparent 90%); color: var(--washi); outline: none; }
+#wahl .opt:hover span { box-shadow: inset 0 -1px 0 var(--shu2); }
+#wahl .opt.flirt::after { content: '♥'; position: absolute; right: 8px; top: 50%; transform: translateY(-50%); color: var(--shu2); font-size: 12px; }
+#wahl .zeig { display: flex; align-items: center; gap: 7px; min-height: 34px; margin-left: auto; padding: 2px 8px; box-shadow: inset 1px 0 0 var(--paneLine); font: 600 12px/1.2 var(--f-title); letter-spacing: .1em; color: var(--washi3); text-align: left; }
+#wahl .zeig::before { content: ''; width: 16px; height: 12px; flex: none; border: 1.5px solid currentColor; border-top-width: 3px; border-radius: 1px 1px 5px 5px; }
+#wahl .zeig:hover { color: var(--washi); }
+#wrap.beutel #wahl .zeig { color: var(--washi); }
+@media (pointer: coarse) { #wahl .opt { min-height: 44px; } #wahl .zeig { min-height: 44px; } }
+
+/* Sprechzeile: kleines Gesicht der Figur, vorgezeigter Gegenstand als Marke */
+#say.por { display: flex; align-items: center; gap: .55em; text-align: left; padding-left: .4em; }
+#say-por { display: none; flex: none; width: calc(var(--dfs, 16px) * 2.6); height: calc(var(--dfs, 16px) * 3); overflow: hidden; box-shadow: 0 0 0 1px rgba(233,234,230,.12); }
+#say.por #say-por { display: block; }
+#say-por canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+#say-shown { display: none; position: absolute; left: -14px; top: -14px; width: 30px; height: 30px; padding: 2px; background: var(--pane2); box-shadow: 0 0 0 1px var(--paneLine), inset 0 -2px 0 var(--shu2); }
+#say-shown.on { display: block; }
+#say-shown img { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+
+/* In der Hand: schmales Schild oben im Bild */
+#held { gap: 6px; padding: 3px 4px 3px 6px; border-radius: 2px; box-shadow: 0 0 0 1px var(--paneLine), inset 0 -2px 0 var(--shu2); background: var(--pane); z-index: 21; }
+#held img { width: 32px; height: 32px; }
+#held .hn { display: flex; flex-direction: column; line-height: 1.1; margin-right: 4px; }
+#held .hn b { font: 600 15px/1.15 var(--f-text); color: var(--washi); white-space: nowrap; }
+#held .hn i { font: italic 500 14px/1.1 var(--f-quiet); color: var(--washi3); }
+#held .hb { width: auto; min-width: 40px; height: 36px; margin: 0; padding: 0 8px; font: 600 12px/1 var(--f-title); letter-spacing: .08em; color: var(--washi3); box-shadow: inset 1px 0 0 var(--paneLine); }
+#held .hb:hover, #held .hb:focus-visible { color: var(--washi); }
+#held .hb.x { font-size: 20px; letter-spacing: 0; }
+#held.nope { animation: nope .38s ease-out; }
+@keyframes nope { 20% { transform: translateX(calc(-50% - 5px)); } 45% { transform: translateX(calc(-50% + 4px)); } 70% { transform: translateX(calc(-50% - 2px)); } 100% { transform: translateX(-50%); } }
+#wrap.spricht #held { opacity: .35; }
+@media (pointer: coarse) { #held .hb { height: 44px; min-width: 44px; } }
+#heldcur { position: absolute; width: 34px; height: 34px; margin: 10px 0 0 12px; pointer-events: none; image-rendering: pixelated; display: none; z-index: 6; filter: drop-shadow(1px 2px 0 rgba(0,0,0,.6)); }
+#heldcur.on { display: block; }
+#world.holding { cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='20' height='20'><path d='M4 4l12 5-5 2-2 5z' fill='%23e9eae6' stroke='%23101216' stroke-width='1.6' stroke-linejoin='round'/></svg>") 4 4, pointer; }
+
+/* Ansehen: kleine Karte mit großem Bild statt Vollbild-Tafel */
+#itemcard { position: absolute; left: calc(var(--u) * 5); top: calc(var(--u) * 5); max-width: min(56%, 520px); display: none; align-items: center; gap: 12px; padding: 8px 14px 8px 8px; z-index: 21; pointer-events: none;
+  background: var(--grain), linear-gradient(180deg, var(--pane2), var(--pane)); box-shadow: 0 0 0 1px var(--paneLine), 0 6px 18px rgba(0,0,0,.4); border-radius: 2px; }
+#itemcard.on { display: flex; animation: wahlIn .2s ease-out; }
+#itemcard img { width: calc(var(--dfs, 16px) * 4.4); height: calc(var(--dfs, 16px) * 4.4); image-rendering: pixelated; flex: none; background: rgba(255,255,255,.03); box-shadow: inset 0 0 0 1px var(--paneLine); }
+#itemcard b { display: block; font: 700 calc(var(--dfs, 16px) * 1.05)/1.2 var(--f-title); color: var(--washi); letter-spacing: .03em; }
+#itemcard p { margin: 4px 0 0; font: 500 calc(var(--dfs, 16px) * .9)/1.4 var(--f-text); color: var(--washi2); }
+#stage.fold-left #itemcard { left: calc(var(--u) * 5 + 40px); }
+
+/* Beutel: Fächer mit Namen (auch ohne Maus lesbar); in der Hand: „+“ an den anderen; im Gespräch: zeigen */
+.slot { flex-direction: column; justify-content: flex-start; padding-top: 3px; }
+.slot img { width: 66%; height: 66%; }
+.slot .nm { position: static; transform: none; opacity: 1; max-width: calc(100% + 6px); overflow: hidden; text-overflow: ellipsis; font-size: 10.5px; line-height: 1.1; margin-top: 1px; color: var(--washi3); }
+.slot.held { background: linear-gradient(180deg, rgba(200,74,48,.16), rgba(200,74,48,.05)); box-shadow: inset 0 0 0 1px rgba(200,74,48,.55); }
+.slot.held .nm { color: var(--washi); }
+.slot.mit::before { content: '+'; position: absolute; left: 4px; top: 1px; font: 700 13px/1 var(--f-text); color: var(--washi3); opacity: .8; }
+.slot.frisch::after { content: ''; position: absolute; right: 5px; top: 5px; width: 6px; height: 6px; background: var(--shu2); transform: rotate(45deg); }
+#tray.zeigen .slot { box-shadow: inset 0 0 0 1px rgba(233,234,230,.22); }
+#tray.puls #inv { animation: puls .7s ease-out 2; }
+@keyframes puls { 50% { filter: brightness(1.6); } }
+
+/* Kontextzettel, Namensschild, Spurkarte: dasselbe dunkle Material */
+.menu { background: var(--grain), linear-gradient(180deg, var(--pane2), var(--pane)); color: var(--washi); clip-path: none; border-radius: 2px; box-shadow: 0 0 0 1px var(--paneLine), 0 6px 18px rgba(0,0,0,.45); }
+.menu h4 { color: var(--washi3); box-shadow: inset 0 -1px 0 var(--paneLine); }
+.menu button { color: var(--washi); }
+.menu button svg { color: var(--washi3); }
+.menu button:hover, .menu button:focus-visible { background: linear-gradient(90deg, rgba(233,234,230,.08), transparent); }
+.hovername { color: var(--washi); background: var(--pane); clip-path: none; border-radius: 2px; box-shadow: 0 0 0 1px var(--paneLine); }
+.maplabel { color: var(--washi); background: rgba(15,18,25,.82); }
+#clue { color: var(--washi); background: var(--grain), linear-gradient(180deg, var(--pane2), var(--pane)); box-shadow: 0 0 0 1px var(--paneLine), 0 6px 16px rgba(0,0,0,.4); border-radius: 2px; }
+#clue .k1 { color: var(--washi3); }
+#clue .k2 { color: var(--washi); }
+#wahl.mehr #dlg { -webkit-mask-image: linear-gradient(180deg, #000 78%, transparent); mask-image: linear-gradient(180deg, #000 78%, transparent); }
+#wahl.mehr::after { content: ''; position: absolute; left: 50%; bottom: 7px; width: 9px; height: 9px; margin-left: -5px; border-right: 1.5px solid var(--washi3); border-bottom: 1.5px solid var(--washi3); transform: rotate(45deg); animation: bob 1.2s ease-in-out infinite; pointer-events: none; }
+#dbox.oben #vhbar { top: calc(100% + 4px); }
+
+/* voller Beutel: Pfeil am Ende gedämpft */
+.iarr.aus { opacity: .25; pointer-events: none; }

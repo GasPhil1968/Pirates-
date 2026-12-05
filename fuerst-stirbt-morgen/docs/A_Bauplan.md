@@ -145,3 +145,19 @@ Hergeleitet aus dem Vergleich mit zwei fremden Adventure-Videos (`E_Trailervergl
 - Gehen hebt die Pose sofort auf.
 
 **Stimmfarben.** Tada `#b7c3dd` statt Creme, damit er sich von Rens gebrochenem Weiß unterscheidet. Regel für neue Figuren: Stimmfarbe in Ton und Helligkeit verschieden von Ren und den anderen Figuren im Raum; Rot und Orange bleiben Gefahr und Spuren vorbehalten.
+
+## 9. Fassung 2.3 – Inventar, Gespräche, Bild
+
+Hergeleitet in `F_KathyRain_Redesign.md`. Zustände und Spielstände bleiben unverändert. Neu in `GS.seen` sind nur Merker: `q:npc:k` (Antwort gefragt), `t:npc` (Beutelstand beim letzten Gespräch) und `z:npc:item` (gezeigt). Ältere Stände laden ohne Umbau.
+- **In der Hand** (`UI.holdItem`, `G.useHeld`):
+  - Ein Gegenstand bleibt in der Hand, bis er benutzt, abgelegt oder durch Kombinieren verbraucht ist.
+  - Fehlversuche (kein Handler) legen ihn wieder in die Hand. Ein Boden-Tipp läuft hin.
+  - Auf Figuren: `G.showItemTo` setzt den Gezeigt-Chip an die Sprechzeile.
+- **Ansehen** (`lookAt`): Ren sagt den Satz, dazu kurz `#itemcard`. Das alte Fenster `#inspect` wird nicht mehr geöffnet.
+- **Antworttafel** (`showChoice`, `placeChoice`, `pickChoice`, `presentItem`):
+  - Platzierung nach Punkten aus Fläche, Bedienelementen, Köpfen, Körpern und Abstand zu Ren (`G.actorBoxes`).
+  - 320 ms taub nach dem Erscheinen.
+  - „Zeigen“ unterbricht das Gespräch nicht: Die Tafel kommt nach der Reaktion zurück.
+- **Band oben auf dem Handy** (`#dbox.oben`): zwischen Fächer und Registern. Breite und Höhe richten sich nach dem Text (`fitBox`). Die Kreuzverhör-Leiste liegt darunter.
+- **Glättung je Raum:** `smooth: 'fein'` (zwei schwächere Durchgänge) für Räume mit dünnen Rätselgegenständen.
+

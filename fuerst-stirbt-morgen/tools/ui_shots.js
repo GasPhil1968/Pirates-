@@ -14,7 +14,7 @@ const DEV = process.env.DEV || '';
   await p.keyboard.press('l'); await p.waitForTimeout(400); await D.shot(n + '_verlauf'); await D.closeModal();
   // Beutel und Detailansicht
   const s = await D.findSlot('maske'); await D.shot(n + '_beutel'); const bb = await s.boundingBox(); await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(500); await D.shot(n + '_detail');
-  await p.locator('#inspect button[data-v="Zurück"]').click(); await p.waitForTimeout(200); await D.closeTray();
+  await p.locator('#held button[data-v="ablegen"]').click(); await p.waitForTimeout(200); await D.closeTray();   // Fassung 2.3: Antippen legt in die Hand
   // Notizbuch
   await p.locator('#b-buch').click(); await p.waitForTimeout(500); await D.shot(n + '_book');
   for (const t of ['personen', 'orte', 'spuren']) { await p.locator('.tab[data-tab="' + t + '"]').click(); await p.waitForTimeout(300); await D.shot(n + '_book_' + t); }

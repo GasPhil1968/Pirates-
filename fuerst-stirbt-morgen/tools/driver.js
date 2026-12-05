@@ -70,8 +70,7 @@ async function open(opts = {}) {
           await p.mouse.move(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.mouse.down(); await p.mouse.move(tx, ty, { steps: 12 }); await p.mouse.up();
         }
       } else {
-        await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150);
-        await p.locator('#inspect button[data-v="Benutzen mit …"]').click(); await p.waitForTimeout(100);
+        await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150);   // Fassung 2.3: Antippen = in die Hand
         if (id.startsWith('item:')) { const t = p.locator('.slot[data-item="' + id.slice(5) + '"]'); const tb = await t.boundingBox(); await D.tapAt(tb.x + tb.width / 2, tb.y + tb.height / 2); }
         else { const h = await p.evaluate(i => FSDBG.hot(i), id); if (!h) throw new Error('Hotspot fehlt: ' + id); const [x, y] = await D.canvasPt(h.fx, h.fy); await D.tapAt(x, y); }
       }
@@ -80,7 +79,8 @@ async function open(opts = {}) {
       return D.idle();
     },
     async findSlot(item) { if (await p.locator('#b-beutel').isVisible() && !(await p.locator('#tray.on').count())) { await p.locator('#b-beutel').click(); await p.waitForTimeout(250); } const slot = p.locator('.slot[data-item="' + item + '"]'); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-l').click().catch(() => {}); for (let i = 0; i < 4 && !(await slot.count()); i++) await p.locator('#inv-r').click().catch(() => {}); return slot; },
-    async itemAction(item, label) { await D.idle(); const slot = await D.findSlot(item); const bb = await slot.boundingBox(); await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150); await p.locator('#inspect button[data-v="' + ({ Ansehen: 'Betrachten', Betrachte: 'Betrachten' }[label] || label) + '"]').click(); await p.waitForTimeout(150); return D.idle(); },
+    // Fassung 2.3: Antippen legt den Gegenstand in die Hand; Ansehen/Benutzen stehen am Schild „in der Hand“
+    async itemAction(item, label) { await D.idle(); const slot = await D.findSlot(item); const bb = await slot.boundingBox(); await D.tapAt(bb.x + bb.width / 2, bb.y + bb.height / 2); await p.waitForTimeout(150); const v = ({ Betrachten: 'Ansehen', Betrachte: 'Ansehen' }[label] || label); if (v !== 'Benutzen mit …') await p.locator('#held button[data-v="' + v + '"]').click(); await p.waitForTimeout(150); return D.idle(); },
     async fight(skip) {
       for (let i = 0; i < 300; i++) { const s = await D.st(); if (s.mode === 'fight') break; if (s.mode === 'cine') { D.seenCine.add(String(s.cine).split(':')[0]); await D.skipCine(); } else if (s.speaking) await p.keyboard.press('Space'); await p.waitForTimeout(100); }
       D.fights.push((await D.st()).fight);

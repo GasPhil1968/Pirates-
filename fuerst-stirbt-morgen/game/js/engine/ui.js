@@ -79,11 +79,11 @@ function layout() {
     // flaches Brett (Handy hochkant, gedreht): Notizbuch und Innehalten nebeneinander statt übereinander
     Object.assign(ctl.style, { left: (sx + sw - (flat ? 124 : cw)) + 'px', top: (ly + m) + 'px' });
     Object.assign(fold.style, { left: (sx + sw - cw) + 'px', top: (ly + m + (flat ? 0 : 42)) + 'px' });
-    Object.assign(dbox.style, { left: (sx + sw * 0.03) + 'px', top: (ly + m + 6) + 'px', width: (sw - cw - sw * 0.03 - 18) + 'px', height: bh + 'px' });
+    dbox._full = { l: sx + sw * 0.03, t: ly + m + 6, w: sw - cw - sw * 0.03 - 18, h: bh, center: false };
     Object.assign(tray.style, { left: (sx + 14) + 'px', top: (ly + m) + 'px', width: (sw - cw - 28) + 'px', height: (lh - 2 * m) + 'px' });
     tray.classList.add('fixed'); tray.classList.remove('on');
     document.documentElement.style.setProperty('--slot', Math.round(Math.min(72, lh - 34)) + 'px');
-    document.documentElement.style.setProperty('--por', Math.round(bh * 0.95) + 'px');
+    document.documentElement.style.setProperty('--por', Math.round(Math.min(72, bh - 16)) + 'px');
   } else {
     lower.style.display = 'none';
     // Handy: zwei schmale Register hängen oben rechts vom Bildrand, das Eselsohr sitzt in der Ecke oben links
@@ -91,16 +91,19 @@ function layout() {
     Object.assign(fold.style, { left: sx + 'px', top: sy + 'px' });
     ctl.style.left = (sx + sw - (ctl.offsetWidth || 170) - Math.max(6, sw * 0.012)) + 'px'; ctl.style.top = sy + 'px';
     const bh = Math.min(dh, sh * 0.34), m = Math.max(6, sw * 0.012);
-    Object.assign(dbox.style, { left: (sx + sw * 0.04) + 'px', top: (sy + sh - bh - m) + 'px', width: (sw * 0.92) + 'px', height: bh + 'px' });
-    const th = Math.round(Math.min(84, Math.max(62, sh * 0.2)));
+    // Handy: Erzähler, Stimmen von außerhalb und Kreuzverhör als schmales dunkles Band oben im Bild (unten liegen Füße und Spuren)
+    const cwid = (ctl.offsetWidth || 170) + 14;   // zwischen Eselsohr und Registern
+    dbox._full = { l: sx + 56, t: sy + m, w: sw - 56 - cwid, h: Math.round(Math.max(bh, sh * 0.3)), center: true };
+    const th = Math.round(Math.min(80, Math.max(60, sh * 0.18)));
     Object.assign(tray.style, { left: sx + 'px', top: (sy + sh - th) + 'px', width: Math.round(sw) + 'px', height: th + 'px' });
     tray.classList.remove('fixed');
     document.documentElement.style.setProperty('--slot', (th - 16) + 'px');
-    document.documentElement.style.setProperty('--por', Math.round(bh * 1.05) + 'px');
+    document.documentElement.style.setProperty('--por', '46px');
   }
   if (!showCtl) ctl.style.visibility = 'hidden';
   dbox.classList.toggle('compact', !below && sw > 600 && phone);
-  renderInv(); updMore();
+  dbox.classList.toggle('oben', !below);   // Band oben im Bild: Kreuzverhör-Knöpfe hängen darunter statt darüber
+  fitBox(); renderInv(); updMore(); placeChoice();
 }
 // Rahmen dürfen nie scrollen (Fokus oder scrollIntoView auf ausgeblendete Elemente würde sonst das Bild verschieben)
 [wrap, stage, document.scrollingElement || document.documentElement].forEach(function (n) { n.addEventListener('scroll', function () { if (n.scrollTop || n.scrollLeft) { n.scrollTop = 0; n.scrollLeft = 0; } }); });
@@ -115,6 +118,8 @@ UI.local = local;
 
 // ------------------------------------------------------------------ Dialogstreifen
 let speechQ = null, hideTm = null, dlgOpen = false; const LOG = UI.LOG = [];
+const wahl = el('div'); wahl.id = 'wahl'; wrap.appendChild(wahl);   // Antworttafel (siehe unten)
+let curC = null, shownItem = null; const cStack = [];
 function portraitExpr(text) {   // grobe Mimik aus dem Satz: zornig, erschrocken, nachdenklich, misstrauisch, belustigt
   const t = String(text);
   if (/!/.test(t) && /\b(Raus|Schweig|Genug|Wagt|Verräter|Lüg|Hund|Sofort|Halt)\b/i.test(t)) return 'a';
@@ -133,6 +138,22 @@ function showBox(o) {
   if (c) { por.appendChild(c); dbox.classList.add('por'); } else dbox.classList.remove('por');
   if (L.mode === 'overlay') hideTray();
 }
+// Das Band nimmt nur so viel Platz, wie der Text braucht: „Wer war hier?“ bleibt eine kurze Zeile; Langes wächst bis zur Grenze und scrollt dann
+function fitBox() {
+  const f = dbox._full; if (!f) return;
+  const full = dbox.classList.contains('vh');
+  let w = f.w, h = f.h;
+  if (dbox.classList.contains('on')) {
+    Object.assign(dbox.style, { width: f.w + 'px', height: f.h + 'px' });
+    const por = dbox.classList.contains('por') ? $('dpor').offsetWidth : 0, lft = por ? por + 22 : 20, rgt = 76;
+    Object.assign(dtext.style, { bottom: 'auto', right: 'auto', width: 'max-content', maxWidth: (f.w - lft - rgt) + 'px' });
+    const tw = dtext.offsetWidth, th = dtext.offsetHeight;
+    dtext.style.bottom = dtext.style.right = dtext.style.width = dtext.style.maxWidth = '';
+    w = full ? f.w : Math.min(f.w, Math.max(L.phone ? 220 : 300, tw + lft + rgt + 6));
+    h = Math.min(f.h, Math.max(por ? por * 1.16 + 14 : 40, th + 22));
+  }
+  Object.assign(dbox.style, { left: Math.round(f.center ? f.l + (f.w - w) / 2 : f.l) + 'px', top: Math.round(f.t) + 'px', width: Math.round(w) + 'px', height: Math.round(h) + 'px' });
+}
 function hideBoxSoon() { clearTimeout(hideTm); hideTm = setTimeout(function () { if (!speechQ && !dlgOpen) dbox.classList.remove('on', 'more'); }, 260); }
 let userScrolled = false;
 function updMore() { const more = dtext.scrollHeight - dtext.clientHeight - dtext.scrollTop > 4; dbox.classList.toggle('more', more); return more; }
@@ -141,7 +162,7 @@ dtext.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive
 // ------------------------------------------------------------------ Sprechzeile im Bild
 // Wer spricht, steht im Bild: die Zeile über dem Kopf der Figur, in ihrer Stimmfarbe, auf einem weichen Tuschehof;
 // ein Zipfel zeigt auf den Sprecher. Höchstens vier Zeilen – Längeres wird satzweise geblättert. Gesichter bleiben frei.
-const say = $('say'), sayT = $('say-t'), sayWho = $('say-who'), sayTail = $('say-tail');
+const say = $('say'), sayT = $('say-t'), sayWho = $('say-who'), sayTail = $('say-tail'), sayPor = $('say-por'), sayShown = $('say-shown');
 let sayHideTm = null, sayRaf = 0, quietTm = null;
 function sayAllowed(o) {
   if (FS.SET.rede === 'streifen' || o.narr || !o.pos || L.mode === 'title' || G.mode() !== 'play') return false;
@@ -180,12 +201,17 @@ function sayFollow(sid) {
 }
 function hideSay(now) { clearTimeout(sayHideTm); const f = function () { say.classList.remove('on', 'fresh'); cancelAnimationFrame(sayRaf); }; if (now) f(); else sayHideTm = setTimeout(f, 180); }
 // Solange jemand spricht, tritt die Bedienung zurück; sie kommt mit der Kontrolle wieder (zwischen zwei Zeilen kein Flackern)
-function hudQuiet(on) { clearTimeout(quietTm); if (on) wrap.classList.add('spricht'); else quietTm = setTimeout(function () { wrap.classList.remove('spricht'); }, 420); }
+function hudQuiet(on) { clearTimeout(quietTm); if (on) wrap.classList.add('spricht'); else quietTm = setTimeout(function () { wrap.classList.remove('spricht'); }, 200); }
 function worldLine(text, o, res, who) {
   clearTimeout(hideTm); dbox.classList.remove('on', 'more'); if (L.mode === 'overlay') hideTray();
   // Gesprochenes hat Vorrang: eine noch stehende Ortskarte macht Platz, statt mit der Zeile zu verschwimmen
   Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (c) { if (c._weg) return; c._weg = true; try { c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); } catch (e) { } setTimeout(function () { c.remove(); }, 220); });
+  hname.style.display = 'none'; ring.classList.remove('on'); heldCur.classList.remove('on');   // kein Zeigerschild über einer Antwort
   clearTimeout(sayHideTm); say.style.setProperty('--vc', o.color || '#e9eae6'); sayWho.textContent = who ? who + ': ' : '';
+  // Gesicht der Figur (nicht Ren): kleines Porträt mit Mimik aus dem Satz – die Reaktion bleibt lesbar, auch wenn die Figur klein ist
+  sayPor.innerHTML = ''; const pc = o.id && o.id !== 'ren' && FS.portrait ? FS.portrait(o.id, portraitExpr(text)) : null;
+  if (pc) sayPor.appendChild(pc); say.classList.toggle('por', !!pc);
+  if (shownItem) { sayShown.innerHTML = '<img src="' + UI.icon(shownItem) + '" alt="">'; sayShown.classList.add('on'); } else sayShown.classList.remove('on');
   say.classList.add('on');
   const chunks = sayChunks(text), tempo = FS.SET.tempo || 1; let i = 0;
   const q = { res: res, world: true, t0: Date.now(), tm: null };
@@ -207,7 +233,7 @@ UI.speech = function (text, o) {
     if (sayAllowed(o)) { worldLine(text, o, res, who); return; }
     hideSay(true); hudQuiet(true);
     showBox({ narr: o.narr, name: o.narr ? null : (o.name || (isRen ? 'Ren' : null)), id: o.id, expr: portraitExpr(text) });
-    dtext.innerHTML = '<p class="line">' + esc(text) + '</p>'; dtext.scrollTop = 0; userScrolled = false;
+    dtext.innerHTML = '<p class="line">' + esc(text) + '</p>'; dtext.scrollTop = 0; userScrolled = false; fitBox();
     const over = updMore();
     const done = function () { if (!speechQ || speechQ.done !== done) return; clearTimeout(speechQ.tm); speechQ = null; hideBoxSoon(); hudQuiet(false); res(); };
     // Lange Texte, die nicht ganz hineinpassen, warten auf den Spieler; kurze laufen nach ihrer Lesezeit weiter
@@ -226,15 +252,88 @@ let dDown = null;
 dbox.addEventListener('pointerdown', function (e) { dDown = [e.clientX, e.clientY, dtext.scrollTop]; });
 dbox.addEventListener('pointerup', function (e) { if (!dDown || dlgOpen) { dDown = null; return; } const moved = Math.hypot(e.clientX - dDown[0], e.clientY - dDown[1]) > 8 || Math.abs(dtext.scrollTop - dDown[2]) > 4; dDown = null; if (!moved && !e.target.closest('#dlog')) UI.skipSpeech(); });
 $('dlog').addEventListener('click', function (e) { e.stopPropagation(); UI.logPanel(); });
+// ------------------------------------------------------------------ Antwortwahl: kleine dunkle Tafel im Bild
+// Nah bei Ren, weg von den Gesichtern; ◆ neu, ◇ schon gefragt (gedämpft), „ende“ abgesetzt. Gegenstände zeigt man aus dem Beutel.
+// Klickschutz: Die Tafel nimmt erst nach 320 ms Eingaben an – ein Tipp, der die letzte Zeile weiterschaltet, wählt nie mit.
+function choiceNpc() { return curC && curC.npc && !curC.busy && wahl.classList.contains('on') ? curC.npc : null; }
+UI.choiceNpc = choiceNpc;
+// „Seit dem letzten Gespräch neu im Beutel und noch nicht gezeigt“ – verrät nicht, ob die Figur darauf anspringt
+function newFor(npc, id) { const last = FS.GS.seen['t:' + npc]; return Array.isArray(last) && last.indexOf(id) < 0 && !FS.GS.seen['z:' + npc + ':' + id]; }
+function showChoice(c) {
+  wahl.innerHTML = ''; const a = c.npc && FS.ACTORS[c.npc];
+  // Kopfzeile: Gesicht und Name des Gegenübers, rechts „Zeigen“ (öffnet den Beutel; auf dem Desktop liegt er schon offen darunter)
+  if (a) { const hd = el('div', 'wk'); const pc = FS.portrait ? FS.portrait(a.cast.id, '') : null; if (pc) { const pw = el('span', 'wp'); pw.appendChild(pc); hd.appendChild(pw); } hd.appendChild(el('b', '', esc(a.name || a.cast.name)));
+    if (FS.GS.inv.length) { const z = el('button', 'zeig', '<span>Zeigen</span>'); z.dataset.k = '_zeigen'; z.title = L.mode === 'below' ? 'Gegenstand unten im Beutel antippen' : 'Beutel öffnen und Gegenstand antippen';
+      z.addEventListener('click', function (ev) { ev.stopPropagation(); if (wahl.classList.contains('arming')) return; if (L.mode === 'below') { tray.classList.remove('puls'); void tray.offsetWidth; tray.classList.add('puls'); UI.toast('Gegenstand im Beutel antippen, um ihn zu zeigen', 2200); } else toggleTray(); }); hd.appendChild(z); }
+    wahl.appendChild(hd); }
+  const box = el('div'); box.id = 'dlg';
+  c.opts.forEach(function (op, i) {
+    const k = op.k !== undefined ? op.k : String(i), exit = k === 'ende', asked = !exit && c.npc && FS.GS.seen['q:' + c.npc + ':' + k];
+    const b = el('button', 'opt' + (exit ? ' exit' : asked ? ' asked' : ' new') + (op.heart ? ' flirt' : '') + (op.alt ? ' alt' : ''), '<span>' + esc(op.t) + '</span>');
+    b.dataset.k = k; if (i < 9) b.dataset.n = i + 1;
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); pickChoice(c, op, i); }); box.appendChild(b);
+  });
+  wahl.appendChild(box);
+  wahl.classList.add('on', 'arming'); dlgOpen = true; renderInv(); placeChoice();
+  const more = function () { wahl.classList.toggle('mehr', box.scrollHeight - box.clientHeight - box.scrollTop > 4); }; box.addEventListener('scroll', more); more();
+  box.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: true });
+  clearTimeout(c.armTm); c.armTm = setTimeout(function () { wahl.classList.remove('arming'); }, 320);
+}
+function hideChoice() { wahl.classList.remove('on', 'arming'); hideTray(); }
+function pickChoice(c, op, i) {
+  if (c !== curC || c.busy || wahl.classList.contains('arming')) return;
+  const k = op.k !== undefined ? op.k : i;
+  if (c.npc && k !== 'ende') FS.GS.seen['q:' + c.npc + ':' + k] = 1;
+  if (c.npc) FS.GS.seen['t:' + c.npc] = FS.GS.inv.slice();
+  LOG.push({ who: 'Ren', text: op.t, choice: true });
+  curC = cStack.pop() || null; dlgOpen = !!curC; hideChoice(); renderInv();
+  if (curC && !curC.busy) showChoice(curC);
+  c.res(k);
+}
+async function presentItem(npc, id) {
+  const c = curC; if (!c || c.busy) return;
+  c.busy = true; hideChoice(); dlgOpen = false; delete fresh[id];
+  LOG.push({ who: 'Ren', text: '(zeigt: ' + FS.G.itemName(id) + ')', choice: true });
+  try { await G.showItemTo(npc, id); } finally { c.busy = false; if (curC === c) showChoice(c); }
+}
+// Platz suchen: Kandidaten oben/Mitte/unten × links/rechts/über Ren; bewertet nach überdeckten Köpfen und Körpern, dann Nähe zu Ren
+function placeChoice() {
+  if (!curC || !wahl.classList.contains('on')) return;
+  const W = L.sw, H = L.sh, m = Math.max(8, W * 0.014);
+  const trayH = tray.classList.contains('on') && L.mode !== 'below' ? tray.offsetHeight : 0;
+  const maxH = Math.min(H - trayH - 2 * m, L.phone ? H * 0.66 : H * 0.8); wahl.style.maxHeight = maxH + 'px';
+  const boxes = (G.actorBoxes ? G.actorBoxes() : []).map(function (b) { return { x: b.fx * W, y: b.fy * H, w: b.fw * W, h: b.fh * H, ren: b.id === 'ren', npc: b.id === curC.npc }; });
+  const ren = boxes.filter(function (b) { return b.ren; })[0];
+  const ui = L.mode !== 'below' ? [{ x: (parseFloat(ctl.style.left) || 0) - L.sx - 4, y: 0, w: ctl.offsetWidth + 8, h: ctl.offsetHeight + 6 }, { x: 0, y: 0, w: 50, h: 50 }] : [];   // Register und Eselsohr bleiben frei
+  const ov = function (x, y, ww, wh, r) { return Math.max(0, Math.min(x + ww, r.x + r.w) - Math.max(x, r.x)) * Math.max(0, Math.min(y + wh, r.y + r.h) - Math.max(y, r.y)); };
+  // mehrere Breiten probieren: schmaler ist erlaubt, wenn die Tafel dann neben die Figuren passt (etwas Strafe für Höhe)
+  const widths = (L.phone ? [0.52, 0.42, 0.36] : [0.42, 0.34]).map(function (k) { return Math.round(Math.min(W * k, 540)); });
+  let best = null;
+  widths.forEach(function (ww) {
+    wahl.style.width = ww + 'px'; const wh = Math.min(wahl.offsetHeight, maxH);
+    const xs = [m, W - ww - m, W / 2 - ww / 2]; if (ren) { xs.push(ren.x + ren.w / 2 - ww / 2, ren.x - ww - m, ren.x + ren.w + m); }
+    const ys = [m, Math.max(m, (H - trayH - wh) / 2), Math.max(m, H - trayH - wh - m)];
+    xs.forEach(function (x0) { const x = Math.max(m, Math.min(W - ww - m, x0)); ys.forEach(function (y) {
+      let sc = (wh * ww) * 0.02;
+      ui.forEach(function (r) { sc += ov(x, y, ww, wh, r) * 40; });
+      boxes.forEach(function (b) {
+        const head = { x: b.x - b.w * 0.2, y: b.y - 4, w: b.w * 1.4, h: b.h * 0.3 };
+        sc += ov(x, y, ww, wh, head) * (b.npc || b.ren ? 8 : 3) + ov(x, y, ww, wh, b) * (b.npc || b.ren ? 1.5 : 0.6);
+      });
+      if (ren) sc += Math.hypot(x + ww / 2 - (ren.x + ren.w / 2), y + wh / 2 - (ren.y + ren.h * 0.4)) * 2;
+      if (!best || sc < best.sc) best = { sc: sc, x: x, y: y, w: ww };
+    }); });
+  });
+  wahl.style.width = best.w + 'px';
+  wahl.style.left = Math.round(L.sx + best.x) + 'px'; wahl.style.top = Math.round(L.sy + best.y) + 'px';
+}
 UI.choices = function (opts, o) {
   return new Promise(function (res) {
-    closeMenus(); dlgOpen = true; if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
-    hideSay(true); hudQuiet(false);   // Antworten: der Spieler hat das Wort – Notizbuch und Beutel sind wieder da
-    const npc = o && o.npc, a = npc && FS.ACTORS[npc];
-    showBox({ name: a ? (a.name || a.cast.name) : null, id: a ? a.cast.id : null });
-    const box = el('div'); box.id = 'dlg';
-    opts.forEach(function (op, i) { const b = el('button', 'opt' + (op.heart ? ' flirt' : '') + (op.alt ? ' alt' : ''), '<span>' + esc(op.t) + '</span>'); b.dataset.k = op.k || String(i); b.addEventListener('click', function (ev) { ev.stopPropagation(); dlgOpen = false; LOG.push({ who: 'Ren', text: op.t, choice: true }); dtext.innerHTML = ''; hideBoxSoon(); res(op.k !== undefined ? op.k : i); }); box.appendChild(b); });
-    dtext.innerHTML = ''; dtext.appendChild(box); dtext.scrollTop = 0; updMore();
+    closeMenus(); if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
+    hideSay(true); hudQuiet(false); clearTimeout(hideTm); dbox.classList.remove('on', 'more');
+    const c = { opts: opts, npc: o && o.npc, res: res, busy: false };
+    if (curC) cStack.push(curC);
+    curC = c; showChoice(c);
   });
 };
 UI.dlgOpen = function () { return dlgOpen; };
@@ -254,24 +353,27 @@ UI.canvas.addEventListener('pointerup', function (e) {
   clearTimeout(pressTm); if (pressed) { pressed = false; downAt = null; return; }
   if (!downAt) return; const d = Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]); downAt = null; if (d > 14) return;
   if (G.mode() === 'cine') { G.cineNext(); return; }
-  closeMenus(); if (dlgOpen) return; if (tray.classList.contains('on')) { hideTray(); return; }
+  closeMenus(); if (dlgOpen) return; if (tray.classList.contains('on')) hideTray();   // der Tipp schließt den Beutel und gilt trotzdem
   const f = worldFrac(e.clientX, e.clientY); const p = G.toRoom(f[0], f[1]); const lp = local(e.clientX, e.clientY);
   G.tapWorld(p[0], p[1], lp[0], lp[1]);
 });
+UI.canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); if (held) UI.holdItem(null); });   // Rechtsklick legt ab
 UI.canvas.addEventListener('pointermove', function (e) {
   if (e.pointerType !== 'mouse') return; const f = worldFrac(e.clientX, e.clientY); const p = G.toRoom(f[0], f[1]);
+  if (held && !G.isBusy()) { heldCur.style.left = (f[0] * 100) + '%'; heldCur.style.top = (f[1] * 100) + '%'; heldCur.classList.add('on'); } else heldCur.classList.remove('on');
   const info = G.hoverInfo ? G.hoverInfo(p[0], p[1]) : null;
   UI.canvas.classList.toggle('over', !!info);
   if (info) { ring.style.left = (info.fx * 100) + '%'; ring.style.top = (info.fy * 100) + '%'; ring.classList.add('on'); hname.style.display = ''; hname.textContent = held ? FS.G.itemName(held) + ' → ' + info.name : info.name; hname.style.left = (f[0] * 100) + '%'; hname.style.top = (f[1] * 100) + '%'; }
   else { ring.classList.remove('on'); hname.style.display = 'none'; }
 });
-UI.canvas.addEventListener('pointerleave', function () { ring.classList.remove('on'); hname.style.display = 'none'; });
+UI.canvas.addEventListener('pointerleave', function () { ring.classList.remove('on'); hname.style.display = 'none'; heldCur.classList.remove('on'); });
 window.addEventListener('pointerdown', function (e) { if (speechQ && !e.target.closest('#dbox') && !e.target.closest('.menu') && !e.target.closest('.reg') && !e.target.closest('.fold') && !e.target.closest('#modal') && !e.target.closest('#book') && e.target !== UI.canvas) UI.skipSpeech(); }, true);
 document.addEventListener('keydown', function (e) {
   if (G.mode() === 'cine') { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); G.cineNext(); } if (e.key === 'Escape') G.cineSkip(); return; }
   // Kampf im Kino: Esc überspringt, am Ende geht es zurück in die Liste (kein Innehalten mitten in der Wiedergabe)
   if (G.mode() === 'fight' && G.kinoOn()) { if (e.key === 'Escape') { if (G.fightDone()) G.fightFinish('ok'); else G.fightSkip(); } return; }
   if (vhPick && !modal.classList.contains('on')) { if (e.key === 'ArrowLeft') { vhPick('prev'); return; } if (e.key === 'ArrowRight') { vhPick('next'); return; } }
+  if (/^[1-9]$/.test(e.key) && curC && !curC.busy && wahl.classList.contains('on')) { const b = wahl.querySelector('.opt[data-n="' + e.key + '"]'); if (b) { e.preventDefault(); b.click(); } return; }
   if (e.key === ' ' || e.key === 'Enter') { if (document.activeElement && document.activeElement.tagName === 'BUTTON' && !speechQ) return; e.preventDefault(); UI.skipSpeech(); }
   if (e.key === 'ArrowDown' && dbox.classList.contains('on')) dtext.scrollBy({ top: 40, behavior: 'smooth' });
   if (e.key === 'ArrowUp' && dbox.classList.contains('on')) dtext.scrollBy({ top: -40, behavior: 'smooth' });
@@ -288,9 +390,13 @@ function clearMarks() { clearTimeout(markTm); clearInterval(heldMarkTm); heldMar
 // Jede Markierung trägt ihren Namen: Touch bekommt so dieselbe Auskunft wie das Schild unter der Maus
 function drawMarks(list, still) {
   Array.prototype.forEach.call(fx.querySelectorAll('.mark, .mlab'), function (m) { m.remove(); });
+  const placed = [];   // Namen dürfen sich nicht überlagern: ein Schild, das auf ein anderes träfe, weicht eine Zeile aus
   list.forEach(function (m, i) {
     const d = el('div', 'mark' + (still ? ' still' : ''), MARK_SVG(m)); d.style.left = (m.fx * 100) + '%'; d.style.top = (m.fy * 100) + '%'; d.style.animationDelay = (i * 25) + 'ms'; fx.appendChild(d);
-    if (m.name) { const t = el('div', 'mlab' + (still ? ' still' : '') + (m.fy > 0.8 ? ' hoch' : ''), esc(m.name)); t.style.top = (m.fy * 100) + '%'; t.style.animationDelay = (i * 25 + 120) + 'ms'; fx.appendChild(t); const W = fx.clientWidth, w = t.offsetWidth; t.style.left = Math.round(Math.max(4, Math.min(W - w - 4, m.fx * W - w / 2))) + 'px'; }
+    if (m.name) { const t = el('div', 'mlab' + (still ? ' still' : '') + (m.fy > 0.8 ? ' hoch' : ''), esc(m.name)); t.style.top = (m.fy * 100) + '%'; t.style.animationDelay = (i * 25 + 120) + 'ms'; fx.appendChild(t); const W = fx.clientWidth, w = t.offsetWidth; const lx = Math.round(Math.max(4, Math.min(W - w - 4, m.fx * W - w / 2))); t.style.left = lx + 'px';
+      let r = t.getBoundingClientRect(), off = 0; const hit = function () { return placed.some(function (q) { return r.left < q.right + 3 && r.right > q.left - 3 && r.top < q.bottom + 1 && r.bottom > q.top - 1; }); };
+      for (let k = 0; k < 4 && hit(); k++) { off += (m.fy > 0.8 ? -1 : 1) * (r.height + 2); t.style.marginTop = off + 'px'; r = t.getBoundingClientRect(); }
+      placed.push(r); }
   });
 }
 function showMarks() {
@@ -330,60 +436,96 @@ UI.whichMenu = function (sx, sy, hs, cb) {
 let held = null; const icons = {}; const fresh = {};
 UI.icon = function (id) { const key = id + (id === 'maske' && FS.GS.flags.maskeRepariert ? ':r' : ''); if (!icons[key]) { icons[key] = FS.ITEMS[id] && FS.itemIcon ? FS.itemIcon(id) : ''; } return icons[key]; };
 UI.heldItem = function () { return held; };
-UI.holdItem = function (id) {
-  held = id; renderInv(); const h = $('held');
-  if (id) { h.innerHTML = '<img src="' + UI.icon(id) + '" alt=""><span>' + esc(FS.G.itemName(id)) + ' → worauf?</span><button aria-label="ablegen">×</button>'; h.classList.add('on'); h.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); UI.holdItem(null); }); }
-  else h.classList.remove('on');
+// In der Hand: Bild, Name und „worauf?“ als schmales Schild oben im Bild; daneben Ansehen und Ablegen.
+// Mit der Maus folgt der Gegenstand zusätzlich dem Zeiger. Alle Ziele bleiben markiert und benannt (auch ohne Maus).
+const heldEl = $('held'), heldCur = el('img'); heldCur.id = 'heldcur'; heldCur.alt = ''; stage.appendChild(heldCur);
+UI.holdItem = function (id, how) {
+  held = id; renderInv();
+  if (id) {
+    const it = FS.ITEMS[id] || {};
+    heldEl.innerHTML = '<img src="' + UI.icon(id) + '" alt=""><span class="hn"><b>' + esc(FS.G.itemName(id)) + '</b><i>worauf?</i></span>' +
+      '<button class="hb" data-v="Ansehen">Ansehen</button>' + (it.use || it.useText ? '<button class="hb" data-v="Benutzen">Benutzen</button>' : '') +
+      '<button class="hb x" data-v="ablegen" aria-label="ablegen">×</button>';
+    Array.prototype.forEach.call(heldEl.querySelectorAll('button'), function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); const v = b.dataset.v, i = held; if (G.isBusy()) return;
+      if (v === 'ablegen') UI.holdItem(null); else if (v === 'Ansehen') lookAt(i); else { UI.holdItem(null); hideTray(); G.useItemAlone(i); } }); });
+    heldEl.classList.add('on'); heldEl.classList.remove('nope');
+    if (how === 'nope') { void heldEl.offsetWidth; heldEl.classList.add('nope'); }
+    if (L.mode === 'overlay') hideTray();
+    heldCur.src = UI.icon(id);
+  } else { heldEl.classList.remove('on', 'nope'); heldCur.classList.remove('on'); }
+  UI.canvas.classList.toggle('holding', !!id);
   if (id) heldMarks(); else clearMarks();
 };
-function hideTray() { tray.classList.remove('on'); $('b-beutel').classList.remove('on'); }
-function toggleTray() { if (L.mode === 'below') return; const on = !tray.classList.contains('on'); tray.classList.toggle('on', on); $('b-beutel').classList.toggle('on', on); $('b-beutel').classList.remove('ping'); if (on) renderInv(); }
-UI.openTray = function () { if (L.mode !== 'below') { tray.classList.add('on'); $('b-beutel').classList.add('on'); renderInv(); } };
+// Vorgezeigtes bleibt sichtbar, solange die Figur darauf antwortet (kleines Bild an der Sprechzeile)
+UI.shown = function (id) { shownItem = id || null; if (!id) sayShown.classList.remove('on'); };
+function hideTray() { tray.classList.remove('on'); $('b-beutel').classList.remove('on'); wrap.classList.remove('beutel'); }
+function toggleTray() { if (L.mode === 'below') return; const on = !tray.classList.contains('on'); tray.classList.toggle('on', on); wrap.classList.toggle('beutel', on); $('b-beutel').classList.toggle('on', on); $('b-beutel').classList.remove('ping'); if (on) renderInv(); placeChoice(); }
+UI.openTray = function () { if (L.mode !== 'below') { tray.classList.add('on'); wrap.classList.add('beutel'); $('b-beutel').classList.add('on'); renderInv(); placeChoice(); } };
 function renderInv() {
   const inv = $('inv'); if (!inv) return; inv.innerHTML = ''; const list = (FS.GS && FS.GS.inv) || [];
+  const npc = choiceNpc();
   list.forEach(function (id) {
-    const s = el('div', 'slot' + (held === id ? ' held' : '') + (fresh[id] ? ' neu' : '')); s.dataset.item = id; s.title = FS.G.itemName(id);
-    const im = el('img'); im.src = UI.icon(id); im.alt = FS.G.itemName(id); s.appendChild(im); s.appendChild(el('span', 'nm', esc(FS.G.itemName(id)))); bindSlot(s, id); inv.appendChild(s);
+    const nm = FS.G.itemName(id);
+    const s = el('div', 'slot' + (held === id ? ' held' : '') + (held && held !== id ? ' mit' : '') + (fresh[id] ? ' neu' : '') + (npc && newFor(npc, id) ? ' frisch' : '')); s.dataset.item = id;
+    s.title = held && held !== id ? FS.G.itemName(held) + ' + ' + nm : (npc ? nm + ' zeigen' : nm);
+    const im = el('img'); im.src = UI.icon(id); im.alt = nm; s.appendChild(im); s.appendChild(el('span', 'nm', esc(nm))); bindSlot(s, id); inv.appendChild(s);
   });
   if (!list.length) inv.appendChild(el('div', 'slot empty', 'Der Beutel ist leer.'));
+  tray.classList.toggle('zeigen', !!npc);
   const over = inv.scrollWidth > inv.clientWidth + 2; $('inv-l').style.display = $('inv-r').style.display = over ? '' : 'none';
+  invEnds();
 }
+// Voller Beutel: Pfeile an den Enden abgeschaltet, Mausrad und Wischen schieben den Streifen (auch wenn das Wischen auf einem Gegenstand beginnt)
+function invEnds() { const inv = $('inv'); const l = inv.scrollLeft > 2, r = inv.scrollLeft < inv.scrollWidth - inv.clientWidth - 2; $('inv-l').classList.toggle('aus', !l); $('inv-r').classList.toggle('aus', !r); }
+$('inv').addEventListener('scroll', invEnds, { passive: true });
+$('inv').addEventListener('wheel', function (e) { const inv = $('inv'); if (inv.scrollWidth <= inv.clientWidth + 2) return; if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) { inv.scrollLeft += e.deltaY; e.preventDefault(); } }, { passive: false });
 UI.renderInv = renderInv;
 $('inv-l').addEventListener('click', function () { $('inv').scrollBy({ left: -200, behavior: 'smooth' }); });
 $('inv-r').addEventListener('click', function () { $('inv').scrollBy({ left: 200, behavior: 'smooth' }); });
 let drag = null;
+// Tippen = in die Hand (noch einmal = ablegen; ein anderer Gegenstand = kombinieren). Lange drücken oder Rechtsklick = ansehen.
+// Im Gespräch: Tippen = der Figur zeigen. Ziehen auf die Welt oder einen Gegenstand geht weiterhin.
 function bindSlot(s, id) {
-  s.addEventListener('pointerdown', function (e) { FS.audio.unlock(); e.stopPropagation(); s.setPointerCapture && s.setPointerCapture(e.pointerId); drag = { id: id, x0: e.clientX, y0: e.clientY, moved: false, ghost: null }; });
+  s.addEventListener('contextmenu', function (e) { e.preventDefault(); e.stopPropagation(); if (!G.isBusy()) lookAt(id); });
+  s.addEventListener('pointerdown', function (e) { FS.audio.unlock(); e.stopPropagation(); if (e.button === 2) return; s.setPointerCapture && s.setPointerCapture(e.pointerId);
+    drag = { id: id, x0: e.clientX, y0: e.clientY, moved: false, ghost: null, long: false };
+    const dd = drag; dd.lt = setTimeout(function () { if (drag === dd && !dd.moved && !G.isBusy() && !choiceNpc()) { dd.long = true; lookAt(id); } }, 520); });
   s.addEventListener('pointermove', function (e) {
     if (!drag || drag.id !== id) return; const d = Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0);
-    if (!drag.moved && d > 9 && Math.abs(e.clientY - drag.y0) > Math.abs(e.clientX - drag.x0) * 0.6) { drag.moved = true; const g = el('img'); g.id = 'ghost'; g.src = UI.icon(id); g.style.width = g.style.height = '56px'; document.body.appendChild(g); drag.ghost = g; closeMenus(); if (L.mode === 'overlay') setTimeout(hideTray, 60); }
+    if (d > 9) clearTimeout(drag.lt);
+    if (!drag.moved && (drag.swipe || (d > 9 && Math.abs(e.clientX - drag.x0) >= Math.abs(e.clientY - drag.y0) / 0.6))) { const inv = $('inv'); drag.swipe = true; inv.scrollLeft -= e.clientX - (drag.lx == null ? drag.x0 : drag.lx); drag.lx = e.clientX; return; }
+    if (!drag.moved && d > 9 && Math.abs(e.clientY - drag.y0) > Math.abs(e.clientX - drag.x0) * 0.6 && !choiceNpc()) { drag.moved = true; const g = el('img'); g.id = 'ghost'; g.src = UI.icon(id); g.style.width = g.style.height = '56px'; document.body.appendChild(g); drag.ghost = g; closeMenus(); if (L.mode === 'overlay') setTimeout(hideTray, 60); }
     if (drag.ghost) { drag.ghost.style.left = (e.clientX - 28) + 'px'; drag.ghost.style.top = (e.clientY - 46) + 'px'; }
   });
   s.addEventListener('pointerup', function (e) {
-    if (!drag || drag.id !== id) return; const dd = drag; drag = null; delete fresh[id];
-    if (dd.ghost) { dd.ghost.remove(); const f = worldFrac(e.clientX, e.clientY); if (f[2]) { const p = G.toRoom(f[0], f[1]); const lp = local(e.clientX, e.clientY); G.dropItem(id, p[0], p[1], lp[0], lp[1]); return; }
+    if (!drag || drag.id !== id) return; const dd = drag; drag = null; clearTimeout(dd.lt); delete fresh[id];
+    if (dd.long) return;
+    if (dd.ghost) { dd.ghost.remove(); const f = worldFrac(e.clientX, e.clientY); if (f[2]) { const p = G.toRoom(f[0], f[1]); const lp = local(e.clientX, e.clientY); UI.holdItem(null); G.dropItem(id, p[0], p[1], lp[0], lp[1]); return; }
       const t = document.elementFromPoint(e.clientX, e.clientY); const sl = t && t.closest && t.closest('.slot'); if (sl && sl.dataset.item && sl.dataset.item !== id) G.combine(id, sl.dataset.item); return; }
     if (Math.hypot(e.clientX - dd.x0, e.clientY - dd.y0) > 9) return;   // war ein Wischen im Beutel
+    const npc = choiceNpc(); if (npc) { presentItem(npc, id); return; }
     if (G.isBusy()) { UI.skipSpeech(); return; }
-    if (held && held !== id) { const h = held; UI.holdItem(null); G.combine(h, id); return; }
+    if (held && held !== id) { const h = held; UI.holdItem(null); G.combine(h, id).then(function (ok) { if (!ok && FS.GS.inv.indexOf(h) >= 0 && G.mode() === 'play') UI.holdItem(h, 'nope'); }); return; }
     if (held === id) { UI.holdItem(null); return; }
-    openInspect(id);
+    UI.holdItem(id);
   });
-  s.addEventListener('pointercancel', function () { if (drag && drag.ghost) drag.ghost.remove(); drag = null; });
+  s.addEventListener('pointercancel', function () { if (drag) { clearTimeout(drag.lt); if (drag.ghost) drag.ghost.remove(); } drag = null; });
 }
-function openInspect(id) {
-  const it = FS.ITEMS[id], ins = $('inspect'); closeMenus();
-  const kurz = (FS.ITEM_KURZ && FS.ITEM_KURZ[id]) || (typeof it.look === 'string' ? it.look : '');
-  ins.innerHTML = '<div class="box"><div class="obj"><img src="' + UI.icon(id) + '" alt=""></div><div><h3>' + esc(FS.G.itemName(id)) + '</h3><div class="desc">' + esc(kurz) + '</div><div class="acts"></div></div></div>';
-  const acts = ins.querySelector('.acts');
-  const add = function (label, fn, hot) { const b = el('button', 'act' + (hot ? ' hot' : ''), esc(label)); b.dataset.v = label; b.addEventListener('click', function (e) { e.stopPropagation(); fn(); }); acts.appendChild(b); };
-  if (typeof it.look !== 'string') add('Betrachten', function () { closeInspect(); G.lookItem(id); });
-  if (it.use || it.useText) add('Benutzen', function () { closeInspect(); hideTray(); G.useItemAlone(id); });
-  add('Benutzen mit …', function () { closeInspect(); hideTray(); UI.holdItem(id); }, true);
-  add('Kombinieren', function () { closeInspect(); UI.holdItem(id); UI.openTray(); UI.toast('Mit welchem Gegenstand im Beutel?'); });
-  add('Zurück', closeInspect);
-  ins.classList.add('on'); const t0 = Date.now(); ins.onclick = function (e) { if (e.target === ins && Date.now() - t0 > 400) closeInspect(); };
+// Ansehen: Ren sagt, was er sieht; dazu eine kleine Karte mit dem großen Bild und der Kurzbeschreibung – die Welt bleibt sichtbar
+const itemCard = el("div"); itemCard.id = "itemcard"; stage.appendChild(itemCard);
+let cardTm = null;
+function lookAt(id) {
+  const it = FS.ITEMS[id]; if (!it || G.isBusy()) return; closeMenus(); if (held) UI.holdItem(null);   // Ansehen kann eine Nahansicht öffnen – dort soll nichts versehentlich benutzt werden
+  const kurz = (FS.ITEM_KURZ && FS.ITEM_KURZ[id]) || '';
+  const dup = typeof it.look === 'string' && (!kurz || it.look.indexOf(kurz.slice(0, 30)) === 0);
+  itemCard.innerHTML = '<img src="' + UI.icon(id) + '" alt=""><div><b>' + esc(FS.G.itemName(id)) + '</b>' + (kurz && !dup ? '<p>' + esc(kurz) + '</p>' : '') + '</div>';
+  itemCard.classList.remove('on'); void itemCard.offsetWidth; itemCard.classList.add('on');
+  const t0 = Date.now(); clearInterval(cardTm);
+  cardTm = setInterval(function () { if ((Date.now() - t0 > 1500 && !G.isBusy()) || G.mode() !== 'play') { clearInterval(cardTm); itemCard.classList.remove('on'); } }, 200);
+  if (L.mode === 'overlay') hideTray();
+  G.lookItem(id);
 }
+UI.lookAt = lookAt;
 function closeInspect() { $('inspect').classList.remove('on'); }
 UI.itemGained = function (id) { fresh[id] = 1; if (L.mode === 'overlay') $('b-beutel').classList.add('ping'); UI.clue('In den Beutel', FS.G.itemName(id), UI.icon(id)); };
 
@@ -481,7 +623,7 @@ UI.aussage = function (o) {
     let marks = ''; for (let i = 0; i < o.max; i++) marks += '<i class="' + (i < o.geduld ? 'on' : '') + '"></i>';
     // Nummer und Geduld stehen als stiller Reiter neben den Knöpfen – der Streifen gehört ganz der Aussage (auf dem Handy zwei Zeilen)
     dtext.innerHTML = '<p class="vh-t' + (o.done ? ' done' : '') + '"><q>' + esc(o.text) + '</q>' + (o.done ? ' <span class="vh-wid">widerlegt</span>' : '') + '</p>';
-    dtext.scrollTop = 0; updMore();
+    dtext.scrollTop = 0; fitBox(); updMore();
     if (o.first) { LOG.push({ who: o.name, text: o.text }); if (LOG.length > 300) LOG.shift(); }
     vhbar.innerHTML = '';
     // schmaler Streifen (Handy hochkant mit gedrehtem Bild): kürzere Knöpfe, die Geduld steht am Namensreiter
@@ -686,7 +828,7 @@ UI.menu = function () {
 };
 UI.help = function () {
   const p = panel('Bedienung'), sc = el('div', 'scroll');
-  ['<b>Tippen auf den Boden:</b> Ren geht hin. <b>Auf Ding oder Person:</b> ein Zettel mit den Handlungen, die dort Sinn ergeben. Ausgänge: einmal tippen.', '<b>Dicht beieinander?</b> Das Spiel fragt „Welches?“.', '<b>Alle Stellen zeigen:</b> lange auf die Welt drücken – oder Taste H. Jede Stelle trägt ihren Namen.', '<b>Beutel:</b> Gegenstand antippen → Detailansicht (Betrachten, Benutzen, Benutzen mit …, Kombinieren). Oder den Gegenstand nach oben ins Bild auf ein Ziel ziehen. Ist er in der Hand, sind alle Stellen markiert und benannt, auf die er passen könnte.', '<b>Gespräche:</b> Was eine Figur sagt, steht über ihrem Kopf, in ihrer Farbe – Antippen blättert weiter. Antworten, Erzähler und Kreuzverhör stehen im Streifen; lange Texte scrollen dort (Wischen, Mausrad, Pfeiltasten). „Gesprächsverlauf“ (Innehalten) oder Taste L zeigt alles noch einmal. Wer lieber alles im Streifen liest: Einstellungen → Gespräche.', '<b>Notizbuch</b> (Taste N): Personen, Orte, Spuren, offene Fragen, Fährten und Vermutungen – so, wie Ren den Fall versteht.', '<b>Innehalten</b> (Esc, auf dem Handy das Eselsohr oben links): Ein Wink (gestufte Hilfe), Speichern, Laden, Einstellungen.', '<b>Zwischensequenzen und Kämpfe</b> laufen als Film: Antippen springt weiter, „Überspringen“ beendet. Unter „Zwischensequenzen“ (Titelbild und Innehalten) lässt sich alles noch einmal ansehen.', '<b>Speichern:</b> drei Plätze und automatisch bei jedem Ortswechsel.'].forEach(function (t) { sc.appendChild(el('p', '', t)); });
+  ['<b>Tippen auf den Boden:</b> Ren geht hin. <b>Auf Ding oder Person:</b> ein Zettel mit den Handlungen, die dort Sinn ergeben. Ausgänge: einmal tippen.', '<b>Dicht beieinander?</b> Das Spiel fragt „Welches?“.', '<b>Alle Stellen zeigen:</b> lange auf die Welt drücken – oder Taste H. Jede Stelle trägt ihren Namen.', '<b>Beutel:</b> Gegenstand antippen – er ist in der Hand. Alle Stellen, auf die er passen könnte, sind markiert und benannt; Ziel antippen benutzt ihn, auf eine Person zeigt man ihn vor. Laufen geht weiter, der Gegenstand bleibt in der Hand, auch nach einem Fehlversuch. Anderen Gegenstand antippen = kombinieren. Noch einmal antippen, × oder Rechtsklick = ablegen. <b>Ansehen:</b> lange drücken, Rechtsklick oder „Ansehen“. Ziehen ins Bild geht auch.', '<b>Gespräche:</b> Was eine Figur sagt, steht über ihrem Kopf, in ihrer Farbe – Antippen blättert weiter. Die Antworten erscheinen auf einer dunklen Tafel neben den Figuren: rote Raute = neu, hohle Raute = schon gefragt (Tasten 1–9). „Zeigen“ in der Tafel oder ein Gegenstand aus dem Beutel zeigt ihn der Figur. Erzähler und Kreuzverhör stehen im Band; lange Texte scrollen dort (Wischen, Mausrad, Pfeiltasten). „Gesprächsverlauf“ (Innehalten) oder Taste L zeigt alles noch einmal. Wer lieber alles im Streifen liest: Einstellungen → Gespräche.', '<b>Notizbuch</b> (Taste N): Personen, Orte, Spuren, offene Fragen, Fährten und Vermutungen – so, wie Ren den Fall versteht.', '<b>Innehalten</b> (Esc, auf dem Handy das Eselsohr oben links): Ein Wink (gestufte Hilfe), Speichern, Laden, Einstellungen.', '<b>Zwischensequenzen und Kämpfe</b> laufen als Film: Antippen springt weiter, „Überspringen“ beendet. Unter „Zwischensequenzen“ (Titelbild und Innehalten) lässt sich alles noch einmal ansehen.', '<b>Speichern:</b> drei Plätze und automatisch bei jedem Ortswechsel.'].forEach(function (t) { sc.appendChild(el('p', '', t)); });
   p.appendChild(sc); row(p, [['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]); openModal(p);
 };
 UI.credits = function () {
@@ -726,7 +868,7 @@ UI.title = function () {
   layout();
 };
 UI.offline = function () { const o = $('offmark'); if (o) o.textContent = 'Offline bereit ✓'; };
-UI.reset = function () { closeMenus(); if (speechQ) { clearTimeout(speechQ.tm); speechQ = null; } dlgOpen = false; vhPick = null; vhbar.innerHTML = ''; dbox.classList.remove('on', 'more', 'vh'); held = null; $('held').classList.remove('on'); modal.classList.remove('on'); modal.innerHTML = ''; modal._sticky = false; layer.innerHTML = ''; $('title').classList.remove('on'); $('nahbar').style.display = 'none'; $('fightbar').style.display = 'none'; $('inspect').classList.remove('on'); if (FS.BOOK) FS.BOOK.close(); layout(); Array.prototype.forEach.call(wrap.querySelectorAll('.card'), function (c) { c.remove(); }); UI.hideBar(false); };
+UI.reset = function () { closeMenus(); if (speechQ) { clearTimeout(speechQ.tm); speechQ = null; } dlgOpen = false; curC = null; cStack.length = 0; hideChoice(); shownItem = null; heldCur.classList.remove('on'); itemCard.classList.remove('on'); UI.canvas.classList.remove('holding'); clearMarks(); vhPick = null; vhbar.innerHTML = ''; dbox.classList.remove('on', 'more', 'vh'); held = null; $('held').classList.remove('on'); modal.classList.remove('on'); modal.innerHTML = ''; modal._sticky = false; layer.innerHTML = ''; $('title').classList.remove('on'); $('nahbar').style.display = 'none'; $('fightbar').style.display = 'none'; $('inspect').classList.remove('on'); if (FS.BOOK) FS.BOOK.close(); layout(); Array.prototype.forEach.call(wrap.querySelectorAll('.card'), function (c) { c.remove(); }); UI.hideBar(false); };
 UI.tick = function (dt) { upFight(); if (FS.BOOK) FS.BOOK.tick(dt || 16); };
 layout();
 })(FS);

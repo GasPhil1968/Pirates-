@@ -66,10 +66,14 @@ function sigma(src, w, h, T, despeckle) {
   return out;
 }
 function sig(img) { let s = img.w * 31 + img.h; for (let k = 0; k < 211; k++) { const q = Math.floor(k * 7919 % img.d.length); s = (s * 33 + img.d[q]) | 0; } return s; }
-function bgSmooth(img) {
-  const sg = sig(img); if (img._sm && img._smSig === sg) return img._sm;
+// „fein“ (je Raum wählbar): ein leichter Durchgang ohne Entfernen von Einzelpunkten – dünne Rätseldinge (Stäbchen, Ritzen,
+// Schriftzeichen) bleiben erhalten, nur das Pixelrauschen der Flächen wird ruhiger.
+function bgSmooth(img, fine) {
+  const sg = sig(img) + (fine ? 1 : 0); if (img._sm && img._smSig === sg) return img._sm;
   const raw = new Uint8ClampedArray(img.w * img.h * 4); FS.toRGBA(img, raw);
-  let a = sigma(raw, img.w, img.h, 84, true); a = sigma(a, img.w, img.h, 52, true); a = sigma(a, img.w, img.h, 30, false);
+  let a;
+  if (fine) { a = sigma(raw, img.w, img.h, 60, false); a = sigma(a, img.w, img.h, 40, false); }
+  else { a = sigma(raw, img.w, img.h, 84, true); a = sigma(a, img.w, img.h, 52, true); a = sigma(a, img.w, img.h, 30, false); }
   img._sm = a; img._smSig = sg; return a;
 }
 WORLD.prepare = function (img) { if (img) bgSmooth(img); };
@@ -85,7 +89,7 @@ function fogRGBA(out, f, t, kx, o) {
 WORLD.post = function (out, o) {
   const mode = o.mode, smooth = FS.SET.smooth !== false;
   if (smooth && o.bg) {
-    const SB = bgSmooth(o.bg), bw = o.bg.w, bd = o.bg.d, fd = o.fb.d, kx = o.kx | 0;
+    const SB = bgSmooth(o.bg, o.fine), bw = o.bg.w, bd = o.bg.d, fd = o.fb.d, kx = o.kx | 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = y * W + x, bx = x + kx; if (bx < 0 || bx >= bw) continue; const bk = y * bw + bx; if (fd[k] === bd[bk]) { const i = k * 4, j = bk * 4; out[i] = SB[j]; out[i + 1] = SB[j + 1]; out[i + 2] = SB[j + 2]; } }
   }
   if (smooth && (mode === 'fight' || mode === 'moment')) out.set(sigma(sigma(out, W, H, 66, true), W, H, 36, false));

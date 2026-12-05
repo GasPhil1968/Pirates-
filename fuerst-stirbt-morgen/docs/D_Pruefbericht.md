@@ -1,4 +1,58 @@
-# Prüfbericht – Fassung 2.1.1 (alle Zwischensequenzen von Anfang an frei)
+# Prüfbericht – Fassung 2.3 (Inventar, Gespräche und Bild neu)
+
+## Was sich geändert hat
+- **Inventar:**
+  - Antippen nimmt einen Gegenstand in die Hand, ohne Detailfenster. Alle möglichen Ziele sind markiert und benannt.
+  - Laufen behält den Gegenstand, ebenso ein Fehlversuch.
+  - Ansehen per langem Drücken, Rechtsklick oder „Ansehen“; die Welt bleibt dabei sichtbar.
+  - Auf dem Handy schließt sich die Leiste von selbst.
+  - Ein voller Beutel lässt sich wischen, auch wenn der Finger auf einem Gegenstand aufsetzt.
+- **Gespräche:**
+  - Antworten auf einer dunklen Tafel in der Welt, neben den Figuren.
+  - Zustände neu/gefragt/Ende, 320 ms Klickschutz, Tasten 1–9.
+  - „Zeigen“ mitten im Gespräch; Porträt und gezeigter Gegenstand an der Sprechzeile.
+  - Auf dem Handy steht das Band oben, in der Größe des Textes.
+- **Bild:** keine cremefarbenen Tafeln mehr. Bühne im Burghof mit Altar als Blickpunkt, Ausgängen, Vorhang, Bodenkante, Lichtkreis, neuem Stäbchen-Symbol und feiner Glättung.
+- **Bedienung und LIESMICH** auf den neuen Ablauf umgeschrieben.
+
+Herleitung, Zeitmarken, Vorher/Nachher-Messung, Stilreferenz und Abnahmetest stehen in `F_KathyRain_Redesign.md`; Bilder in `docs/bilder/`.
+
+## Geprüft für 2.3
+Umgebung: Chromium (Playwright) unter Linux; Desktop 1280 × 800 mit Maus, Geräteemulation iPhone 13 quer mit Touch. Bedient nur über die Oberfläche. **Keine physischen Geräte.** Nicht geprüft: Safari, Firefox, Ton, Menschen als Spieler.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Abnahmetest (Hinweise aus, Spielstand aus 2.2): Spur → nehmen → Kotarō → Zeigen → Reaktion → Antwort → Ritze | Handy 13 Tipps, Desktop 11 Klicks; Reaktion mit Porträt und Gegenstand, Figur frei; Akt 2; keine Konsolenfehler ✓ |
+| Vorher/Nachher, 5 Zustände, gleiche Lage und Auflösung | Klicks zum Zeigen 3 → 2 (Desktop), 4 → 3 (Handy); Ansehen verdeckt nicht mehr 100 %; Tabelle in F § 5 ✓ |
+| Zweite Szene (Tadas Laden), Randfälle (längste Zeile, kürzeste, Erzähler, 10 Antworten), voller Beutel (17) | ✓, Zahlen in F § 3 und § 6 |
+| Gesamtdurchlauf (`pt_full.js`) | Titelbild → Akt I–V, alle sieben Filme, Kämpfe k1, k2, k3a, k4, k5, k6, beide Kreuzverhöre, Ende „Das offene Tor“, 709 s, keine Konsolenfehler ✓ |
+| Akt I Desktop, Akt I + II Touch (`pt_act1.js`) | Flutnacht, k1, Rätselkästchen, Kreuzverhör Kaede; keine Konsolenfehler ✓ |
+| Kino (`pt_kino.js`), Offline (`pt_offline.js`) | 15 Einträge, Sperre mitten im Gespräch; offline neu geladen und gespielt; keine Fehler ✓ |
+| Endstand (nach Wisch-Korrektur und neuem Hilfetext) | ROUND3 |
+
+Die Läufe Gesamtdurchlauf, Kino und Akt I Desktop liefen mit dem Stand vor drei kleinen Korrekturen: Band-Größe, Kreuzverhör-Leiste unter dem Band und Wischen im vollen Beutel. Diese Korrekturen sind einzeln geprüft (Randfälle, Kreuzverhör, voller Beutel). Danach lief der Endstand noch einmal wie in der letzten Zeile.
+
+# Frühere Prüfung – Fassung 2.2 (Sprechzeile im Bild, Bedienung tritt zurück)
+
+## Was sich geändert hat
+Siehe `A_Bauplan.md` § 8 und `E_Trailervergleich.md`:
+- Sprechzeile über dem Kopf in der Stimmfarbe;
+- Bedienung tritt beim Sprechen zurück;
+- Gegenstand in der Hand markiert und benennt alle Ziele;
+- Ren beugt sich und hockt sich beim Ansehen;
+- Einblendungen weichen Gesichtern und Text aus.
+
+## Geprüft für 2.2
+Umgebung wie 2.3 (Desktop 1280 × 800, Emulation iPhone 13 quer). Keine physischen Geräte.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Gesamtdurchlauf (`pt_full.js`) | Akt I–V, alle sieben Filme, Kämpfe k1, k2, k3a, k4, k5, k6, beide Kreuzverhöre, Ende „Das offene Tor“ → Titelbild, 707 s, keine Konsolenfehler ✓ |
+| Akt I Desktop, Akt I + II Touch (`pt_act1.js`) | Flutnacht, k1 · Touch: Flutnacht, Lehrer, Kaede, Hanazawa, Rätselkästchen, Kreuzverhör Kaede; keine Konsolenfehler ✓ |
+| Kino (`pt_kino.js`) | 15 Einträge, Sperre mitten im Gespräch, Spielstand unverändert, keine Konsolenfehler ✓ |
+| Offline (`pt_offline.js`) | Cache fsm-2.2.0-97c6677afc mit 50 Einträgen, offline neu geladen und gespielt, keine Seitenfehler ✓ |
+
+# Frühere Prüfung – Fassung 2.1.1 (alle Zwischensequenzen von Anfang an frei)
 
 ## Was sich geändert hat
 - Unter „Zwischensequenzen“ ist alles von Anfang an frei: Kein Eintrag ist mehr gedämpft oder als „noch nicht erreicht“ beschriftet, und vor Szenen aus späteren Akten fragt das Spiel nicht mehr nach („Vorgriff“ entfällt). Der Einleitungssatz der Liste sagt stattdessen: „Alle Filme und Kämpfe der Geschichte, von Anfang an frei. Spätere Akte verraten, wie der Fall ausgeht.“
