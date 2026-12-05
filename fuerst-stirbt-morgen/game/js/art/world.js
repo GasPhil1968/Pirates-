@@ -358,13 +358,6 @@ const DRESS = {
     for (let i = 0; i < 5; i++) { const x = 106 + i * 18; b.vl(x, 0, 6, F.k1); b.ellipse(x, 10, 3.5, 4.5, function (xx, yy) { return ramp(R('r2 r3 r4 o3'), 0.7 - Math.abs(xx - x) / 8 + ((yy - 6) % 3 === 0 ? -0.2 : 0), xx, yy); }); b.px(x, 9, F.k1); }
     b.line(100, 5, 190, 5, F.k1);
   },
-  archiv: function (b) {
-    ao(b, 112);
-    for (let k = 0; k < 3; k++) for (let j = 0; j < 2 - (k === 2 ? 1 : 0); j++) b.rect(80 + k * 16 - j * 3, 76 - j * 12, 15, 11, function (x, y) { return ramp(R('b0 b1 b2 b3'), 0.55 - (x - 80 - k * 16) / 40 + (y % 11 === 0 ? -0.3 : 0), x, y); });
-    // Spinnweben in den Ecken
-    for (let i = 0; i < 6; i++) { b.line(300, 2, 300 - 14 + i * 2, 2 + i * 3, F.g2); } b.line(288, 6, 298, 14, F.g2); b.line(292, 4, 296, 16, F.g1);
-    shaft(b, 150, 162, 0, 20, 112, 0.35);
-  },
   galerie: function (b, S, G) {
     // Mondschatten einer Kiefer auf den Papierwänden – das Erkennungszeichen der Nacht im Ostflügel
     const f = function (x, y) { const bx = x - 60, by = y - 22; const trunk = Math.abs(bx - 70 + by * 0.6) < 3 && by > 20; const n = FS.fbm(x * 0.06, y * 0.09, 3); const pad = (Math.hypot((bx - 40) / 46, (by - 18) / 12) < 1 || Math.hypot((bx - 110) / 40, (by - 36) / 10) < 1 || Math.hypot((bx - 78) / 30, (by - 6) / 9) < 1) && n > 0.42; return (trunk || pad) ? 0.9 : 0; };

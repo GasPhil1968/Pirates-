@@ -206,22 +206,52 @@ FS.ROOMS.laden.hotspots.push({ id: 'schalter', name: 'Lichtschalter', r: [74, 70
 // ================================================================== ARCHIVGEWÖLBE
 FS.room({
   id: 'archiv', name: 'Archivgewölbe', width: 320, floor: 'holz', music: 'nacht', amb: 'innen', start: [280, 126, 'L'], entries: { zeit: [270, 126, 'L'] },
-  walk: [[[20, 112], [300, 112], [300, 138], [20, 138]]], scale: function (y) { return 0.95 + (y - 112) * 0.003; },
+  walk: [[[24, 112], [300, 112], [300, 140], [24, 140]]], blocked: function () { return [[86, 108, 42, 10]]; }, scale: function (y) { return 0.95 + (y - 112) * 0.003; },
+  // 2.4: Nacht, eine einzige Öllampe am Balken. Ihr Lichtkreis fasst Pfeiler, Fürst und Truhe; Tür und Regale versinken.
+  // Kalt dagegen: ein Mondschlitz hoch in der Wand. Licht von oben-mitte, warm, kurzreichweitig – das Gegenteil der Schreibstube.
+  smooth: 'aus', light: { x: 179, y: 64, k: 1, shaft: function (x, y) { const d = Math.hypot(x - 182, (y - 118) * 1.6); return d < 46 ? 1 : 0; } },
   paint: function (S, G) {
-    const b = new Img(320, 144, F.k0);
-    for (let y = 0; y < 112; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.planksV(x, y, R('k1 b0 b1 b2'), 8, 2));
-    for (let s = 0; s < 3; s++) { b.rect(140, 24 + s * 26, 150, 3, F.b2); for (let i = 0; i < 15; i++) { b.rect(144 + i * 10, 14 + s * 26, 6, 10, F.w1); b.px(147 + i * 10, 18 + s * 26, F.r3); } }
-    b.rect(20, 18, 50, 94, F.g0); for (let y = 22; y < 110; y += 12) b.hl(22, 67, y, F.g2);
-    // Truhe mit dem Erlass
-    b.rect(90, 98, 34, 16, F.r1); b.hl(90, 123, 98, F.r3); b.rect(104, 104, 6, 4, F.y3);
+    const b = new Img(320, 144, F.k0), m = FS.mat, VX = 170, VY = 62, TOP = 18, BOT = 106;
+    const side = function (y) { return y < TOP ? (VY - y) / (VY - TOP) : (y > BOT ? (y - VY) / (BOT - VY) : 1); };
+    // Decke: schwere Balken
+    for (let y = 0; y < TOP; y++) { const s = side(y); for (let x = 0; x < 320; x++) { const u = (x - VX) / s, fr = ((u + 500) % 46) / 46; b.px(x, y, ramp(R('k0 k1 b0 b1 b2'), fr < 0.2 ? 0.55 - (fr < 0.05 ? -0.2 : 0) : 0.22 + (y % 6 === 0 ? -0.1 : 0), x, y)); } }
+    // Rückwand: oben dunkle Bohlen, unten Steinsockel
+    for (let y = TOP; y < BOT; y++) for (let x = 0; x < 320; x++) { const d = Math.hypot(x - 179, (y - 64) * 1.3), w = d < 70 - FS.hash(x >> 3, y >> 2) * 18; b.px(x, y, y < 64 ? tex.planksV(x, y, R(w ? 'k0 b0 b1 b2 b3' : 'k0 k1 b0 b1 b2'), 9, 4) : tex.stone(x, y, R(w ? 'k0 k1 b0 b1 b2 y2' : 'k0 n0 n1 g0 g1 g2'))); }
+    m.wood(b, 0, 62, 320, 3, { v: 0.4, vert: false, seed: 7 });
+    // Mondschlitz mit Gitter, kalter Schein
+    for (let y = 24; y < 34; y++) for (let x = 146; x < 162; x++) b.px(x, y, ((x - 146) % 4 === 0) ? F.k0 : ramp(R('n2 n4 n6 g5'), 0.6 - (y - 24) / 20, x, y));
+    // Eiserne Tür links: Platten, Bänder, Nieten; die Kante zur Lampe fängt Licht
+    for (let y = 22; y < BOT; y++) for (let x = 20; x < 70; x++) { const band = (y - 22) % 20 < 3, rivet = band && (x - 22) % 8 === 0 && (y - 22) % 20 === 1; b.px(x, y, rivet ? F.g3 : ramp(R('k0 k1 k2 g0 g1'), (band ? 0.55 : 0.35) + (FS.noise(x * 0.3, y * 0.2) - 0.5) * 0.15 + (x > 66 ? 0.3 : 0), x, y)); }
+    b.rect(18, 20, 2, BOT - 20, F.k0); b.rect(70, 20, 2, BOT - 20, F.b1); b.rect(18, 20, 54, 2, F.k0);
+    // Regale rechts: Rahmen, Fächer, Rollenenden, wenige Siegelbänder
+    m.wood(b, 236, 20, 66, 84, { v: 0.35, vert: false, R: 'k0 b0 b1 b2 b3' });
+    for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) { const x0 = 238 + c * 13, y0 = 22 + r * 16; b.rect(x0, y0, 11, 14, F.k0);
+      for (let k = 0; k < 3; k++) { const cx = x0 + 1 + k * 3, cy = y0 + 10 - (k % 2); b.rect(cx, cy, 2, 2, F.g2); b.px(cx, cy, F.w0); }
+      if ((r * 3 + c * 2) % 5 === 1) b.vl(x0 + 4, y0 + 12, y0 + 13, F.r2); }
     // Pfeiler, an den der Fürst gekettet ist
-    sc.pillar(b, 210, 0, 120, 8, 'k1 b0 b1 b2'); b.line(214, 92, 220, 118, F.g3);
-    for (let y = 112; y < 144; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.planksH(x, y, R('k1 b0 b1 b2'), 4, 3));
-    FS.light(b, FS.lf.sum(FS.lf.circle(180, 90, 120, 60, 1.6), FS.lf.vignette(320, 144, 1.8))); sc.warm(b, FS.lf.circle(180, 90, 120, 60, 0.4));
-    b.rect(176, 60, 6, 8, F.o4);
+    m.wood(b, 208, 0, 10, 122, { R: 'k0 b0 b1 b2 b3 b4', v: 0.4, lit: -1, knots: true, seed: 3 });
+    b.line(214, 112, 221, 120, F.g3); b.line(215, 112, 222, 121, F.g1); for (let k = 0; k < 4; k++) b.px(216 + k * 2, 114 + k * 2, F.g4);
+    // Öllampe am Balken: Kette, Schale, Flamme
+    b.vl(179, 0, 56, F.g1); for (let y = 2; y < 56; y += 3) b.px(180, y, F.g2);
+    b.poly([[174, 58], [184, 58], [182, 66], [176, 66]], function (x, y) { return ramp(R('k1 g0 g1 g2'), 0.5 - (x - 174) / 20, x, y); }); b.hl(173, 185, 58, F.g3);
+    b.rect(178, 54, 3, 4, F.o4); b.px(179, 53, F.o5); b.px(179, 55, F.o6); b.rect(177, 59, 5, 2, F.o3);
+    // Boden: Bohlen zum Fluchtpunkt
+    for (let y = BOT; y < 144; y++) { const s = side(y); for (let x = 0; x < 320; x++) { const u = (x - VX) / s, col = Math.floor((u + 600) / 16), fx = ((u + 600) % 16) / 16; let v = 0.32 + FS.hash(col, 3) * 0.16 + (FS.noise(col * 2.7 + fx, 30 / (y - VY) * 9) - 0.5) * 0.16; if (fx * 16 * s < 0.9) v = 0.08; b.px(x, y, ramp(R('k0 b0 b1 b2 b3 b4 b5'), v, x, y)); } }
+    // Lacktruhe mit dem Erlass
+    b.poly([[90, 98], [124, 98], [126, 101], [88, 101]], function (x, y) { return ramp(R('r0 r1 r2 r3'), 0.6 - (x - 88) / 120, x, y); });
+    b.rect(88, 101, 38, 14, function (x, y) { return ramp(R('r0 r1 r2 r3 r4'), 0.48 + (x - 88) / 90 - (y - 101) / 40, x, y); });
+    b.hl(88, 125, 101, F.r4); b.hl(120, 125, 101, F.r5); b.rect(104, 105, 6, 4, F.y3); b.px(105, 106, F.y5); [89, 124].forEach(function (x) { b.rect(x, 101, 1, 14, F.y2); });
+    // Licht: Lampe (warm, kurz), Mondschlitz (kalt, schmal), alles andere sinkt ins Dunkel
+    FS.light(b, function (x, y) { const d = Math.hypot(x - 179, (y - 66) * 1.25); let v = d < 160 ? 3.4 * Math.pow(1 - d / 160, 1.6) - 1.8 : -1.8; const vb = Math.abs(x - 154 - (y - 34) * 0.45) < 6 - (y - 34) * 0.02 && y > 34 && y < 140 ? 0.55 * (1 - (y - 34) / 130) : 0; return v + vb + (x < 14 ? -0.8 : 0); });
+    // Mondfleck auf dem Boden
+    for (let y = 116; y < 132; y++) { const x0 = 104 + (y - 116) * 0.7; for (let x = Math.round(x0); x < x0 + 30; x++) { const u = (x - x0) / 30; if (Math.floor(u * 4 * 1.0) !== Math.floor((u * 4 - 0.12)) || ((x + y) & 1)) continue; const k = b.get(x, y), n = FS.lum(k) < 60 ? F.n2 : F.n3; b.px(x, y, n); } }
+    for (let y = 34; y < 116; y++) { const x0 = 146 - (y - 34) * 0.52; for (let x = Math.round(x0); x < x0 + 16 + (y - 34) * 0.17; x++) if (((x * 3 + y * 5) % 11) === 0) b.px(x, y, FS.UP[b.get(x, y)]); }
     return b;
   },
-  anim: function (fb, v) { FS.glow(fb, 179, 64, 24, v.t * 2, 0.9); },
+  anim: function (fb, v) { FS.glow(fb, 179 - v.kx, 56, 30, v.t * 2, 1); if (Math.sin(v.t * 9) > 0.6) fb.px(179 - v.kx, 52, F.o5); },
+  front: function (fb, v) {   // Kistenstapel im Vordergrund links, Silhouette mit Lichtkante zur Lampe
+    for (let y = 112; y < 144; y++) for (let x = 0; x < 26 - Math.max(0, 120 - y); x++) fb.px(x - v.kx, y, x > 20 - Math.max(0, 120 - y) && y < 128 ? F.b1 : ((y - 112) % 11 === 0 ? F.k1 : F.k0));
+  },
   npcs: function (S, G) { const l = [{ id: 'tadamasa', x: 222, y: 126, dir: 'R', pose: 'kneelHurt' }]; if (G.flags['a4.daigoDa']) l.push({ id: 'daigo', x: 60, y: 126, dir: 'R' }); return l; },
   enter: async function (A, entry) {
     if (entry === 'zeit') A.set('a4.archiv');
@@ -234,7 +264,7 @@ FS.room({
   },
   hotspots: [
     { id: 'truhe', name: 'Lacktruhe', r: [88, 94, 38, 22], st: [106, 128, 'B'], schau: 'Eine rote Lacktruhe mit dem Zeichen des Kanzlers. Nicht verschlossen. Sugino glaubt an Eisentüren, nicht an Schlösser.', oeffne: async function (A) { if (A.f('a4.erlassGesehen')) return A.sag('Der Erlass liegt darin. Ich lasse ihn noch – wenn ich ihn jetzt einstecke und erwischt werde, ist er weg.'); await A.greif('tief'); A.set('a4.erlassGesehen'); await FS.ITEMS.urkunde.look(A); A.notiz('Im Archiv liegt der Erlass des alten Fürsten aus der Flutnacht: der Befehl an mich, Suginos Verrat, das Siegel.'); await A.sagt('tadamasa', 'Was ist das? Zeig her! … Das ist die Hand meines Bruders.'); await ACT4.brueder(A); } },
-    { id: 'rollen', name: 'Regale mit Rollen', r: [138, 10, 156, 80], st: [210, 128, 'B'], schau: 'Steuerlisten, Lehensbriefe, Chroniken. Irgendwo hier steht, wer ich war. Wahrscheinlich unter „Deserteure“.' },
+    { id: 'rollen', name: 'Regale mit Rollen', r: [236, 20, 66, 84], st: [262, 128, 'R'], schau: 'Steuerlisten, Lehensbriefe, Chroniken. Irgendwo hier steht, wer ich war. Wahrscheinlich unter „Deserteure“.' },
     { id: 'tuerInnen', name: 'Eiserne Tür (innen)', r: [18, 16, 54, 96], st: [64, 128, 'L'], schau: 'Die eiserne Tür, von innen. Auch von hier kein Griff, kein Riegel. Eine Tür, die nur von außen denkt.' },
     { id: 'kette', name: 'Kette', r: [212, 90, 14, 30], st: [200, 128, 'R'], schau: 'Eine Kette um den Knöchel des Fürsten, an den Pfeiler geschlossen. Das Schloss ist neu. Den Schlüssel trägt der Kanzler, sagt der Fürst.', benutze: 'Mit dem Schwert? Ich würde den Pfeiler eher fällen als die Kette. Und mit dem Pfeiler die Burg.' }
   ],
