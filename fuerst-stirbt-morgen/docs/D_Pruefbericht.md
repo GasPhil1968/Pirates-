@@ -28,7 +28,7 @@ Umgebung: Chromium (Playwright) unter Linux; Desktop 1280 × 800 mit Maus, Gerä
 | Gesamtdurchlauf (`pt_full.js`) | Titelbild → Akt I–V, alle sieben Filme, Kämpfe k1, k2, k3a, k4, k5, k6, beide Kreuzverhöre, Ende „Das offene Tor“, 709 s, keine Konsolenfehler ✓ |
 | Akt I Desktop, Akt I + II Touch (`pt_act1.js`) | Flutnacht, k1, Rätselkästchen, Kreuzverhör Kaede; keine Konsolenfehler ✓ |
 | Kino (`pt_kino.js`), Offline (`pt_offline.js`) | 15 Einträge, Sperre mitten im Gespräch; offline neu geladen und gespielt; keine Fehler ✓ |
-| Endstand (nach Wisch-Korrektur und neuem Hilfetext) | ROUND3 |
+| Endstand (nach Wisch-Korrektur und neuem Hilfetext) | Akt I + II Touch (iPhone 13 quer, emuliert): Flutnacht, Lehrer, Kaede, Hanazawa, k1, Rätselkästchen, Kreuzverhör Kaede, keine Konsolenfehler ✓ · Offline: Cache fsm-2.3.0-64cd730c3d mit 50 Einträgen, offline neu geladen und gespielt ✓ · Speichern/Laden (`pt_saveload.js`): Stände bis ins Finale, Ende „Die andere Zeit“, keine Konsolenfehler ✓ · Einzeldatei (Artifact) 2.3.0: neues Spiel bis in Tadas Laden, keine Seitenfehler ✓ |
 
 Die Läufe Gesamtdurchlauf, Kino und Akt I Desktop liefen mit dem Stand vor drei kleinen Korrekturen: Band-Größe, Kreuzverhör-Leiste unter dem Band und Wischen im vollen Beutel. Diese Korrekturen sind einzeln geprüft (Randfälle, Kreuzverhör, voller Beutel). Danach lief der Endstand noch einmal wie in der letzten Zeile.
 
