@@ -685,3 +685,42 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 
 /* voller Beutel: Pfeil am Ende gedämpft */
 .iarr.aus { opacity: .25; pointer-events: none; }
+
+/* ---------------------------------------------------------------- Gesprächsband (2.4)
+   Im Gespräch: ein flaches dunkles Band oben im Bild (dort liegt in den Räumen die Decke). Links Ren, rechts das Gegenüber,
+   wer spricht, ist hell und zeigt Mimik, der andere tritt zurück. Darunter bleiben Figuren, Tür und Pult sichtbar. */
+#band { position: absolute; left: 0; top: 0; right: 0; z-index: 20; display: flex; align-items: flex-start; gap: calc(var(--dfs,16px) * .7);
+  padding: calc(var(--dfs,16px) * .35) calc(var(--dfs,16px) * .5); visibility: hidden; opacity: 0; transition: opacity .16s; pointer-events: none;
+  background: linear-gradient(180deg, rgba(10,12,17,.92) 0%, rgba(10,12,17,.86) 72%, rgba(10,12,17,0) 100%); }
+#band.on { visibility: visible; opacity: 1; pointer-events: auto; cursor: pointer; }
+#band .bp { flex: none; width: var(--bpw, 84px); height: calc(var(--bpw, 84px) * 76 / 64); overflow: hidden; opacity: 0; transition: opacity .18s, filter .18s;
+  box-shadow: 0 0 0 1px rgba(233,234,230,.14), 0 4px 10px rgba(0,0,0,.5); }
+#band .bp.on { opacity: .42; filter: saturate(.55) brightness(.8); }
+#band .bp.on.aktiv { opacity: 1; filter: none; box-shadow: 0 0 0 1px var(--vc, rgba(233,234,230,.4)), 0 4px 12px rgba(0,0,0,.55); }
+#band .bp canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+#band-tx { flex: 1; min-width: 0; padding-top: .15em; font: 500 var(--dfs, 16px)/1.36 var(--f-text); color: var(--vc, var(--washi)); }
+#band-tx.rechts { text-align: right; }
+#band-who { display: block; font: 600 calc(var(--dfs,16px) * .72)/1.2 var(--f-title, var(--f-text)); letter-spacing: .12em; text-transform: uppercase; opacity: .8; margin-bottom: .2em; }
+#band-t { display: block; text-shadow: 0 1px 1px rgba(0,0,0,.7); overflow-wrap: break-word; }
+#band.cont #band-t::after { content: '\2009\203A'; opacity: .6; }
+#band.wartet #band-tx { opacity: .55; }
+#band.fresh #band-t { animation: sayIn .18s ease-out; }
+#band-shown { display: none; position: absolute; top: calc(var(--bpw, 84px) * .7); width: 30px; height: 30px; padding: 2px; background: var(--pane2, #1c1f26); box-shadow: 0 0 0 1px var(--paneLine, rgba(233,234,230,.2)); }
+#band-shown.on { display: block; }
+#band-shown img { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+/* Themen (Notizbuch-Stichworte) in der Antworttafel; ganze Frage stellt Ren selbst */
+#wahl .opt.thema { font-weight: 600; letter-spacing: .01em; }
+#wahl .opt.thema small { display: block; font-weight: 400; font-size: .78em; opacity: .62; margin-top: .1em; }
+#wahl .opt .nb { display: inline-block; width: .8em; height: .9em; margin-right: .4em; vertical-align: -.08em; border: 1px solid currentColor; border-left-width: 3px; opacity: .7; }
+#wahl .opt img.it { width: 1.25em; height: 1.25em; vertical-align: -.25em; margin-right: .35em; image-rendering: pixelated; }
+#wahl .opt.zuletzt { box-shadow: inset 2px 0 0 var(--washi3); }
+#wahl .crumb { padding: 0 8px 4px; font: 600 12px/1.2 var(--f-title, var(--f-text)); letter-spacing: .1em; color: var(--washi3); text-transform: uppercase; }
+.nbask { display: inline-block; margin: .3em 0 0; padding: 2px 8px 3px; font: 600 12px/1.2 var(--f-text); color: var(--washi); background: #263247; border: 0; box-shadow: 0 0 0 1px rgba(233,234,230,.25); cursor: pointer; }
+.nbask:hover, .nbask:focus-visible { background: #304284; }
+
+/* Aktionssatz am Ziel (2.4): Gegenstand + Ziel + Absicht, über dem Finger bzw. am Zeiger */
+#aktsatz { position: fixed; z-index: 60; display: none; align-items: center; gap: 6px; padding: 3px 10px 4px 4px; font: 600 15px/1.2 var(--f-text); color: var(--washi);
+  background: rgba(12,14,19,.9); box-shadow: 0 0 0 1px rgba(233,234,230,.22), 0 4px 14px rgba(0,0,0,.5); pointer-events: none; white-space: nowrap; }
+#aktsatz.on { display: flex; }
+#aktsatz img { width: 26px; height: 26px; image-rendering: pixelated; }
+.hovername.satz { font-weight: 600; }

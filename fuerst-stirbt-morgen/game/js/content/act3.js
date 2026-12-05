@@ -56,51 +56,187 @@ FS.nacht = async function (A, who, lines) {
   if (lines.morgen) await A.karte('', lines.morgen, 3600);
 };
 
-// ================================================================== SCHREIBSTUBE (Bunzō, Herold)
+// ================================================================== SCHREIBSTUBE (Bunzō, Herold) — 2.4 neu gezeichnet
+// Mittag, Licht durch zwei offene Schiebetüren von links. Was man beim Eintreten sieht: die Lichtbahn quer über die Dielen
+// führt zum Lackpult, hinter dem Bunzō vor der Bildnische kniet. Auf den zweiten Blick: die Jadekröte auf einem Bogen mit
+// Zinnobersiegel, rechts im Schatten der Wandschirm, hinter dem der Herold übt, und sein Überwurf am Ständer.
+const SB = { vx: 160, vy: 66, wl: 22, wr: 298, top: 24, bot: 102 };   // Fluchtpunkt, Rückwand
+const sbShaft = FS.mat.shaftField(50, 95, SB.bot, 142, 132, 1.9);       // Sonne durch die Öffnung, schräg nach vorn rechts
+function sbSide(y) { return y < SB.top ? (SB.vy - y) / (SB.vy - SB.top) : (y > SB.bot ? (y - SB.vy) / (SB.bot - SB.vy) : 1); }
+function paintSchreibstube(S, G) {
+  const b = new Img(320, 144, F.k0), m = FS.mat;
+  // --- Decke: dunkle Bretter, Sparren laufen auf den Fluchtpunkt zu
+  for (let y = 0; y < SB.top; y++) { const s = sbSide(y); for (let x = 0; x < 320; x++) { const u = (x - SB.vx) / s; if (Math.abs(u) > SB.wr - SB.vx) continue; const fr = ((u + 400) % 34) / 34; const raf = fr < 0.11; let v = raf ? 0.42 - (fr < 0.03 ? -0.25 : 0) : 0.2 + (FS.noise(u * 0.08, y * 0.5) - 0.5) * 0.12 + (y % 5 === 0 ? -0.08 : 0); v -= (SB.top - y) / SB.top * 0.12; b.px(x, y, ramp(R('k0 b0 b1 b2 b3'), v, x, y)); } }
+  // --- Seitenwände (Keile): links der Eingang, rechts Putz im Schatten
+  for (let y = 0; y < 144; y++) { const s = sbSide(y), xl = SB.vx - (SB.vx - SB.wl) * s, xr = SB.vx + (SB.wr - SB.vx) * s;
+    for (let x = 0; x < Math.min(320, Math.ceil(xl)); x++) b.px(x, y, tex.plaster(x, y, R('k1 k2 g0 g1 g2'), 0.42 + (x / 22) * 0.15));
+    for (let x = Math.max(0, Math.floor(xr)); x < 320; x++) b.px(x, y, tex.plaster(x, y, R('k1 k2 g0 g1 g2'), 0.38)); }
+  // Eingang links: dunkler Gang, indigo Noren, kühler Lichtstreif am Pfosten
+  b.poly([[3, 31], [18, 38], [18, 106], [3, 112]], function (x, y) { return ramp(R('k0 n0 n1 n2'), 0.35 + (y - 40) / 140, x, y); });
+  b.poly([[3, 31], [18, 38], [18, 60], [3, 58]], function (x, y) { const slit = (x === 8 || x === 13); return slit ? F.n0 : ramp(R('i0 i1 i2 i3'), 0.55 + (x - 3) / 40 - (y - 31) / 90 + (((x + y) & 3) === 0 ? -0.08 : 0), x, y); });
+  b.ellipse(11, 47, 2.4, 2.4, F.g3); b.px(11, 47, F.i2);   // Hauswappen, schlicht, kein Schriftzeichen
+  b.vl(18, 38, 106, F.n4); b.vl(19, 38, 106, F.b1); b.vl(2, 31, 112, F.b1);
+  // --- Rückwand: Gesims, Oberlicht, Sturz, Schwelle
+  m.wood(b, SB.wl, SB.top, SB.wr - SB.wl, 3, { v: 0.3, vert: false });
+  m.wood(b, SB.wl, 36, SB.wr - SB.wl, 3, { v: 0.42, vert: false, seed: 11 });
+  m.wood(b, SB.wl, 98, SB.wr - SB.wl, 4, { v: 0.5, vert: false, seed: 5 });
+  sc.plaster(b, SB.wl, 27, SB.wr - SB.wl, 9, 'g1 g2 g3 w0', 0.5);
+  for (let x = 30; x < 114; x++) for (let y = 28; y < 35; y++) { const d = ((x - 30) % 8 === 0 || y === 31); b.px(x, y, d ? F.b2 : ramp(R('w1 w2 w3 w4'), 0.6 - Math.abs(x - 72) / 160, x, y)); }   // Gitter-Oberlicht über den Schiebetüren
+  // A: Schiebetüren links, zwei geschlossen (Papier glüht), Mitte offen auf den Hof
+  m.paper(b, 27, 39, 23, 49, { hx: 44, hy: 50, k: 0.72 }); m.paper(b, 95, 39, 23, 49, { hx: 100, hy: 50, k: 0.7 });
+  [27, 95].forEach(function (x) { m.wood(b, x, 88, 23, 10, { v: 0.4, vert: false, lit: -1, seed: x }); b.vl(x, 39, 97, F.b2); b.vl(x + 22, 39, 97, F.b1); b.hl(x, x + 22, 39, F.b3); });
+  // Hof: blass, kontrastarm – Orientierung, kein Blickfang
+  for (let y = 39; y < 98; y++) for (let x = 50; x < 95; x++) {
+    let c;
+    if (y < 52) c = ramp(R('g5 g6 l0'), 0.4 + (52 - y) / 30, x, y);
+    else if (y < 55) c = ramp(R('g3 g4'), 0.5, x, y);
+    else if (y < 72) c = ramp(R('w2 w3 w4'), 0.55 + (FS.noise(x * 0.2, y * 0.2) - 0.5) * 0.12, x, y);
+    else if (y < 88) c = ramp(R('w3 w4 l0'), 0.55 + (((y + Math.round(Math.sin(x * 0.2) * 1.2)) % 3 === 0) ? -0.35 : 0), x, y);
+    else c = ramp(R('b4 b5 b6 c5'), 0.55 + (y % 4 === 0 ? -0.4 : 0) + (FS.noise(x * 0.1, y) - 0.5) * 0.15, x, y);
+    b.px(x, y, c);
+  }
+  // blasse Kiefer im Hof
+  b.thick(84, 72, 88, 52, 1.4, F.g4); b.thick(86, 56, 76, 50, 1, F.g4);
+  [[78, 48, 9, 3], [90, 46, 7, 3], [72, 52, 6, 2.5], [86, 42, 6, 2.5]].forEach(function (e) { b.ellipse(e[0], e[1], e[2], e[3], function (x, y) { return ramp(R('m4 c4 g5 p6'), 0.45 + (e[1] - y) / 8 + (FS.hash(x, y) - 0.5) * 0.3, x, y); }); });
+  // halb aufgerollte Sudare oben in der Öffnung
+  for (let y = 39; y < 45; y++) for (let x = 50; x < 95; x++) b.px(x, y, ramp(R('c1 c2 c3 c4'), 0.55 + (y === 44 ? -0.3 : 0) + ((x % 3 === 0) ? -0.12 : 0), x, y));
+  b.vl(60, 39, 47, F.r2); b.vl(85, 39, 47, F.r2);
+  // B: Putzwand im Schatten mit Bildnische (Tokonoma)
+  sc.plaster(b, 122, 39, 92, 59, 'g0 g1 g2 g3 w0', 0.55);
+  m.wood(b, 136, 43, 60, 3, { v: 0.45, vert: false, seed: 21 });                  // abgesenkter Nischenbalken
+  sc.plaster(b, 138, 46, 56, 46, 'k1 k2 g0 g1', 0.45);                          // Nische, tiefer
+  for (let y = 46; y < 92; y++) for (let x = 192; x < 197; x++) b.px(x, y, ramp(R('b2 c1 c2 c3 c4'), 0.5 + (x === 192 ? 0.3 : 0) + (FS.noise(y * 0.3, x) - 0.5) * 0.5, x, y));   // Nischenpfosten, Naturstamm
+  // Bildrolle: zwei Berge, ein Boot; Indigo-Montierung
+  b.rect(158, 49, 19, 38, F.i1); b.rect(159, 50, 17, 36, F.i2);
+  for (let y = 54; y < 82; y++) for (let x = 161; x < 174; x++) b.px(x, y, ramp(R('w0 w1 w2 w3'), 0.62 - (y - 54) / 120, x, y));
+  b.poly([[161, 72], [165, 61], [169, 68], [171, 64], [174, 72]], function (x, y) { return FS.bayer(x, y) < 0.55 - (y - 61) / 30 ? F.g1 : F.g2; });
+  b.hl(162, 173, 74, F.g3); b.hl(165, 167, 77, F.k2); b.px(166, 76, F.k2);
+  b.hl(157, 178, 87, F.k1); b.px(156, 87, F.b4); b.px(179, 87, F.b4); b.vl(167, 46, 49, F.k2);
+  m.lacquer(b, 138, 92, 56, 6, { lit: -1 });                                      // Lackpodest
+  b.rect(183, 85, 4, 7, function (x, y) { return ramp(R('m1 m2 m3 g3'), 0.6 - (x - 183) / 6, x, y); }); b.line(185, 85, 186, 79, F.p2); b.px(186, 78, F.r4); b.px(187, 78, F.r3); b.px(184, 81, F.p3);   // Vase, eine Kamelie
+  // C: Rollenfächer – dunkles Holzgitter, in jedem Fach Rollenenden; wenige rote Siegelbänder
+  m.wood(b, 220, 41, 74, 57, { v: 0.42, vert: false, R: 'k0 b0 b1 b2 b3 b4' });
+  for (let r = 0; r < 4; r++) for (let c = 0; c < 6; c++) { const x0 = 222 + c * 12, y0 = 43 + r * 14; b.rect(x0, y0, 10, 12, function (x, y) { return ramp(R('k0 k1 k2 g0'), 0.25 + (y - y0) / 30, x, y); });
+    const n = 2 + ((r * 3 + c) % 3); for (let k = 0; k < n; k++) { const cx = x0 + 1 + k * 3, cy = y0 + 8 - (k % 2); b.rect(cx, cy, 2, 2, F.g4); b.px(cx, cy, F.w1); b.px(cx + 1, cy + 1, F.g3); b.hl(cx, cx + 1, cy + 2, F.k1); }
+    if ((r * 5 + c * 3) % 7 === 2) { b.vl(x0 + 2 + ((r + c) % 2) * 3, y0 + 10, y0 + 11, F.r3); } }
+  // Pfosten mit Maserung, Lichtkante zur Tür
+  [[SB.wl, 4], [118, 4], [214, 5], [SB.wr - 4, 4]].forEach(function (p, i) { m.wood(b, p[0], SB.top, p[1], SB.bot - SB.top, { v: 0.4 - i * 0.04, lit: -1, knots: true, seed: p[0] }); });
+  // Kleiderständer (Ikō) mit dem Überwurf des Herolds – klein, im Schatten
+  m.lacquer(b, 270, 66, 28, 2, { lit: -1 }); b.px(269, 65, F.k2); b.px(298, 65, F.k2);
+  b.vl(274, 68, 112, F.k1); b.vl(293, 68, 112, F.k1); b.hl(272, 295, 96, F.k1); b.hl(271, 276, 112, F.k1); b.hl(291, 296, 112, F.k1);
+  b.poly([[272, 67], [295, 67], [296, 92], [287, 95], [282, 91], [276, 96], [271, 92]], function (x, y) { const fold = ((x * 3 + Math.round(y * 0.4)) % 7 === 0); return ramp(R('r0 r1 r2 o1 o2 o3'), 0.7 - (x - 271) / 50 - (y - 67) / 110 + (fold ? -0.22 : 0), x, y); });
+  b.hl(272, 295, 67, F.o2);   // Kante, wo der Stoff über die Stange fällt
+  b.rect(273, 70, 4, 18, function (x, y) { return ramp(R('r0 r1 r2 o1 o2'), 0.62 - (y - 70) / 50 - (x === 276 ? 0.3 : 0), x, y); });   // Ärmel
+  if (!G.flags['a3.getauscht']) { b.rect(274, 86, 3, 3, F.w2); b.px(275, 87, F.r3); } else { b.rect(274, 86, 3, 3, F.w3); b.px(274, 86, F.r4); b.px(276, 88, F.r4); }   // Rolle im Ärmel
+  // --- Boden: polierte Dielen zum Fluchtpunkt, Spiegelung des Papierlichts an der Wand
+  for (let y = SB.bot; y < 144; y++) { const s = sbSide(y); for (let x = 0; x < 320; x++) { const u = (x - SB.vx) / s; if (Math.abs(u) > SB.wr - SB.vx) continue; const bw = 15, col = Math.floor((u + 600) / bw), fx = ((u + 600) % bw) / bw;
+    let v = 0.36 + FS.hash(col, 7) * 0.16 + (FS.noise(col * 3.1 + fx * 2, 40 / (y - SB.vy) * 9) - 0.5) * 0.18; if (fx * bw * s < 0.9) v = 0.1;
+    if (u > -133 && u < -42) v += Math.max(0, 1 - (y - SB.bot) / 9) * 0.3; if (u > -110 && u < -65) v += Math.max(0, 1 - (y - SB.bot) / 6) * 0.2;
+    b.px(x, y, ramp(R('k0 b0 b1 b2 b3 b4 b5 b6'), v, x, y)); } }
+  // --- Licht: Sonne durch die Öffnung auf den Boden, Raum wird nach rechts dunkler; Eingang kühl und gedämpft
+  FS.light(b, function (x, y) { let v = 0; if (y >= SB.bot) v += sbShaft(x, y); if (y >= 39 && y < 98 && x > 118) v -= Math.min(1.2, (x - 118) / 120); if (x > 220 && y < SB.bot) v -= 0.35; v += FS.lf.vignette(320, 144, 1.1)(x, y); if (y > 128) v -= (y - 128) / 30; return v; });
+  return b;
+}
+// Pult als eigene Ebene: steht vor Bunzō, hinter Ren, wenn er davor steht. Zeigt, was noch daliegt.
+function pultLayer(S, G) {
+  const l = new Img(320, 144), m = FS.mat;
+  // Beine und Zarge
+  [[131, 113], [183, 113]].forEach(function (p) { for (let y = p[1]; y < 120; y++) { const bend = Math.round((y - p[1]) * 0.25); l.rect(p[0] - (p[0] < 150 ? bend : -bend), y, 3, 1, ramp(R('k0 k1 k2'), 0.5, p[0], y)); } });
+  l.rect(130, 113, 58, 2, F.k1);
+  // Platte: Lack, Spiegelung des Papierlichts links, Glanzkante vorn
+  l.poly([[131, 104], [186, 104], [189, 111], [128, 111]], function (x, y) { const refl = Math.max(0, 1 - Math.hypot((x - 140) / 16, (y - 106) / 4)); return ramp(R('k0 k1 k2 g0 g1 g2'), 0.2 + refl * 0.55 + (x - 128) / 600, x, y); });
+  m.lacquer(l, 128, 111, 61, 2, { lit: -1 }); l.hl(129, 135, 111, F.g4);
+  // Tuschstein, Pinsel
+  l.rect(133, 106, 6, 3, F.g0); l.rect(134, 107, 2, 1, F.k0); l.line(137, 105, 141, 104, F.b4); l.px(141, 104, F.k1);
+  if (!G.flags['a3.verbot']) { l.rect(141, 105, 14, 4, function (x, y) { return ramp(R('w2 w3 w4'), 0.7 - (x - 141) / 40, x, y); }); l.rect(152, 106, 2, 2, F.r3); l.hl(143, 149, 108, F.w1); }
+  // Jadekröte: liegt auf dem Verbot – oder danach allein auf dem Lack
+  const kx = 144, ky = 101;
+  l.ellipse(kx + 3.5, ky + 3.5, 4, 2.6, function (x, y) { return ramp(R('p1 p2 p3 p4 t5'), 0.5 - (y - ky - 2) / 6 - (x - kx) / 22, x, y); });
+  l.ellipse(kx + 5.5, ky + 2, 1.8, 1.5, function (x, y) { return ramp(R('p2 p3 p4 t5'), 0.65 - (y - ky) / 5, x, y); });
+  l.px(kx + 5, ky + 1, F.t6); l.px(kx + 7, ky + 1, F.k1); l.px(kx + 1, ky + 5, F.p1); l.px(kx + 6, ky + 5, F.p1); l.px(kx + 2, ky + 2, F.t6);
+  if (!G.flags['a3.gedicht']) { l.rect(157, 105, 12, 4, F.w4); l.vl(157, 105, 108, F.r3); l.vl(168, 105, 108, F.r3); l.hl(159, 166, 106, F.g4); l.hl(159, 164, 107, F.g4); }
+  // Kassenbuch: Indigo-Einband, Titelstreifen, Heftung
+  l.rect(172, 104, 9, 5, F.i1); l.hl(172, 180, 104, F.i3); l.rect(178, 105, 2, 3, F.w2); [173, 175].forEach(function (x) { l.px(x, 106, F.g4); l.px(x, 108, F.g4); });
+  FS.light(l, function (x, y) { return sbShaft(x, Math.max(y, 112)) * 0.7; });
+  return [{ y: 121, img: l }];
+}
+function schirmLayer(S, G) {   // Wandschirm: vier Felder im Zickzack, Wellen in Tusche auf grauem Papier
+  const l = new Img(320, 144), xs = [226, 237, 247, 258, 268], top = [58, 61, 58, 61, 58], bot = [117, 115, 117, 115, 117];
+  for (let p = 0; p < 4; p++) { const x0 = xs[p], x1 = xs[p + 1], lit = p % 2 === 0;
+    for (let x = x0; x <= x1; x++) { const k = (x - x0) / (x1 - x0), yt = Math.round(top[p] + (top[p + 1] - top[p]) * k), yb = Math.round(bot[p] + (bot[p + 1] - bot[p]) * k);
+      for (let y = yt; y <= yb; y++) { let c; if (x === x0 || x === x1 || y === yt || y >= yb - 1) c = (y === yt ? F.g2 : F.k1);
+        else { const wy = (y - 58) - Math.sin(x * 0.42 + y * 0.03) * 2.5, band = ((wy % 9) + 9) % 9; const crest = band < 1 && Math.sin(x * 0.42 + y * 0.03) > -0.3; const rock = Math.hypot((x - 241) / 6, (y - 104) / 4) < 1 || Math.hypot((x - 262) / 4, (y - 98) / 5) < 1;
+          c = rock ? F.k2 : (crest ? F.i2 : ramp(R('g1 g2 g3 g4 w0'), 0.55 - (y - 58) / 160 + (band < 3 ? 0.1 : 0) + (FS.hash(x, y) - 0.5) * 0.08, x, y)); }
+        l.px(x, y, lit ? c : FS.DOWN[c]); } } }
+  FS.light(l, function (x, y) { return -0.75 - (x - 226) / 90; });   // steht im Schatten der rechten Raumhälfte
+  return [{ y: 117, img: l }];
+}
 FS.room({
-  id: 'schreibstube', name: 'Schreibstube des Kanzlers', width: 320, floor: 'holz', music: 'werkstatt', amb: 'innen', start: [40, 126, 'R'], entries: { plan: [30, 128, 'R'] },
-  walk: [[[16, 112], [304, 112], [304, 140], [16, 140]]], blocked: function () { return [[120, 106, 70, 10]]; }, scale: function (y) { return 0.95 + (y - 112) * 0.003; },
-  paint: function (S, G) {
-    const b = new Img(320, 144, F.k0);
-    for (let y = 0; y < 106; y++) for (let x = 0; x < 320; x++) b.px(x, y, tex.plaster(x, y, R('w0 w1 w2 w3'), 0.52));
-    sc.beam(b, 0, 320, 0, 6); [0, 110, 220, 314].forEach(function (x) { sc.pillar(b, x, 0, 106, 6); });
-    // Regale voller Rollen
-    for (let s = 0; s < 4; s++) { b.rect(226, 16 + s * 18, 84, 2, F.b3); for (let i = 0; i < 10; i++) { b.ellipse(232 + i * 8, 12 + s * 18, 3, 3, F.w3); b.px(232 + i * 8, 12 + s * 18, F.r3); } }
-    // niedriges Pult mit Papieren, Kröte als Briefbeschwerer
-    b.rect(120, 96, 70, 10, F.b2); b.hl(118, 191, 95, F.b4); b.rect(130, 90, 20, 6, F.w4); b.rect(154, 91, 16, 5, F.w3); b.rect(176, 92, 6, 4, F.k1);
-    if (!G.flags['a3.verbot']) { b.ellipse(150, 90, 4, 3, F.p2); b.px(148, 88, F.y4); b.px(152, 88, F.y4); }
-    if (!G.flags['a3.gedicht']) { b.rect(160, 89, 12, 4, F.w4); b.rect(160, 89, 1, 4, F.r3); b.rect(171, 89, 1, 4, F.r3); }
-    // Kleiderständer mit Herolds-Überwurf
-    b.vl(70, 40, 104, F.b2); b.hl(56, 84, 42, F.b3); b.poly([[56, 43], [84, 43], [88, 90], [52, 90]], function (x, y) { return ramp(R('o1 o2 o3 o4'), 0.6 - (x - 56) / 60, x, y); }); b.rect(80, 60, 6, 12, F.o2);
-    // Fenster zum Hof
-    b.rect(14, 20, 30, 40, F.b2); for (let y = 22; y < 58; y++) for (let x = 16; x < 42; x++) b.px(x, y, ramp(R('t4 t5 t6 w4'), 0.4 + (58 - y) / 60, x, y)); b.vl(29, 22, 57, F.b3);
-    sc.boards(b, 0, 320, 106, 144, 'b1 b2 b3 b4', 160);
-    FS.light(b, FS.lf.sum(FS.lf.circle(30, 50, 120, 90, 1.2), FS.lf.vignette(320, 144, 1.3)));
-    return b;
+  id: 'schreibstube', name: 'Schreibstube des Kanzlers', width: 320, floor: 'holz', music: 'werkstatt', amb: 'innen', start: [30, 128, 'R'], entries: { plan: [24, 128, 'R'] },
+  walk: [[[14, 110], [304, 110], [304, 141], [14, 141]]], blocked: function () { return [[124, 104, 70, 17], [222, 108, 50, 10]]; }, scale: function (y) { return 0.93 + (y - 110) * 0.0036; },
+  smooth: 'aus', light: { x: 72, y: 60, shaft: function (x, y) { return y > SB.bot ? sbShaft(x, y) : 0; } },
+  paint: paintSchreibstube,
+  layers: function (S, G) { return pultLayer(S, G).concat(schirmLayer(S, G)); },
+  anim: function (fb, v) {   // Staub im Sonnenstrahl
+    for (let i = 0; i < 14; i++) { const t = v.t * (0.05 + FS.hash(i, 2) * 0.06) + FS.hash(i, 4); const k = t % 1, x = Math.round(56 + FS.hash(i, 1) * 38 + k * 70), y = Math.round(48 + k * 60 + Math.sin(v.t * 0.7 + i) * 2); if (FS.hash(i, Math.floor(v.t * 0.8 + i)) < 0.75) fb.px(x - v.kx, y, FS.UP[FS.UP[fb.get(x - v.kx, y)]]); }
   },
-  anim: function (fb, v) { const k = (Math.sin(v.t * 1.3) + 1) / 2; fb.poly([[130, 89], [149, 89 - Math.round(k * 3)], [149, 93], [130, 93]], F.w4); if (Math.sin(v.t * 0.7) > 0.97) { fb.px(140, 94, F.k1); } },
-  npcs: function (S, G) { const l = []; if (G.act === 3 && !G.flags['a3.duell']) { l.push({ id: 'bunzo', x: 154, y: 122, dir: 'R', pose: 'seiza' }); if (!G.flags['a3.heroldWeg']) l.push({ id: 'gonsuke', x: 250, y: 126, dir: 'L' }); } if (G.act === 3 && G.flags['a3.duell']) l.push({ id: 'bunzo', x: 154, y: 122, dir: 'R', pose: 'seiza' }); if (G.act === 3 && G.flags['a3.suzuHilft'] && !G.flags['a3.duell']) l.push({ id: 'suzu', x: 34, y: 120, dir: 'R', hot: true }); return l; },
-  enter: async function (A) { if (A.G.act === 3 && A.erstmals('a3.schreib')) { await A.erz('Bunzō schreibt. Der Herold Gonsuke steht in der Ecke und macht Stimmübungen. „Ma-me-mi-mo-MU!“'); await A.sagt('gonsuke', 'Der Deserteur! Kommst du, um dir anzuhören, wie ich deinen Fall ankündige? Ich habe eine sehr tragische Stimme heute.'); } },
+  front: function (fb, v) { FS.mat.wood(fb, 306 - v.kx, 0, 14, 144, { R: 'k0 k0 b0 b1 b2', v: 0.35, lit: -1, seed: 5 }); },
+  npcs: function (S, G) {
+    const l = []; if (G.act !== 3) return l;
+    l.push({ id: 'bunzo', x: 158, y: 113, dir: 'L', pose: 'seizaSchreib' });
+    if (!G.flags['a3.duell'] && !G.flags['a3.heroldWeg']) l.push(G.seen['a3.schreib'] && G.flags['a3.gonsukeVor'] ? { id: 'gonsuke', x: 214, y: 126, dir: 'L' } : { id: 'gonsuke', x: 250, y: 112, dir: 'L' });
+    if (G.flags['a3.suzuHilft'] && !G.flags['a3.duell']) l.push({ id: 'suzu', x: 40, y: 124, dir: 'R', hot: true });
+    return l;
+  },
+  enter: async function (A) {
+    if (A.G.act !== 3 || A.f('a3.duell')) return;
+    if (A.erstmals('a3.schreib')) {
+      await A.ruf('gonsuke', '„Ma-me-mi-mo-MU!“', [247, 54], 'Stimme hinter dem Wandschirm');
+      await A.erz('Bunzō schreibt. Hinter dem Wandschirm macht der Herold Gonsuke Stimmübungen.');
+      await A.npcGeh('gonsuke', 214, 126); A.set('a3.gonsukeVor'); await A.npcBlick('gonsuke', 'L');
+      await A.sagt('gonsuke', 'Der Deserteur! Kommst du, um dir anzuhören, wie ich deinen Fall ankündige? Ich habe eine sehr tragische Stimme heute.');
+    } else if (!A.f('a3.gonsukeVor') && !A.f('a3.heroldWeg')) { await A.npcGeh('gonsuke', 214, 126); A.set('a3.gonsukeVor'); }
+  },
   hotspots: [
-    FS.ZUM_PLAN(0, 60, 14, 70, [18, 128, 'L']),
-    { id: 'pult', name: 'Pult', r: [118, 86, 74, 20], st: [196, 126, 'L'], schau: 'Bunzōs Pult: frische Bögen, ein Tuschstein, eine Kröte aus grüner Jade als Briefbeschwerer, ein Kassenbuch.' },
-    { id: 'kassenbuch', name: 'Kassenbuch', r: [174, 88, 10, 8], st: [196, 126, 'L'], schau: async function (A) { if (!A.f('a3.duell') && !A.f('a3.heroldWeg')) return A.sagt('bunzo', 'Das Kassenbuch ist geheim! Wenigstens bis zum Mittag!'); await A.doku('Kassenbuch der Schreibstube (Auszug)', 'Gedicht für den Zweikampf, eine Fassung – „auf den Sieg des Hayami Ren“.\nBezahlt von: Sōma Daigo, Hauptmann der Torwache. Zwei Silberstücke.\n\nRede für den Herold – „auf den Sieg des Sōma“ – im Auftrag des Kanzlers. Unbezahlt.'); A.set('a3.kassenbuch'); await A.sag('Daigo hat ein Gedicht auf meinen Sieg bezahlt. Vor dem Kampf. Ein Mann, der gewinnen will, kauft keine Verse für den Gegner.'); A.notiz('Kassenbuch: Daigo hat vor dem Duell ein Siegesgedicht auf MICH bezahlt.'); if (A.f('a3.duell')) A.set('a3.absicht'); A.aufgabe(); } },
-    { id: 'gedichtHot', name: 'Gedicht auf dem Pult', r: [158, 86, 16, 8], st: [196, 126, 'L'], when: function (S, G) { return !G.flags['a3.gedicht']; }, schau: 'Ein Bogen mit roten Rändern. Darauf ein Gedicht, die Tusche noch frisch. Ich lese meinen Namen.',
-      nimm: async function (A) { if (!A.f('a3.heroldWeg')) { await A.sagt('bunzo', 'Nicht anfassen! Das ist für später! Für nach dem … ich meine, für einen Fall, der eintreten könnte!'); return; } await A.greif('mittel'); A.set('a3.gedicht'); A.gib('gedicht'); A.neu(); await A.sagt('bunzo', 'Das … das gehört dem Herold. Oder dem Sieger. Wer von euch auch immer … ach, nehmt es. Ich schreibe heute ohnehin alles zweimal.'); } },
-    { id: 'kroete', name: 'Jadekröte', r: [144, 84, 12, 8], st: [196, 126, 'L'], when: function (S, G) { return !G.flags['a3.verbot']; }, schau: 'Eine Kröte aus Jade. Darunter ein Bogen mit dem Siegel des Kanzlers. Ich lese „Suzu“ und „untersagt“.',
-      nimm: async function (A) { if (!A.f('a3.heroldWeg') && !A.f('a3.duell')) { await A.sagt('gonsuke', 'Was machst du am Pult des Kanzleramts? … Das Verbot der Schauspielerin? Nimm es ruhig. Ich fand die Parodie großartig. Sag es nicht dem Kanzler. Und sag es nicht meiner Stimme, sie ist loyal.'); } await A.greif('mittel'); A.set('a3.verbot'); A.gib('spielverbot'); A.neu(); await A.sag('Das Original des Spielverbots. Wenn es verschwindet, erlischt das Verbot. Steht drauf.'); } },
-    { id: 'ueberwurf', name: 'Überwurf des Herolds', r: [52, 40, 38, 52], st: [80, 126, 'L'], schau: function (A) { return A.f('a3.getauscht') ? A.sag('Im Ärmel steckt jetzt mein Gedicht. Der Herold wird es mit seiner tragischen Stimme lesen.') : A.sag('Der orange Überwurf des Herolds. Im Ärmel steckt eine Rolle mit dem Siegel des Kanzlers: die Rede für nach dem Duell.'); },
+    FS.ZUM_PLAN(0, 34, 20, 76, [16, 128, 'L']),
+    { id: 'pult', name: 'Pult', r: [126, 103, 64, 18], st: [136, 125, 'R'], schau: 'Bunzōs Pult: frische Bögen, ein Tuschstein, eine Kröte aus grüner Jade als Briefbeschwerer, ein Kassenbuch.' },
+    { id: 'kassenbuch', name: 'Kassenbuch', r: [171, 101, 12, 9], st: [194, 125, 'L'], schau: async function (A) { if (!A.f('a3.duell') && !A.f('a3.heroldWeg')) { await A.npcGeste('bunzo', 'wipe', 500); return A.sagt('bunzo', 'Das Kassenbuch ist geheim! Wenigstens bis zum Mittag!'); } await A.greifZu(176, 105); await A.doku('Kassenbuch der Schreibstube (Auszug)', 'Gedicht für den Zweikampf, eine Fassung – „auf den Sieg des Hayami Ren“.\nBezahlt von: Sōma Daigo, Hauptmann der Torwache. Zwei Silberstücke.\n\nRede für den Herold – „auf den Sieg des Sōma“ – im Auftrag des Kanzlers. Unbezahlt.'); A.set('a3.kassenbuch'); await A.sag('Daigo hat ein Gedicht auf meinen Sieg bezahlt. Vor dem Kampf. Ein Mann, der gewinnen will, kauft keine Verse für den Gegner.'); A.notiz('Kassenbuch: Daigo hat vor dem Duell ein Siegesgedicht auf MICH bezahlt.'); if (A.f('a3.duell')) A.set('a3.absicht'); A.aufgabe(); } },
+    { id: 'gedichtHot', name: 'Gedicht auf dem Pult', r: [156, 101, 14, 9], st: [180, 125, 'L'], when: function (S, G) { return !G.flags['a3.gedicht']; }, schau: 'Ein Bogen mit roten Rändern. Darauf ein Gedicht, die Tusche noch frisch. Ich lese meinen Namen.',
+      nimm: async function (A) { if (!A.f('a3.heroldWeg')) { await A.npcGeste('bunzo', 'wipe', 500); await A.sagt('bunzo', 'Nicht anfassen! Das ist für später! Für nach dem … ich meine, für einen Fall, der eintreten könnte!'); return; } await A.greifZu(163, 106, { dann: function () { A.set('a3.gedicht'); A.gib('gedicht'); } }); await A.sagt('bunzo', 'Das … das gehört dem Herold. Oder dem Sieger. Wer von euch auch immer … ach, nehmt es. Ich schreibe heute ohnehin alles zweimal.'); } },
+    { id: 'kroete', name: 'Jadekröte', r: [140, 98, 16, 12], st: [136, 125, 'R'], when: function (S, G) { return !G.flags['a3.verbot']; }, schau: 'Eine Kröte aus Jade. Darunter ein Bogen mit dem Siegel des Kanzlers. Ich lese „Suzu“ und „untersagt“.',
+      nimm: async function (A) { return ACT3.verbotNehmen(A); } },
+    { id: 'ueberwurf', name: 'Überwurf des Herolds', r: [270, 64, 28, 34], st: [262, 126, 'R'], schau: function (A) { return A.f('a3.getauscht') ? A.sag('Im Ärmel steckt jetzt mein Gedicht. Der Herold wird es mit seiner tragischen Stimme lesen.') : A.sag('Der orange Überwurf des Herolds. Im Ärmel steckt eine Rolle mit dem Siegel des Kanzlers: die Rede für nach dem Duell.'); },
       nimm: async function (A) { if (!A.f('a3.heroldWeg')) return A.sagt('gonsuke', 'Mein Überwurf! Den trage ich zu offiziellen Anlässen und zu sehr offiziellen Anlässen. Finger weg.'); await A.sag('Die Rolle im Ärmel ist die Rede des Kanzlers. Ich könnte sie austauschen. Mit etwas anderem, das gereimt ist.'); },
-      with: { gedicht: async function (A) { if (!A.f('a3.heroldWeg')) return A.sagt('gonsuke', 'Was machst du an meinem Ärmel? Weg da!'); await A.greif('mittel'); A.weg('gedicht'); A.set('a3.getauscht'); await A.sag('Ich tausche die Rollen. Suginos Rede wandert in meinen Gürtel, mein Gedicht in Gonsukes Ärmel.'); A.notiz('Ich habe dem Herold das Siegesgedicht in den Ärmel gesteckt.'); A.aufgabe(); } } },
-    { id: 'fenster', name: 'Fenster zum Hof', r: [12, 18, 34, 44], st: [40, 126, 'L'], schau: 'Draußen der Hof. Wenn jemand dort ruft, hört man es hier wie in einem Tempel.',
+      with: { gedicht: async function (A) { if (!A.f('a3.heroldWeg')) return A.sagt('gonsuke', 'Was machst du an meinem Ärmel? Weg da!'); await A.greifZu(275, 87, { dann: function () { A.weg('gedicht'); A.set('a3.getauscht'); } }); await A.sag('Ich tausche die Rollen. Suginos Rede wandert in meinen Gürtel, mein Gedicht in Gonsukes Ärmel.'); A.notiz('Ich habe dem Herold das Siegesgedicht in den Ärmel gesteckt.'); A.aufgabe(); } }, satz: { gedicht: 'Gedicht in den Ärmel des Überwurfs stecken' } },
+    { id: 'schirm', name: 'Wandschirm', r: [226, 58, 42, 58], st: [212, 128, 'R'], schau: function (A) { return A.f('a3.heroldWeg') ? A.sag('Wellen in Tusche. Dahinter ist jetzt niemand mehr, der übt.') : A.sag('Wellen in Tusche auf grauem Papier. Dahinter übt der Herold, wenn er glaubt, dass ihn keiner sieht.'); } },
+    { id: 'bildrolle', name: 'Bildrolle', r: [156, 47, 22, 42], st: [150, 125, 'R'], schau: 'Zwei Berge, ein Boot. Kein einziges Wort darauf. In einer Schreibstube ist das fast eine Erholung.' },
+    { id: 'faecher', name: 'Rollenfächer', r: [220, 41, 74, 16], st: [212, 128, 'R'], schau: 'Fächer voller Rollen. An einigen hängt ein rotes Siegelband: Erlasse des Kanzlers, abgeschrieben von einer zitternden Hand.' },
+    { id: 'fenster', name: 'Fenster zum Hof', r: [50, 39, 45, 59], st: [72, 114, 'L'], schau: 'Draußen der Hof. Wenn jemand dort ruft, hört man es hier wie in einem Tempel.',
       benutze: async function (A) { if (!A.f('a3.suzuHilft')) return A.sag('Hinausrufen? Mit meiner Stimme kommt der Herold nicht. Mit der des Kanzlers schon.'); if (A.f('a3.heroldWeg')) return A.sag('Der Herold ist schon draußen.'); return ACT3.heroldWeg(A); } }
   ],
   talk: {
-    bunzo: { rede: function (A) { return dlgBunzo3(A); } },
+    bunzo: { st: [112, 123], rede: function (A) { return dlgBunzo3(A); }, with: { bestellung: function (A) { return ACT3.bunzoZettel(A, 'bestellung'); }, zettel: function (A) { return ACT3.bunzoZettel(A, 'zettel'); } } },
     gonsuke: { rede: function (A) { return dlgGonsuke3(A); } },
     suzu: { rede: async function (A) { if (A.f('a3.heroldWeg')) return A.sagt('suzu', 'Ich war großartig. Sag es.'); const k = await A.wahl([{ t: 'Jetzt. Mach den Kanzler.', k: 'jetzt' }, { t: 'Noch nicht.', k: 'nein' }]); if (k === 'jetzt') await ACT3.heroldWeg(A); } }
   }
 });
+// Die Jadekröte heben, das Verbot darunter nehmen. Ist der Herold im Raum, sieht er es mitten in der Bewegung – Ren hält inne.
+ACT3.verbotNehmen = async function (A) {
+  const zeuge = !!A.npc('gonsuke') && !A.f('a3.heroldWeg') && !A.f('a3.duell');
+  await A.greifZu(147, 103, { halt: 200, dann: async function () {
+    if (zeuge) { await A.npcBlick('gonsuke', 'L'); A.npcGeste('gonsuke', 'pose', 900); await A.sagt('gonsuke', 'Was machst du am Pult des Kanzleramts? … Das Verbot der Schauspielerin? Nimm es ruhig. Ich fand die Parodie großartig. Sag es nicht dem Kanzler. Und sag es nicht meiner Stimme, sie ist loyal.'); }
+    A.set('a3.verbot'); A.gib('spielverbot');
+  } });
+  A.npcGeste('bunzo', 'wipe', 700);
+  await A.sag('Das Original des Spielverbots. Wenn es verschwindet, erlischt das Verbot. Steht drauf.');
+};
+// Abschrift oder Lieferzettel dem Schreiber zeigen: führt in dieselbe Aussage wie die Frage nach den Zetteln
+ACT3.bunzoZettel = async function (A, id) {
+  if (!A.f('a2.bestellung') && id === 'zettel') return A.sagt('bunzo', 'Ein Lieferzettel. Saubere Hand. Nicht meine. Vielleicht. Warum zeigst du mir das?');
+  A.G.seen['q:bunzo:zettel'] = 1;
+  await A.sag(id === 'bestellung' ? 'Die Abschrift aus dem Bestellbuch. Und die Zettel in derselben Hand. Deiner.' : 'Dieser Lieferzettel. Die Hand kenne ich jetzt.');
+  return bunzoZettelAussage(A);
+};
 ACT3.heroldWeg = async function (A) {
   await A.npcGeste('suzu', 'fanFlip', 600);
   await A.sagt('suzu', '„GONSUKE! Zu mir! Sofort! Und bring deine tragische Stimme mit!“', { color: '#a9d4a0', name: 'eine Stimme wie Sugino' });
@@ -109,24 +245,39 @@ ACT3.heroldWeg = async function (A) {
   await A.sagt('suzu', 'Er wird dreimal um den Hof rennen, bevor er merkt, dass der Kanzler gar nicht da ist. Du hast Zeit für eine Tasse Tee. Oder für ein Verbrechen.');
   await A.npcGeste('bunzo', 'wipe', 600);
 };
+async function bunzoZettelAussage(A) {
+  A.npcGeste('bunzo', 'wipe', 800);
+  await A.sagt('bunzo', 'Ich … ich schreibe, was man mir diktiert! Ich bin eine Hand! Hände haben kein Gewissen! Sagt der Kanzler.'); await A.sag('Und was sagst du?'); await A.sagt('bunzo', '… Ich sage, meine Hand zittert seit drei Monaten. Das muss etwas bedeuten.'); A.set('a3.bunzoWackelt'); A.notiz('Bunzō gibt zu, die Zettel auf Diktat geschrieben zu haben. Sein Gewissen wackelt – ein möglicher Zeuge.');
+  // Nachfragen (2.4): kleine Tafel mit genauen Fragen und einem Weg zurück; die Hauptliste merkt sich, wo man war
+  for (;;) {
+    const k = await A.wahl([
+      { t: 'Wer hat dir die Zettel diktiert?', k: 'diktat', thema: 'Wer diktierte?' },
+      { t: 'Drei Monate? Seit wann genau zittert deine Hand?', k: 'hand', thema: 'Seine Hand' },
+      { t: 'Zurück zu den anderen Fragen.', k: 'zurueck' }
+    ], { nach: 'Lieferzettel' });
+    if (k === 'zurueck') return;
+    if (k === 'diktat') { A.npcGeste('bunzo', 'wipe', 600); await A.sagt('bunzo', 'Wer diktiert, steht nie auf dem Zettel. Darum sind meine Zettel so sauber.'); await A.sagt('bunzo', 'Frag nicht die Hand, Hayami-dono. Frag den Mund, der zu ihr spricht.'); }
+    if (k === 'hand') await A.sagt('bunzo', 'Seit dem ersten Zettel. Beim zweiten habe ich Tusche verschüttet. Beim dritten habe ich aufgehört zu zählen.');
+  }
+}
 async function dlgBunzo3(A) {
   for (;;) {
     const k = await A.wahl([
-      { t: 'Was schreibst du da?', k: 'was' },
-      { t: 'Du schreibst Gedichte für einen Kampf, der noch nicht stattgefunden hat?', k: 'gedicht', when: !A.f('a3.duell') },
-      { t: 'Wer hat das Gedicht auf mich bezahlt?', k: 'wer', when: A.f('a3.duell') && !A.f('a3.absicht') },
-      { t: 'Du hast die Lieferzettel geschrieben. Ich weiß es.', k: 'zettel', when: A.f('a2.bestellung') },
+      { t: 'Was schreibst du da?', k: 'was', thema: 'Seine Arbeit' },
+      { t: 'Du schreibst Gedichte für einen Kampf, der noch nicht stattgefunden hat?', k: 'gedicht', thema: 'Siegesgedicht', when: !A.f('a3.duell') },
+      { t: 'Wer hat das Gedicht auf mich bezahlt?', k: 'wer', thema: 'Wer bezahlte das Gedicht?', notiz: 'Gedicht|Kassenbuch', when: !!A.f('a3.duell') && !A.f('a3.absicht') },
+      { t: 'Du hast die Lieferzettel geschrieben. Ich weiß es.', k: 'zettel', thema: 'Lieferzettel', notiz: 'Lieferzettel|Bestellbuch|Zettel', item: 'bestellung', when: !!A.f('a2.bestellung') },
       { t: 'Bis später.', k: 'ende' }
     ]);
     if (k === 'ende') return;
     if (k === 'was') await A.sagt('bunzo', 'Eine Ankündigung, eine Liste, eine Entschuldigung, ein Nachruf. Am Hof weiß man nie, was man zuerst braucht.');
     if (k === 'gedicht') { await A.sagt('bunzo', 'Das ist üblich! Bei jedem Zweikampf schreibe ich zwei. Eins für jeden. Das andere verbrenne ich hinterher.'); await A.sagt('bunzo', 'Heute habe ich nur eins geschrieben. Das macht mich nervös. Ich bin ein Mann der zwei Fassungen.'); A.notiz('Bunzō hat für das Duell nur EIN Siegesgedicht geschrieben.'); }
     if (k === 'wer') { await A.sagt('bunzo', 'Der Hauptmann. Sōma. Er kam gestern Abend, legte zwei Silberstücke hin und sagte: „Auf Hayami Ren. Und schreib es schön.“'); A.set('a3.kassenbuch'); A.set('a3.absicht'); A.notiz('Bunzō: Daigo hat das Gedicht auf meinen Sieg bezahlt („Und schreib es schön.“).'); A.aufgabe(); }
-    if (k === 'zettel') { await A.sagt('bunzo', 'Ich … ich schreibe, was man mir diktiert! Ich bin eine Hand! Hände haben kein Gewissen! Sagt der Kanzler.'); await A.sag('Und was sagst du?'); await A.sagt('bunzo', '… Ich sage, meine Hand zittert seit drei Monaten. Das muss etwas bedeuten.'); A.set('a3.bunzoWackelt'); A.notiz('Bunzō gibt zu, die Zettel auf Diktat geschrieben zu haben. Sein Gewissen wackelt – ein möglicher Zeuge.'); }
+    if (k === 'zettel') await bunzoZettelAussage(A);
   }
 }
 async function dlgGonsuke3(A) {
-  const k = await A.wahl([{ t: 'Was wirst du nach dem Duell verkünden?', k: 'was' }, { t: 'Deine Stimme ist wirklich beeindruckend.', k: 'lob' }, { t: 'Nichts.', k: 'ende' }]);
+  const k = await A.wahl([{ t: 'Was wirst du nach dem Duell verkünden?', k: 'was', thema: 'Die Verkündung', notiz: 'Herold|Ärmel|Rede' }, { t: 'Deine Stimme ist wirklich beeindruckend.', k: 'lob', thema: 'Seine Stimme' }, { t: 'Nichts.', k: 'ende' }]);
   if (k === 'was') { await A.sagt('gonsuke', 'Was in meinem Ärmel steht. Der Kanzler hat es mir gegeben. Ich habe es nicht gelesen, ich lese nie vorher, das nimmt der Stimme die Überraschung.'); A.notiz('Gonsuke liest nach dem Duell, was in seinem Ärmel steckt – ungelesen.'); }
   if (k === 'lob') { await A.sagt('gonsuke', 'Nicht wahr? MA-ME-MI-MO-MU! Ich habe einmal einen Wasserfall übertönt. Der Wasserfall hat sich entschuldigt.'); }
 }

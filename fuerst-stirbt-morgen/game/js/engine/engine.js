@@ -129,7 +129,7 @@ function updActor(a, dt) {
   }
 }
 function poseOf(a) {
-  if (a.gest) return a.gest.fn((gt - a.gest.t0) / a.gest.ms);
+  if (a.gest) { const g = a.gest.fn((gt - a.gest.t0) / a.gest.ms); if (a.pose && a.pose.sit && a.gest.keepSit !== false) return Object.assign({}, g, { sit: a.pose.sit, lF: a.pose.lF, lB: a.pose.lB, lean: Math.max(g.lean || 0, a.pose.lean || 0) }); return g; }   // Sitzende gestikulieren im Sitzen
   if (a.pose) { const p = Object.assign({}, a.pose); if (a.talking) p.talk = 1; return p; }
   if (a.path) return FS.animPose(a.cast, a.anim, a.t / 1000, a);
   if (a.talking) return FS.animPose(a.cast, 'talk', a.t / 1000, a);
@@ -142,6 +142,24 @@ function drawCat(dst, a, sx) {
   dst.line(x - 6 * m, y - 5, x - 9 * m, y - 9 - Math.round(Math.sin(gt / 300) * 2), C[1]);
   if (look !== 'away') { dst.px(x + 6 * m + (m > 0 ? 1 : -1), y - 8, F.y4); dst.px(x + 6 * m, y - 8, F.y4); }
 }
+// Figurenlicht (2.4): Der Raum nennt seine Lichtquelle. Die zugewandte Kontur bekommt eine helle Kante, die abgewandte Seite
+// rutscht eine Stufe ab, die Füße stehen im Dunkel des Bodens; wer in einer Lichtbahn steht, wird darin heller. Kein Filter
+// über das Bild – nur die Figur reagiert auf das Licht, das im Raum gemalt ist.
+function litFigure(img, a, sc) {
+  const L = room.light, w = img.w, h = img.h, d = img.d, T = FS.T, src = img.clone().d;
+  let side = L.x < a.x ? -1 : 1; if (a.dir === 'L') side = -side;   // Bild wird beim Zeichnen gespiegelt
+  const k = L.k === undefined ? 1 : L.k, sh = L.shaft ? L.shaft(a.x, a.y) : 0, bright = sh > 0.6 ? 1 : 0;
+  let top = h, bot = 0; for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) if (src[y * w + x] !== T) { if (y < top) top = y; bot = y; }
+  const span = Math.max(1, bot - top);
+  for (let y = top; y <= bot; y++) for (let x = 0; x < w; x++) {
+    const i = y * w + x, c = src[i]; if (c === T || c === FS.F.k1) continue;
+    const toL = x + side >= 0 && x + side < w ? src[i + side] : T, away = x - side >= 0 && x - side < w ? src[i - side] : T, away2 = x - 2 * side >= 0 && x - 2 * side < w ? src[i - 2 * side] : T;
+    let n = bright;
+    if (toL === T || toL === FS.F.k1) n += k > 0.6 ? 2 : 1; else if (away === T || away === FS.F.k1 || away2 === T) n -= 1;
+    const fy = (y - top) / span; if (fy > 0.86 && FS.bayer(x, y) < (fy - 0.86) * 6) n -= 1;
+    if (n) d[i] = FS.step(c, n);
+  }
+}
 function drawActor(dst, a, kx) {
   if (!a.visible) return;
   if (a.cast.isCat) return drawCat(dst, a, a.x - kx);
@@ -151,6 +169,7 @@ function drawActor(dst, a, kx) {
   let lut = a.lut || (room && room.figLut ? room.figLut(a.x, a.y, S(), GS) : null);
   if (typeof lut === 'number') lut = FS.stepLut(lut);
   if (a.silhouette) lut = a.silhouette;
+  if (room && room.light && !a.silhouette) litFigure(r.img, a, sc);
   dst.blit(r.img, Math.round(a.x - kx - (a.dir === 'L' ? r.img.w - r.ox : r.ox)), Math.round(a.y - r.oy), a.dir === 'L', lut, a.clip || null);
   a.lastH = a.cast.H * sc * (pose.sit ? 0.7 : 1);
 }
@@ -186,6 +205,8 @@ async function gotoRoom(id, entry, opt) {
   } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); }
 }
 G.gotoRoom = gotoRoom;
+// Nur für Prüfbilder: Raum zeigen, ohne sein Eintrittsskript auszuführen (Ren an x/y, Kamera optional)
+G.peekRoom = function (id, x, y, cx) { loadRoom(id, x != null ? [x, y, 'R'] : null); if (cx != null) { camX = cx; } fade = 0; busy = 0; mode = 'play'; };
 function camSet() { camX = room.camX !== undefined ? room.camX : Math.max(0, Math.min(room.width - W, Math.round(ren.x - 160))); }
 function camUpd(dt) { if (room.camX !== undefined || camLock !== null) { if (camLock !== null) camX += (camLock - camX) * Math.min(1, dt / 250); return; } const tgt = Math.max(0, Math.min(room.width - W, ren.x - 160)); camX += (tgt - camX) * Math.min(1, dt / 220); if (Math.abs(tgt - camX) < 0.5) camX = tgt; }
 let camLock = null;
@@ -279,7 +300,8 @@ async function approach(h) {
   if (room.noRen || mode === 'closeup') return true;
   if (h.npc && ACT[h.npc]) {
     const a = ACT[h.npc], side = ren.x < a.x ? -1 : 1, d = h.dist || Math.max(16, a.cast.H * scaleAt(a.y) * 0.38);
-    const tgt = G.nearestWalk(a.x + side * d, a.y + (h.dy || 0)); const ok = await walkActor(ren, tgt[0], tgt[1]); if (!ok && Math.hypot(ren.x - tgt[0], ren.y - tgt[1]) > 12) return false;
+    const tgt = h.st ? h.st : G.nearestWalk(a.x + side * d, a.y + (h.dy || 0));   // h.st: eigener Standplatz (neben dem Pult statt davor)
+    const ok = await walkActor(ren, tgt[0], tgt[1]); if (!ok && Math.hypot(ren.x - tgt[0], ren.y - tgt[1]) > 12) return false;
     await faceActor(ren, ren.x < a.x ? 'R' : 'L'); if (!h.noTurn && !a.pose && !a.gest) await faceActor(a, a.x < ren.x ? 'R' : 'L'); return true;
   }
   const st = typeof h.st === 'function' ? h.st(S(), GS) : h.st;
@@ -309,7 +331,7 @@ async function doVerb(v, h, item) {
     if (v === 'geh' && h.exit) { await takeExit(h); return; }
     if (!(await approach(h))) return;
     if (v === 'schau' && !item) lookPose(h);
-    if (h.npc && ACT[h.npc]) API._talkTo = h.npc;
+    if (h.npc && ACT[h.npc]) { API._talkTo = h.npc; if (v === 'rede' || item) API._band = h.npc; }   // Gesprächsband nur für Reden und Zeigen, nicht fürs Ansehen
     const ctx = { key: h.id + ':' + v + (item ? ':' + item : ''), h: h, item: item };
     if (item) {
       const it = ITEMS[item], hw = h.with && h.with[item];
@@ -326,7 +348,7 @@ async function doVerb(v, h, item) {
     }
     if (room && room.check && mode !== 'title') await room.check(API);
     if (room && FS.afterAction && mode !== 'title') await FS.afterAction(API);
-  } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); API._talkTo = null; FS.UI && FS.UI.renderInv(); }
+  } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); API._talkTo = null; API._band = null; if (FS.UI) { FS.UI.renderInv(); FS.UI.bandEnd && FS.UI.bandEnd(); } }
 }
 G.doVerb = doVerb;
 async function takeExit(h) {
@@ -388,6 +410,15 @@ G.showItemTo = async function (npc, item) {
 G.dropItem = function (id, rx, ry, sx, sy) { if (busy || mode === 'title') return; const hs = hitHotspots(rx, ry); if (!hs.length) { API.sag('Da ist nichts, woran ich ' + itemName(id) + ' benutzen könnte.'); return; } if (hs.length > 1) FS.UI.whichMenu(sx, sy, hs, function (h) { doVerb('benutze', h, id); }); else doVerb('benutze', hs[0], id); };
 G.hoverInfo = function (rx, ry) { if (!room || busy || (mode !== 'play' && mode !== 'closeup')) return null; const hs = hitHotspots(rx, ry); if (!hs.length) return null; const r = hsRect(hs[0]); if (!r) return null; return { fx: (r[0] + r[2] / 2 - camX) / W, fy: Math.max(0.06, Math.min(0.94, (r[1] + r[3] / 2) / SH)), name: hsName(hs[0]), exit: !!hs[0].exit }; };
 G.hotspotMarks = function () { if (!room || (mode !== 'play' && mode !== 'closeup')) return []; return hotspotsNow().map(function (h) { const r = hsRect(h); if (!r) return null; const fx = (r[0] + r[2] / 2 - camX) / W; if (fx < -0.02 || fx > 1.02) return null; return { fx: fx, fy: (r[1] + r[3] / 2) / SH, exit: !!h.exit, name: hsName(h) }; }).filter(Boolean); };
+// Aktionssatz (2.4): Gegenstand, Ziel und Absicht in natürlichem Deutsch – „Abschrift Bestellbuch dem Schreiber zeigen“.
+// Figuren: Dativ aus der Besetzung (dat), sonst der Rufname; Orte: eigener Satz je Gegenstand (satz) oder „… mit … benutzen“.
+function actionPhrase(item, h) {
+  const nm = itemName(item); if (h.satz && h.satz[item]) return h.satz[item];
+  if (h.npc) { const a = ACT[h.npc], c = a && a.cast; return nm + ' ' + ((c && c.dat) || hsName(h).split(' ').pop()) + ' zeigen'; }
+  return nm + ' mit ' + (h.dat || hsName(h)) + ' benutzen';
+}
+G.actionPhrase = actionPhrase;
+G.useLabel = function (item, rx, ry) { if (!room || (mode !== 'play' && mode !== 'closeup')) return null; const hs = hitHotspots(rx, ry).filter(function (h) { return !h.exit; }); if (!hs.length) return null; const r = hsRect(hs[0]); return { text: actionPhrase(item, hs[0]), fx: r ? (r[0] + r[2] / 2 - camX) / W : null, fy: r ? r[1] / SH : null }; };
 G.hoverName = function (rx, ry) { if (!room || busy || mode === 'title') return ''; const hs = hitHotspots(rx, ry); return hs.length ? hsName(hs[0]) : ''; };
 G.toRoom = function (fx, fy) { return [fx * W + (room && !room.noRen ? camX : camX), fy * SH]; };
 G.toScreen = function (x, y) { return [(x - camX) / W, y / SH]; };
@@ -405,12 +436,13 @@ async function say(id, text, o) {
   if (a) a.talking = true;
   const c = (a && a.cast) || FS.CAST[id] || { voice: '#fff', name: id };
   const dur = Math.max(1300, 650 + text.length * 52) * (SET.tempo || 1);
-  try { await FS.UI.speech(text, { id: o.portrait || (a && a.cast ? a.cast.id : (FS.CAST[id] ? id : null)), sid: a ? id : null, color: o.color || c.voice, pos: o.pos || speakerPos(id), name: o.name || (id === 'ren' ? null : (c.name)), dur: dur, narr: o.narr }); }
+  try { await FS.UI.speech(text, { talk: o.narr || o.unseen ? null : (API._band || null), id: o.portrait || (a && a.cast ? a.cast.id : (FS.CAST[id] ? id : null)), sid: a ? id : null, color: o.color || c.voice, pos: o.pos || speakerPos(id), name: o.name || (id === 'ren' ? null : (c.name)), dur: dur, narr: o.narr }); }
   finally { if (a) a.talking = false; }
 }
 // Kopfposition der sprechenden Figur (Anteil am Bild) – die Sprechzeile folgt ihr, falls sie sich bewegt
 // Wo stehen die sichtbaren Figuren? (Anteile am Bild; für die Platzwahl der Antworttafel)
 G.actorBoxes = function () { const out = []; if (mode !== 'play') return out; Object.keys(ACT).forEach(function (k) { const a = ACT[k]; if (!a.visible || !a.cast) return; const h = a.lastH || a.cast.H * scaleAt(a.y), w = Math.max(10, h * 0.42), p = G.toScreen(a.x - w / 2, a.y - h); out.push({ id: k, fx: p[0], fy: p[1], fw: w / W, fh: h / SH }); }); return out; };
+G.renFragt = function (t) { return say('ren', t); };
 G.speakerPos = function (id) { return id && mode === 'play' ? speakerPos(id) : null; };
 
 // ------------------------------------------------------------------ Skript-API
@@ -464,6 +496,24 @@ const API = {
   moment: function (draw, script) { return runMoment(draw, script); },
   film: function (id) { return playCine(id); },
   kampf: function (id) { return playFight(id); },
+  // Ermittlerhandlung (2.4): Ren wendet sich dem Ziel zu, beugt sich oder geht in die Hocke, die Hand findet per IK den Punkt
+  // (Weltkoordinaten), hält dort – währenddessen ändert dann() die Welt – und kehrt zurück. Die Füße bleiben stehen.
+  greifZu: async function (tx, ty, o) {
+    o = o || {}; const a = ren, P = FS.POSES;
+    if (Math.abs(tx - a.x) > 2) await faceActor(a, tx < a.x ? 'L' : 'R');
+    const H = a.cast.H * scaleAt(a.y) * a.scaleMul, m = a.dir === 'L' ? -1 : 1, lx = (tx - a.x) * m, ly = ty - a.y;
+    const base = o.pose ? P[o.pose] : (-ly < H * 0.24 ? P.crouch : (-ly < H * 0.55 ? P.bendReach : (-ly > H * 0.9 ? P.reachHigh : P.stand)));
+    const h0 = [H * 0.08, -H * 0.42];
+    const at = function (k) { const e = k * k * (3 - 2 * k), p = FS.lerpPose(P.stand, base, e); p.ikF = [h0[0] + (lx - h0[0]) * e, h0[1] + (ly - h0[1]) * e]; p.head = (p.head || 0) + 0.28 * e; p.eyes = 1; return p; };
+    const ms = (o.ms || 380) * (SET.tempo || 1);
+    a.pose = null; await new Promise(function (res) { a.gest = { fn: function (k) { return at(Math.min(1, k)); }, t0: gt, ms: ms, res: res }; });
+    a.pose = at(1);
+    if (o.dann) await o.dann();
+    await wait(o.halt || 260);
+    a.pose = null; await new Promise(function (res) { a.gest = { fn: function (k) { return at(1 - Math.min(1, k)); }, t0: gt, ms: ms * 0.85, res: res }; });
+  },
+  // Unsichtbarer Sprecher: Text an der Stelle, von der die Stimme kommt (Weltpunkt), ohne Gesicht und ohne Namen der Figur
+  ruf: function (id, text, at, wer) { const a = ACT[id]; if (a) a.talking = true; const c = (a && a.cast) || FS.CAST[id] || {}; return FS.UI.speech(text, { id: null, unseen: true, color: c.voice, pos: G.toScreen(at[0], at[1]), name: wer || 'eine Stimme', dur: Math.max(1400, 700 + text.length * 55) * (SET.tempo || 1) }).finally(function () { if (a) a.talking = false; }); },
   greif: async function (hoehe) { const n = hoehe === 'tief' ? 'reachLow' : (hoehe === 'hoch' ? 'reachHigh' : 'reachMid'); ren.pose = FS.POSES[n]; await wait(420); ren.pose = null; },
   aufgabe: function () { FS.UI.taskPing(); },
   ende: function (id) { return FS.showEnding(id); }
@@ -670,7 +720,7 @@ G.videoStart = function (id) { const def = FIGHTS[id]; if (!def) return false; f
 G.videoStep = function (dtSec) {   // für tools/fight_video.js: genau ein Bild weiter, in Echtzeit inkl. Zeitlupe und Trefferstopp
   if (!fight || !fight.video) return null; lastDt = dtSec * 1000; if (shake > 0) shake -= lastDt; if (flash > 0) flash -= lastDt; drawFight();
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null, fine: !!(room && room.smooth === 'fein') }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null, fine: !!(room && room.smooth === 'fein'), raw: !!(room && room.smooth === 'aus'), lightX: room && room.light ? room.light.x - Math.round(camX) : null }); postFx(imgData.data); ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   return { t: fight.tt, done: fight.tt >= fight.def.dur && fight.freeze <= 0 };
 };
 G.endVideo = function () { if (fight && fight.video) { mode = fight.prev; fight = null; } };
@@ -753,7 +803,7 @@ function frame(now) {
     drawFrame();
   } catch (e) { report(e); }
   if (!ctx2) { ctx2 = FS.UI.canvas.getContext('2d'); imgData = ctx2.createImageData(W, SH); }
-  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null, fine: !!(room && room.smooth === 'fein') }); postFx(imgData.data);
+  FS.toRGBA(fb, imgData.data); if (FS.WORLD && cine) { const co = FS.CINE.post(cine); FS.WORLD.post(imgData.data, { mode: 'cine', fb: fb, bg: co.bg, kx: co.kx, t: gt / 1000, dim: co.dim, white: co.white }); } else if (FS.WORLD && (room || mode === 'title' || fight)) FS.WORLD.post(imgData.data, { mode: fight ? 'fight' : mode, fb: fb, bg: mode === 'title' ? FS.WORLD.titleBase() : (room && !fight && !moment ? bg : null), kx: mode === 'title' ? 0 : Math.round(camX), t: gt / 1000, casters: (room && !fight && !moment && mode !== 'title') ? casters() : null, fine: !!(room && room.smooth === 'fein'), raw: !!(room && room.smooth === 'aus'), lightX: room && room.light ? room.light.x - Math.round(camX) : null }); postFx(imgData.data);
   ctx2.putImageData(imgData, shake > 0 ? Math.round((Math.random() - 0.5) * 4) : 0, shake > 0 ? Math.round((Math.random() - 0.5) * 3) : 0);
   FS.UI.tick(dt);
   requestAnimationFrame(frame);

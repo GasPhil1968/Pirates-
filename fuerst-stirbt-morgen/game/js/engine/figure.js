@@ -24,6 +24,8 @@ const POSES = FS.POSES = {
   bowDeep: P({ lean: 1.15, head: 0.25, aF: [0.95, 0.05], aB: [0.9, 0.05] }),
   seiza: P({ sit: 1, lF: [1.55, 3.0], lB: [1.5, 3.0], aF: [0.5, 0.9], aB: [0.45, 0.9] }),
   seizaBow: P({ sit: 1, lean: 1.0, head: 0.2, lF: [1.55, 3.0], lB: [1.5, 3.0], aF: [1.3, 0.2], aB: [1.25, 0.2] }),
+  bendReach: P({ lean: 0.6, lF: [0.55, 1.0], lB: [-0.05, 0.7], aB: [0.3, 0.4] }),   // über ein Pult oder einen Tisch greifen, Füße bleiben stehen
+  seizaSchreib: P({ sit: 1, lF: [1.55, 3.0], lB: [1.5, 3.0], lean: 0.24, head: 0.12, aF: [1.05, 0.55], aB: [0.8, 0.7] }),
   crouch: P({ lean: 0.4, lF: [1.1, 1.9], lB: [0.35, 1.7], aF: [0.8, 0.6], aB: [0.6, 0.5] }),
   peek: P({ lean: 0.25, head: 0.15, aF: [1.1, 1.2], aB: [0.2, 0.3] }),
   shrug: P({ aF: [0.5, 1.9], aB: [0.45, 1.8], head: -0.1 }),
@@ -149,6 +151,7 @@ FS.drawFigure = function (c, pose, view, scale, t) {
   const cc = scale === 1 ? c : Object.assign({}, c, { H: c.H * scale });
   const H = cc.H, W = Math.ceil(H * 2.2), Hh = Math.ceil(H * 1.5), ox = Math.floor(W / 2), oy = Math.ceil(H * 1.3);
   const b = new Img(W, Hh);
+  if (c.stoop && !pose.rot) pose = Object.assign({}, pose, { lean: (pose.lean || 0) + c.stoop, head: (pose.head || 0) - c.stoop * 0.55 });   // gebeugte Haltung (Bunzō)
   const sk = skeleton(cc, pose);
   // Rotation (Liegen, Fallen) um die Hüfte: alle Punkte umrechnen
   if (pose.rot) {
@@ -249,6 +252,7 @@ function drawSide(b, c, p, sk, X, t) {
   // --- vorderer Arm, Schwert
   if (p.sw && sk.sword) { const g = X(sk.sword.g), tip = X(sk.sword.tip); drawSword(b, g, tip, H); }
   drawArm(b, c, sk.armF, X, 0, p, false);
+  if (c.hands === 'ink' && !p.fan) { const h = X(sk.armF.h); b.px(Math.round(h[0]), Math.round(h[1]), F.k1); b.px(Math.round(h[0]) + 1, Math.round(h[1]), F.k2); }   // tintige Finger
   if (p.fan) { const h = X(sk.armF.h); b.poly([[h[0], h[1]], [h[0] + H * 0.1, h[1] - H * 0.12], [h[0] + H * 0.16, h[1] - H * 0.02]], c.fanC !== undefined ? c.fanC : F.r4); b.line(h[0], h[1], h[0] + H * 0.12, h[1] - H * 0.09, F.y4); }
 }
 function drawSword(b, g, tip, H) {
@@ -315,6 +319,7 @@ function drawHeadSide(b, c, p, hd, r, ha, t) {
   }
   if (c.hat === 'straw') { b.poly([[cx - r * 2.0, cy - r * 0.7], [cx + r * 2.0, cy - r * 0.7], [cx + r * 0.1, cy - r * 1.9]], function (x, y) { return FS.ramp(R('c1 c2 c3 c4'), 0.4 + (y - cy) / r * 0.2 + FS.hash(x, y) * 0.2, x, y); }); }
   if (c.extras && c.extras.indexOf('glasses') >= 0) { b.px(Math.round(cx + r * 0.45), Math.round(cy - r * 0.1), F.g5); }
+  if (c.extras && c.extras.indexOf('brush') >= 0) { b.line(cx - r * 0.1, cy + r * 0.1, cx - r * 0.75, cy - r * 1.45, F.b5); b.px(Math.round(cx - r * 0.8), Math.round(cy - r * 1.55), F.k0); b.px(Math.round(cx - r * 0.85), Math.round(cy - r * 1.7), F.k0); }   // Pinsel hinter dem Ohr
 }
 
 function drawFront(b, c, p, sk, X, isBack, t) {

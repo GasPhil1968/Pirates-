@@ -159,6 +159,16 @@ function render() {
   const close = el('button', 'act nbclose', 'Schließen'); close.addEventListener('click', BOOK.close); book.appendChild(close);
   root.appendChild(book);
   root._c = c;
+  askLinks();
+}
+// Während eines Gesprächs: Einträge, die zu einem Thema der offenen Antworttafel passen, bekommen „… fragen“ –
+// ein Tipp stellt die Frage, ohne das Notizbuch erst schließen und das Thema in der Liste suchen zu müssen.
+function askLinks() {
+  const T = FS.UI.topics ? FS.UI.topics() : []; if (!T.length) return; const cnt = {};
+  root.querySelectorAll('.note, .q, .clue, ul.notes li, .thread, .thing').forEach(function (n) {
+    const txt = n.textContent; T.forEach(function (t) { let r; try { r = new RegExp(t.notiz, 'i'); } catch (e) { return; } if (!r.test(txt) || n.querySelector('.nbask[data-k="' + t.k + '"]') || (cnt[t.k] = (cnt[t.k] || 0) + 1) > 3) return;
+      const b = el('button', 'nbask', esc(t.wer.split(' ').pop()) + ' fragen: ' + esc(t.thema)); b.dataset.k = t.k; b.addEventListener('click', function (e) { e.stopPropagation(); BOOK.close(); FS.UI.askTopic(t.k); }); n.appendChild(el('br')); n.appendChild(b); });
+  });
 }
 function markSeen(G, c) { const s = seenMap(G); const re = ({ fall: /^[tqf]:/, personen: /^p:/, orte: /^o:/, spuren: /^[cf]:/, fragen: /^q:/, notizen: /^n:/ })[tab]; (c || collect(G)).keys.forEach(function (k) { if (re.test(k)) s[k] = 1; }); }
 BOOK.open = function (which) {

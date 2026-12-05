@@ -78,4 +78,38 @@ FS.drawTitle = function (fb, t) {
   fb.ellipse(mx - 3.5, my - 1, 2, 1.2, F.k1); fb.ellipse(mx + 3.5, my - 1, 2, 1.2, F.k1); fb.hl(mx - 2, mx + 2, my + 6, F.r3); fb.line(mx + 1, my - 10, mx - 1, my - 1, F.y3);
   FS.glow(fb, mx, my, 22, t, 0.6, 144);
 };
+// ------------------------------------------------------------------ Materialien (2.4): gezielt gezeichnet statt Filter
+// Jedes Material hat eine eigene Antwort auf Licht: Holz zeigt Maserung und eine helle Kante zur Lichtseite, Papier leuchtet
+// diffus von hinten, Lack hat dunkle Fläche und eine scharfe Glanzkante, Putz bleibt matt. lit: -1 Licht von links, 1 von rechts.
+const mat = FS.mat = {};
+mat.wood = function (b, x, y, w, h, o) {
+  o = o || {}; const Rr = R(o.R || 'k0 b0 b1 b2 b3 b4 b5'), vert = o.vert !== undefined ? o.vert : h > w, base = o.v === undefined ? 0.45 : o.v, lit = o.lit || 0, sd = o.seed || (x * 7 + y * 3);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+    const X = x + i, Y = y + j, ac = vert ? i : j, n = vert ? w : h, al = vert ? Y : X, u = n > 1 ? ac / (n - 1) : 0.5;
+    let v = base + Math.sin((vert ? X : Y) * 1.3 + FS.noise(al * 0.045 + sd, ac * 0.5) * 5.5) * 0.07 + (FS.noise(al * 0.02 + sd * 0.3, ac * 0.8 + sd) - 0.5) * 0.2;
+    if (lit) v += (lit < 0 ? 0.5 - u : u - 0.5) * 0.3;
+    if (ac === 0) v += (vert ? (lit < 0 ? 0.32 : -0.18) : 0.3); else if (ac === n - 1) v += (vert ? (lit > 0 ? 0.32 : -0.22) : -0.28);
+    if (o.knots && FS.hash(Math.floor(al / 23) + sd, 3) > 0.82 && Math.abs((al % 23) - 11) < 1.5 && Math.abs(ac - n / 2) < 1) v -= 0.25;
+    b.px(X, Y, ramp(Rr, v, X, Y));
+  }
+};
+// hinterleuchtetes Shoji-Papier mit Kumiko-Gitter; hot = hellste Stelle (Sonne hinter dem Papier)
+mat.paper = function (b, x, y, w, h, o) {
+  o = o || {}; const Rr = R(o.R || 'w0 w1 w2 w3 w4 l0'), hx = o.hx === undefined ? x + w / 2 : o.hx, hy = o.hy === undefined ? y + h * 0.3 : o.hy, k = o.k === undefined ? 0.75 : o.k;
+  for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) { const d = Math.hypot((i - hx) / (w * 1.2), (j - hy) / (h * 0.9)); b.px(i, j, ramp(Rr, k - d * 0.45 + (FS.hash(i, j) - 0.5) * 0.06 + ((j * 5 + i) % 23 === 0 ? 0.04 : 0), i, j)); }
+  const cw = o.cw || 6, ch = o.ch || 8, L = o.lat === undefined ? F.b2 : o.lat;
+  for (let i = x + cw; i < x + w - 1; i += cw) for (let j = y; j < y + h; j++) b.px(i, j, FS.bayer(i, j) < 0.25 ? FS.DOWN[b.get(i, j)] : L);
+  for (let j = y + ch; j < y + h - 1; j += ch) for (let i = x; i < x + w; i++) b.px(i, j, L);
+};
+// Lack: tiefe Fläche, eine Glanzkante oben, ein Reflexpunkt auf der Lichtseite
+mat.lacquer = function (b, x, y, w, h, o) {
+  o = o || {}; const Rr = R(o.R || 'k0 k1 k2 g0 g1'), lit = o.lit || -1;
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const X = x + i, Y = y + j; let v = 0.3 - j / h * 0.15 + (lit < 0 ? (1 - i / w) : i / w) * 0.12; b.px(X, Y, ramp(Rr, v, X, Y)); }
+  b.hl(x, x + w - 1, y, Rr[Rr.length - 1]); const gx = lit < 0 ? x + 2 : x + w - 4; b.hl(gx, gx + 1, y, o.glint === undefined ? F.g4 : o.glint);
+};
+// Lichtbahn auf dem Boden: Parallelogramm von der Öffnung (x0..x1 an der Wandlinie y0) nach vorn versetzt um dx bis y1; weiche Kanten
+mat.shaftField = function (x0, x1, y0, y1, dx, s) {
+  return function (x, y) { if (y < y0 || y > y1) return 0; const t = (y - y0) / (y1 - y0), a = x0 + dx * t, c = x1 + dx * t; const e = Math.min(x - a, c - x); if (e < -3) return 0; return s * Math.min(1, (e + 3) / 6) * (1 - t * 0.45); };
+};
+
 })(FS);

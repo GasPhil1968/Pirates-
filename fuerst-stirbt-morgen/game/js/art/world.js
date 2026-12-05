@@ -88,7 +88,7 @@ function fogRGBA(out, f, t, kx, o) {
 }
 WORLD.post = function (out, o) {
   const mode = o.mode, smooth = FS.SET.smooth !== false;
-  if (smooth && o.bg) {
+  if (smooth && o.bg && !o.raw) {   // „aus“: Räume, die 2.4 Pixel für Pixel gezeichnet sind, werden nicht weichgezeichnet
     const SB = bgSmooth(o.bg, o.fine), bw = o.bg.w, bd = o.bg.d, fd = o.fb.d, kx = o.kx | 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = y * W + x, bx = x + kx; if (bx < 0 || bx >= bw) continue; const bk = y * bw + bx; if (fd[k] === bd[bk]) { const i = k * 4, j = bk * 4; out[i] = SB[j]; out[i + 1] = SB[j + 1]; out[i + 2] = SB[j + 2]; } }
   }
@@ -106,11 +106,12 @@ function shadows(out, o) {
   const bd = o.bg.d, bw = o.bg.w, fd = o.fb.d, kx = o.kx | 0, outdoor = WORLD.d && WORLD.d.out;
   o.casters.forEach(function (c) {
     const rx = Math.max(4, c.w * (outdoor ? 0.95 : 0.78)), ry = Math.max(1.6, rx * (outdoor ? 0.24 : 0.3));
-    const cx = c.x + rx * (outdoor ? 0.32 : 0.16), cy = c.y - 0.6, k0 = c.cat ? 0.32 : 0.42;
+    const away = o.lightX != null ? (c.x < o.lightX ? -1 : 1) : 1;   // Schatten fällt von der Lichtquelle weg
+    const cx = c.x + rx * (outdoor ? 0.32 : (o.lightX != null ? 0.3 : 0.16)) * away, cy = c.y - 0.6, k0 = c.cat ? 0.32 : 0.42;
     for (let y = Math.max(0, Math.floor(cy - ry)); y <= Math.min(H - 1, Math.ceil(cy + ry)); y++) for (let x = Math.max(0, Math.floor(cx - rx)); x <= Math.min(W - 1, Math.ceil(cx + rx)); x++) {
       const dx = (x + 0.5 - cx) / rx, dy = (y + 0.5 - cy) / ry, q = dx * dx + dy * dy; if (q >= 1) continue;
       const k = y * W + x, bx = x + kx; if (bx < 0 || bx >= bw || fd[k] !== bd[y * bw + bx]) continue;   // nur Boden, nicht die Figur selbst
-      const a = k0 * Math.pow(1 - q, 1.4) * (dx < -0.3 ? 0.7 : 1), i = k * 4;
+      const a = k0 * Math.pow(1 - q, 1.4) * (dx * away < -0.3 ? 0.7 : 1), i = k * 4;
       out[i] *= 1 - a; out[i + 1] *= 1 - a * 0.95; out[i + 2] *= 1 - a * 0.82;   // Schatten zum Indigo hin, nicht schwarz
     }
   });
@@ -356,13 +357,6 @@ const DRESS = {
     ao(b, 112);
     for (let i = 0; i < 5; i++) { const x = 106 + i * 18; b.vl(x, 0, 6, F.k1); b.ellipse(x, 10, 3.5, 4.5, function (xx, yy) { return ramp(R('r2 r3 r4 o3'), 0.7 - Math.abs(xx - x) / 8 + ((yy - 6) % 3 === 0 ? -0.2 : 0), xx, yy); }); b.px(x, 9, F.k1); }
     b.line(100, 5, 190, 5, F.k1);
-  },
-  schreibstube: function (b) {
-    ao(b, 110); shaft(b, 14, 44, 62, 40, 120, 0.4);
-    scroll(b, 196, 22, 14, 52, 'c3 c4 w2 w3');
-    // Dokumentenkommode (Tansu) mit Eisenbeschlägen
-    b.rect(214, 78, 40, 32, function (x, y) { return ramp(R('b1 b2 b3 b4'), 0.5 + ((y - 78) % 8 === 0 ? -0.35 : 0) - (x - 214) / 120, x, y); });
-    for (let k = 0; k < 4; k++) { b.rect(232, 81 + k * 8, 4, 2, F.g4); b.px(233, 83 + k * 8, F.k1); }
   },
   archiv: function (b) {
     ao(b, 112);

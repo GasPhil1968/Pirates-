@@ -169,9 +169,9 @@ function sayAllowed(o) {
   return o.pos[0] > 0.03 && o.pos[0] < 0.97 && o.pos[1] > 0;   // Sprecher außerhalb des Bildes: Streifen
 }
 function splitAt(t, re) { const out = []; let last = 0, m; re.lastIndex = 0; while ((m = re.exec(t))) { out.push(t.slice(last, m.index + m[1].length)); last = m.index + m[0].length; } out.push(t.slice(last)); return out.filter(function (s) { return s.trim(); }); }
-function sayChunks(text) {
-  const maxH = (parseFloat(getComputedStyle(sayT).lineHeight) || 22) * 4.4;
-  const fits = function (s) { sayT.textContent = s; return sayT.offsetHeight <= maxH; };
+function sayChunks(text, elT, lines) {
+  elT = elT || sayT; const maxH = (parseFloat(getComputedStyle(elT).lineHeight) || 22) * (lines || 4.4);
+  const fits = function (s) { elT.textContent = s; return elT.offsetHeight <= maxH; };
   if (fits(text)) return [text];
   const out = []; let cur = '';
   const add = function (s) { const t = cur ? cur + ' ' + s : s; if (!cur || fits(t)) cur = t; else { out.push(cur); cur = s; } };
@@ -209,7 +209,8 @@ function worldLine(text, o, res, who) {
   hname.style.display = 'none'; ring.classList.remove('on'); heldCur.classList.remove('on');   // kein Zeigerschild über einer Antwort
   clearTimeout(sayHideTm); say.style.setProperty('--vc', o.color || '#e9eae6'); sayWho.textContent = who ? who + ': ' : '';
   // Gesicht der Figur (nicht Ren): kleines Porträt mit Mimik aus dem Satz – die Reaktion bleibt lesbar, auch wenn die Figur klein ist
-  sayPor.innerHTML = ''; const pc = o.id && o.id !== 'ren' && FS.portrait ? FS.portrait(o.id, portraitExpr(text)) : null;
+  sayPor.innerHTML = ''; const pc = o.id && o.id !== 'ren' && !o.unseen && FS.portrait ? FS.portrait(o.id, portraitExpr(text)) : null;
+  say.classList.toggle('unseen', !!o.unseen);
   if (pc) sayPor.appendChild(pc); say.classList.toggle('por', !!pc);
   if (shownItem) { sayShown.innerHTML = '<img src="' + UI.icon(shownItem) + '" alt="">'; sayShown.classList.add('on'); } else sayShown.classList.remove('on');
   say.classList.add('on');
@@ -225,11 +226,52 @@ function worldLine(text, o, res, who) {
   q.done = function () { if (speechQ !== q) return; clearTimeout(q.tm); speechQ = null; hideSay(); hudQuiet(false); res(); };
   speechQ = q; hudQuiet(true); show(); sayFollow(o.sid);
 }
+// ------------------------------------------------------------------ Gesprächsband (2.4): gewöhnlicher Wortwechsel
+// Im Gespräch spricht man nicht über den Köpfen, sondern im Band oben: links Ren, rechts das Gegenüber, beide als
+// ausgearbeitete Porträts; wer spricht, ist hell. Das Band bleibt zwischen den Zeilen und während der Fragen stehen
+// (gedämpft), damit nichts flackert. Unsichtbare Sprecher und Zurufe außerhalb eines Gesprächs bleiben am Ort im Bild.
+const band = $('band'), bandT = $('band-t'), bandWho = $('band-who'), bandTx = $('band-tx'), bandL = $('band-l'), bandR = $('band-r'), bandShown = $('band-shown');
+function bandAllowed(o) { return !!o.talk && !o.narr && !o.unseen && FS.SET.rede !== 'streifen' && L.mode !== 'title' && G.mode() === 'play'; }
+function bandPor(slot, id, expr, aktiv) {
+  const key = id + ':' + expr; if (slot._k !== key) { slot.innerHTML = ''; const c = id ? ((FS.portraitHD && FS.portraitHD(id, expr)) || (FS.portrait && FS.portrait(id, expr))) : null; if (c) slot.appendChild(c); slot._k = key; slot._has = !!c; }
+  slot.classList.toggle('on', !!slot._has); slot.classList.toggle('aktiv', !!aktiv);
+}
+function bandSize() { const w = Math.round(Math.max(50, Math.min(L.phone ? 66 : 108, L.sh * 0.19))); band.style.setProperty('--bpw', w + 'px');
+  // Handy: Eselsohr links und Register rechts hängen oben im Bild – das Band lässt ihnen Platz, statt sie zu überdecken
+  if (L.mode === 'overlay') { band.style.paddingLeft = '46px'; band.style.paddingRight = ((ctl.offsetWidth || 170) + 12) + 'px'; } else { band.style.paddingLeft = ''; band.style.paddingRight = ''; } }
+function dropLoc() { Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (c) { if (c._weg) return; c._weg = true; try { c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); } catch (e) { } setTimeout(function () { c.remove(); }, 220); }); }
+function bandHide() { band.classList.remove('on', 'wartet', 'cont'); }
+UI.bandEnd = bandHide;
+UI.bandRect = function () { return band.classList.contains('on') ? band.getBoundingClientRect() : null; };
+function bandLine(text, o, res, who) {
+  clearTimeout(hideTm); dbox.classList.remove('on', 'more'); hideSay(true); if (L.mode === 'overlay') hideTray(); dropLoc();
+  hname.style.display = 'none'; ring.classList.remove('on'); heldCur.classList.remove('on');
+  bandSize();
+  const isRen = o.id === 'ren', ex = portraitExpr(text), other = isRen ? o.talk : (o.id || o.talk);
+  bandPor(bandL, 'ren', isRen ? ex : '', isRen); bandPor(bandR, other, isRen ? '' : ex, !isRen);
+  band.style.setProperty('--vc', o.color || '#e9eae6'); bandWho.textContent = who || ''; bandTx.classList.toggle('rechts', !isRen);
+  if (shownItem) { bandShown.innerHTML = '<img src="' + UI.icon(shownItem) + '" alt="">'; bandShown.style.left = isRen ? 'auto' : 'calc(var(--bpw) * .55)'; bandShown.style.right = isRen ? 'calc(var(--bpw) * .55)' : 'auto'; bandShown.classList.add('on'); } else bandShown.classList.remove('on');
+  band.classList.add('on'); band.classList.remove('wartet');
+  const chunks = sayChunks(text, bandT, L.phone ? 2.4 : 3.3), tempo = FS.SET.tempo || 1; let i = 0;
+  const q = { res: res, world: true, t0: Date.now(), tm: null };
+  const show = function () {
+    bandT.textContent = chunks[i]; band.classList.toggle('cont', i < chunks.length - 1); q.t0 = Date.now();
+    clearTimeout(q.tm); q.tm = setTimeout(q.next, chunks.length === 1 ? (o.dur || 2000) : Math.max(1300, 650 + chunks[i].length * 52) * tempo);
+    band.classList.remove('fresh'); void band.offsetWidth; band.classList.add('fresh');
+  };
+  q.next = function () { if (speechQ !== q) return; i++; if (i < chunks.length) show(); else q.done(); };
+  q.done = function () { if (speechQ !== q) return; clearTimeout(q.tm); speechQ = null; band.classList.add('wartet'); band.classList.remove('cont'); hudQuiet(false); res(); };
+  speechQ = q; hudQuiet(true); show();
+}
+band.addEventListener('pointerup', function (e) { e.stopPropagation(); if (band.classList.contains('wartet')) return; UI.skipSpeech(); });
+band.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
 UI.speech = function (text, o) {
   return new Promise(function (res) {
     if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
     const isRen = o.id === 'ren', who = o.narr ? null : (o.name || (isRen ? 'Ren' : ''));
     LOG.push({ who: who, text: text, narr: !!o.narr }); if (LOG.length > 300) LOG.shift();
+    if (bandAllowed(o)) { bandLine(text, o, res, who); return; }
+    if (!o.talk) bandHide(); else band.classList.remove('on');
     if (sayAllowed(o)) { worldLine(text, o, res, who); return; }
     hideSay(true); hudQuiet(true);
     showBox({ narr: o.narr, name: o.narr ? null : (o.name || (isRen ? 'Ren' : null)), id: o.id, expr: portraitExpr(text) });
@@ -266,10 +308,15 @@ function showChoice(c) {
     if (FS.GS.inv.length) { const z = el('button', 'zeig', '<span>Zeigen</span>'); z.dataset.k = '_zeigen'; z.title = L.mode === 'below' ? 'Gegenstand unten im Beutel antippen' : 'Beutel öffnen und Gegenstand antippen';
       z.addEventListener('click', function (ev) { ev.stopPropagation(); if (wahl.classList.contains('arming')) return; if (L.mode === 'below') { tray.classList.remove('puls'); void tray.offsetWidth; tray.classList.add('puls'); UI.toast('Gegenstand im Beutel antippen, um ihn zu zeigen', 2200); } else toggleTray(); }); hd.appendChild(z); }
     wahl.appendChild(hd); }
-  const box = el('div'); box.id = 'dlg';
+  if (c.nach) wahl.appendChild(el('div', 'crumb', esc(c.nach) + ' \u203A'));
+  const box = el('div'); box.id = 'dlg'; const last = c.npc ? FS.GS.seen['l:' + c.npc + (c.nach ? ':' + c.nach : '')] : null;
   c.opts.forEach(function (op, i) {
-    const k = op.k !== undefined ? op.k : String(i), exit = k === 'ende', asked = !exit && c.npc && FS.GS.seen['q:' + c.npc + ':' + k];
-    const b = el('button', 'opt' + (exit ? ' exit' : asked ? ' asked' : ' new') + (op.heart ? ' flirt' : '') + (op.alt ? ' alt' : ''), '<span>' + esc(op.t) + '</span>');
+    const k = op.k !== undefined ? op.k : String(i), back = k === 'zurueck', exit = k === 'ende' || back, asked = !exit && c.npc && FS.GS.seen['q:' + c.npc + ':' + k];
+    // Thema: kurzes Stichwort (wie im Notizbuch); die ganze Frage stellt Ren beim Wählen selbst. Marke = steht im Notizbuch, Bild = passender Gegenstand im Beutel
+    const nb = op.notiz && noteHit(op.notiz), it = op.item && FS.GS.inv.indexOf(op.item) >= 0 ? op.item : null;
+    const inner = op.thema ? (it ? '<img class="it" src="' + UI.icon(it) + '" alt="">' : '') + (nb ? '<i class="nb" title="steht im Notizbuch"></i>' : '') + esc(op.thema) : esc(op.t);
+    const b = el('button', 'opt' + (exit ? ' exit' : asked ? ' asked' : ' new') + (back ? ' zurueck' : '') + (op.thema ? ' thema' : '') + (String(last) === String(k) ? ' zuletzt' : '') + (op.heart ? ' flirt' : '') + (op.alt ? ' alt' : ''), '<span>' + inner + '</span>');
+    if (op.thema) b.title = op.t;
     b.dataset.k = k; if (i < 9) b.dataset.n = i + 1;
     b.addEventListener('click', function (ev) { ev.stopPropagation(); pickChoice(c, op, i); }); box.appendChild(b);
   });
@@ -280,15 +327,19 @@ function showChoice(c) {
   clearTimeout(c.armTm); c.armTm = setTimeout(function () { wahl.classList.remove('arming'); }, 320);
 }
 function hideChoice() { wahl.classList.remove('on', 'arming'); hideTray(); }
+function noteHit(re) { try { const r = new RegExp(re, 'i'); return (FS.GS.notes || []).some(function (n) { return r.test(n); }); } catch (e) { return false; } }
+// Notizbuch ↔ Gespräch: welche Themen der offenen Antworttafel passen zu einem Eintrag? (für „… fragen“ im Notizbuch)
+UI.topics = function () { if (!curC || curC.busy || !wahl.classList.contains('on') || !curC.npc) return []; const a = FS.ACTORS[curC.npc]; return curC.opts.filter(function (op) { return op.notiz; }).map(function (op) { return { k: op.k, thema: op.thema || op.t, notiz: op.notiz, wer: a ? (a.name || a.cast.name) : '' }; }); };
+UI.askTopic = function (k) { if (!curC) return; const i = curC.opts.findIndex(function (op) { return String(op.k) === String(k); }); if (i < 0) return; wahl.classList.remove('arming'); pickChoice(curC, curC.opts[i], i); };
 function pickChoice(c, op, i) {
   if (c !== curC || c.busy || wahl.classList.contains('arming')) return;
   const k = op.k !== undefined ? op.k : i;
-  if (c.npc && k !== 'ende') FS.GS.seen['q:' + c.npc + ':' + k] = 1;
+  if (c.npc && k !== 'ende' && k !== 'zurueck') { FS.GS.seen['q:' + c.npc + ':' + k] = 1; FS.GS.seen['l:' + c.npc + (c.nach ? ':' + c.nach : '')] = k; }
   if (c.npc) FS.GS.seen['t:' + c.npc] = FS.GS.inv.slice();
   LOG.push({ who: 'Ren', text: op.t, choice: true });
   curC = cStack.pop() || null; dlgOpen = !!curC; hideChoice(); renderInv();
   if (curC && !curC.busy) showChoice(curC);
-  c.res(k);
+  if (op.thema && G.renFragt) G.renFragt(op.t).then(function () { c.res(k); }); else c.res(k);   // Ren stellt die ausgeschriebene Frage
 }
 async function presentItem(npc, id) {
   const c = curC; if (!c || c.busy) return;
@@ -305,9 +356,11 @@ function placeChoice() {
   const boxes = (G.actorBoxes ? G.actorBoxes() : []).map(function (b) { return { x: b.fx * W, y: b.fy * H, w: b.fw * W, h: b.fh * H, ren: b.id === 'ren', npc: b.id === curC.npc }; });
   const ren = boxes.filter(function (b) { return b.ren; })[0];
   const ui = L.mode !== 'below' ? [{ x: (parseFloat(ctl.style.left) || 0) - L.sx - 4, y: 0, w: ctl.offsetWidth + 8, h: ctl.offsetHeight + 6 }, { x: 0, y: 0, w: 50, h: 50 }] : [];   // Register und Eselsohr bleiben frei
+  if (band.classList.contains('on')) ui.push({ x: 0, y: 0, w: W, h: band.offsetHeight * 0.9 });   // Gesprächsband oben bleibt frei
   const ov = function (x, y, ww, wh, r) { return Math.max(0, Math.min(x + ww, r.x + r.w) - Math.max(x, r.x)) * Math.max(0, Math.min(y + wh, r.y + r.h) - Math.max(y, r.y)); };
   // mehrere Breiten probieren: schmaler ist erlaubt, wenn die Tafel dann neben die Figuren passt (etwas Strafe für Höhe)
-  const widths = (L.phone ? [0.52, 0.42, 0.36] : [0.42, 0.34]).map(function (k) { return Math.round(Math.min(W * k, 540)); });
+  const topics = curC.opts.every(function (op) { return op.thema || op.k === 'ende' || op.k === 'zurueck'; });   // reine Themenliste: schmal
+  const widths = (topics ? (L.phone ? [0.36, 0.3] : [0.28, 0.24]) : (L.phone ? [0.52, 0.42, 0.36] : [0.42, 0.34])).map(function (k) { return Math.round(Math.min(W * k, 540)); });
   let best = null;
   widths.forEach(function (ww) {
     wahl.style.width = ww + 'px'; const wh = Math.min(wahl.offsetHeight, maxH);
@@ -331,7 +384,7 @@ UI.choices = function (opts, o) {
   return new Promise(function (res) {
     closeMenus(); if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
     hideSay(true); hudQuiet(false); clearTimeout(hideTm); dbox.classList.remove('on', 'more');
-    const c = { opts: opts, npc: o && o.npc, res: res, busy: false };
+    const c = { opts: opts, npc: o && o.npc, nach: o && o.nach, res: res, busy: false };
     if (curC) cStack.push(curC);
     curC = c; showChoice(c);
   });
@@ -363,7 +416,7 @@ UI.canvas.addEventListener('pointermove', function (e) {
   if (held && !G.isBusy()) { heldCur.style.left = (f[0] * 100) + '%'; heldCur.style.top = (f[1] * 100) + '%'; heldCur.classList.add('on'); } else heldCur.classList.remove('on');
   const info = G.hoverInfo ? G.hoverInfo(p[0], p[1]) : null;
   UI.canvas.classList.toggle('over', !!info);
-  if (info) { ring.style.left = (info.fx * 100) + '%'; ring.style.top = (info.fy * 100) + '%'; ring.classList.add('on'); hname.style.display = ''; hname.textContent = held ? FS.G.itemName(held) + ' → ' + info.name : info.name; hname.style.left = (f[0] * 100) + '%'; hname.style.top = (f[1] * 100) + '%'; }
+  if (info) { ring.style.left = (info.fx * 100) + '%'; ring.style.top = (info.fy * 100) + '%'; ring.classList.add('on'); hname.style.display = ''; const ul = held && G.useLabel ? G.useLabel(held, p[0], p[1]) : null; hname.textContent = ul ? ul.text : (held ? FS.G.itemName(held) + ' → ' + info.name : info.name); hname.classList.toggle('satz', !!ul); hname.style.left = (f[0] * 100) + '%'; hname.style.top = (f[1] * 100) + '%'; }
   else { ring.classList.remove('on'); hname.style.display = 'none'; }
 });
 UI.canvas.addEventListener('pointerleave', function () { ring.classList.remove('on'); hname.style.display = 'none'; heldCur.classList.remove('on'); });
@@ -485,6 +538,21 @@ $('inv-r').addEventListener('click', function () { $('inv').scrollBy({ left: 200
 let drag = null;
 // Tippen = in die Hand (noch einmal = ablegen; ein anderer Gegenstand = kombinieren). Lange drücken oder Rechtsklick = ansehen.
 // Im Gespräch: Tippen = der Figur zeigen. Ziehen auf die Welt oder einen Gegenstand geht weiterhin.
+// Aktionssatz über dem Finger (Touch und Ziehen): steht immer oberhalb des Berührungspunkts, nie darunter – der Finger verdeckt ihn nicht.
+const aktSatz = el('div'); aktSatz.id = 'aktsatz'; document.body.appendChild(aktSatz); let aktTm = null;
+function showAkt(cx, cy, item) {
+  const f = worldFrac(cx, cy); const p = f[2] ? G.toRoom(f[0], f[1]) : null; const ul = p && G.useLabel ? G.useLabel(item, p[0], p[1]) : null;
+  clearTimeout(aktTm); if (!ul) { aktSatz.classList.remove('on'); return null; }
+  aktSatz.innerHTML = '<img src="' + UI.icon(item) + '" alt=""><span>' + esc(ul.text) + '</span>'; aktSatz.classList.add('on');
+  const w = aktSatz.offsetWidth, h = aktSatz.offsetHeight, lift = (L.phone ? 74 : 62);
+  aktSatz.style.left = Math.round(Math.max(6, Math.min(window.innerWidth - w - 6, cx - w / 2))) + 'px'; aktSatz.style.top = Math.round(Math.max(6, cy - lift - h)) + 'px';
+  return ul;
+}
+function hideAkt(ms) { clearTimeout(aktTm); if (ms) aktTm = setTimeout(function () { aktSatz.classList.remove('on'); }, ms); else aktSatz.classList.remove('on'); }
+UI.canvas.addEventListener('pointerdown', function (e) { if (held && e.pointerType !== 'mouse' && !dlgOpen && !G.isBusy()) showAkt(e.clientX, e.clientY, held); }, true);
+UI.canvas.addEventListener('pointermove', function (e) { if (held && e.pointerType !== 'mouse' && aktSatz.classList.contains('on')) showAkt(e.clientX, e.clientY, held); });
+UI.canvas.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') hideAkt(aktSatz.classList.contains('on') ? 900 : 0); }, true);
+UI.canvas.addEventListener('pointercancel', function () { hideAkt(); });
 function bindSlot(s, id) {
   s.addEventListener('contextmenu', function (e) { e.preventDefault(); e.stopPropagation(); if (!G.isBusy()) lookAt(id); });
   s.addEventListener('pointerdown', function (e) { FS.audio.unlock(); e.stopPropagation(); if (e.button === 2) return; s.setPointerCapture && s.setPointerCapture(e.pointerId);
@@ -495,12 +563,12 @@ function bindSlot(s, id) {
     if (d > 9) clearTimeout(drag.lt);
     if (!drag.moved && (drag.swipe || (d > 9 && Math.abs(e.clientX - drag.x0) >= Math.abs(e.clientY - drag.y0) / 0.6))) { const inv = $('inv'); drag.swipe = true; inv.scrollLeft -= e.clientX - (drag.lx == null ? drag.x0 : drag.lx); drag.lx = e.clientX; return; }
     if (!drag.moved && d > 9 && Math.abs(e.clientY - drag.y0) > Math.abs(e.clientX - drag.x0) * 0.6 && !choiceNpc()) { drag.moved = true; const g = el('img'); g.id = 'ghost'; g.src = UI.icon(id); g.style.width = g.style.height = '56px'; document.body.appendChild(g); drag.ghost = g; closeMenus(); if (L.mode === 'overlay') setTimeout(hideTray, 60); }
-    if (drag.ghost) { drag.ghost.style.left = (e.clientX - 28) + 'px'; drag.ghost.style.top = (e.clientY - 46) + 'px'; }
+    if (drag.ghost) { drag.ghost.style.left = (e.clientX - 28) + 'px'; drag.ghost.style.top = (e.clientY - 46) + 'px'; showAkt(e.clientX, e.clientY - 40, id); }
   });
   s.addEventListener('pointerup', function (e) {
     if (!drag || drag.id !== id) return; const dd = drag; drag = null; clearTimeout(dd.lt); delete fresh[id];
     if (dd.long) return;
-    if (dd.ghost) { dd.ghost.remove(); const f = worldFrac(e.clientX, e.clientY); if (f[2]) { const p = G.toRoom(f[0], f[1]); const lp = local(e.clientX, e.clientY); UI.holdItem(null); G.dropItem(id, p[0], p[1], lp[0], lp[1]); return; }
+    if (dd.ghost) { dd.ghost.remove(); hideAkt(700); const f = worldFrac(e.clientX, e.clientY); if (f[2]) { const p = G.toRoom(f[0], f[1]); const lp = local(e.clientX, e.clientY); UI.holdItem(null); G.dropItem(id, p[0], p[1], lp[0], lp[1]); return; }
       const t = document.elementFromPoint(e.clientX, e.clientY); const sl = t && t.closest && t.closest('.slot'); if (sl && sl.dataset.item && sl.dataset.item !== id) G.combine(id, sl.dataset.item); return; }
     if (Math.hypot(e.clientX - dd.x0, e.clientY - dd.y0) > 9) return;   // war ein Wischen im Beutel
     const npc = choiceNpc(); if (npc) { presentItem(npc, id); return; }
