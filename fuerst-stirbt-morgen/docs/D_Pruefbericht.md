@@ -27,6 +27,12 @@ Umgebung: Chromium (Playwright) unter Linux; Desktop 1280 × 800 mit Maus, Gerä
 | Inventar, voller Beutel (21), Wechseln, Abbrechen, Ziel Bunzō und Dielenritze (unterer Rand) | Satz am Ziel bzw. 74 px über dem Finger; Wechseln 1 Tipp; Esc legt ab; Desktop 2 / Telefon 3 Eingaben bis zur Handlung; keine Konsolenfehler ✓ |
 | Vorher/Nachher, 5 Bildarten, gleiche Lage und Auflösung (2.3 gegen 2.4) | `bilder/g24/1…5`, keine Konsolenfehler in beiden Fassungen ✓ |
 | Spielstand aus 2.3 (Schreibstube) in 2.4 geladen | Raum, Figuren, Beutel, alle Hotspot-IDs vorhanden; keine Seitenfehler ✓ |
+| Gesamtdurchlauf (`pt_full.js`) | Titelbild → Akt I–V, alle sieben Filme, Kämpfe k1, k2, k3a, k4, k5, k6, beide Kreuzverhöre, Ende „Das offene Tor“ → Titelbild, 740 s, keine Konsolenfehler ✓ |
+| Akt I + II Touch (`pt_act1.js`, iPhone 13 quer emuliert) | Flutnacht, Lehrer, Kaede, Hanazawa, k1, Rätselkästchen, Kreuzverhör Kaede; keine Konsolenfehler ✓ |
+| Kino (`pt_kino.js`), Offline (`pt_offline.js`) | 15 Einträge, Sperre mitten im Gespräch ✓ · Cache fsm-2.4.0-f464c8c092 mit 50 Einträgen, offline neu geladen und gespielt ✓ |
+| Einzeldatei (Artifact) 2.4.0 | Schreibstube und Archiv geladen, keine Seitenfehler ✓ |
+
+**Gefunden und behoben:** Der erste Gesamtdurchlauf hing am Übergang von Akt II zu Akt III. Ursache: Das Akt-Ende läuft innerhalb der letzten Handlung von Akt II. Dadurch blieb das neue Gesprächsband an das damalige Gegenüber gebunden, über Aktkarte, Raumwechsel und Akt-III-Einstieg hinweg. Behoben: Das Band endet jetzt bei jedem Raum- und Aktwechsel und wird nur genutzt, wenn das Gegenüber im Raum steht. Danach lief der Gesamtdurchlauf durch.
 
 # Fassung 2.3 (Inventar, Gespräche und Bild neu)
 

@@ -132,6 +132,7 @@ Alle Paare: links Fassung 2.3, rechts 2.4. Desktop 1280 × 800, Telefon = iPhone
 | `bilder/g24/4_inventar.png` | Abschrift in der Hand über Bunzō: vorher „worauf?“, nachher „Abschrift Bestellbuch dem Schreiber zeigen“ (Desktop am Ziel, Telefon über dem Finger) |
 | `bilder/g24/5_telefon_zeile_nachfragen.png` | Gesprochene Zeile und Nachfragen am Telefon |
 | `bilder/g24/8_abnahme_desk.png`, `8_abnahme_phone.png` | Abnahmetest |
+| `bilder/g24/9_stilguide.png` | Bebilderter Stilguide: Palette, Materialien, Licht beider Orte, Figuren in zwei Größen |
 
 ### Eingaben zählen (bewusste Klicks/Tipps ohne Laufen)
 

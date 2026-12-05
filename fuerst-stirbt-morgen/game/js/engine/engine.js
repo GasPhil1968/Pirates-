@@ -194,7 +194,7 @@ function loadRoom(id, entry) {
 }
 async function gotoRoom(id, entry, opt) {
   opt = opt || {};
-  busy++;
+  busy++; API._band = null; if (FS.UI && FS.UI.bandEnd) FS.UI.bandEnd();   // 2.4: Gesprächsband endet mit dem Raum
   try {
     if (!opt.noFade) await fadeTo(1, 300);
     if (room && room.leave) await room.leave(API);
@@ -457,7 +457,7 @@ async function say(id, text, o) {
   if (a) a.talking = true;
   const c = (a && a.cast) || FS.CAST[id] || { voice: '#fff', name: id };
   const dur = Math.max(1300, 650 + text.length * 52) * (SET.tempo || 1);
-  try { await FS.UI.speech(text, { talk: o.narr || o.unseen ? null : (API._band || null), id: o.portrait || (a && a.cast ? a.cast.id : (FS.CAST[id] ? id : null)), sid: a ? id : null, color: o.color || c.voice, pos: o.pos || speakerPos(id), name: o.name || (id === 'ren' ? null : (c.name)), dur: dur, narr: o.narr }); }
+  try { await FS.UI.speech(text, { talk: o.narr || o.unseen || !API._band || !FS.ACTORS[API._band] ? null : API._band, id: o.portrait || (a && a.cast ? a.cast.id : (FS.CAST[id] ? id : null)), sid: a ? id : null, color: o.color || c.voice, pos: o.pos || speakerPos(id), name: o.name || (id === 'ren' ? null : (c.name)), dur: dur, narr: o.narr }); }
   finally { if (a) a.talking = false; }
 }
 // Kopfposition der sprechenden Figur (Anteil am Bild) – die Sprechzeile folgt ihr, falls sie sich bewegt
@@ -751,7 +751,7 @@ G.endVideo = function () { if (fight && fight.video) { mode = fight.prev; fight 
 const AKTZ = ['', '第一幕', '第二幕', '第三幕', '第四幕', '第五幕'];
 function actCard(n) { const a = ACTS[n]; FS.audio.sfx('hyoshigi'); return FS.UI.card('Akt ' + ['', 'I', 'II', 'III', 'IV', 'V'][n], a.title, a.haiku ? 5200 : 3200, { kanji: AKTZ[n], haiku: a.haiku }); }
 async function startAct(n, fromScript) {
-  const a = ACTS[n]; if (!a) return; GS.act = n;
+  const a = ACTS[n]; if (!a) return; GS.act = n; API._band = null; API._talkTo = null; if (FS.UI && FS.UI.bandEnd) FS.UI.bandEnd();
   if (fromScript) busy = Math.max(0, busy - 1);
   try { await actCard(n); if (fromScript && a.room) await gotoRoom(a.room, a.entry, { noSave: true }); if (a.begin) { busy++; try { await a.begin(API); } finally { busy = Math.max(0, busy - 1); } } }
   finally { if (fromScript) busy++; }
