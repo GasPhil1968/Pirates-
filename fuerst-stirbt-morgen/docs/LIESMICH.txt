@@ -1,5 +1,5 @@
 DER FÜRST STIRBT ERST MORGEN
-Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.0
+Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.2
 Für Erwachsene: Intrige, blutige Schwertkämpfe, Shinobi, Seppuku und Enthauptung (als Schattenspiel hinter einem
 Papierschirm), erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“ stellbar). Ren kann nicht sterben und nicht steckenbleiben.
 
@@ -22,9 +22,13 @@ BEDIENUNG
     öffnet „Innehalten“. Hochkant gehalten bittet das Spiel ums Drehen – oder „Quer weiterspielen“ legt das Bild quer.
   • Beutel: Gegenstand antippen → Detailansicht (Betrachten, Benutzen, Benutzen mit …, Kombinieren, Zurück).
     Oder den Gegenstand nach oben ins Bild auf ein Ziel ziehen bzw. auf einen anderen Gegenstand.
-  • Gespräche laufen in einem flachen Papierstreifen (auf dem Handy etwa ein Fünftel der Bildhöhe, nie mehr als ein
-    Viertel). Lange Texte scrollen darin (Wischen, Mausrad, Pfeiltasten); ein kleiner Pfeil zeigt weiteren Text.
-    Antippen blättert weiter. „Verlauf“ (oder Taste L) zeigt das Gespräch noch einmal. Ein ♥ markiert einen Flirt.
+  • Gespräche: Was eine Figur im Bild sagt, steht über ihrem Kopf, in ihrer Stimmfarbe, mit einem Zipfel zu ihr hin.
+    Lange Sätze kommen in Stücken (› zeigt, dass es weitergeht); Antippen blättert weiter. Solange jemand spricht,
+    treten Beutel, Register und Ortsname zurück. Antworten zur Wahl, Erzähler, Stimmen ohne sichtbare Figur und das
+    Kreuzverhör stehen im flachen Papierstreifen mit Porträt; lange Texte scrollen dort. „Verlauf“ (oder Taste L) zeigt
+    alles noch einmal. Wer alles im Streifen lesen möchte: Einstellungen → Gespräche → „im Streifen“. ♥ = Flirt.
+  • Gegenstand in der Hand („Benutzen mit …“): Alle Stellen, auf die er passen könnte, sind markiert und benannt,
+    bis er benutzt oder mit × abgelegt ist. Lange auf die Welt drücken (oder Taste H) zeigt alle Stellen mit Namen.
   • Notizbuch (Taste N): Der Fall (Fährten, offene Fragen, Vermutungen, Widersprüche) · Personen · Orte (mit Skizze)
     · Spuren · Fragen · Randnotizen. Widerlegte Vermutungen werden durchgestrichen, Neues trägt eine rote Raute.
     Das Buch ordnet nur, was Ren weiß – schließen muss man selbst.

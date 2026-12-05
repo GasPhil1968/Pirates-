@@ -51,6 +51,11 @@ button:focus-visible { outline: 1px solid var(--washi3); outline-offset: 3px; }
 .ring svg, .mark svg { width: 100%; height: 100%; overflow: visible; }
 .mark { position: absolute; width: calc(var(--u) * 9); height: calc(var(--u) * 9); margin: calc(var(--u) * -4.5) 0 0 calc(var(--u) * -4.5); pointer-events: none; animation: markIn .45s ease-out both; }
 @keyframes markIn { from { opacity: 0; transform: scale(.4) rotate(-40deg); } to { opacity: 1; transform: none; } }
+.mark.still, .mlab.still { animation: none; }
+/* Namen an den Markierungen: dunkel und klein, damit mehrere zugleich die Kulisse nicht zudecken */
+.mlab { position: absolute; padding: 1px 6px 2px; font: 600 12px/1.2 var(--f-text); letter-spacing: .02em; color: var(--washi); background: rgba(12,14,19,.78); border-radius: 2px; white-space: nowrap; pointer-events: none; transform: translateY(calc(var(--u) * 5)); animation: mlabIn .3s ease-out both; }
+.mlab.hoch { transform: translateY(calc(-100% - var(--u) * 5)); }
+@keyframes mlabIn { from { opacity: 0; } to { opacity: 1; } }
 .hovername { position: absolute; padding: 2px 9px 3px; font: 600 14px/1.2 var(--f-text); letter-spacing: .02em; color: var(--ink); background: var(--washi) var(--grain); white-space: nowrap; pointer-events: none; transform: translate(-50%, -150%); box-shadow: 0 1px 4px rgba(0,0,0,.35); clip-path: polygon(0 4%, 3% 0, 97% 3%, 100% 0, 99% 96%, 96% 100%, 3% 97%, 0 100%); }
 .maplabel { position: absolute; transform: translate(-50%, calc(var(--u) * 5)); padding: 1px 6px 2px; font: 700 clamp(11px, calc(var(--u) * 3.6), 15px)/1.15 var(--f-title); letter-spacing: .04em; color: var(--ink); background: rgba(233,234,230,.86); white-space: nowrap; pointer-events: none; }
 
@@ -272,7 +277,7 @@ button:focus-visible { outline: 1px solid var(--washi3); outline-offset: 3px; }
 .card .k2::after { content: ''; display: block; height: 1px; width: 40%; margin: 16px auto 0; background: var(--line); box-shadow: 0 0 0 0 transparent; }
 .card .k3 { font: italic 500 clamp(16px, 2.4vw, 21px)/1.5 var(--f-quiet); color: var(--washi3); margin-top: 16px; white-space: pre-line; max-width: 34em; }
 .card .mk { width: 7px; height: 7px; background: var(--shu); transform: rotate(45deg); margin-bottom: 16px; }
-.loccard { position: absolute; left: 0; right: 0; top: 34%; z-index: 45; text-align: center; pointer-events: none; animation: locIn 2.2s ease-out both; }
+.loccard { position: absolute; left: 0; right: 0; top: 8%; z-index: 45; text-align: center; pointer-events: none; animation: locIn 2.2s ease-out both; }
 .loccard .n { font: 700 clamp(18px, min(calc(var(--Wf, 100vw) * .04), calc(var(--H, 100vh) * .07)), 38px) var(--f-title); color: var(--washi); letter-spacing: .14em; text-shadow: 0 2px 10px rgba(0,0,0,.85); }
 .loccard .s { font: italic 500 clamp(15px, 2.6vw, 20px) var(--f-quiet); color: var(--washi3); text-shadow: 0 1px 6px #000; }
 .loccard::before { content: ''; position: absolute; left: 50%; top: -14px; width: min(520px, 80%); height: calc(100% + 28px); transform: translateX(-50%); background: radial-gradient(ellipse at center, rgba(12,14,19,.66), transparent 70%); z-index: -1; }
@@ -430,6 +435,24 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 .nb.one .tabs { padding-right: 96px; }
 
 /* ---------------------------------------------------------------- Zwischensequenzen: Kino-Untertitel, dezentes Überspringen */
+/* ---------------------------------------------------------------- Sprechzeile im Bild
+   Über dem Kopf der sprechenden Figur, in ihrer Stimmfarbe, auf einem weichen Tuschehof (lesbar auch vor hellem Washi);
+   ein Zipfel zeigt auf den Sprecher. Breite höchstens die Hälfte des Bildes, höchstens vier Zeilen. */
+#say { position: absolute; left: 0; top: 0; z-index: 19; max-width: min(25em, 50%); padding: .3em .72em .4em; font: 500 var(--dfs, 16px)/1.34 var(--f-text); color: var(--vc, var(--washi)); text-align: center; visibility: hidden; opacity: 0; pointer-events: none;
+  background: rgba(12,14,19,.8); border-radius: 2px; box-shadow: 0 0 0 1px rgba(233,234,230,.05), 0 0 14px 6px rgba(12,14,19,.4); }
+#say.on { visibility: visible; opacity: 1; pointer-events: auto; cursor: pointer; }
+#say.fresh { animation: sayIn .18s ease-out; }
+@keyframes sayIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+#say-t { display: block; text-shadow: 0 1px 1px rgba(0,0,0,.7); overflow-wrap: break-word; hyphens: manual; }
+#say.cont #say-t::after { content: '\2009\203A'; opacity: .6; }
+#say-who { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#say-tail { position: absolute; top: 100%; width: 12px; height: 7px; margin-left: -6px; background: rgba(12,14,19,.8); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+#say.flat #say-tail { display: none; }
+/* Solange jemand spricht, tritt die Bedienung zurück – wie eine Leiste, die nur da ist, wenn man selbst handelt */
+#ctl, .fold { transition: opacity .3s; }
+#wrap.spricht #ctl:not(.board), #wrap.spricht .fold:not(.board) { opacity: 0; pointer-events: none; }
+#wrap.spricht #ctl.board, #wrap.spricht .fold.board { opacity: .4; }
+#wrap.spricht #loc { opacity: 0; transition: opacity .15s; }   /* sofort weg, sonst scheint der Ortsname durch die erste Zeile */
 #sub { position: absolute; left: 7%; right: 7%; bottom: calc(7% + 2px); text-align: center; pointer-events: none; opacity: 0; z-index: 12; }
 #sub.on { animation: subIn .35s ease-out forwards; }
 @keyframes subIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }

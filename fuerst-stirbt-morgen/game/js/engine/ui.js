@@ -2,7 +2,9 @@
    Die Welt ist die Oberfläche: Sie füllt den Schirm (320:144). Dauerhaft sichtbar sind höchstens zwei schmale Register
    (Notizbuch, Beutel) und auf dem Handy ein Eselsohr für „Innehalten“. Ist unter der Welt Platz (Tablet, Desktop),
    liegt alles Bedienbare auf einem dunklen Tuch darunter – über der Welt dann gar nichts.
-   Dialogstreifen: feste Höhe (Handy etwa 18 %, höchstens 25 % der Bildhöhe), Text scrollt innen, Verlauf auf Abruf. */
+   Gesprochenes steht im Bild über der Figur, die spricht (Sprechzeile, Stimmfarbe, Tuschehof); solange jemand spricht,
+   tritt die Bedienung zurück. Dialogstreifen nur noch für Antworten, Erzähler, Kreuzverhör, Nahansichten und Sprecher
+   außerhalb des Bildes: feste Höhe (Handy etwa 18 %, höchstens 25 % der Bildhöhe), Text scrollt innen, Verlauf auf Abruf. */
 (function (FS) {
 'use strict';
 const G = FS.G, $ = function (id) { return document.getElementById(id); };
@@ -136,15 +138,78 @@ let userScrolled = false;
 function updMore() { const more = dtext.scrollHeight - dtext.clientHeight - dtext.scrollTop > 4; dbox.classList.toggle('more', more); return more; }
 dtext.addEventListener('scroll', function () { const atEnd = dtext.scrollHeight - dtext.clientHeight - dtext.scrollTop <= 4; userScrolled = !atEnd; updMore(); });
 dtext.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: true });
+// ------------------------------------------------------------------ Sprechzeile im Bild
+// Wer spricht, steht im Bild: die Zeile über dem Kopf der Figur, in ihrer Stimmfarbe, auf einem weichen Tuschehof;
+// ein Zipfel zeigt auf den Sprecher. Höchstens vier Zeilen – Längeres wird satzweise geblättert. Gesichter bleiben frei.
+const say = $('say'), sayT = $('say-t'), sayWho = $('say-who'), sayTail = $('say-tail');
+let sayHideTm = null, sayRaf = 0, quietTm = null;
+function sayAllowed(o) {
+  if (FS.SET.rede === 'streifen' || o.narr || !o.pos || L.mode === 'title' || G.mode() !== 'play') return false;
+  return o.pos[0] > 0.03 && o.pos[0] < 0.97 && o.pos[1] > 0;   // Sprecher außerhalb des Bildes: Streifen
+}
+function splitAt(t, re) { const out = []; let last = 0, m; re.lastIndex = 0; while ((m = re.exec(t))) { out.push(t.slice(last, m.index + m[1].length)); last = m.index + m[0].length; } out.push(t.slice(last)); return out.filter(function (s) { return s.trim(); }); }
+function sayChunks(text) {
+  const maxH = (parseFloat(getComputedStyle(sayT).lineHeight) || 22) * 4.4;
+  const fits = function (s) { sayT.textContent = s; return sayT.offsetHeight <= maxH; };
+  if (fits(text)) return [text];
+  const out = []; let cur = '';
+  const add = function (s) { const t = cur ? cur + ' ' + s : s; if (!cur || fits(t)) cur = t; else { out.push(cur); cur = s; } };
+  splitAt(text, /([.!?…]+[“”"’‘»)]*)(\s+)/g).forEach(function (s) { if (fits(s)) add(s); else splitAt(s, /([,;:–—])(\s+)/g).forEach(add); });
+  if (cur) out.push(cur); return out;
+}
+function placeSay(pos) {
+  const W = L.sw, H = L.sh, bw = say.offsetWidth, bh = say.offsetHeight, m = Math.max(6, W * 0.015);
+  const hx = pos[0] * W, hy = pos[1] * H;
+  const x = Math.round(Math.max(m, Math.min(W - m - bw, hx - bw / 2))), y = Math.round(Math.max(m * 0.6, hy - bh - 10));
+  say.style.left = x + 'px'; say.style.top = y + 'px';
+  sayTail.style.left = Math.round(Math.max(12, Math.min(bw - 12, hx - x))) + 'px';
+  say.classList.toggle('flat', y + bh > hy - 2);   // kein Platz über dem Kopf: ohne Zipfel
+  clueDodge();
+}
+// Die Beutel-/Spur-Karte und eine Sprechzeile dürfen sich nicht überlagern: die Karte weicht nach unten auf den Boden aus
+function clueDodge() {
+  const c = $('clue'); if (!c.classList.contains('on') || !say.classList.contains('on')) return;
+  const a = c.getBoundingClientRect(), b = say.getBoundingClientRect();
+  if (a.right < b.left - 12 || a.left > b.right + 12 || a.bottom < b.top - 16 || a.top > b.bottom + 16) return;   // auch knapp darüber wäre zu eng
+  c.style.top = Math.round(stage.offsetTop + stage.offsetHeight * 0.95 - c.offsetHeight) + 'px';   // in Wrap-Koordinaten, gilt auch im gedrehten Bild
+}
+function sayFollow(sid) {
+  cancelAnimationFrame(sayRaf); if (!sid) return; let last = '';
+  const step = function () { if (!say.classList.contains('on')) return; const p = G.speakerPos(sid); if (p) { const k = p[0].toFixed(3) + ':' + p[1].toFixed(3); if (k !== last) { last = k; placeSay(p); } } sayRaf = requestAnimationFrame(step); };
+  sayRaf = requestAnimationFrame(step);
+}
+function hideSay(now) { clearTimeout(sayHideTm); const f = function () { say.classList.remove('on', 'fresh'); cancelAnimationFrame(sayRaf); }; if (now) f(); else sayHideTm = setTimeout(f, 180); }
+// Solange jemand spricht, tritt die Bedienung zurück; sie kommt mit der Kontrolle wieder (zwischen zwei Zeilen kein Flackern)
+function hudQuiet(on) { clearTimeout(quietTm); if (on) wrap.classList.add('spricht'); else quietTm = setTimeout(function () { wrap.classList.remove('spricht'); }, 420); }
+function worldLine(text, o, res, who) {
+  clearTimeout(hideTm); dbox.classList.remove('on', 'more'); if (L.mode === 'overlay') hideTray();
+  // Gesprochenes hat Vorrang: eine noch stehende Ortskarte macht Platz, statt mit der Zeile zu verschwimmen
+  Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (c) { if (c._weg) return; c._weg = true; try { c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); } catch (e) { } setTimeout(function () { c.remove(); }, 220); });
+  clearTimeout(sayHideTm); say.style.setProperty('--vc', o.color || '#e9eae6'); sayWho.textContent = who ? who + ': ' : '';
+  say.classList.add('on');
+  const chunks = sayChunks(text), tempo = FS.SET.tempo || 1; let i = 0;
+  const q = { res: res, world: true, t0: Date.now(), tm: null };
+  const show = function () {
+    sayT.textContent = chunks[i]; say.classList.toggle('cont', i < chunks.length - 1);
+    placeSay(G.speakerPos(o.sid) || o.pos); q.t0 = Date.now();
+    clearTimeout(q.tm); q.tm = setTimeout(q.next, chunks.length === 1 ? (o.dur || 2000) : Math.max(1300, 650 + chunks[i].length * 52) * tempo);
+    say.classList.remove('fresh'); void say.offsetWidth; say.classList.add('fresh');
+  };
+  q.next = function () { if (speechQ !== q) return; i++; if (i < chunks.length) show(); else q.done(); };
+  q.done = function () { if (speechQ !== q) return; clearTimeout(q.tm); speechQ = null; hideSay(); hudQuiet(false); res(); };
+  speechQ = q; hudQuiet(true); show(); sayFollow(o.sid);
+}
 UI.speech = function (text, o) {
   return new Promise(function (res) {
     if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
-    const isRen = o.id === 'ren';
+    const isRen = o.id === 'ren', who = o.narr ? null : (o.name || (isRen ? 'Ren' : ''));
+    LOG.push({ who: who, text: text, narr: !!o.narr }); if (LOG.length > 300) LOG.shift();
+    if (sayAllowed(o)) { worldLine(text, o, res, who); return; }
+    hideSay(true); hudQuiet(true);
     showBox({ narr: o.narr, name: o.narr ? null : (o.name || (isRen ? 'Ren' : null)), id: o.id, expr: portraitExpr(text) });
     dtext.innerHTML = '<p class="line">' + esc(text) + '</p>'; dtext.scrollTop = 0; userScrolled = false;
-    LOG.push({ who: o.narr ? null : (o.name || (isRen ? 'Ren' : '')), text: text, narr: !!o.narr }); if (LOG.length > 300) LOG.shift();
     const over = updMore();
-    const done = function () { if (!speechQ || speechQ.done !== done) return; clearTimeout(speechQ.tm); speechQ = null; hideBoxSoon(); res(); };
+    const done = function () { if (!speechQ || speechQ.done !== done) return; clearTimeout(speechQ.tm); speechQ = null; hideBoxSoon(); hudQuiet(false); res(); };
     // Lange Texte, die nicht ganz hineinpassen, warten auf den Spieler; kurze laufen nach ihrer Lesezeit weiter
     speechQ = { res: res, done: done, t0: Date.now(), over: over, tm: over ? null : setTimeout(done, o.dur || 2000) };
     if (over) speechQ.tm = setTimeout(function () { if (speechQ && speechQ.done === done && !userScrolled) dtext.scrollTo({ top: dtext.scrollHeight, behavior: 'smooth' }); }, Math.max(1600, (o.dur || 2000) * 0.55));
@@ -152,6 +217,7 @@ UI.speech = function (text, o) {
 };
 UI.skipSpeech = function () {
   if (!speechQ || Date.now() - speechQ.t0 < 160) return;
+  if (speechQ.world) { speechQ.next(); return; }
   if (speechQ.over && updMore()) { dtext.scrollBy({ top: dtext.clientHeight * 0.85, behavior: 'smooth' }); return; }
   speechQ.done();
 };
@@ -163,6 +229,7 @@ $('dlog').addEventListener('click', function (e) { e.stopPropagation(); UI.logPa
 UI.choices = function (opts, o) {
   return new Promise(function (res) {
     closeMenus(); dlgOpen = true; if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
+    hideSay(true); hudQuiet(false);   // Antworten: der Spieler hat das Wort – Notizbuch und Beutel sind wieder da
     const npc = o && o.npc, a = npc && FS.ACTORS[npc];
     showBox({ name: a ? (a.name || a.cast.name) : null, id: a ? a.cast.id : null });
     const box = el('div'); box.id = 'dlg';
@@ -215,11 +282,32 @@ document.addEventListener('keydown', function (e) {
 });
 
 // ------------------------------------------------------------------ Zeigen: Pinselkreise an allen Stellen, kurz
+function MARK_SVG(m) { return '<svg viewBox="-20 -20 40 40"><path d="M3 -14 C12 -12 15 -4 14 3 C12 11 4 15 -3 14 C-11 12 -15 4 -14 -3 C-12 -10 -6 -14 1 -14" fill="none" stroke="#101216" stroke-width="4.5" stroke-linecap="round"/><path d="M3 -14 C12 -12 15 -4 14 3 C12 11 4 15 -3 14 C-11 12 -15 4 -14 -3 C-12 -10 -6 -14 1 -14" fill="none" stroke="' + (m.exit ? '#9fb8c0' : '#e9eae6') + '" stroke-width="2" stroke-linecap="round"/></svg>'; }
+let markTm = null, heldMarkTm = null;
+function clearMarks() { clearTimeout(markTm); clearInterval(heldMarkTm); heldMarkTm = null; Array.prototype.forEach.call(fx.querySelectorAll('.mark, .mlab'), function (m) { m.remove(); }); }
+// Jede Markierung trägt ihren Namen: Touch bekommt so dieselbe Auskunft wie das Schild unter der Maus
+function drawMarks(list, still) {
+  Array.prototype.forEach.call(fx.querySelectorAll('.mark, .mlab'), function (m) { m.remove(); });
+  list.forEach(function (m, i) {
+    const d = el('div', 'mark' + (still ? ' still' : ''), MARK_SVG(m)); d.style.left = (m.fx * 100) + '%'; d.style.top = (m.fy * 100) + '%'; d.style.animationDelay = (i * 25) + 'ms'; fx.appendChild(d);
+    if (m.name) { const t = el('div', 'mlab' + (still ? ' still' : '') + (m.fy > 0.8 ? ' hoch' : ''), esc(m.name)); t.style.top = (m.fy * 100) + '%'; t.style.animationDelay = (i * 25 + 120) + 'ms'; fx.appendChild(t); const W = fx.clientWidth, w = t.offsetWidth; t.style.left = Math.round(Math.max(4, Math.min(W - w - 4, m.fx * W - w / 2))) + 'px'; }
+  });
+}
 function showMarks() {
-  if (G.mode() === 'title') return; Array.prototype.forEach.call(fx.querySelectorAll('.mark'), function (m) { m.remove(); });
-  const list = G.hotspotMarks ? G.hotspotMarks() : [];
-  list.forEach(function (m, i) { const d = el('div', 'mark', '<svg viewBox="-20 -20 40 40"><path d="M3 -14 C12 -12 15 -4 14 3 C12 11 4 15 -3 14 C-11 12 -15 4 -14 -3 C-12 -10 -6 -14 1 -14" fill="none" stroke="#101216" stroke-width="4.5" stroke-linecap="round"/><path d="M3 -14 C12 -12 15 -4 14 3 C12 11 4 15 -3 14 C-11 12 -15 4 -14 -3 C-12 -10 -6 -14 1 -14" fill="none" stroke="' + (m.exit ? '#9fb8c0' : '#e9eae6') + '" stroke-width="2" stroke-linecap="round"/></svg>'); d.style.left = (m.fx * 100) + '%'; d.style.top = (m.fy * 100) + '%'; d.style.animationDelay = (i * 25) + 'ms'; fx.appendChild(d); });
-  setTimeout(function () { Array.prototype.forEach.call(fx.querySelectorAll('.mark'), function (m) { m.remove(); }); }, 2600);
+  if (G.mode() === 'title') return; clearMarks();
+  drawMarks(G.hotspotMarks ? G.hotspotMarks() : []);
+  markTm = setTimeout(function () { if (!held) clearMarks(); }, 2600);
+}
+// Gegenstand in der Hand: alle möglichen Ziele bleiben markiert und benannt, bis er benutzt oder abgelegt ist
+function heldMarks() {
+  clearMarks(); let key = '';
+  const tick = function () {
+    const free = held && G.mode() === 'play' && !G.isBusy() && !speechQ;
+    const list = free && G.hotspotMarks ? G.hotspotMarks().filter(function (m) { return !m.exit; }) : [];
+    const k = list.map(function (m) { return m.name + m.fx.toFixed(3) + m.fy.toFixed(3); }).join('|');
+    if (k !== key) { const first = !key; key = k; drawMarks(list, !first); }
+  };
+  tick(); heldMarkTm = setInterval(tick, 200);
 }
 
 // ------------------------------------------------------------------ Kontextmenü, „Welches?“
@@ -230,7 +318,7 @@ function placeMenu(m, sx, sy) { layer.appendChild(m); const ww = L.rot ? L.W : w
 UI.verbMenu = function (sx, sy, h, verbs, cb) {
   closeMenus(); const m = el('div', 'menu'); m.appendChild(el('h4', '', esc(G.hsName(h))));
   verbs.forEach(function (v) { const b = el('button', '', (ICON[v] || '') + '<span>' + esc(FS.VERB[v]) + '</span>'); b.dataset.v = v; b.addEventListener('click', function (ev) { ev.stopPropagation(); closeMenus(); cb(v); }); m.appendChild(b); });
-  placeMenu(m, sx, sy);
+  placeMenu(m, sx, sy); hname.style.display = 'none';   // der Zettel trägt den Namen selbst; das Schild darunter wäre halb verdeckt
 };
 UI.whichMenu = function (sx, sy, hs, cb) {
   closeMenus(); const m = el('div', 'menu'); m.appendChild(el('h4', '', 'Welches?'));
@@ -246,6 +334,7 @@ UI.holdItem = function (id) {
   held = id; renderInv(); const h = $('held');
   if (id) { h.innerHTML = '<img src="' + UI.icon(id) + '" alt=""><span>' + esc(FS.G.itemName(id)) + ' → worauf?</span><button aria-label="ablegen">×</button>'; h.classList.add('on'); h.querySelector('button').addEventListener('click', function (e) { e.stopPropagation(); UI.holdItem(null); }); }
   else h.classList.remove('on');
+  if (id) heldMarks(); else clearMarks();
 };
 function hideTray() { tray.classList.remove('on'); $('b-beutel').classList.remove('on'); }
 function toggleTray() { if (L.mode === 'below') return; const on = !tray.classList.contains('on'); tray.classList.toggle('on', on); $('b-beutel').classList.toggle('on', on); $('b-beutel').classList.remove('ping'); if (on) renderInv(); }
@@ -299,8 +388,8 @@ function closeInspect() { $('inspect').classList.remove('on'); }
 UI.itemGained = function (id) { fresh[id] = 1; if (L.mode === 'overlay') $('b-beutel').classList.add('ping'); UI.clue('In den Beutel', FS.G.itemName(id), UI.icon(id)); };
 
 // ------------------------------------------------------------------ Meldungen
-UI.toast = function (t) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._tm); e._tm = setTimeout(function () { e.classList.remove('on'); }, 2400); };
-UI.clue = function (k1, k2, img) { const e = $('clue'); e.innerHTML = (img ? '<img src="' + img + '" alt="">' : '<span class="st" aria-hidden="true">証</span>') + '<div><div class="k1">' + esc(k1) + '</div><div class="k2">' + esc(k2) + '</div></div>'; e.classList.remove('on'); void e.offsetWidth; e.classList.add('on'); };
+UI.toast = function (t, ms) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._tm); e._tm = setTimeout(function () { e.classList.remove('on'); }, ms || 2400); };
+UI.clue = function (k1, k2, img) { const e = $('clue'); e.innerHTML = (img ? '<img src="' + img + '" alt="">' : '<span class="st" aria-hidden="true">証</span>') + '<div><div class="k1">' + esc(k1) + '</div><div class="k2">' + esc(k2) + '</div></div>'; e.classList.remove('on'); e.style.top = ''; void e.offsetWidth; e.classList.add('on'); clueDodge(); };
 UI.heart = function (id, pos) { const e = el('div', 'heart', '♥'); const p = pos || [0.5, 0.3]; e.style.left = (L.sx + p[0] * L.sw) + 'px'; e.style.top = (L.sy + Math.max(0.1, p[1]) * L.sh) + 'px'; layer.appendChild(e); setTimeout(function () { e.remove(); }, 1500); };
 UI.taskPing = function () { $('b-buch').classList.add('ping'); };
 // Einmaliger, leiser Bedienhinweis beim ersten Betreten der Welt (statt dauerhafter Knöpfe)
@@ -308,7 +397,12 @@ function firstHint() {
   let seen = false; try { seen = localStorage.getItem('fsm.hint1') === '1'; localStorage.setItem('fsm.hint1', '1'); } catch (e) { seen = true; }
   if (seen) return;
   const touch = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-  setTimeout(function () { UI.toast(touch ? (L.mode === 'below' ? 'Lange drücken: alle Stellen · Notizbuch und Innehalten unter dem Bild' : 'Lange drücken: alle Stellen · Eselsohr oben links: Innehalten') : 'N Notizbuch · Esc Innehalten · H alle Stellen · L Verlauf'); }, 5200);
+  // erst, wenn der Spieler die Kontrolle hat – nie über ein laufendes Gespräch und die Figuren darin
+  let n = 0; const tick = function () {
+    if (G.mode() === 'play' && !G.isBusy() && !speechQ && !dlgOpen && !modal.classList.contains('on')) { UI.toast(touch ? (L.mode === 'below' ? 'Lange drücken: alle Stellen · Notizbuch und Innehalten unter dem Bild' : 'Lange drücken: alle Stellen · Eselsohr oben links: Innehalten') : 'N Notizbuch · Esc Innehalten · H alle Stellen · L Verlauf', 4200); return; }
+    if (++n < 600) setTimeout(tick, 500);
+  };
+  setTimeout(tick, 1800);
 }
 // Ortskarte: nie zusammen mit einer Aktkarte. Beginnt eine Aktkarte, wird die Ortskarte unterbrochen und danach gezeigt.
 let locPending = null;
@@ -382,6 +476,7 @@ let vhPick = null;
 UI.aussage = function (o) {
   return new Promise(function (res) {
     closeMenus(); dlgOpen = true; if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
+    hideSay(true); hudQuiet(false);
     showBox({ name: o.name, id: o.id, expr: o.done ? 's' : '' }); dbox.classList.add('vh');
     let marks = ''; for (let i = 0; i < o.max; i++) marks += '<i class="' + (i < o.geduld ? 'on' : '') + '"></i>';
     // Nummer und Geduld stehen als stiller Reiter neben den Knöpfen – der Streifen gehört ganz der Aussage (auf dem Handy zwei Zeilen)
@@ -505,6 +600,7 @@ function seg(label, opts, cur, cb) { const r = el('div', 'set'); r.appendChild(e
 UI.settings = function () {
   const ST = FS.SET, p = panel('Einstellungen'), sc = el('div', 'scroll');
   sc.appendChild(seg('Texttempo', [[1.5, 'ruhig'], [1, 'normal'], [0.65, 'rasch']], ST.tempo, function (v) { ST.tempo = v; FS.saveSettings(); }));
+  sc.appendChild(seg('Gespräche', [['bild', 'über den Figuren'], ['streifen', 'im Streifen']], ST.rede === 'streifen' ? 'streifen' : 'bild', function (v) { ST.rede = v; FS.saveSettings(); }));
   sc.appendChild(seg('Musik', [[0, 'aus'], [0.3, 'leise'], [0.6, 'mittel'], [1, 'laut']], ST.music, function (v) { ST.music = v; FS.saveSettings(); }));
   sc.appendChild(seg('Geräusche', [[0, 'aus'], [0.4, 'leise'], [0.8, 'mittel'], [1, 'laut']], ST.sfx, function (v) { ST.sfx = v; FS.saveSettings(); }));
   sc.appendChild(seg('Intime Szenen', [['zeigen', 'zeigen'], ['ausblenden', 'nur andeuten']], ST.intim, function (v) { ST.intim = v; FS.saveSettings(); }));
@@ -590,7 +686,7 @@ UI.menu = function () {
 };
 UI.help = function () {
   const p = panel('Bedienung'), sc = el('div', 'scroll');
-  ['<b>Tippen auf den Boden:</b> Ren geht hin. <b>Auf Ding oder Person:</b> ein Zettel mit den Handlungen, die dort Sinn ergeben. Ausgänge: einmal tippen.', '<b>Dicht beieinander?</b> Das Spiel fragt „Welches?“.', '<b>Alle Stellen zeigen:</b> lange auf die Welt drücken – oder Taste H.', '<b>Beutel:</b> Gegenstand antippen → Detailansicht (Betrachten, Benutzen, Benutzen mit …, Kombinieren). Oder den Gegenstand nach oben ins Bild auf ein Ziel ziehen.', '<b>Gespräche:</b> Lange Texte scrollen im Dialogstreifen (Wischen, Mausrad, Pfeiltasten). Antippen blättert weiter. „Verlauf“ oder Taste L zeigt das Gespräch noch einmal.', '<b>Notizbuch</b> (Taste N): Personen, Orte, Spuren, offene Fragen, Fährten und Vermutungen – so, wie Ren den Fall versteht.', '<b>Innehalten</b> (Esc, auf dem Handy das Eselsohr oben links): Ein Wink (gestufte Hilfe), Speichern, Laden, Einstellungen.', '<b>Zwischensequenzen und Kämpfe</b> laufen als Film: Antippen springt weiter, „Überspringen“ beendet. Unter „Zwischensequenzen“ (Titelbild und Innehalten) lässt sich alles noch einmal ansehen.', '<b>Speichern:</b> drei Plätze und automatisch bei jedem Ortswechsel.'].forEach(function (t) { sc.appendChild(el('p', '', t)); });
+  ['<b>Tippen auf den Boden:</b> Ren geht hin. <b>Auf Ding oder Person:</b> ein Zettel mit den Handlungen, die dort Sinn ergeben. Ausgänge: einmal tippen.', '<b>Dicht beieinander?</b> Das Spiel fragt „Welches?“.', '<b>Alle Stellen zeigen:</b> lange auf die Welt drücken – oder Taste H. Jede Stelle trägt ihren Namen.', '<b>Beutel:</b> Gegenstand antippen → Detailansicht (Betrachten, Benutzen, Benutzen mit …, Kombinieren). Oder den Gegenstand nach oben ins Bild auf ein Ziel ziehen. Ist er in der Hand, sind alle Stellen markiert und benannt, auf die er passen könnte.', '<b>Gespräche:</b> Was eine Figur sagt, steht über ihrem Kopf, in ihrer Farbe – Antippen blättert weiter. Antworten, Erzähler und Kreuzverhör stehen im Streifen; lange Texte scrollen dort (Wischen, Mausrad, Pfeiltasten). „Gesprächsverlauf“ (Innehalten) oder Taste L zeigt alles noch einmal. Wer lieber alles im Streifen liest: Einstellungen → Gespräche.', '<b>Notizbuch</b> (Taste N): Personen, Orte, Spuren, offene Fragen, Fährten und Vermutungen – so, wie Ren den Fall versteht.', '<b>Innehalten</b> (Esc, auf dem Handy das Eselsohr oben links): Ein Wink (gestufte Hilfe), Speichern, Laden, Einstellungen.', '<b>Zwischensequenzen und Kämpfe</b> laufen als Film: Antippen springt weiter, „Überspringen“ beendet. Unter „Zwischensequenzen“ (Titelbild und Innehalten) lässt sich alles noch einmal ansehen.', '<b>Speichern:</b> drei Plätze und automatisch bei jedem Ortswechsel.'].forEach(function (t) { sc.appendChild(el('p', '', t)); });
   p.appendChild(sc); row(p, [['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]); openModal(p);
 };
 UI.credits = function () {

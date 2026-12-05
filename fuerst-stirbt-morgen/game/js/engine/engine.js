@@ -15,7 +15,7 @@ FS.fight = function (id, d) { d.id = id; FIGHTS[id] = d; };
 FS.act = function (n, d) { d.n = n; ACTS[n] = d; };
 
 // ------------------------------------------------------------------ Einstellungen
-const SET = FS.SET = { tempo: 1, music: 0.6, sfx: 0.8, intim: 'zeigen', ageOk: false, hotspotNames: true };
+const SET = FS.SET = { tempo: 1, music: 0.6, sfx: 0.8, intim: 'zeigen', ageOk: false, hotspotNames: true, rede: 'bild' };
 function store() { try { return window.localStorage; } catch (e) { return null; } }
 function rd(k) { try { const s = store(); return s ? s.getItem(k) : null; } catch (e) { return null; } }
 function wr(k, v) { try { const s = store(); if (s) s.setItem(k, v); return true; } catch (e) { return false; } }
@@ -96,7 +96,7 @@ function walkActor(a, x, y, run) {
     if (a.res) { const r = a.res; a.res = null; r(false); }
     const p = findPath(a.x, a.y, x, y);
     if (!p || !p.length) { res(Math.hypot(a.x - x, a.y - y) < 4); return; }
-    a.path = p; a.run = !!run; a.anim = run ? 'run' : 'walk'; a.res = res; a.gest = null;
+    a.path = p; a.run = !!run; a.anim = run ? 'run' : 'walk'; a.res = res; a.gest = null; if (a.pose && a.pose._auto) a.pose = null;
   });
 }
 function faceActor(a, d) {
@@ -292,11 +292,23 @@ async function runHandler(val, ctx) {
   if (Array.isArray(val)) { const k = (room ? room.id : '') + ':' + ctx.key; const i = GS.cyc[k] || 0; GS.cyc[k] = i + 1; return runHandler(val[Math.min(i, val.length - 1)], ctx); }
   if (typeof val === 'function') return val(API, ctx);
 }
+// Untersuchen sieht man in der Welt: Steht Ren vor einem Ding auf Tisch- oder Bodenhöhe, beugt er sich kurz darüber.
+// Läuft nebenher und hält nichts auf; wer selbst eine Pose setzt oder Ren gehen lässt, löst sie ab.
+function lookPose(h) {
+  if (room.noRen || mode !== 'play' || h.npc || h.exit || !ren.visible || ren.pose || ren.gest || ren.path) return;
+  const r = hsRect(h); if (!r) return;
+  const hs = ren.cast.H * scaleAt(ren.y), cy = r[1] + r[3] / 2;
+  if (Math.abs(r[0] + r[2] / 2 - ren.x) > hs * 1.6) return;
+  const n = cy > ren.y - hs * 0.35 ? 'crouch' : (cy > ren.y - hs * 0.78 ? 'peek' : null); if (!n) return;
+  const P = Object.assign({}, FS.POSES[n], { _auto: true }); ren.pose = P;
+  setTimeout(function () { if (ren.pose === P) ren.pose = null; }, 1300);
+}
 async function doVerb(v, h, item) {
   if (busy) return; busy++;
   try {
     if (v === 'geh' && h.exit) { await takeExit(h); return; }
     if (!(await approach(h))) return;
+    if (v === 'schau' && !item) lookPose(h);
     if (h.npc && ACT[h.npc]) API._talkTo = h.npc;
     const ctx = { key: h.id + ':' + v + (item ? ':' + item : ''), h: h, item: item };
     if (item) {
@@ -364,9 +376,11 @@ async function say(id, text, o) {
   if (a) a.talking = true;
   const c = (a && a.cast) || FS.CAST[id] || { voice: '#fff', name: id };
   const dur = Math.max(1300, 650 + text.length * 52) * (SET.tempo || 1);
-  try { await FS.UI.speech(text, { id: o.portrait || (a && a.cast ? a.cast.id : (FS.CAST[id] ? id : null)), color: o.color || c.voice, pos: o.pos || speakerPos(id), name: o.name || (id === 'ren' ? null : (c.name)), dur: dur, narr: o.narr }); }
+  try { await FS.UI.speech(text, { id: o.portrait || (a && a.cast ? a.cast.id : (FS.CAST[id] ? id : null)), sid: a ? id : null, color: o.color || c.voice, pos: o.pos || speakerPos(id), name: o.name || (id === 'ren' ? null : (c.name)), dur: dur, narr: o.narr }); }
   finally { if (a) a.talking = false; }
 }
+// Kopfposition der sprechenden Figur (Anteil am Bild) – die Sprechzeile folgt ihr, falls sie sich bewegt
+G.speakerPos = function (id) { return id && mode === 'play' ? speakerPos(id) : null; };
 
 // ------------------------------------------------------------------ Skript-API
 const API = {

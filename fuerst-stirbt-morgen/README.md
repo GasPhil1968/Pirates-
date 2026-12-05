@@ -27,10 +27,12 @@ Das Spiel ist eine eigene Entwicklung. Als Referenz für Bedienung und Technik d
 | `game/css/game.css`, `game/fonts/` | Gestaltungssystem „Sumi, Indigo, Washi“: Tusche/Anthrazit, Indigo, kühles Washi, dunkles Holz, sehr wenig Zinnober; je Oberfläche ein eigenes Material (Dialog, Verlauf, Notizbuch, Beutel, Pause); Typografie Shippori Mincho + Cormorant Garamond (OFL) |
 | `game/js/art/` | Besetzung (`cast.js`), Porträts, Gegenstandssymbole, Kulissen-Helfer und Titelbild |
 | `game/js/content/` | Gegenstände, je Akt eine Datei mit Räumen, Dialogen, Aufgaben und Tipps, Kämpfe (`fights.js`, lange filmische Fassung in `choreo.js` + `fights2.js`), Enden (`endings.js`) |
-| `docs/` | A Bauplan (Auflösung, Zeitreiseregel, Rätselabhängigkeiten, Enden) · B Lösungsweg · C Spielzeit · D Prüfbericht · LIESMICH |
+| `docs/` | A Bauplan (Auflösung, Zeitreiseregel, Rätselabhängigkeiten, Enden) · B Lösungsweg · C Spielzeit · D Prüfbericht · E Vergleich mit zwei Adventure-Videos und abgeleitete Gestaltungsregeln · LIESMICH |
 | `tools/` | Testfahrer und Durchläufe (Playwright, nur über die Oberfläche), Prüfbilder, Symbolerzeugung, Build |
 
 **Fassung 2.0:** sieben Zwischensequenzen mit Rückblenden, die die Figuren entwickeln (Ren, Kaede, Kiri, Daigo, Sugino); Kämpfe als lange, gefilmte Sequenzen, die in der Geschichte von selbst weiterlaufen; neue Rätsel (Himitsu-bako, zwei Kreuzverhöre mit Beweisen aus Beutel und Notizbuch); Aktkarten mit 第一幕 … 第五幕, Haiku und Hyōshigi-Klanghölzern.
+
+**Fassung 2.2:** Gesprochenes steht über dem Kopf der Figur in ihrer Stimmfarbe, die Bedienung tritt dabei zurück; Antworten, Erzähler und Kreuzverhör bleiben im Streifen. Ein Gegenstand in der Hand markiert und benennt alle möglichen Ziele (auch auf Touch). Ren beugt sich oder hockt sich beim Ansehen. Einblendungen weichen Gesichtern und Text aus. Hergeleitet in `docs/E_Trailervergleich.md`.
 
 Inhalte sind von der Engine getrennt. Jeder Akt lässt sich über „Akt wählen“ mit einem vorbereiteten Stand starten, damit man einen fehlerhaften Rätselzweig gezielt prüfen kann.
 

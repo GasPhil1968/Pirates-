@@ -113,3 +113,35 @@ Hat der Raum eines geladenen Stands eine `resume`-Funktion, läuft sie nach dem 
 
 **Japan.** Aktkarten mit senkrechtem Aktzeichen (第一幕 … 第五幕), Titel und einem Haiku je Akt; Hyōshigi-Klanghölzer zum Aktbeginn und beim Widerspruch. Kanji nur dort, wo sie etwas bedeuten (Aktzahl, Siegel der Spuren, Stempel, 待 im Deckel). Die Kanji-Schrift ist eine Teilmenge von Shippori Mincho (57 Zeichen, OFL).
 
+## 8. Fassung 2.2 – Text im Bild, Bedienung tritt zurück
+
+Hergeleitet aus dem Vergleich mit zwei fremden Adventure-Videos (`E_Trailervergleich.md`).
+
+**Sprechzeile im Bild** (`#say`; `worldLine`, `sayChunks`, `placeSay`, `sayFollow` in `ui.js`).
+- Was eine sichtbare Figur im Spiel sagt, steht in einem schmalen dunklen Kasten über ihrem Kopf: höchstens 25 em bzw. die halbe Bildbreite, Schrift in der Stimmfarbe (`cast.js` → `voice`), Zipfel zum Kopf.
+- Die Kopfposition liefert `G.speakerPos(id)`. Der Kasten folgt der Figur, bleibt im Bild und verliert den Zipfel, wenn oben kein Platz ist.
+- Zu lange Sätze werden an Satzgrenzen (notfalls Komma, Strichpunkt, Gedankenstrich) in Stücke von höchstens vier Zeilen geteilt; „›“ zeigt, dass es weitergeht.
+- Lesezeit je Stück: 650 ms + 52 ms je Zeichen, mindestens 1,3 s, mal Texttempo. Ein einzelnes Stück behält die Dauer der Engine.
+- Im Streifen bleiben: Erzähler, Antworten zur Wahl, Kreuzverhör, Stimmen ohne Figur im Bild (`sayAllowed`) und alles, wenn Einstellungen → Gespräche auf „im Streifen“ steht (`SET.rede`). Der Gesprächsverlauf bekommt jede Zeile.
+
+**Bedienung tritt zurück** (`hudQuiet`, `#wrap.spricht`).
+- Solange jemand spricht, dimmen Register und Fächer am Desktop auf 40 % und verschwinden auf dem Handy; der Ortsname blendet aus.
+- Die Bedienung kommt 420 ms nach dem letzten Satz zurück, damit sie zwischen zwei Sätzen nicht flackert.
+
+**Einblendungen weichen aus.**
+- Die Ortskarte steht oben (8 %) und blendet aus, sobald die erste Sprechzeile kommt.
+- Die Fundkarte („In den Beutel“, Spuren) weicht auf den Boden aus, wenn sie eine Sprechzeile berühren würde (`clueDodge`).
+- Das Namensschild am Zeiger tritt zurück, solange der Handlungszettel offen ist.
+- Der erste Bedienhinweis wartet, bis niemand spricht.
+
+**Gegenstand in der Hand** (`heldMarks`).
+- Alle Stellen außer Ausgängen sind markiert und benannt, bis der Gegenstand benutzt oder abgelegt ist.
+- Die Marken folgen der Kamera und treten zurück, solange gesprochen wird.
+- Auch die Markierungen von „Alle Stellen zeigen“ (langes Drücken, Taste H) tragen jetzt Namen. So bekommt Touch die Auskunft, die die Maus beim Überfahren erhält.
+
+**Ansehen ist sichtbar** (`lookPose` in `engine.js`).
+- Bei „Ansehen“ eines Dings in Reichweite beugt sich Ren (Ding in Brusthöhe) oder hockt sich hin (Ding am Boden), 1,3 s lang.
+- Figuren, Ausgänge und Gegenstände aus dem Beutel sind ausgenommen.
+- Gehen hebt die Pose sofort auf.
+
+**Stimmfarben.** Tada `#b7c3dd` statt Creme, damit er sich von Rens gebrochenem Weiß unterscheidet. Regel für neue Figuren: Stimmfarbe in Ton und Helligkeit verschieden von Ren und den anderen Figuren im Raum; Rot und Orange bleiben Gefahr und Spuren vorbehalten.
