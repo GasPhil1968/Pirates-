@@ -1,4 +1,34 @@
-# Prüfbericht – Fassung 2.3 (Inventar, Gespräche und Bild neu)
+# Prüfbericht – Fassung 2.4 (Bildsprache, Inventar und Gespräche)
+
+## Was sich geändert hat
+- **Bild:**
+  - Schreibstube und Archivgewölbe sind neu gezeichnet: Fluchtpunkt, Vordergrund, Materialien und eine eigene Lichtquelle; keine Laufzeit-Glättung mehr.
+  - Figurenlicht und Schattenrichtung kommen aus dem Raum.
+  - Bunzō und Gonsuke haben neue Figuren und HD-Porträts.
+- **Handlung:** Ren greift das Spielverbot sichtbar; der Herold reagiert.
+- **Inventar:**
+  - Aktionssatz am Ziel (Desktop am Zeiger, Touch über dem Finger).
+  - Wechseln mit einem Antippen; Esc legt ab.
+- **Gespräche:**
+  - Unsichtbarer Sprecher am Ort der Stimme.
+  - Band oben mit beiden Porträts.
+  - Themen, aus denen Ren die ganze Frage stellt.
+  - Nachfragen mit „Zurück“ und Merkzeichen.
+  - Notizbuch → Frage mit einem Tipp.
+
+Herleitung, Audit, Stilguide, Bilder und Eingabezählung: `G_Bildsprache_Redesign.md`, Bilder in `bilder/g24/`.
+
+## Geprüft für 2.4
+Umgebung: Chromium (Playwright) unter Linux; Desktop 1280 × 800 mit Maus, Geräteemulation iPhone 13 quer mit Touch (CDP). Bedient über die Oberfläche; Testaufbau (Akt-III-Stand, Gegenstände geben) per Debug-Schnittstelle. **Kein physisches Telefon.** Nicht geprüft: Safari/WebKit, Firefox, Ton, Menschen als Spieler.
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Szenendurchlauf Schreibstube (Hinweise aus), Desktop und Telefon | Stimme hinter dem Schirm → Herold tritt vor → Kröte: Ren geht zum Pult, beugt sich, Hand am Blatt, Gonsuke reagiert → Spielverbot im Beutel → Bunzō: Themen „Seine Arbeit · Siegesgedicht · Lieferzettel“ → Notizbuch „Bunzō fragen: Lieferzettel“ → Nachfragen mit Brotkrume → zurück, „Lieferzettel“ markiert; keine Konsolenfehler ✓ |
+| Inventar, voller Beutel (21), Wechseln, Abbrechen, Ziel Bunzō und Dielenritze (unterer Rand) | Satz am Ziel bzw. 74 px über dem Finger; Wechseln 1 Tipp; Esc legt ab; Desktop 2 / Telefon 3 Eingaben bis zur Handlung; keine Konsolenfehler ✓ |
+| Vorher/Nachher, 5 Bildarten, gleiche Lage und Auflösung (2.3 gegen 2.4) | `bilder/g24/1…5`, keine Konsolenfehler in beiden Fassungen ✓ |
+| Spielstand aus 2.3 (Schreibstube) in 2.4 geladen | Raum, Figuren, Beutel, alle Hotspot-IDs vorhanden; keine Seitenfehler ✓ |
+
+# Fassung 2.3 (Inventar, Gespräche und Bild neu)
 
 ## Was sich geändert hat
 - **Inventar:**

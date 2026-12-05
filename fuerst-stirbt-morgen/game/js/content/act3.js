@@ -147,10 +147,10 @@ function pultLayer(S, G) {
   l.poly([[131, 104], [186, 104], [189, 111], [128, 111]], function (x, y) { const refl = Math.max(0, 1 - Math.hypot((x - 140) / 16, (y - 106) / 4)); return ramp(R('k0 k1 k2 g0 g1 g2'), 0.2 + refl * 0.55 + (x - 128) / 600, x, y); });
   m.lacquer(l, 128, 111, 61, 2, { lit: -1 }); l.hl(129, 135, 111, F.g4);
   // Tuschstein, Pinsel
-  l.rect(133, 106, 6, 3, F.g0); l.rect(134, 107, 2, 1, F.k0); l.line(137, 105, 141, 104, F.b4); l.px(141, 104, F.k1);
-  if (!G.flags['a3.verbot']) { l.rect(141, 105, 14, 4, function (x, y) { return ramp(R('w2 w3 w4'), 0.7 - (x - 141) / 40, x, y); }); l.rect(152, 106, 2, 2, F.r3); l.hl(143, 149, 108, F.w1); }
+  l.rect(146, 106, 6, 3, F.g0); l.rect(147, 107, 2, 1, F.k0); l.line(150, 105, 154, 104, F.b4); l.px(154, 104, F.k1);   // Tuschstein vor Bunzō
+  if (!G.flags['a3.verbot']) { l.rect(129, 105, 14, 4, function (x, y) { return ramp(R('w2 w3 w4'), 0.7 - (x - 129) / 40, x, y); }); l.rect(140, 106, 2, 2, F.r3); l.hl(131, 137, 108, F.w1); }   // 2.4: linkes Pultende – Ren greift von links, Bunzō bleibt sichtbar
   // Jadekröte: liegt auf dem Verbot – oder danach allein auf dem Lack
-  const kx = 144, ky = 101;
+  const kx = 131, ky = 101;
   l.ellipse(kx + 3.5, ky + 3.5, 4, 2.6, function (x, y) { return ramp(R('p1 p2 p3 p4 t5'), 0.5 - (y - ky - 2) / 6 - (x - kx) / 22, x, y); });
   l.ellipse(kx + 5.5, ky + 2, 1.8, 1.5, function (x, y) { return ramp(R('p2 p3 p4 t5'), 0.65 - (y - ky) / 5, x, y); });
   l.px(kx + 5, ky + 1, F.t6); l.px(kx + 7, ky + 1, F.k1); l.px(kx + 1, ky + 5, F.p1); l.px(kx + 6, ky + 5, F.p1); l.px(kx + 2, ky + 2, F.t6);
@@ -199,11 +199,11 @@ FS.room({
   },
   hotspots: [
     FS.ZUM_PLAN(0, 34, 20, 76, [16, 128, 'L']),
-    { id: 'pult', name: 'Pult', r: [126, 103, 64, 18], st: [136, 125, 'R'], schau: 'Bunzōs Pult: frische Bögen, ein Tuschstein, eine Kröte aus grüner Jade als Briefbeschwerer, ein Kassenbuch.' },
+    { id: 'pult', name: 'Pult', r: [126, 103, 64, 18], st: [116, 125, 'R'], schau: 'Bunzōs Pult: frische Bögen, ein Tuschstein, eine Kröte aus grüner Jade als Briefbeschwerer, ein Kassenbuch.' },
     { id: 'kassenbuch', name: 'Kassenbuch', r: [171, 101, 12, 9], st: [194, 125, 'L'], schau: async function (A) { if (!A.f('a3.duell') && !A.f('a3.heroldWeg')) { await A.npcGeste('bunzo', 'wipe', 500); return A.sagt('bunzo', 'Das Kassenbuch ist geheim! Wenigstens bis zum Mittag!'); } await A.greifZu(176, 105); await A.doku('Kassenbuch der Schreibstube (Auszug)', 'Gedicht für den Zweikampf, eine Fassung – „auf den Sieg des Hayami Ren“.\nBezahlt von: Sōma Daigo, Hauptmann der Torwache. Zwei Silberstücke.\n\nRede für den Herold – „auf den Sieg des Sōma“ – im Auftrag des Kanzlers. Unbezahlt.'); A.set('a3.kassenbuch'); await A.sag('Daigo hat ein Gedicht auf meinen Sieg bezahlt. Vor dem Kampf. Ein Mann, der gewinnen will, kauft keine Verse für den Gegner.'); A.notiz('Kassenbuch: Daigo hat vor dem Duell ein Siegesgedicht auf MICH bezahlt.'); if (A.f('a3.duell')) A.set('a3.absicht'); A.aufgabe(); } },
     { id: 'gedichtHot', name: 'Gedicht auf dem Pult', r: [156, 101, 14, 9], st: [180, 125, 'L'], when: function (S, G) { return !G.flags['a3.gedicht']; }, schau: 'Ein Bogen mit roten Rändern. Darauf ein Gedicht, die Tusche noch frisch. Ich lese meinen Namen.',
       nimm: async function (A) { if (!A.f('a3.heroldWeg')) { await A.npcGeste('bunzo', 'wipe', 500); await A.sagt('bunzo', 'Nicht anfassen! Das ist für später! Für nach dem … ich meine, für einen Fall, der eintreten könnte!'); return; } await A.greifZu(163, 106, { dann: function () { A.set('a3.gedicht'); A.gib('gedicht'); } }); await A.sagt('bunzo', 'Das … das gehört dem Herold. Oder dem Sieger. Wer von euch auch immer … ach, nehmt es. Ich schreibe heute ohnehin alles zweimal.'); } },
-    { id: 'kroete', name: 'Jadekröte', r: [140, 98, 16, 12], st: [136, 125, 'R'], when: function (S, G) { return !G.flags['a3.verbot']; }, schau: 'Eine Kröte aus Jade. Darunter ein Bogen mit dem Siegel des Kanzlers. Ich lese „Suzu“ und „untersagt“.',
+    { id: 'kroete', name: 'Jadekröte', r: [126, 98, 18, 12], st: [116, 124, 'R'], when: function (S, G) { return !G.flags['a3.verbot']; }, schau: 'Eine Kröte aus Jade. Darunter ein Bogen mit dem Siegel des Kanzlers. Ich lese „Suzu“ und „untersagt“.',
       nimm: async function (A) { return ACT3.verbotNehmen(A); } },
     { id: 'ueberwurf', name: 'Überwurf des Herolds', r: [270, 64, 28, 34], st: [262, 126, 'R'], schau: function (A) { return A.f('a3.getauscht') ? A.sag('Im Ärmel steckt jetzt mein Gedicht. Der Herold wird es mit seiner tragischen Stimme lesen.') : A.sag('Der orange Überwurf des Herolds. Im Ärmel steckt eine Rolle mit dem Siegel des Kanzlers: die Rede für nach dem Duell.'); },
       nimm: async function (A) { if (!A.f('a3.heroldWeg')) return A.sagt('gonsuke', 'Mein Überwurf! Den trage ich zu offiziellen Anlässen und zu sehr offiziellen Anlässen. Finger weg.'); await A.sag('Die Rolle im Ärmel ist die Rede des Kanzlers. Ich könnte sie austauschen. Mit etwas anderem, das gereimt ist.'); },
@@ -223,7 +223,7 @@ FS.room({
 // Die Jadekröte heben, das Verbot darunter nehmen. Ist der Herold im Raum, sieht er es mitten in der Bewegung – Ren hält inne.
 ACT3.verbotNehmen = async function (A) {
   const zeuge = !!A.npc('gonsuke') && !A.f('a3.heroldWeg') && !A.f('a3.duell');
-  await A.greifZu(147, 103, { halt: 200, dann: async function () {
+  await A.greifZu(134, 104, { halt: 200, dann: async function () {
     if (zeuge) { await A.npcBlick('gonsuke', 'L'); A.npcGeste('gonsuke', 'pose', 900); await A.sagt('gonsuke', 'Was machst du am Pult des Kanzleramts? … Das Verbot der Schauspielerin? Nimm es ruhig. Ich fand die Parodie großartig. Sag es nicht dem Kanzler. Und sag es nicht meiner Stimme, sie ist loyal.'); }
     A.set('a3.verbot'); A.gib('spielverbot');
   } });

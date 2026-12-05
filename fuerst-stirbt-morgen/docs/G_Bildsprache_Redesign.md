@@ -116,3 +116,78 @@ Das Pult ist eine eigene Ebene (y 121), Ren steht davor.
 | Thema wählen | Kurze Themen („Seine Arbeit · Siegesgedicht · Lieferzettel“); Ren stellt die ganze Frage aus dem Originaltext. Notizbuch-Marker zeigt, welche Themen aus Einträgen stammen; Gegenstands-Symbol, wenn ein Beweis dazugehört. |
 | Nachfragen | Panel mit Brotkrume („Lieferzettel ›“), konkreten Fragen und „Zurück“. Während jemand spricht, ist die Wahl ausgeblendet. Das zuletzt gewählte Thema wird markiert. |
 | Beweis ↔ Notizbuch ↔ Frage | Der Lieferzettel bleibt Gegenstand (zeigbar: „Abschrift dem Schreiber zeigen“), ist Notizbucheintrag (mit Knopf „Bunzō fragen: Lieferzettel“) und Thema. Alle drei Wege führen in denselben Zweig. |
+
+---
+
+## 7. Ergebnisse (gleiche Lage, gleiche Auflösung)
+
+Alle Paare: links Fassung 2.3, rechts 2.4. Desktop 1280 × 800, Telefon = iPhone 13 quer **emuliert** (Chromium, Touch-Ereignisse über CDP).
+
+| Bild | Inhalt |
+|---|---|
+| `bilder/g24/1_szene_ohne_hud.png` | Schreibstube (Mittag, Shoji-Licht) und Archivgewölbe (Nacht, Öllampe), ganze Szene, Bedienung ausgeblendet |
+| `bilder/g24/2_ren_bunzo_portraets.png` | Ren und Bunzō im Raum mit Gesprächsband und Porträts |
+| `bilder/g24/6_figur_portraet.png` | Figur (Welt, 3×) neben altem und neuem Porträt mit Ausdrücken – Ren, Bunzō, Gonsuke |
+| `bilder/g24/3_ermittlungshandlung.png`, `7_handlung_ablauf.png` | Spielverbot nehmen: vorher Fehlersatz ohne Bewegung, nachher Annähern → Drehen → Beugen → Hand am Blatt → Gonsuke reagiert |
+| `bilder/g24/4_inventar.png` | Abschrift in der Hand über Bunzō: vorher „worauf?“, nachher „Abschrift Bestellbuch dem Schreiber zeigen“ (Desktop am Ziel, Telefon über dem Finger) |
+| `bilder/g24/5_telefon_zeile_nachfragen.png` | Gesprochene Zeile und Nachfragen am Telefon |
+| `bilder/g24/8_abnahme_desk.png`, `8_abnahme_phone.png` | Abnahmetest |
+
+### Eingaben zählen (bewusste Klicks/Tipps ohne Laufen)
+
+| Handlung | 2.3 Desktop | 2.4 Desktop | 2.3 Telefon | 2.4 Telefon |
+|---|---|---|---|---|
+| Abschrift Bunzō zeigen | 2 | **2**, Satz vor dem Klick sichtbar | 3 (Beutel, Ding, Ziel) | **3** (Beutel, Ding, Loslassen auf dem Ziel), Satz über dem Finger |
+| Anderen Gegenstand in die Hand nehmen | 2 (×, neues Ding) – direktes Antippen löste „Das passt nicht zusammen“ aus | **1** (wechselt, wenn das Paar keine Kombination hat) | 2 | **1** |
+| Gegenstand ablegen | 1 (×, Rechtsklick); Esc öffnete das Menü | **1** (×, Rechtsklick, **Esc**) | 1 | 1 |
+| Nach dem Lieferzettel fragen (Gespräch offen) | 1, Frage in langer Liste | **1**, Thema „Lieferzettel“ mit Notizbuch-Marke | 2 (Liste rollen, wählen) | **1** |
+| Vom Notizbucheintrag zur Frage (Buch offen im Gespräch) | 3 (Buch zu, Frage in der Liste suchen, wählen) | **1** („Bunzō fragen: Lieferzettel“ im Buch) | 4 (dazu rollen) | **1** |
+
+### Inventar-Prüfungen
+- **Voller Beutel:** alle 21 Gegenstände gegeben. Desktop zeigt 16, Telefon 14, Pfeile an den Enden; Auswahl und Satz funktionieren am Rand der Reihe.
+- **Ziel am unteren Rand:** Dielenritze (Unterkante y 136 von 144) mit Totenstäbchen.
+  - Desktop: Satz „Totenstäbchen an der Dielenritze benutzen“ steht 11 px über dem Zeiger und 94 px über der Leiste.
+  - Telefon: Der Satz steht 74 px über dem Finger und überdeckt weder Finger noch Beutel.
+- **Satzbildung:** Allen 96 Gegenstands-Hotspots wurde der Dativ geprüft (Liste im Test `dat.js`). Ein Hotspot kann einen eigenen Satz tragen (`satz`). Ohne eigenen Satz greift die Regel, sonst die Anführungsform an „…“.
+
+### Abnahmetest (Hinweise aus)
+Schreibstube aus Akt III, Spielstand neu, Hotspot-Hinweise nicht gedrückt.
+1. **Eintreten:** Rens Silhouette in Indigo hebt sich links vor dem hellen Shoji ab. Die Lichtbahn führt über die Dielen zum Pult. Der Schreiber sitzt gebeugt im Licht. Das Zinnobersiegel unter der grünen Kröte ist der einzige Rotakzent am Pult. Hinter dem Wandschirm ruft eine Stimme („Ma-me-mi-mo-MU!“), dann tritt Gonsuke hervor.
+2. **Spur:** Kröte anklicken. Ren geht zum linken Pultende, beugt sich, die Hand liegt auf dem Blatt. Gonsuke dreht sich mit erhobener Rolle zu ihm, und seine Zeile steht über seinem Kopf. Danach liegt die Kröte auf blankem Lack, und das Spielverbot ist im Beutel.
+3. **Zeuge:** Bunzō ansprechen; das Band zeigt Ren links und Bunzō rechts, beide Figuren bleiben unten sichtbar. Thema „Lieferzettel“ → Ren stellt die ganze Frage → Bunzōs Geständnis → Nachfragen „Wer diktierte? · Seine Hand · Zurück“ → zurück ist „Lieferzettel“ markiert.
+- Desktop und Telefon (Emulation) ohne Konsolenfehler.
+- Gegenprobe Beweis: „Abschrift Bestellbuch dem Schreiber zeigen“ führt in denselben Zweig wie das Thema.
+
+### Getestet – und was nicht
+- **Physisches Telefon: nicht getestet.** Alle Telefonbefunde stammen aus der Chromium-Emulation (iPhone 13 quer, 750 × 338 Welt, Touch per CDP). Nicht abgedeckt: echte Fingergröße und Verdeckung, Safari/WebKit-Rendering, Leistung, Notch und sichere Bereiche, Ton.
+- Spielstand-Kompatibilität: Stand aus 2.3 in der Schreibstube gespeichert, in 2.4 geladen. Der Raum lädt mit allen bisherigen Hotspot-IDs, ohne Seitenfehler.
+
+---
+
+## 8. Restarbeit (Grafik anderer Orte)
+
+| Ort | Was zu tun ist |
+|---|---|
+| Küche, Papierladen, Werkstatt, Steg | Große helle Putz-/Papierflächen verschatten; Fluchtpunkt-Boden; `smooth:'aus'` mit `FS.mat` neu zeichnen |
+| Fähre, Hof | Nebel-Postprozess zurücknehmen, Kontrast in den Spielebenen, Nebel nur hinten |
+| Duellhof | Kies von Weiß auf Grau-Indigo; Lichtquelle (Nachmittag) und Schattenseite festlegen |
+| Steg, Tor | Wiederholte Blöcke brechen (Variation, Verwitterung), Kontaktschatten für Figuren |
+| Garderobe | Gesättigtes Flachblau ersetzen; Requisiten auf den Boden stellen (Schatten, Überschneidung) |
+| Galerie | Ayame von der Wandfarbe trennen (Kleidungsrampe oder Wandton) |
+| Figuren | Shinkichi, Höfling, Kaede: eigene Silhouette und Farbsignatur wie bei Bunzō/Gonsuke; HD-Porträts für alle Sprechrollen (bisher Ren, Bunzō, Gonsuke) |
+| Raumlicht | `room.light` für alle neu gezeichneten Räume setzen (Figurenlicht und Schattenrichtung) |
+| Themen | `thema`/`notiz`-Felder für die Gespräche der übrigen Akte nachtragen (bisher Bunzō und Gonsuke) |
+
+## 9. Geänderte Dateien
+
+| Datei | Änderung |
+|---|---|
+| `game/js/art/scenery.js` | `FS.mat`: Holz, Papier, Lack, Lichtbahn |
+| `game/js/content/act3.js` | Schreibstube neu (Raum, Pult- und Schirmebene, Hotspots, unsichtbarer Sprecher, Griff mit Zeugenreaktion, Themen, Nachfragen, Beweis ↔ Thema) |
+| `game/js/content/act4.js` | Archivgewölbe neu: Nacht, Öllampe, Mondschlitz, Regale, eiserne Tür, Vordergrundkisten |
+| `game/js/art/world.js` | Glättung abschaltbar, Schatten von der Lichtquelle weg; alte Nachzeichnungen für die zwei Räume entfernt |
+| `game/js/engine/engine.js` | Figurenlicht, `greifZu`, `ruf`, Gesprächsband-Bindung, `renFragt`, Aktionssatz mit Dativregel, `canCombine` |
+| `game/js/engine/figure.js` | Posen `bendReach`, `seizaSchreib`; Haltung `stoop`; Pinsel, Tintenhände |
+| `game/js/art/cast.js`, `portraits.js` | Bunzō und Gonsuke neu; HD-Porträts 64 × 76 mit Ausdrücken |
+| `game/js/engine/ui.js`, `game/css/game.css`, `game/index.html` | Gesprächsband, Themen mit Notizbuch-Marke, Brotkrume, „zuletzt“, Aktionssatz (Hover/Touch), Wechseln mit einem Antippen, Esc legt ab, Hinweise weichen Panels aus |
+| `game/js/engine/book.js` | „{Figur} fragen: {Thema}“ an passenden Notizbucheinträgen |

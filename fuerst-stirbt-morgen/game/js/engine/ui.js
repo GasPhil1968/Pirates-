@@ -321,7 +321,7 @@ function showChoice(c) {
     b.addEventListener('click', function (ev) { ev.stopPropagation(); pickChoice(c, op, i); }); box.appendChild(b);
   });
   wahl.appendChild(box);
-  wahl.classList.add('on', 'arming'); dlgOpen = true; renderInv(); placeChoice();
+  wahl.classList.add('on', 'arming'); dlgOpen = true; renderInv(); placeChoice(); if ($('toast').classList.contains('on')) placeToast();
   const more = function () { wahl.classList.toggle('mehr', box.scrollHeight - box.clientHeight - box.scrollTop > 4); }; box.addEventListener('scroll', more); more();
   box.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: true });
   clearTimeout(c.armTm); c.armTm = setTimeout(function () { wahl.classList.remove('arming'); }, 320);
@@ -430,7 +430,7 @@ document.addEventListener('keydown', function (e) {
   if (e.key === ' ' || e.key === 'Enter') { if (document.activeElement && document.activeElement.tagName === 'BUTTON' && !speechQ) return; e.preventDefault(); UI.skipSpeech(); }
   if (e.key === 'ArrowDown' && dbox.classList.contains('on')) dtext.scrollBy({ top: 40, behavior: 'smooth' });
   if (e.key === 'ArrowUp' && dbox.classList.contains('on')) dtext.scrollBy({ top: -40, behavior: 'smooth' });
-  if (e.key === 'Escape') { if ($('book').classList.contains('on')) FS.BOOK.close(); else if ($('inspect').classList.contains('on')) closeInspect(); else if (modal.classList.contains('on')) closeModal(); else if (G.mode() !== 'title') UI.menu(); }
+  if (e.key === 'Escape') { if ($('book').classList.contains('on')) FS.BOOK.close(); else if ($('inspect').classList.contains('on')) closeInspect(); else if (modal.classList.contains('on')) closeModal(); else if (held) UI.holdItem(null); else if (G.mode() !== 'title') UI.menu(); }
   if ((e.key === 'n' || e.key === 'N') && G.mode() === 'play') FS.BOOK.open();
   if ((e.key === 'l' || e.key === 'L') && G.mode() !== 'title') UI.logPanel();
   if (e.key === 'h' || e.key === 'H') showMarks();
@@ -573,6 +573,7 @@ function bindSlot(s, id) {
     if (Math.hypot(e.clientX - dd.x0, e.clientY - dd.y0) > 9) return;   // war ein Wischen im Beutel
     const npc = choiceNpc(); if (npc) { presentItem(npc, id); return; }
     if (G.isBusy()) { UI.skipSpeech(); return; }
+    if (held && held !== id && G.canCombine && !G.canCombine(held, id)) { UI.holdItem(id); return; }   // 2.4: Wechseln mit einem Antippen
     if (held && held !== id) { const h = held; UI.holdItem(null); G.combine(h, id).then(function (ok) { if (!ok && FS.GS.inv.indexOf(h) >= 0 && G.mode() === 'play') UI.holdItem(h, 'nope'); }); return; }
     if (held === id) { UI.holdItem(null); return; }
     UI.holdItem(id);
@@ -598,7 +599,12 @@ function closeInspect() { $('inspect').classList.remove('on'); }
 UI.itemGained = function (id) { fresh[id] = 1; if (L.mode === 'overlay') $('b-beutel').classList.add('ping'); UI.clue('In den Beutel', FS.G.itemName(id), UI.icon(id)); };
 
 // ------------------------------------------------------------------ Meldungen
-UI.toast = function (t, ms) { const e = $('toast'); e.textContent = t; e.classList.add('on'); clearTimeout(e._tm); e._tm = setTimeout(function () { e.classList.remove('on'); }, ms || 2400); };
+UI.toast = function (t, ms) { const e = $('toast'); e.textContent = t; placeToast();
+  e.classList.add('on'); clearTimeout(e._tm); e._tm = setTimeout(function () { e.classList.remove('on'); }, ms || 2400); };
+// 2.4: nie über einem offenen Auswahlpanel – in die freie Bildhälfte daneben (auch wenn das Panel erst danach aufgeht)
+function placeToast() { const e = $('toast'); e.style.left = ''; e.style.maxWidth = '';
+  const w = $('wahl'), par = e.offsetParent; if (w && par && w.offsetParent && getComputedStyle(w).display !== 'none' && w.getBoundingClientRect().width) { const r = w.getBoundingClientRect(), pr = par.getBoundingClientRect(), mid = (r.left + r.right) / 2 - pr.left; const left = mid < pr.width / 2, free = left ? (r.right - pr.left + pr.width) / 2 : (r.left - pr.left) / 2, fw = left ? pr.right - r.right : r.left - pr.left; e.style.left = Math.round(free) + 'px'; e.style.maxWidth = Math.round(fw - 16) + 'px'; }
+  }
 UI.clue = function (k1, k2, img) { const e = $('clue'); e.innerHTML = (img ? '<img src="' + img + '" alt="">' : '<span class="st" aria-hidden="true">証</span>') + '<div><div class="k1">' + esc(k1) + '</div><div class="k2">' + esc(k2) + '</div></div>'; e.classList.remove('on'); e.style.top = ''; void e.offsetWidth; e.classList.add('on'); clueDodge(); };
 UI.heart = function (id, pos) { const e = el('div', 'heart', '♥'); const p = pos || [0.5, 0.3]; e.style.left = (L.sx + p[0] * L.sw) + 'px'; e.style.top = (L.sy + Math.max(0.1, p[1]) * L.sh) + 'px'; layer.appendChild(e); setTimeout(function () { e.remove(); }, 1500); };
 UI.taskPing = function () { $('b-buch').classList.add('ping'); };

@@ -365,6 +365,7 @@ async function combine(a, b) {
   return ok;
 }
 G.combine = combine;
+G.canCombine = function (a, b) { return !!(COMBOS[[a, b].sort().join('+')] || (ITEMS[a] && ITEMS[a].failWith && ITEMS[a].failWith[b]) || (ITEMS[b] && ITEMS[b].failWith && ITEMS[b].failWith[a])); };   // 2.4: sonst wechselt das Antippen
 async function lookItem(id) { if (busy) return; busy++; try { const it = ITEMS[id]; await runHandler(typeof it.look === 'function' ? it.look : (it.look || 'Nichts Besonderes.'), { key: 'look:' + id }); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); } }
 async function useItemAlone(id) { if (busy) return; busy++; try { const it = ITEMS[id]; if (it.use) await runHandler(it.use, { key: 'use:' + id }); else await API.sag(it.useText || 'Allein bringt das nichts. Ich brauche etwas, woran ich es benutze.'); if (room && room.check && mode !== 'title') await room.check(API); if (room && FS.afterAction && mode !== 'title') await FS.afterAction(API); } catch (e) { report(e); } finally { busy = Math.max(0, busy - 1); FS.UI.renderInv(); } }
 G.lookItem = lookItem; G.useItemAlone = useItemAlone;
@@ -415,8 +416,28 @@ G.hotspotMarks = function () { if (!room || (mode !== 'play' && mode !== 'closeu
 function actionPhrase(item, h) {
   const nm = itemName(item); if (h.satz && h.satz[item]) return h.satz[item];
   if (h.npc) { const a = ACT[h.npc], c = a && a.cast; return nm + ' ' + ((c && c.dat) || hsName(h).split(' ').pop()) + ' zeigen'; }
-  return nm + ' mit ' + (h.dat || hsName(h)) + ' benutzen';
+  return nm + ' ' + (h.dat || datOrt(hsName(h))) + ' benutzen';
 }
+// 2.4: „an der Dielenritze“, „am weißen Kies“, „an Daigos Schwert“, „an den Regalen“ – Dativ aus dem Hotspot-Namen
+const FEM = /(e|ung|ei|heit|keit|schaft|ion|tät|ur|tür|wand|nis|kunft|macht|haut|hand|bank|nacht|luft|schrift|wacht|statt|kraft|maus|gans|laus|frucht|flucht|furt|glut|brut|saat|naht|tracht|rast|last|fracht|liste|leiter|mauer|feder|kammer|kiste|matte|kiefer|anda|trommel|nadel|gabel|schachtel|kugel|insel|tafel|regel)$/i;
+const MN_E = /(käse|auge|ende|erbe|gebirge|gemälde|getreide|gewebe|gebäude|vorhänge|gehege|zubehör|knie|kokue|krise|stelle?n)$/i;
+const PLUR = /(regale|rollen|steine|bretter|bücher|kisten|fässer|krüge|säcke|schalen|truhen|töpfe|laternen|stäbe|stufen|planken|schriftrollen|kästen|körbe|reste|spuren|papiere|vorräte|kostüme|masken|figuren|kerben|kraniche|münzen|scherben|fäden|tücher|gewänder)$/i;
+function adjDat(a) { const l = a.charAt(0).toLowerCase() + a.slice(1); return l.replace(/(es|er|e|en)$/, '') + 'en'; }
+function datOrt(name) {
+  let n = String(name).replace(/\s*\([^)]*\)/g, '').replace(/[„“"]/g, '').trim();
+  if (!/\sund\s/.test(n) && /^[A-ZÄÖÜ][a-zäöüß]+[^u]s\s/.test(n) && !/^(Altes|Leeres|Großes|Kleines|Rotes|Schwarzes|Weißes|Neues|Eisernes|Hölzernes|Offenes|Halbes)\s/.test(n)) return 'an ' + n;   // Daigos Schwert
+  if (/[:·]|\sund\s/.test(n) || /^(Die|Der|Das|Zum|Zur|Zurück|Ins|Im|Am|Nach|Den)\s/.test(n) || /\s[a-zäöü]+en$/.test(n)) return 'an „' + n + '“';
+  if (/^Mein\s/.test(n)) return 'an meinem ' + n.slice(5);
+  if (/^Meine\s/.test(n)) return 'an meiner ' + n.slice(6);
+  const m = n.split(/\s(?=(?:mit|aus|des|der|vom|von|im|am|an|auf|unter|hinter|über|für|zum|zur|neben)\s)/); const head = m[0], rest = m.length > 1 ? ' ' + m.slice(1).join(' ') : '';
+  const w = head.split(' '), noun = w[w.length - 1], adj = w.slice(0, -1);
+  if (adj.some(function (x) { return /^[a-zäöü]/.test(x) || !/(e|er|es|en)$/.test(x); }) || w.length > 3) return 'an „' + n + '“';
+  const plur = PLUR.test(noun), fem = !plur && FEM.test(noun) && !MN_E.test(noun);
+  const nn = plur && !/[ns]$/.test(noun) ? noun + 'n' : noun;
+  const a = adj.map(adjDat).join(' ');
+  return (plur ? 'an den ' : fem ? 'an der ' : 'am ') + (a ? a + ' ' : '') + nn + rest;
+}
+G.datOrt = datOrt;
 G.actionPhrase = actionPhrase;
 G.useLabel = function (item, rx, ry) { if (!room || (mode !== 'play' && mode !== 'closeup')) return null; const hs = hitHotspots(rx, ry).filter(function (h) { return !h.exit; }); if (!hs.length) return null; const r = hsRect(hs[0]); return { text: actionPhrase(item, hs[0]), fx: r ? (r[0] + r[2] / 2 - camX) / W : null, fy: r ? r[1] / SH : null }; };
 G.hoverName = function (rx, ry) { if (!room || busy || mode === 'title') return ''; const hs = hitHotspots(rx, ry); return hs.length ? hsName(hs[0]) : ''; };

@@ -1,5 +1,5 @@
 DER FÜRST STIRBT ERST MORGEN
-Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.3
+Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.4
 Für Erwachsene: Intrige, blutige Schwertkämpfe, Shinobi, Seppuku und Enthauptung (als Schattenspiel hinter einem
 Papierschirm), erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“ stellbar). Ren kann nicht sterben und nicht steckenbleiben.
 
@@ -22,10 +22,17 @@ BEDIENUNG
     öffnet „Innehalten“. Hochkant gehalten bittet das Spiel ums Drehen – oder „Quer weiterspielen“ legt das Bild quer.
   • Beutel: Gegenstand antippen – er ist in der Hand (Schild oben: „worauf?“, am Computer hängt er am Zeiger).
     Ziel antippen benutzt ihn, eine Person bekommt ihn gezeigt. Laufen geht weiter, der Gegenstand bleibt in der Hand,
-    auch nach einem Fehlversuch. Anderen Gegenstand antippen = kombinieren; noch einmal antippen, × oder Rechtsklick
-    = ablegen. Ansehen: lange drücken, Rechtsklick oder „Ansehen“ im Schild. Auf dem Handy schließt sich die Leiste
+    auch nach einem Fehlversuch. Über einem Ziel steht, was passiert („Abschrift dem Schreiber zeigen“) – auf dem
+    Handy über dem Finger, solange er auf dem Ziel liegt; Loslassen führt es aus. Anderen Gegenstand antippen =
+    kombinieren, wenn die beiden zusammengehören, sonst nimmt Ren den neuen in die Hand. Noch einmal antippen, ×,
+    Rechtsklick oder Esc = ablegen. Ansehen: lange drücken, Rechtsklick oder „Ansehen“ im Schild. Auf dem Handy schließt sich die Leiste
     von selbst. Voller Beutel: wischen oder ‹ ›. Ziehen ins Bild oder auf einen anderen Gegenstand geht weiterhin.
-  • Gespräche: Was eine Figur im Bild sagt, steht über ihrem Kopf, in ihrer Stimmfarbe, mit einem Zipfel zu ihr hin.
+  • Gespräche: Im Gespräch steht oben ein Band mit Ren links und dem Gegenüber rechts; wer spricht, ist hell.
+    Fragen erscheinen als kurze Themen („Lieferzettel“) – Ren stellt daraus die ganze Frage. Ein Thema mit Nachfragen
+    öffnet eine eigene Liste mit „Zurück“; das zuletzt besprochene Thema ist markiert. Steht im Notizbuch etwas, das
+    zu einem Thema passt, kann man von dort direkt fragen („Bunzō fragen: Lieferzettel“). Stimmen, deren Sprecher
+    man nicht sieht, stehen dort, woher sie kommen.
+    Außerhalb von Gesprächen steht, was eine Figur sagt, über ihrem Kopf, in ihrer Stimmfarbe.
     Lange Sätze kommen in Stücken (› zeigt, dass es weitergeht); Antippen blättert weiter. Solange jemand spricht,
     treten Beutel, Register und Ortsname zurück. Antworten erscheinen auf einer dunklen Tafel neben den Figuren:
     rote Raute = neu, hohle Raute = schon gefragt (Tasten 1–9). „Zeigen“ in der Tafel oder ein Gegenstand aus dem

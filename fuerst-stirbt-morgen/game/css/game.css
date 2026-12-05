@@ -177,7 +177,7 @@ button:focus-visible { outline: 1px solid var(--washi3); outline-offset: 3px; }
 .menu button:hover::before { content: ''; position: absolute; left: 0; top: 10px; bottom: 10px; width: 2px; background: var(--shu); }
 
 /* ---------------------------------------------------------------- Meldungen */
-#toast { position: absolute; left: 50%; bottom: 30%; transform: translateX(-50%); padding: 6px 16px 7px; font: italic 500 17px var(--f-quiet); color: var(--washi); background: rgba(16,18,22,.86); opacity: 0; transition: opacity .35s; pointer-events: none; z-index: 40; max-width: 92%; text-align: center; }
+#toast { position: absolute; left: 50%; bottom: 7%; transform: translateX(-50%); padding: 6px 16px 7px; font: italic 500 17px var(--f-quiet); color: var(--washi); background: rgba(16,18,22,.86); opacity: 0; transition: opacity .35s; pointer-events: none; z-index: 40; max-width: 92%; text-align: center; }
 #toast.on { opacity: 1; }
 /* Neue Spur: ein Streifen kühles Papier und ein einziger Zinnoberstempel */
 #clue { position: absolute; left: 50%; top: 13%; transform: translateX(-50%); pointer-events: none; z-index: 41; opacity: 0; display: flex; align-items: center; gap: 12px; padding: 8px 18px 9px 12px; color: var(--ink); background: var(--grain), linear-gradient(180deg, #ecedea, #e0e2de); box-shadow: 0 4px 16px rgba(0,0,0,.4); clip-path: polygon(0 6%, 2% 0, 98% 4%, 100% 0, 99% 95%, 97% 100%, 2% 96%, 0 100%); }

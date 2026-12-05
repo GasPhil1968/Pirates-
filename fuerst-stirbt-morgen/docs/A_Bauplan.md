@@ -161,3 +161,12 @@ Hergeleitet in `F_KathyRain_Redesign.md`. Zustände und Spielstände bleiben unv
 - **Band oben auf dem Handy** (`#dbox.oben`): zwischen Fächer und Registern. Breite und Höhe richten sich nach dem Text (`fitBox`). Die Kreuzverhör-Leiste liegt darunter.
 - **Glättung je Raum:** `smooth: 'fein'` (zwei schwächere Durchgänge) für Räume mit dünnen Rätselgegenständen.
 
+
+
+## 10. Fassung 2.4 – Bildsprache, Inventar, Gespräche
+
+- **Räume** können ohne Laufzeit-Glättung gezeichnet werden (`smooth:'aus'`) und eine Lichtquelle tragen (`light:{x,y,shaft}`); Figuren bekommen davon Lichtkante, Schattenseite und Schattenrichtung. Materialhelfer `FS.mat` (Holz, Papier, Lack, Lichtbahn).
+- **Neu gezeichnet:** Schreibstube (Akt III, Mittag, Shoji-Licht, Wandschirm als Bühne für den Herold) und Archivgewölbe (Akt IV, Nacht, Öllampe, Mondschlitz). Hotspot-IDs, Rätsel und Texte sind unverändert; nur Rechtecke und Standpunkte sind angepasst. Spielstände aus 2.3 laden.
+- **API:** `A.greifZu(x, y, {dann, halt})` (Ren greift sichtbar, wählt Hocke/Beugen/Stehen/Hochgreifen nach Höhe), `A.ruf(id, text, [x, y], wer)` (unsichtbarer Sprecher an einem Weltpunkt).
+- **Gesprächsoptionen** können `thema` (Kurzname), `notiz` (Regex auf Notizbucheinträge) und `item` (Beweis) tragen; `A.wahl(opts, {nach})` öffnet Nachfragen mit Brotkrume. Das Notizbuch bietet bei offener Wahl „{Figur} fragen: {Thema}“ an.
+- **Aktionssatz:** Hotspots können `satz:{item:'…'}` tragen; sonst „{Ding} {Dativ der Figur} zeigen“ (`cast.dat`) bzw. „{Ding} an der/am … benutzen“ (Dativregel `G.datOrt`).
