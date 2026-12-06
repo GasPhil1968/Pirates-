@@ -98,7 +98,7 @@ WORLD.post = function (out, o) {
   if (o.casters && o.bg) shadows(out, o);
   WORLD.grade(out, mode);
   lights(out, o);
-  snapPal(out, gradeOf(mode));   // Licht, Schatten, Nebel und Vignette rasten auf die Raumpalette ein
+  snapPal(out, gradeOf(mode), o.kx | 0);   // Muster hängt an der Welt (kx), nicht am Schirm – kein Krabbeln beim Schwenk. Licht, Schatten, Nebel und Vignette rasten auf die Raumpalette ein
   // Abblende und Weißblitz der Zwischensequenzen
   if (o.dim > 0 || o.white > 0) { const d = 1 - Math.min(1, o.dim || 0), w = Math.min(1, o.white || 0); for (let i = 0; i < out.length; i += 4) { out[i] = out[i] * d + (255 - out[i] * d) * w; out[i + 1] = out[i + 1] * d + (255 - out[i + 1] * d) * w; out[i + 2] = out[i + 2] * d + (250 - out[i + 2] * d) * w; } }
 };
@@ -161,10 +161,10 @@ function snapTable(g) {
     for (let k = 0; k < pal.length; k++) { const q = pal[k], dr = r - q[0], dg = gg - q[1], db = b - q[2], d = dr * dr * 3 + dg * dg * 4 + db * db * 2; if (d < bd) { bd = d; bi = k; } } t[i] = bi; }
   S = { t: t, pal: pal }; SNAP.set(key, S); if (SNAP.size > 24) SNAP.delete(SNAP.keys().next().value); return S;
 }
-function snapPal(out, g) {
+function snapPal(out, g, kx) {
   const S = snapTable(g), t = S.t, pal = S.pal;
   for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) {
-    const o = (BAY4[(y & 3) * 4 + (x & 3)] - 7.5) * 1.2;
+    const o = (BAY4[(y & 3) * 4 + ((x + kx) & 3)] - 7.5) * 1.2;
     const r = Math.max(0, Math.min(255, out[p] + o)) >> 3, gg = Math.max(0, Math.min(255, out[p + 1] + o)) >> 3, b = Math.max(0, Math.min(255, out[p + 2] + o)) >> 3;
     const c = pal[t[(r << 10) | (gg << 5) | b]]; out[p] = c[0]; out[p + 1] = c[1]; out[p + 2] = c[2];
   }

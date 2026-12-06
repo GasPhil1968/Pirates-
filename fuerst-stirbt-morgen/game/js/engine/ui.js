@@ -55,6 +55,8 @@ function fontTiers(u, H) {
 }
 let FONT = null; UI.font = function () { return FONT; };
 // ------------------------------------------------------------------ Layout: Welt füllt den Schirm; Bedienung darüber oder darunter
+// 2.6: Pixelbilder (Porträts, Symbole) nur in ganzen Vielfachen ihrer Gerätepixel – nächstliegendes Vielfaches zur Wunschgröße
+function pxFit(native, want) { const d = window.devicePixelRatio || 1; const k = Math.max(1, Math.floor(want * d / native + 0.35)); return native * k / d; }
 function layout() {
   const vw = window.innerWidth, vh = window.innerHeight, portrait = vh > vw * 1.05;
   const rot = portrait && wantRot;
@@ -64,12 +66,17 @@ function layout() {
   if (rot) { wrap.style.width = W + 'px'; wrap.style.height = H + 'px'; wrap.style.transform = 'rotate(90deg) translate(0, -' + vw + 'px)'; }
   else { wrap.style.width = wrap.style.height = wrap.style.transform = ''; }
   let sw = W, sh = W / A; if (sh > H) { sh = H; sw = H * A; }
+  // 2.6: die Welt nur in ganzen Gerätepixeln vergrößern – jedes Weltpixel gleich breit, kein Flimmern beim Kameraschwenk.
+  // Der Rest wird schmaler Rand. Nur auf Kleinstschirmen (unter 2 Gerätepixel je Weltpixel) bleibt der krumme Faktor.
+  const dpr = window.devicePixelRatio || 1, snapD = function (v) { return Math.round(v * dpr) / dpr; };
+  const kW = Math.floor(sw * dpr / 320); if (kW >= 2) { sw = 320 * kW / dpr; sh = 144 * kW / dpr; }
   document.documentElement.style.setProperty('--H', H + 'px'); document.documentElement.style.setProperty('--Wf', W + 'px');
   wrap.classList.toggle('short', H < 520);
   if ($('title').classList.contains('on')) {   // Titelbild randlos: füllt den Schirm, Blick leicht nach rechts (Burg, Ren)
     sh = H; sw = H * A; if (sw < W) { sw = W; sh = W / A; }
-    const sx = Math.round((W - sw) * 0.66), sy = Math.round((H - sh) * 0.5);
-    Object.assign(stage.style, { left: sx + 'px', top: sy + 'px', width: Math.round(sw) + 'px', height: Math.round(sh) + 'px' });
+    const kT = Math.ceil(sw * dpr / 320 - 0.001); sw = 320 * kT / dpr; sh = 144 * kT / dpr;   // randlos, aber ganzzahlig
+    const sx = snapD((W - sw) * 0.66), sy = snapD((H - sh) * 0.5);
+    Object.assign(stage.style, { left: sx + 'px', top: sy + 'px', width: sw + 'px', height: sh + 'px' });
     lower.style.display = 'none'; ctl.style.display = fold.style.display = 'none'; L = { mode: 'title', rot: rot, W: W, H: H, sx: sx, sy: sy, sw: sw, sh: sh, u: sw / 320, vw: vw, vh: vh, phone: H < 520 };
     document.documentElement.style.setProperty('--u', (sw / 320) + 'px'); fontTiers(Math.min(W / 320, H / 144), H); return;
   }
@@ -77,8 +84,8 @@ function layout() {
   const dh = Math.round(phone ? Math.min(H * 0.25, Math.max(64, H * 0.18)) : Math.max(112, Math.min(160, H * 0.19)));
   const spare = H - sh, below = spare >= Math.min(dh, 120) + 6;
   const lh = below ? Math.min(spare, dh + 14) : 0;
-  const sx = Math.round((W - sw) / 2), sy = Math.round(below ? (H - sh - lh) / 2 : (H - sh) / 2);
-  Object.assign(stage.style, { left: sx + 'px', top: sy + 'px', width: Math.round(sw) + 'px', height: Math.round(sh) + 'px' });
+  const sx = snapD((W - sw) / 2), sy = snapD(below ? (H - sh - lh) / 2 : (H - sh) / 2);
+  Object.assign(stage.style, { left: sx + 'px', top: sy + 'px', width: sw + 'px', height: sh + 'px' });
   const u = sw / 320; document.documentElement.style.setProperty('--u', u + 'px'); fontTiers(u, H);
   L = { mode: below ? 'below' : 'overlay', rot: rot, W: W, H: H, sx: sx, sy: sy, sw: sw, sh: sh, u: u, vw: vw, vh: vh, phone: phone };
   const fs = phone ? 15 : (sw > 1100 ? 18 : 17);
@@ -88,7 +95,7 @@ function layout() {
   stage.classList.toggle('fold-left', !below);
   if (below) {
     // Tablet/Desktop: über der Welt liegt nichts. Beutel, Notizbuch und Innehalten wohnen auf dem Tuch darunter.
-    const ly = sy + sh; Object.assign(lower.style, { display: 'block', left: sx + 'px', top: ly + 'px', width: Math.round(sw) + 'px', height: Math.round(lh) + 'px' });
+    const ly = sy + sh; Object.assign(lower.style, { display: 'block', left: sx + 'px', top: ly + 'px', width: sw + 'px', height: Math.round(lh) + 'px' });
     const m = 10, bh = lh - 2 * m - 6, flat = lh < 96, cw = flat ? 250 : 168;
     ctl.className = 'board'; fold.className = 'fold board';
     // flaches Brett (Handy hochkant, gedreht): Notizbuch und Innehalten nebeneinander statt übereinander
@@ -97,8 +104,8 @@ function layout() {
     dbox._full = { l: sx + sw * 0.03, t: ly + m + 6, w: sw - cw - sw * 0.03 - 18, h: bh, center: false };
     Object.assign(tray.style, { left: (sx + 14) + 'px', top: (ly + m) + 'px', width: (sw - cw - 28) + 'px', height: (lh - 2 * m) + 'px' });
     tray.classList.add('fixed'); tray.classList.remove('on');
-    document.documentElement.style.setProperty('--slot', Math.round(Math.min(72, lh - 34)) + 'px');
-    document.documentElement.style.setProperty('--por', Math.round(Math.min(72, bh - 16)) + 'px');
+    document.documentElement.style.setProperty('--slot', Math.round(Math.min(72, lh - 34)) + 'px'); document.documentElement.style.setProperty('--ico', pxFit(24, Math.min(72, lh - 34) * 0.66) + 'px');
+    document.documentElement.style.setProperty('--por', pxFit(48, Math.min(72, bh - 16)) + 'px');
   } else {
     lower.style.display = 'none';
     // Handy: zwei schmale Register hängen oben rechts vom Bildrand, das Eselsohr sitzt in der Ecke oben links
@@ -110,10 +117,10 @@ function layout() {
     const cwid = (ctl.offsetWidth || 170) + 14;   // zwischen Eselsohr und Registern
     dbox._full = { l: sx + 56, t: sy + m, w: sw - 56 - cwid, h: Math.round(Math.max(bh, sh * 0.3)), center: true };
     const th = Math.round(Math.min(80, Math.max(60, sh * 0.18)));
-    Object.assign(tray.style, { left: sx + 'px', top: (sy + sh - th) + 'px', width: Math.round(sw) + 'px', height: th + 'px' });
+    Object.assign(tray.style, { left: sx + 'px', top: (sy + sh - th) + 'px', width: sw + 'px', height: th + 'px' });
     tray.classList.remove('fixed');
-    document.documentElement.style.setProperty('--slot', (th - 16) + 'px');
-    document.documentElement.style.setProperty('--por', '46px');
+    document.documentElement.style.setProperty('--slot', (th - 16) + 'px'); document.documentElement.style.setProperty('--ico', pxFit(24, (th - 16) * 0.66) + 'px');
+    document.documentElement.style.setProperty('--por', pxFit(48, 46) + 'px');
   }
   if (!showCtl) ctl.style.visibility = 'hidden';
   dbox.classList.toggle('compact', !below && sw > 600 && phone);
@@ -248,10 +255,15 @@ function worldLine(text, o, res, who) {
 const band = $('band'), bandT = $('band-t'), bandWho = $('band-who'), bandTx = $('band-tx'), bandL = $('band-l'), bandR = $('band-r'), bandShown = $('band-shown');
 function bandAllowed(o) { return !!o.talk && !o.narr && !o.unseen && FS.SET.rede !== 'streifen' && L.mode !== 'title' && G.mode() === 'play'; }
 function bandPor(slot, id, expr, aktiv) {
-  const key = id + ':' + expr; if (slot._k !== key) { slot.innerHTML = ''; const c = id ? ((FS.portraitHD && FS.portraitHD(id, expr)) || (FS.portrait && FS.portrait(id, expr))) : null; if (c) slot.appendChild(c); slot._k = key; slot._has = !!c; }
+  const key = id + ':' + expr; if (slot._k !== key) { slot.innerHTML = ''; const c = id ? ((FS.portraitHD && FS.portraitHD(id, expr)) || (FS.portrait && FS.portrait(id, expr))) : null; if (c) slot.appendChild(c); slot._k = key; slot._has = !!c; slot._nw = c ? c.width : 0; slot._nh = c ? c.height : 0; }
+  porGrid(slot);
   slot.classList.toggle('on', !!slot._has); slot.classList.toggle('aktiv', !!aktiv);
 }
-function bandSize() { const w = Math.round(Math.max(50, Math.min(L.phone ? 66 : 108, L.sh * 0.19))); band.style.setProperty('--bpw', w + 'px');
+function porGrid(slot) {   // Kartengröße = ganzzahliges Vielfaches der Porträtpixel (64×76 fein, 48×56 einfach)
+  if (!slot._nw) { slot.style.width = slot.style.height = ''; return; }
+  const w = pxFit(slot._nw, band._bpw || 84); slot.style.width = w + 'px'; slot.style.height = (w * slot._nh / slot._nw) + 'px';
+}
+function bandSize() { const w = pxFit(64, Math.max(50, Math.min(L.phone ? 66 : 108, L.sh * 0.19))); band.style.setProperty('--bpw', w + 'px'); band._bpw = w; band.querySelectorAll('.bp').forEach(porGrid);
   // Handy: Eselsohr links und Register rechts hängen oben im Bild – das Band lässt ihnen Platz, statt sie zu überdecken
   if (L.mode === 'overlay') { band.style.paddingLeft = '46px'; band.style.paddingRight = ((ctl.offsetWidth || 170) + 12) + 'px'; } else { band.style.paddingLeft = ''; band.style.paddingRight = ''; } }
 function dropLoc() { $('loc').classList.remove('on'); Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (c) { if (c._weg) return; c._weg = true; try { c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); } catch (e) { } setTimeout(function () { c.remove(); }, 220); }); }
