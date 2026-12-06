@@ -66,11 +66,7 @@ FS.lerpPose = function (a, b, k) {
 FS.animPose = function (c, name, t, a) {
   const st = c.stride || 1;
   switch (name) {
-    case 'walk': {
-      const ph = a.walkPh, s = Math.sin(ph), cs = Math.cos(ph), A = 0.42 * st;
-      const p = P({ lF: [A * s, s < 0 ? -s * 0.9 * st : 0.1], lB: [-A * s, s > 0 ? s * 0.9 * st : 0.1], aF: [-0.3 * s * st + 0.05, 0.25], aB: [0.3 * s * st, 0.2], lean: 0.05 });
-      p.bob = Math.abs(cs) < 0.3 ? 1 : 0; return p;
-    }
+    case 'walk': return walkPose(c, a);
     case 'run': { const ph = a.walkPh * 1.4, s = Math.sin(ph); return P({ lean: 0.3, lF: [0.8 * s, s < 0 ? 1.4 : 0.3], lB: [-0.8 * s, s > 0 ? 1.4 : 0.3], aF: [-0.9 * s, 1.3], aB: [0.9 * s, 1.3] }); }
     case 'talk': {
       const p = P({}); const g = c.talkGest || 'hand';
@@ -89,6 +85,134 @@ FS.animPose = function (c, name, t, a) {
     }
   }
 };
+// ------------------------------------------------------------------ Gang (2.6)
+// Früher: Beinwinkel als Sinus, Hüfthöhe aus der jeweils längsten Beinstreckung plus 1 px „bob“ – zweimal je Doppelschritt
+// sackte die ganze Figur um 3 px ab (das Hüpfen), und die Füße glitten, weil Schrittweite und Wegstrecke nicht zusammenpassten.
+// Jetzt: Die Hüfte steht fest in leicht gebeugter Höhe, jeder Fuß hat ein Ziel. Im Standbein ist das Ziel ein ganzzahliger
+// Punkt auf dem Boden der Welt, gemerkt beim Aufsetzen – der Fuß bleibt dort, während der Körper darüber hinweggeht, bis die
+// Ferse sich hebt. Im Schwungbein wandert er in einem flachen Bogen unter dem Körper nach vorn. Die Phase läuft nach
+// zurückgelegter Strecke, nicht nach Zeit; die Knie folgen per Zwei-Knochen-IK.
+const GA = { beta: 0.6, hip: 0.468, lift: 0.055, heel: 0.06, blendMs: 170, settleMs: 190 };
+function gaitDims(Hs) {
+  const L = Hs * 0.505 * 0.994, hip = Hs * GA.hip, hm = Math.max(2, Math.round(Hs * GA.heel));
+  const R = Math.max(3, Math.floor(Math.sqrt(Math.max(0, L * L - hip * hip))));                   // vorn: Ferse setzt auf, Bein gestreckt
+  const Rb = Math.max(R, Math.floor(Math.sqrt(Math.max(0, L * L - (hip - hm) * (hip - hm)))));     // hinten: Ferse gehoben, Ballen am Boden
+  const stand = Math.round(Math.sin(0.02) * Hs * 0.505);   // Fußstellung der Standpose (lF/lB = ±0,02)
+  return { R: R, Rb: Rb, L: L, hm: hm, S: (R + Rb) / GA.beta, h: Math.max(2, Math.round(Hs * GA.lift)), hip: hip, standHip: (Hs * 0.255 + Hs * 0.25) * Math.cos(0.02), stand: [stand, -stand] };
+}
+// Wie weit sich die Ferse heben muss, damit das Bein den Fuß bei rel noch erreicht (Abrollen über den Ballen)
+function heelFor(D, rel) { const need = D.hip - Math.sqrt(Math.max(0, D.L * D.L - rel * rel)); return Math.max(0, Math.min(D.hm + 1, Math.ceil(need - 0.25))); }
+FS.gaitDims = gaitDims;
+function ease(k) { k = Math.max(0, Math.min(1, k)); return k * k * (3 - 2 * k); }
+function frac(v) { return v - Math.floor(v); }
+// Weltpunkt <-> Fußlage relativ zur Figur (vorwärts positiv). Nach links wird das Bild gespiegelt: Spalte ox+r landet bei rx-1-r.
+function sgnOf(a) { return a.dir === 'L' ? -1 : 1; }
+function toW(a, rel) { const rx = Math.round(a.x); return sgnOf(a) > 0 ? rx + rel : rx - 1 - rel; }
+function toRel(a, w) { const rx = Math.round(a.x); return sgnOf(a) > 0 ? w - rx : rx - 1 - w; }
+function legWorld(a, g, i) { const L = g.legs[i]; return [L.cx, L.cy]; }
+// Beginn (oder Wiederaufnahme) eines Gangs: Das weiter vorn stehende Bein wird Standbein, das andere schwingt von dort, wo es steht.
+FS.gaitStart = function (a, Hs, vx, vy) {
+  const D = gaitDims(Hs), old = a.gait && a.gait.legs ? a.gait : null;
+  const legs = [0, 1].map(function (i) { return old ? { cx: old.legs[i].cx, cy: old.legs[i].cy } : { cx: toW(a, D.stand[i]), cy: Math.round(a.y) }; });
+  const rx = Math.round(a.x), ry = Math.round(a.y), m = Math.hypot(vx, vy * 1.6) || 1, ux = vx / m, uy = vy * 1.6 / m;
+  const f = legs.map(function (L) { return (L.cx - rx) * ux + (L.cy - ry) * 1.6 * uy; });
+  const s = f[0] >= f[1] ? 0 : 1, o = 1 - s;
+  const phS = Math.max(0.12, Math.min(0.5, GA.beta * (D.R - f[s]) / (D.R + D.Rb)));
+  const g = { u: s === 0 ? phS : phS - 0.5, wb: old ? old.wb : 0, settle: null, vx: ux, vy: vy / m, legs: legs };
+  legs[s].st = 'plant'; legs[s].px = legs[s].cx; legs[s].py = legs[s].cy; legs[s].lift = 0;
+  const q = (frac(phS + 0.5) - GA.beta) / (1 - GA.beta);
+  legs[o].st = 'swing'; legs[o].q0 = Math.max(0, Math.min(0.9, q)); legs[o].fx = legs[o].cx; legs[o].fy = legs[o].cy; legs[o].lift0 = old ? (old.legs[o].lift || 0) : 0; legs[o].lift = legs[o].lift0;
+  a.gait = g; return g;
+};
+// Fortbewegung um (dx, dy) Welt-Pixel; d = Strecke im Wegmaß des Pfads (dy zählt 1,6-fach). Liefert true, wenn ein Fuß aufsetzt.
+FS.gaitMove = function (a, dx, dy, d, Hs, dt) {
+  let g = a.gait; if (!g || g.settle || !g.legs[0].st) g = FS.gaitStart(a, Hs, dx || (sgnOf(a) * 1), dy);
+  const D = gaitDims(Hs); let contact = false;
+  if (d > 0) { const m = Math.hypot(dx, dy * 1.6) || 1; g.vx = dx / m; g.vy = dy / m; }
+  g.wb = Math.min(1, g.wb + dt / GA.blendMs);
+  g.u += d / D.S;
+  const rx = Math.round(a.x), ry = Math.round(a.y);
+  const tx = rx + Math.round(D.R * g.vx), ty = ry + Math.round(D.R * g.vy);
+  [0, 1].forEach(function (i) {
+    const L = g.legs[i], ph = frac(g.u + (i ? 0.5 : 0)), inStance = ph < GA.beta;
+    if (L.st === 'swing' && inStance && ph < 0.5) {   // Aufsetzen: Ferse zuerst, der Punkt wird gemerkt
+      L.st = 'plant'; L.px = L.cx; L.py = L.cy; L.lift = 0; contact = true;
+    } else if (L.st === 'plant' && !inStance) {       // Abheben: von hier aus schwingt der Fuß nach vorn
+      L.st = 'swing'; L.q0 = Math.max(0, (ph - GA.beta) / (1 - GA.beta)); L.fx = L.cx; L.fy = L.cy; L.lift0 = 0;
+    }
+    if (L.st === 'plant') { L.cx = L.px; L.cy = L.py; L.lift = 0; L.heel = -1; }   // Ferse: aus der Geometrie, siehe gaitLegs
+    else {
+      const q = Math.max(0, Math.min(1, (ph - GA.beta) / (1 - GA.beta))), k = L.q0 >= 1 ? 1 : Math.max(0, (q - L.q0) / (1 - L.q0)), e = ease(k);
+      L.cx = Math.round(L.fx + (tx - L.fx) * e); L.cy = Math.round(L.fy + (ty - L.fy) * e);
+      L.lift = Math.round(Math.max(L.lift0 * (1 - k), D.h * Math.sin(Math.PI * k) * g.wb)); L.heel = Math.round(D.hm * Math.max(0, 1 - k / 0.35));   // Zehen lösen sich zuletzt
+    }
+  });
+  return contact;
+};
+// Halt: erst setzt das schwingende (oder das weiter entfernte) Bein neben das andere, dann das zweite, dann richtet sich die Hüfte auf.
+FS.gaitStop = function (a, Hs) {
+  const g = a.gait; if (!g) return;
+  const D = gaitDims(Hs), tgt = [0, 1].map(function (i) { return [toW(a, D.stand[i]), Math.round(a.y)]; });
+  const dist = function (i) { return Math.abs(g.legs[i].cx - tgt[i][0]) + Math.abs(g.legs[i].cy - tgt[i][1]); };
+  let first = g.legs[1].st === 'swing' ? 1 : g.legs[0].st === 'swing' ? 0 : (dist(1) > dist(0) ? 1 : 0);
+  const order = [first, 1 - first].filter(function (i) { return dist(i) > 0 || g.legs[i].lift > 0; });
+  g.settle = { order: order, k: 0, i: 0, from: null, tgt: tgt };
+  g.legs.forEach(function (L) { L.st = null; L.heel = 0; });
+};
+FS.gaitTick = function (a, dt, Hs) {
+  const g = a.gait; if (!g || !g.settle) return;
+  const s = g.settle, D = gaitDims(Hs);
+  s.tgt = [0, 1].map(function (i) { return [toW(a, D.stand[i]), Math.round(a.y)]; });   // Blickrichtung kann sich gerade drehen
+  if (s.i < s.order.length) {
+    const i = s.order[s.i], L = g.legs[i];
+    if (!s.from) s.from = [L.cx, L.cy, L.lift || 0];
+    s.k = Math.min(1, s.k + dt / GA.settleMs);
+    const e = ease(s.k), far = Math.abs(s.from[0] - s.tgt[i][0]) > 1;
+    L.cx = Math.round(s.from[0] + (s.tgt[i][0] - s.from[0]) * e); L.cy = Math.round(s.from[1] + (s.tgt[i][1] - s.from[1]) * e);
+    L.lift = Math.round(Math.max(s.from[2] * (1 - s.k), far ? D.h * 0.7 * Math.sin(Math.PI * s.k) : 0));
+    if (s.k >= 1) { s.i++; s.k = 0; s.from = null; }
+    if (s.i >= s.order.length - 1) g.wb = Math.max(0, g.wb - dt / (GA.blendMs * 1.6));
+  } else { g.wb = Math.max(0, g.wb - dt / GA.blendMs); if (g.wb <= 0) a.gait = null; }
+};
+// Beinlagen relativ zur Figur für die gerade gezeichnete Ansicht
+function gaitLegs(a, g, view, D) {
+  const ry = Math.round(a.y);
+  return g.legs.map(function (L) {
+    const dy = L.cy - ry;
+    if (view === 'F' || view === 'B') return { x: 0, y: Math.max(-9, Math.min(9, dy)), lift: L.lift || 0, heel: 0 };
+    const x = toRel(a, L.cx), hip = D.standHip + (D.hip - D.standHip) * g.wb;
+    const need = Math.max(0, Math.min(D.hm + 1, Math.ceil(hip - Math.sqrt(Math.max(0, D.L * D.L - x * x)) - 0.25)));
+    const heel = L.heel === -1 || L.heel === undefined ? (x < 0 ? need : 0) : Math.max(L.heel, (L.lift || 0) === 0 && x < 0 ? need : 0);
+    return { x: x, y: Math.max(-3, Math.min(3, dy)), lift: L.lift || 0, heel: heel };
+  });
+}
+// Pose während des Gehens: Arme gegenläufig und verhalten, Rumpf kaum geneigt; Beine kommen aus dem Gang.
+function walkPose(c, a) {
+  if (!a || !a.gait) {   // Zwischensequenzen ohne Akteur: derselbe Gang, aber analytisch (kein Weltpunkt)
+    const Hs = c.H, D = gaitDims(Hs), u = (a && a.walkPh || 0) / (Math.PI * 2);
+    const legs = [0, 1].map(function (i) { const ph = frac(u + (i ? 0.5 : 0)); if (ph < GA.beta) { const x = Math.round(D.R - ph / GA.beta * (D.R + D.Rb)); return { x: x, y: 0, lift: 0, heel: x < 0 ? heelFor(D, x) : 0 }; } const k = (ph - GA.beta) / (1 - GA.beta); return { x: Math.round(-D.Rb + (D.R + D.Rb) * ease(k)), y: 0, lift: Math.round(D.h * Math.sin(Math.PI * k)), heel: Math.round(D.hm * Math.max(0, 1 - k / 0.35)) }; });
+    const sN = legs[0].x / D.R;
+    const p = P({ aF: [0.08 - 0.24 * sN, 0.27], aB: [-0.06 + 0.24 * sN, 0.22], lean: 0.035 }); p.gait = legs; p.hipH = D.hip; p.gaitRel = 1; return p;
+  }
+  return P({ lean: 0.035 });   // Beine und Arme setzt gaitApply
+}
+// Den Gang (auch das Auslaufen) auf eine beliebige stehende Pose legen; sitzende oder stark gebeugte Posen beenden ihn.
+FS.gaitApply = function (a, p, Hs, view) {
+  const g = a.gait; if (!g) return p;
+  const free = !p.sit && !p.rot && !p.gaitRel && Math.abs(p.lF[0]) < 0.35 && Math.abs(p.lF[1]) < 0.35 && Math.abs(p.lB[0]) < 0.35 && Math.abs(p.lB[1]) < 0.35;
+  if (!free) { a.gait = null; return p; }
+  const D = gaitDims(Hs), o = Object.assign({}, p), wb = g.wb;
+  o.gait = gaitLegs(a, g, view, D);
+  if (Math.abs(o.gait[0].x) > D.R * 3 || Math.abs(o.gait[1].x) > D.R * 3) { a.gait = null; return p; }   // versetzt (Szenenwechsel o. Ä.)
+  o.hipH = D.standHip + (D.hip - D.standHip) * wb;
+  if (a.path) {   // Armschwung gegen das nahe Bein, gedämpft beim Anlaufen
+    const sN = Math.max(-1, Math.min(1, (o.gait[0].x || 0) / D.R)) * wb;
+    o.aF = [p.aF[0] - 0.24 * sN, p.aF[1] + 0.12 * wb]; o.aB = [p.aB[0] + 0.24 * sN, p.aB[1] + 0.1 * wb];
+    if (view === 'F' || view === 'B') { const sY = Math.max(-1, Math.min(1, (o.gait[0].y || 0) / Math.max(1, D.R / 1.6))) * wb; o.aF = [0.08 + 0.18 * sY, 0.2]; o.aB = [0.08 - 0.18 * sY, 0.2]; }
+  }
+  return o;
+};
+
 // persönliche Gesten (Ablauf über 0..1)
 FS.GESTURES = {
   hilt: function (k) { return k < 0.8 ? FS.lerpPose(POSES.stand, POSES.hilt, Math.min(1, k * 3)) : FS.lerpPose(POSES.hilt, POSES.stand, (k - 0.8) * 5); },
@@ -119,9 +243,11 @@ function skeleton(c, p) {
   const legs = [p.lF, p.lB].map(function (l) { const a1 = l[0], a2 = l[0] - l[1]; const k = dir(a1), s = dir(a2); return { a1: a1, a2: a2, k: [k[0] * L1, k[1] * L1], s: [s[0] * L2, s[1] * L2] }; });
   let ext = 0; legs.forEach(function (l) { ext = Math.max(ext, l.k[1] + l.s[1]); });
   if (p.sit) ext = Math.max(ext, H * 0.17 * p.sit + ext * (1 - p.sit));
-  const hip = [p.dx * H, -ext - (p.lift || 0) + (p.bob ? 1 : 0) + (p.breath ? 0 : 0)];
+  const hip = p.gait ? [p.dx * H, -Math.round(p.hipH)] : [p.dx * H, -ext - (p.lift || 0)];
   const out = { H: H, hip: hip, legs: [] };
-  legs.forEach(function (l) { const knee = [hip[0] + l.k[0], hip[1] + l.k[1]], ank = [knee[0] + l.s[0], knee[1] + l.s[1]]; if (p.sit) { ank[1] = Math.min(ank[1], 0); knee[1] = Math.min(knee[1], -1); } out.legs.push({ knee: knee, ank: ank, a1: l.a1, a2: l.a2 }); });
+  if (p.gait) {   // 2.6: Fußziele (ganzzahlig, relativ zum Ursprung) -> Knie per IK nach vorn, Fuß genau auf dem Ziel
+    p.gait.forEach(function (g) { const ank = [g.x, g.y - g.lift - (g.heel || 0)], r = ik(hip[0], hip[1], ank[0], ank[1], L1, L2, -1); out.legs.push({ knee: r.e, ank: ank, a1: r.up, a2: r.lo, heel: g.heel, lift: g.lift, gy: g.y }); });
+  } else legs.forEach(function (l) { const knee = [hip[0] + l.k[0], hip[1] + l.k[1]], ank = [knee[0] + l.s[0], knee[1] + l.s[1]]; if (p.sit) { ank[1] = Math.min(ank[1], 0); knee[1] = Math.min(knee[1], -1); } out.legs.push({ knee: knee, ank: ank, a1: l.a1, a2: l.a2 }); });
   const up = [Math.sin(p.lean), -Math.cos(p.lean)];
   const neck = [hip[0] + up[0] * Lt, hip[1] + up[1] * Lt - (p.breath ? 0.5 : 0)];
   const sh = [hip[0] + up[0] * Lt * 0.9 - up[1] * 0, hip[1] + up[1] * Lt * 0.9];
@@ -149,7 +275,7 @@ function shade(R, k) { return R[Math.max(0, Math.min(R.length - 1, k))]; }
 // Figur in einen Puffer zeichnen. Liefert {img, ox, oy}
 FS.drawFigure = function (c, pose, view, scale, t) {
   scale = scale || 1;
-  const cc = scale === 1 ? c : Object.assign({}, c, { H: c.H * scale });
+  const cc = scale === 1 ? c : Object.assign({}, c, { H: Math.max(8, Math.round(c.H * scale)) });   // 2.6: ganzzahlige Figurenhöhe, damit Glieder nicht von Bild zu Bild um Bruchteile wachsen
   const H = cc.H, W = Math.ceil(H * 2.2), Hh = Math.ceil(H * 1.5), ox = Math.floor(W / 2), oy = Math.ceil(H * 1.3);
   const b = new Img(W, Hh);
   if (c.stoop && !pose.rot) pose = Object.assign({}, pose, { lean: (pose.lean || 0) + c.stoop, head: (pose.head || 0) - c.stoop * 0.55 });   // gebeugte Haltung (Bunzō)
@@ -189,9 +315,14 @@ function drawSide(b, c, p, sk, X, t) {
   // --- hinterer Arm
   drawArm(b, c, sk.armB, X, -1, p, true);
   // --- Beine / Unterkleid
-  const legF = { knee: X(sk.legs[0].knee), ank: X(sk.legs[0].ank) }, legB = { knee: X(sk.legs[1].knee), ank: X(sk.legs[1].ank) };
+  const legF = { knee: X(sk.legs[0].knee), ank: X(sk.legs[0].ank), heel: sk.legs[0].heel }, legB = { knee: X(sk.legs[1].knee), ank: X(sk.legs[1].ank), heel: sk.legs[1].heel };
   const lowType = c.lower || 'hakama';
-  const foot = function (lg, k) { const fc = c.feet === 'bare' ? shade(skin, 2 + k) : (c.feet === 'dark' ? shade(R('k2 g0 g1'), 1 + k) : shade(R('w1 w2 w3 w4'), 2 + k)); b.rect(Math.round(lg.ank[0]) - 1, Math.round(lg.ank[1]) - 1, Math.max(3, Math.round(H * 0.07)), 2, fc); if (c.feet !== 'bare') b.hl(Math.round(lg.ank[0]) - 1, Math.round(lg.ank[0]) + Math.max(2, Math.round(H * 0.07)) - 1, Math.round(lg.ank[1]) + 1, F.b2); };
+  const foot = function (lg, k) {   // Fuß: zwei Reihen plus Sohlenschatten; mit gehobener Ferse bleibt nur der Ballen am Boden
+    const fc = c.feet === 'bare' ? shade(skin, 2 + k) : (c.feet === 'dark' ? shade(R('k2 g0 g1'), 1 + k) : shade(R('w1 w2 w3 w4'), 2 + k)), fw = Math.max(3, Math.round(H * 0.07));
+    const x0 = Math.round(lg.ank[0]) - 1, y = Math.round(lg.ank[1]);
+    if (lg.heel) { const hh = lg.heel, Y0 = y + hh; for (let i = 0; i < fw; i++) { const yy = Y0 - Math.round(hh * (fw - 1 - i) / (fw - 1)); b.rect(x0 + i, yy - 1, 1, 2, fc); if (yy === Y0 && c.feet !== 'bare') b.px(x0 + i, Y0 + 1, F.b2); } return; }
+    b.rect(x0, y - 1, fw, 2, fc); if (c.feet !== 'bare') b.hl(x0, x0 + fw - 1, y + 1, F.b2);
+  };
   if (lowType === 'hakama' || lowType === 'trousers' || lowType === 'short') {
     const wTop = H * bd.depth * 1.1, wBot = lowType === 'hakama' ? H * 0.085 : H * 0.045;
     [[legB, -1], [legF, 0]].forEach(function (q) {
@@ -331,11 +462,15 @@ function drawFront(b, c, p, sk, X, isBack, t) {
   const fy = X([0, 0])[1];
   // Beine/Gewand
   const sp = (p.spread || 0) * H;
-  if (lowType === 'hakama') { b.poly([[cx - hiW, hip[1] - 2], [cx + hiW, hip[1] - 2], [cx + hiW + H * 0.07 + sp, -2 + H * 1.3 - H * 1.3 + fy - 1], [cx - hiW - H * 0.07 - sp, fy - 1]], function (x, y) { return shade(low, 2 + (Math.abs(x - cx) < 1 ? -1 : 0) + (FS.bayer(x, y) < 0.1 ? -1 : 0)); }); b.vl(Math.round(cx), Math.round(hip[1] + H * 0.15), Math.round(fy - 1), shade(low, 1)); }
+  const G = p.gait ? [0, 1].map(function (i) { const g = p.gait[i]; return { x: cx + (i ? -1 : 1) * (H * 0.04 + sp), y: fy + Math.round(g.y) - Math.round(g.lift) }; }) : null;
+  if (lowType === 'hakama' && G) {   // 2.6: im Gehen von vorn folgt jede Hosenbahn ihrem Fuß
+    [1, 0].forEach(function (i) { const s = i ? -1 : 1, hy = G[i].y - 1; b.poly([[cx, hip[1] - 2], [cx + s * hiW, hip[1] - 2], [cx + s * (hiW + H * 0.07 + sp), hy], [cx + s * 0.5, hy]], function (x, y) { return shade(low, 2 + (Math.abs(x - cx) < 1 ? -1 : 0) + (FS.bayer(x, y) < 0.1 ? -1 : 0)); }); });
+    b.vl(Math.round(cx), Math.round(hip[1] + H * 0.15), Math.round(Math.min(G[0].y, G[1].y) - 1), shade(low, 1));
+  } else if (lowType === 'hakama') { b.poly([[cx - hiW, hip[1] - 2], [cx + hiW, hip[1] - 2], [cx + hiW + H * 0.07 + sp, -2 + H * 1.3 - H * 1.3 + fy - 1], [cx - hiW - H * 0.07 - sp, fy - 1]], function (x, y) { return shade(low, 2 + (Math.abs(x - cx) < 1 ? -1 : 0) + (FS.bayer(x, y) < 0.1 ? -1 : 0)); }); b.vl(Math.round(cx), Math.round(hip[1] + H * 0.15), Math.round(fy - 1), shade(low, 1)); }
   else if (lowType === 'trousers' || lowType === 'short') { [-1, 1].forEach(function (s) { b.poly([[cx + s * 1, hip[1] - 2], [cx + s * hiW, hip[1] - 2], [cx + s * (hiW * 0.8 + sp), fy - (lowType === 'short' ? H * 0.12 : 1)], [cx + s * (H * 0.015 + sp), fy - (lowType === 'short' ? H * 0.12 : 1)]], shade(low, 2)); if (lowType === 'short') b.rect(Math.round(cx + s * (hiW * 0.45) - 1), Math.round(fy - H * 0.12), 3, Math.round(H * 0.11), shade(skin, 2)); }); }
   else { const hw = lowType === 'robe' ? hiW * 1.25 : hiW; b.poly([[cx - hiW, hip[1] - 2], [cx + hiW, hip[1] - 2], [cx + hw * 0.95, fy - 2], [cx - hw * 0.95, fy - 2]], function (x, y) { return shade(low, 2 + (FS.bayer(x, y) < 0.1 ? -1 : 0)); }); if (!isBack) b.line(cx + hiW * 0.3, hip[1], cx + hw * 0.1, fy - 2, shade(low, 1)); if (c.inner) b.hl(Math.round(cx - hw * 0.9), Math.round(cx + hw * 0.9), Math.round(fy - 3), shade(c.inner, 2)); }
   // Füße
-  [-1, 1].forEach(function (s) { b.rect(Math.round(cx + s * (H * 0.04 + sp) - 1), Math.round(fy - 2), 3, 2, c.feet === 'bare' ? shade(skin, 2) : (c.feet === 'dark' ? F.k2 : F.w3)); });
+  [-1, 1].forEach(function (s, j) { const fyy = G ? G[j ? 0 : 1].y : fy; b.rect(Math.round(cx + s * (H * 0.04 + sp) - 1), Math.round(fyy - 2), 3, 2, c.feet === 'bare' ? shade(skin, 2) : (c.feet === 'dark' ? F.k2 : F.w3)); });
   // Arme hinter dem Rumpf? Arme seitlich
   const armSide = function (s, a) {
     const shp = [cx + s * shW, neck[1] + H * 0.035], elb = [shp[0] + s * Math.sin(Math.min(a[0], 0.6) * 0.5 + 0.05) * H * 0.17, shp[1] + H * 0.165];

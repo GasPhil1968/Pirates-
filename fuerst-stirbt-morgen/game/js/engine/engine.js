@@ -91,6 +91,8 @@ function fadeTo(v, ms) { return new Promise(function (r) { fadeTarget = v; fadeR
 
 // ------------------------------------------------------------------ Akteure
 function scaleAt(y) { return room && room.scale ? room.scale(y) : 1; }
+// 2.6: Figurenhöhe in ganzen Pixeln – die Tiefenskalierung ändert sie in Stufen statt jedes Bild um Bruchteile (Flimmern)
+function actorH(a) { return Math.max(8, Math.round(a.cast.H * scaleAt(a.y) * (a.scaleMul || 1))); }
 function walkActor(a, x, y, run) {
   return new Promise(function (res) {
     if (a.res) { const r = a.res; a.res = null; r(false); }
@@ -109,18 +111,20 @@ function poseHold(a, name, ms) { a.pose = typeof name === 'string' ? FS.POSES[na
 function updActor(a, dt) {
   a.t += dt;
   if (a.path) {
-    const sp = (a.cast.speed || 44) * (a.run ? 2 : 1) * scaleAt(a.y) * (dt / 1000) * 1.3;
-    let left = sp;
+    // 2.6: ruhigeres Tempo (vorher ×1,3), und die Schrittphase läuft über die zurückgelegte Strecke (FS.gaitMove)
+    const Hs = actorH(a), sp = (a.cast.speed || 44) * (a.run ? 2 : 1) * (Hs / a.cast.H) * (dt / 1000) * 0.95;
+    let left = sp; const x0 = a.x, y0 = a.y;
     while (left > 0 && a.path.length) {
       const tg = a.path[0], dx = tg[0] - a.x, dy = tg[1] - a.y, d = Math.hypot(dx, dy * 1.6);
       if (Math.abs(dx) > 0.5) a.dir = dx > 0 ? 'R' : 'L'; else if (Math.abs(dy) > 2 && Math.abs(dx) < 1) a.dir = dy > 0 ? 'F' : 'B';
       if (d <= left) { a.x = tg[0]; a.y = tg[1]; a.path.shift(); left -= d; } else { a.x += dx / d * left; a.y += dy / d * left; left = 0; }
     }
-    a.walkPh += sp / (a.cast.H * scaleAt(a.y) * 0.16);
-    if (a.id === 'ren' && Math.floor(a.walkPh / Math.PI) !== Math.floor((a.walkPh - sp / (a.cast.H * 0.16)) / Math.PI)) FS.audio.sfx('schritt', room && room.floor);
-    if (!a.path.length) { a.path = null; a.anim = 'stand'; if (a.dir === 'F' || a.dir === 'B') a.dir = a.lastSide || 'R'; const r = a.res; a.res = null; if (r) r(true); }
+    a.walkPh += (sp - left) / (Hs * 0.16);
+    if (!a.run && FS.gaitMove(a, a.x - x0, a.y - y0, sp - left, actorH(a), dt) && a.id === 'ren') FS.audio.sfx('schritt', room && room.floor);
+    if (a.run && a.id === 'ren' && Math.floor(a.walkPh / Math.PI) !== Math.floor((a.walkPh - (sp - left) / (Hs * 0.16)) / Math.PI)) FS.audio.sfx('schritt', room && room.floor);
+    if (!a.path.length) { a.path = null; a.anim = 'stand'; if (a.dir === 'F' || a.dir === 'B') a.dir = a.lastSide || 'R'; FS.gaitStop(a, actorH(a)); const r = a.res; a.res = null; if (r) r(true); }
     if (a.dir === 'L' || a.dir === 'R') a.lastSide = a.dir;
-  }
+  } else if (a.gait) FS.gaitTick(a, dt, actorH(a));
   if (a.gest && gt - a.gest.t0 > a.gest.ms) { const r = a.gest.res; a.gest = null; if (r) r(); }
   // persönliche Geste im Leerlauf: man erkennt die Figur auch ohne Porträt
   if (a.id !== 'ren' && !a.path && !a.pose && !a.gest && !a.talking && !a.silhouette && a.cast.gesture && mode === 'play') {
@@ -128,7 +132,8 @@ function updActor(a, dt) {
     if (a.idleT <= 0) { a.idleT = 7000 + Math.random() * 7000; gesture(a, a.cast.gesture, 1500); }
   }
 }
-function poseOf(a) {
+function poseOf(a) { const p = poseOf0(a); return a.gait && !a.run ? FS.gaitApply(a, p, actorH(a), a.dir === 'F' || a.dir === 'B' ? a.dir : 'S') : p; }
+function poseOf0(a) {
   if (a.gest) { const g = a.gest.fn((gt - a.gest.t0) / a.gest.ms); if (a.pose && a.pose.sit && a.gest.keepSit !== false) return Object.assign({}, g, { sit: a.pose.sit, lF: a.pose.lF, lB: a.pose.lB, lean: Math.max(g.lean || 0, a.pose.lean || 0) }); return g; }   // Sitzende gestikulieren im Sitzen
   if (a.pose) { const p = Object.assign({}, a.pose); if (a.talking) p.talk = 1; return p; }
   if (a.path) return FS.animPose(a.cast, a.anim, a.t / 1000, a);
@@ -163,14 +168,16 @@ function litFigure(img, a, sc) {
 function drawActor(dst, a, kx) {
   if (!a.visible) return;
   if (a.cast.isCat) return drawCat(dst, a, a.x - kx);
-  const sc = scaleAt(a.y) * a.scaleMul, view = (a.dir === 'F' || a.dir === 'B') ? a.dir : 'S';
+  const sc = actorH(a) / a.cast.H, view = (a.dir === 'F' || a.dir === 'B') ? a.dir : 'S';
   const pose = poseOf(a);
   const r = FS.drawFigure(a.cast, pose, view === 'S' ? 'R' : view, sc, a.t / 1000);
   let lut = a.lut || (room && room.figLut ? room.figLut(a.x, a.y, S(), GS) : null);
   if (typeof lut === 'number') lut = FS.stepLut(lut);
   if (a.silhouette) lut = a.silhouette;
   if (room && room.light && !a.silhouette) litFigure(r.img, a, sc);
-  dst.blit(r.img, Math.round(a.x - kx - (a.dir === 'L' ? r.img.w - r.ox : r.ox)), Math.round(a.y - r.oy), a.dir === 'L', lut, a.clip || null);
+  const bx = Math.round(a.x - kx - (a.dir === 'L' ? r.img.w - r.ox : r.ox)), by = Math.round(a.y - r.oy);
+  dst.blit(r.img, bx, by, a.dir === 'L', lut, a.clip || null);
+  a.lastFig = { img: r.img, x: bx + kx, y: by, flip: a.dir === 'L' };   // für Prüfwerkzeuge: zuletzt gezeichnetes Figurenbild in Weltkoordinaten
   a.lastH = a.cast.H * sc * (pose.sit ? 0.7 : 1);
 }
 
@@ -185,7 +192,7 @@ function loadRoom(id, entry) {
   room = ROOMS[id]; if (!room) throw new Error('Raum fehlt: ' + id); GS.room = id; S();
   dirty = true; gridDirty = true;
   const e = (entry && room.entries && room.entries[entry]) || (Array.isArray(entry) ? entry : null) || room.start || [160, 120, 'R'];
-  ren.x = e[0]; ren.y = e[1]; ren.dir = e[2] || 'R'; ren.path = null; ren.anim = 'stand'; ren.visible = !room.noRen; ren.pose = null; ren.gest = null; ren.lut = null; ren.silhouette = false;
+  ren.x = e[0]; ren.y = e[1]; ren.dir = e[2] || 'R'; ren.path = null; ren.gait = null; ren.anim = 'stand'; ren.visible = !room.noRen; ren.pose = null; ren.gest = null; ren.lut = null; ren.silhouette = false;
   placeNpcs(); camSet();
   FS.audio.music(typeof room.music === 'function' ? room.music(S(), GS) : room.music); FS.audio.ambience(typeof room.amb === 'function' ? room.amb(S(), GS) : room.amb);
   if (FS.WORLD) FS.WORLD.setRoom(id, GS);
@@ -493,7 +500,7 @@ const API = {
   npcNeu: function (key, o) { const a = new Actor(key, o); a.hot = o.hot !== false; a.name = o.name; a.idleAnim = o.idle || null; ACT[key] = a; return a; },
   npcWeg: function (key) { if (key !== 'ren') delete ACT[key]; },
   zeige: function (v) { ren.visible = v !== false; },
-  platz: function (x, y, d) { ren.path = null; ren.x = x; ren.y = y; if (d) ren.dir = d; },
+  platz: function (x, y, d) { ren.path = null; ren.gait = null; ren.x = x; ren.y = y; if (d) ren.dir = d; },
   f: function (k) { return GS.flags[k]; },
   set: function (k, v) { GS.flags[k] = (v === undefined ? true : v); dirty = true; gridDirty = true; },
   hat: function (id) { return GS.inv.indexOf(id) >= 0; },
