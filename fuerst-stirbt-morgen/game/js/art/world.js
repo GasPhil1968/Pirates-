@@ -15,7 +15,7 @@ for (let y = 0; y < NH; y++) for (let x = 0; x < NW; x++) {
 function noi(x, y) { x = ((x | 0) % NW + NW) % NW; y = ((y | 0) % NH + NH) % NH; return NOI[y * NW + x]; }
 // ------------------------------------------------------------------ Randabdunklung (wie Tusche, die zum Blattrand ausläuft)
 const VIG = new Float32Array(W * H);
-for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const dx = (x - W / 2) / (W / 2), dy = (y - H * 0.46) / (H * 0.62); const d = Math.sqrt(dx * dx * 0.85 + dy * dy); const s = Math.max(0, Math.min(1, (d - 0.62) / 0.6)); VIG[y * W + x] = 1 - s * s * 0.34; }
+for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const dx = (x - W / 2) / (W / 2), dy = (y - H * 0.46) / (H * 0.62); const d = Math.sqrt(dx * dx * 0.85 + dy * dy); const s = Math.max(0, Math.min(1, (d - 0.62) / 0.6)); const v = s * s * 0.34, B = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5][(y & 3) * 4 + (x & 3)] / 16; VIG[y * W + x] = 1 - Math.min(2, Math.floor(v / 0.11 + B)) * 0.11; }   // 2.6: Stufen statt Verlauf
 // ------------------------------------------------------------------ Farbstimmung: Tabellen je Kanal + Sättigung
 const gradeCache = {};
 function buildGrade(g, t) {
@@ -87,7 +87,7 @@ function fogRGBA(out, f, t, kx, o) {
       const i = (y * W + x) * 4; out[i] += (c[0] - out[i]) * a; out[i + 1] += (c[1] - out[i + 1]) * a; out[i + 2] += (c[2] - out[i + 2]) * a; } }
 }
 WORLD.post = function (out, o) {
-  const mode = o.mode, smooth = FS.SET.smooth !== false;
+  const mode = o.mode, smooth = false;   // 2.6: keine Laufzeit-Glättung mehr – das Bild bleibt Pixel für Pixel so, wie es gezeichnet ist
   if (smooth && o.bg && !o.raw) {   // „aus“: Räume, die 2.4 Pixel für Pixel gezeichnet sind, werden nicht weichgezeichnet
     const SB = bgSmooth(o.bg, o.fine), bw = o.bg.w, bd = o.bg.d, fd = o.fb.d, kx = o.kx | 0;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = y * W + x, bx = x + kx; if (bx < 0 || bx >= bw) continue; const bk = y * bw + bx; if (fd[k] === bd[bk]) { const i = k * 4, j = bk * 4; out[i] = SB[j]; out[i + 1] = SB[j + 1]; out[i + 2] = SB[j + 2]; } }
@@ -98,6 +98,7 @@ WORLD.post = function (out, o) {
   if (o.casters && o.bg) shadows(out, o);
   WORLD.grade(out, mode);
   lights(out, o);
+  snapPal(out, gradeOf(mode));   // Licht, Schatten, Nebel und Vignette rasten auf die Raumpalette ein
   // Abblende und Weißblitz der Zwischensequenzen
   if (o.dim > 0 || o.white > 0) { const d = 1 - Math.min(1, o.dim || 0), w = Math.min(1, o.white || 0); for (let i = 0; i < out.length; i += 4) { out[i] = out[i] * d + (255 - out[i] * d) * w; out[i + 1] = out[i + 1] * d + (255 - out[i + 1] * d) * w; out[i + 2] = out[i + 2] * d + (250 - out[i + 2] * d) * w; } }
 };
@@ -146,8 +147,30 @@ function lights(out, o) {
     }
   });
 }
+function gradeOf(mode) { return mode === 'cine' ? (cineG || CINE_TONES.film) : (mode === 'fight' || mode === 'moment' ? FILM : (mode === 'title' ? TITLE : cur)); }
+// ------------------------------------------------------------------ Palettenraster (2.6)
+// Nach Licht, Kontaktschatten, Nebel und Vignette liegen Pixel zwischen den Palettenfarben – weiche Verläufe, die nach
+// Malprogramm aussehen. Jeder Pixel wird deshalb auf die nächste Farbe der Raumpalette gesetzt (die 106 Grundfarben durch
+// die Farbstimmung des Ortes), mit einem leichten 4×4-Raster an den Übergängen: Schatten werden zu Flächen in zwei, drei Stufen.
+const SNAP = new Map(), BAY4 = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+function snapTable(g) {
+  const key = g || 0; let S = SNAP.get(key); if (S) return S;
+  const pal = FS.RGB.map(function (c) { let r = c[0], gg = c[1], b = c[2]; if (g) { r = g.L[0][r]; gg = g.L[1][gg]; b = g.L[2][b]; if (g.sat !== 1) { const l = r * 0.3 + gg * 0.59 + b * 0.11; r = l + (r - l) * g.sat; gg = l + (gg - l) * g.sat; b = l + (b - l) * g.sat; } } return [Math.max(0, Math.min(255, r)), Math.max(0, Math.min(255, gg)), Math.max(0, Math.min(255, b))]; });
+  const t = new Uint8Array(32768);
+  for (let i = 0; i < 32768; i++) { const r = ((i >> 10) & 31) * 8 + 4, gg = ((i >> 5) & 31) * 8 + 4, b = (i & 31) * 8 + 4; let bi = 0, bd = 1e9;
+    for (let k = 0; k < pal.length; k++) { const q = pal[k], dr = r - q[0], dg = gg - q[1], db = b - q[2], d = dr * dr * 3 + dg * dg * 4 + db * db * 2; if (d < bd) { bd = d; bi = k; } } t[i] = bi; }
+  S = { t: t, pal: pal }; SNAP.set(key, S); if (SNAP.size > 24) SNAP.delete(SNAP.keys().next().value); return S;
+}
+function snapPal(out, g) {
+  const S = snapTable(g), t = S.t, pal = S.pal;
+  for (let y = 0, p = 0; y < H; y++) for (let x = 0; x < W; x++, p += 4) {
+    const o = (BAY4[(y & 3) * 4 + (x & 3)] - 7.5) * 1.2;
+    const r = Math.max(0, Math.min(255, out[p] + o)) >> 3, gg = Math.max(0, Math.min(255, out[p + 1] + o)) >> 3, b = Math.max(0, Math.min(255, out[p + 2] + o)) >> 3;
+    const c = pal[t[(r << 10) | (gg << 5) | b]]; out[p] = c[0]; out[p + 1] = c[1]; out[p + 2] = c[2];
+  }
+}
 WORLD.grade = function (out, mode) {
-  const g = mode === 'cine' ? (cineG || CINE_TONES.film) : (mode === 'fight' || mode === 'moment' ? FILM : (mode === 'title' ? TITLE : cur));
+  const g = gradeOf(mode);
   if (!g) return; const L0 = g.L[0], L1 = g.L[1], L2 = g.L[2], s = g.sat, vig = mode !== 'closeup';
   for (let i = 0, p = 0; i < out.length; i += 4, p++) {
     let r = L0[out[i]], gg = L1[out[i + 1]], b = L2[out[i + 2]];

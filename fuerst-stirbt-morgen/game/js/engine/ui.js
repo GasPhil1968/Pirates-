@@ -39,6 +39,21 @@ const ICON = UI.ICON = {
 };
 const ctl = $('ctl'), fold = $('b-menu');
 
+// ------------------------------------------------------------------ Schriftstufen (2.6)
+// Die Hausschrift ist aus Pixeln gebaut: 13 Schriftpixel je Geviert. Damit jeder Schriftpixel genau k Gerätepixel breit ist
+// (kein Verschwimmen, keine ungleich breiten Striche), wird die Schriftgröße aus ganzen Gerätepixeln abgeleitet:
+// Grundtext (Sprechzeilen, Antworten, Notizbuch), klein (Gegenstandsnamen, Reiter), Titel und Großtitel.
+function fontTiers(u, H) {
+  const dpr = Math.max(1, Math.round((window.devicePixelRatio || 1) * 4) / 4), root = document.documentElement.style;
+  const kB = Math.max(Math.ceil(1.25 * dpr), Math.min(Math.floor(2 * dpr), Math.round(u * dpr / 2.75)));
+  const kS = Math.min(kB, Math.max(Math.ceil(0.9 * dpr), Math.round(kB * 0.6)));
+  const kT = Math.max(kB + 1, Math.round(kB * 1.5)), kH = Math.max(kT + 1, Math.round(kB * (H < 520 ? 2 : 2.5)));
+  const sz = function (k) { return (13 * k / dpr) + 'px'; };
+  root.setProperty('--t-s', sz(kS)); root.setProperty('--t-b', sz(kB)); root.setProperty('--t-t', sz(kT)); root.setProperty('--t-h', sz(kH));
+  root.setProperty('--fpx', (kB / dpr) + 'px'); root.setProperty('--zpx', (Math.max(2, Math.round(kB * 1.5)) / dpr) + 'px'); root.setProperty('--dpx', (1 / dpr) + 'px');
+  FONT = { dpr: dpr, kS: kS, kB: kB, kT: kT, kH: kH };
+}
+let FONT = null; UI.font = function () { return FONT; };
 // ------------------------------------------------------------------ Layout: Welt füllt den Schirm; Bedienung darüber oder darunter
 function layout() {
   const vw = window.innerWidth, vh = window.innerHeight, portrait = vh > vw * 1.05;
@@ -56,7 +71,7 @@ function layout() {
     const sx = Math.round((W - sw) * 0.66), sy = Math.round((H - sh) * 0.5);
     Object.assign(stage.style, { left: sx + 'px', top: sy + 'px', width: Math.round(sw) + 'px', height: Math.round(sh) + 'px' });
     lower.style.display = 'none'; ctl.style.display = fold.style.display = 'none'; L = { mode: 'title', rot: rot, W: W, H: H, sx: sx, sy: sy, sw: sw, sh: sh, u: sw / 320, vw: vw, vh: vh, phone: H < 520 };
-    document.documentElement.style.setProperty('--u', (sw / 320) + 'px'); return;
+    document.documentElement.style.setProperty('--u', (sw / 320) + 'px'); fontTiers(Math.min(W / 320, H / 144), H); return;
   }
   const phone = H < 520;
   const dh = Math.round(phone ? Math.min(H * 0.25, Math.max(64, H * 0.18)) : Math.max(112, Math.min(160, H * 0.19)));
@@ -64,7 +79,7 @@ function layout() {
   const lh = below ? Math.min(spare, dh + 14) : 0;
   const sx = Math.round((W - sw) / 2), sy = Math.round(below ? (H - sh - lh) / 2 : (H - sh) / 2);
   Object.assign(stage.style, { left: sx + 'px', top: sy + 'px', width: Math.round(sw) + 'px', height: Math.round(sh) + 'px' });
-  const u = sw / 320; document.documentElement.style.setProperty('--u', u + 'px');
+  const u = sw / 320; document.documentElement.style.setProperty('--u', u + 'px'); fontTiers(u, H);
   L = { mode: below ? 'below' : 'overlay', rot: rot, W: W, H: H, sx: sx, sy: sy, sw: sw, sh: sh, u: u, vw: vw, vh: vh, phone: phone };
   const fs = phone ? 15 : (sw > 1100 ? 18 : 17);
   document.documentElement.style.setProperty('--dfs', fs + 'px');
@@ -434,6 +449,17 @@ UI.dlgOpen = function () { return dlgOpen; };
 // ------------------------------------------------------------------ Eingabe in der Welt, Hover-Rückmeldung
 const fx = $('fx'); const ring = el('div', 'ring', '<svg viewBox="-20 -20 40 40"><path d="M2 -15 C12 -14 16 -6 15 2 C14 11 6 16 -2 15 C-11 14 -16 6 -15 -2 C-14 -9 -8 -14 0 -14" fill="none" stroke="#101216" stroke-width="4" stroke-linecap="round"/><path d="M2 -15 C12 -14 16 -6 15 2 C14 11 6 16 -2 15 C-11 14 -16 6 -15 -2 C-14 -9 -8 -14 0 -14" fill="none" stroke="#e9eae6" stroke-width="1.6" stroke-linecap="round"/></svg>'); fx.appendChild(ring);
 const hname = el('div', 'hovername'); hname.style.display = 'none'; fx.appendChild(hname);
+// 2.6: Zeiger aus Pixeln statt Systempfeil/Pinselkreis – gehört zum Bild (und ist in Aufnahmen sichtbar). Nur für Maus/Stift.
+const zeiger = el('div', 'zeiger'); zeiger.id = 'zeiger'; document.body.appendChild(zeiger);
+const FEIN = !window.matchMedia || window.matchMedia('(any-pointer: fine)').matches;   // nur mit Maus/Trackpad, nie auf reinen Touch-Geräten
+function zeigerAt(e) {
+  if (e.pointerType !== 'mouse' || !FEIN) { zeiger.classList.remove('on'); document.body.classList.remove('swzeiger'); return; }
+  const dpr = window.devicePixelRatio || 1; zeiger.style.transform = 'translate(' + (Math.round(e.clientX * dpr) / dpr) + 'px,' + (Math.round(e.clientY * dpr) / dpr) + 'px)';
+  zeiger.classList.add('on'); document.body.classList.add('swzeiger');
+}
+window.addEventListener('pointermove', zeigerAt, true); window.addEventListener('pointerdown', zeigerAt, true);
+document.addEventListener('pointerleave', function () { zeiger.classList.remove('on'); });
+document.documentElement.addEventListener('mouseleave', function () { zeiger.classList.remove('on'); });
 let downAt = null;
 let pressTm = null, pressed = false;
 UI.canvas.addEventListener('pointerdown', function (e) {
@@ -455,11 +481,11 @@ UI.canvas.addEventListener('pointermove', function (e) {
   if (e.pointerType !== 'mouse') return; const f = worldFrac(e.clientX, e.clientY); const p = G.toRoom(f[0], f[1]);
   if (held && !G.isBusy()) { heldCur.style.left = (f[0] * 100) + '%'; heldCur.style.top = (f[1] * 100) + '%'; heldCur.classList.add('on'); } else heldCur.classList.remove('on');
   const info = G.hoverInfo ? G.hoverInfo(p[0], p[1]) : null;
-  UI.canvas.classList.toggle('over', !!info);
+  UI.canvas.classList.toggle('over', !!info); zeiger.classList.toggle('hot', !!info);
   if (info) { ring.style.left = (info.fx * 100) + '%'; ring.style.top = (info.fy * 100) + '%'; ring.classList.add('on'); hname.style.display = ''; const ul = held && G.useLabel ? G.useLabel(held, p[0], p[1]) : null; hname.textContent = ul ? ul.text : (held ? FS.G.itemName(held) + ' → ' + info.name : info.name); hname.classList.toggle('satz', !!ul); hname.style.left = (f[0] * 100) + '%'; hname.style.top = (f[1] * 100) + '%'; }
   else { ring.classList.remove('on'); hname.style.display = 'none'; }
 });
-UI.canvas.addEventListener('pointerleave', function () { ring.classList.remove('on'); hname.style.display = 'none'; heldCur.classList.remove('on'); });
+UI.canvas.addEventListener('pointerleave', function () { zeiger.classList.remove('hot'); ring.classList.remove('on'); hname.style.display = 'none'; heldCur.classList.remove('on'); });
 window.addEventListener('pointerdown', function (e) { if (speechQ && !e.target.closest('#dbox') && !e.target.closest('.menu') && !e.target.closest('.reg') && !e.target.closest('.fold') && !e.target.closest('#modal') && !e.target.closest('#book') && e.target !== UI.canvas) UI.skipSpeech(); }, true);
 document.addEventListener('keydown', function (e) {
   if (G.mode() === 'cine') { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); G.cineNext(); } if (e.key === 'Escape') G.cineSkip(); return; }
@@ -860,7 +886,6 @@ UI.settings = function () {
   sc.appendChild(seg('Musik', [[0, 'aus'], [0.3, 'leise'], [0.6, 'mittel'], [1, 'laut']], ST.music, function (v) { ST.music = v; FS.saveSettings(); }));
   sc.appendChild(seg('Geräusche', [[0, 'aus'], [0.4, 'leise'], [0.8, 'mittel'], [1, 'laut']], ST.sfx, function (v) { ST.sfx = v; FS.saveSettings(); }));
   sc.appendChild(seg('Intime Szenen', [['zeigen', 'zeigen'], ['ausblenden', 'nur andeuten']], ST.intim, function (v) { ST.intim = v; FS.saveSettings(); }));
-  sc.appendChild(seg('Bild', [[true, 'gemalt'], [false, 'Pixelraster']], ST.smooth !== false, function (v) { ST.smooth = v; FS.saveSettings(); }));
   sc.appendChild(seg('Hochkant', [[false, 'Drehen bitten'], [true, 'quer spielen']], wantRot, function (v) { wantRot = v; try { localStorage.setItem('fsm.rot', v ? '1' : '0'); } catch (e) { } layout(); }));
   p.appendChild(sc);
   row(p, [['Vollbild', function () { const d = document.documentElement; try { if (document.fullscreenElement) document.exitFullscreen(); else if (d.requestFullscreen) d.requestFullscreen(); else if (d.webkitRequestFullscreen) d.webkitRequestFullscreen(); } catch (e) { } }], ['Zurück', function () { if (G.mode() === 'title') closeModal(); else UI.menu(); }]]);
@@ -947,7 +972,7 @@ UI.help = function () {
 };
 UI.credits = function () {
   const p = panel('Mitwirkende'), sc = el('div', 'scroll');
-  ['<b>Der Fürst stirbt erst morgen</b> – ein Detektiv-Adventure aus der Burgstadt Mizuhara, um 1590.', 'Geschichte, Rätsel, Figuren, Grafik, Musik und Klang: eigens für dieses Spiel entworfen und im Browser erzeugt.', 'Schriften: Shippori Mincho (FONTDASU) und Cormorant Garamond (Christian Thalmann), beide unter der SIL Open Font License.', '<span class="quiet">Gewidmet allen, die einmal auf Befehl gegangen sind.</span>'].forEach(function (t) { sc.appendChild(el('p', '', t)); });
+  ['<b>Der Fürst stirbt erst morgen</b> – ein Detektiv-Adventure aus der Burgstadt Mizuhara, um 1590.', 'Geschichte, Rätsel, Figuren, Grafik, Musik und Klang: eigens für dieses Spiel entworfen und im Browser erzeugt.', 'Schrift: „Fuerst Pixel“, eine eigens für dieses Spiel gezeichnete Pixelschrift. Kanji: Shippori Mincho (FONTDASU) unter der SIL Open Font License.', '<span class="quiet">Gewidmet allen, die einmal auf Befehl gegangen sind.</span>'].forEach(function (t) { sc.appendChild(el('p', '', t)); });
   p.appendChild(sc); row(p, [['Zurück', closeModal]]); openModal(p);
 };
 
