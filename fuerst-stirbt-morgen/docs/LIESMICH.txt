@@ -1,5 +1,5 @@
 DER FÜRST STIRBT ERST MORGEN
-Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.4
+Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.5
 Für Erwachsene: Intrige, blutige Schwertkämpfe, Shinobi, Seppuku und Enthauptung (als Schattenspiel hinter einem
 Papierschirm), erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“ stellbar). Ren kann nicht sterben und nicht steckenbleiben.
 
@@ -27,15 +27,19 @@ BEDIENUNG
     kombinieren, wenn die beiden zusammengehören, sonst nimmt Ren den neuen in die Hand. Noch einmal antippen, ×,
     Rechtsklick oder Esc = ablegen. Ansehen: lange drücken, Rechtsklick oder „Ansehen“ im Schild. Auf dem Handy schließt sich die Leiste
     von selbst. Voller Beutel: wischen oder ‹ ›. Ziehen ins Bild oder auf einen anderen Gegenstand geht weiterhin.
-  • Gespräche: Im Gespräch steht oben ein Band mit Ren links und dem Gegenüber rechts; wer spricht, ist hell.
-    Fragen erscheinen als kurze Themen („Lieferzettel“) – Ren stellt daraus die ganze Frage. Ein Thema mit Nachfragen
-    öffnet eine eigene Liste mit „Zurück“; das zuletzt besprochene Thema ist markiert. Steht im Notizbuch etwas, das
-    zu einem Thema passt, kann man von dort direkt fragen („Bunzō fragen: Lieferzettel“). Stimmen, deren Sprecher
-    man nicht sieht, stehen dort, woher sie kommen.
+  • Gespräche: Im Gespräch stehen Ren oben links und das Gegenüber oben rechts; sichtbar ist, wer gerade spricht,
+    sein Satz steht daneben. Lange Antworten kommen Satz für Satz. In einem Verhör öffnet sich zuerst eine Seite aus
+    Rens Notizbuch mit kurzen Stichworten (Personen, Orte, Dinge, Spuren) – Ren macht daraus die ganze Frage.
+    Hat ein Thema mehrere Fragen, steht unten eine kleine Tafel mit ganzen Fragen und „Zurück“ zuletzt; Ren stellt
+    die gewählte Frage wörtlich. Schon Gefragtes ist grau, erledigte Bitten verschwinden, und manche Fragen tauchen
+    erst auf, wenn das Gegenüber etwas verraten hat. Steht im Notizbuch etwas, das zu einem Thema passt, kann man
+    von dort direkt fragen („Bunzō fragen: Lieferzettel“). Stimmen, deren Sprecher man nicht sieht, stehen dort,
+    woher sie kommen.
     Außerhalb von Gesprächen steht, was eine Figur sagt, über ihrem Kopf, in ihrer Stimmfarbe.
     Lange Sätze kommen in Stücken (› zeigt, dass es weitergeht); Antippen blättert weiter. Solange jemand spricht,
-    treten Beutel, Register und Ortsname zurück. Antworten erscheinen auf einer dunklen Tafel neben den Figuren:
-    rote Raute = neu, hohle Raute = schon gefragt (Tasten 1–9). „Zeigen“ in der Tafel oder ein Gegenstand aus dem
+    treten Beutel, Register und Ortsname zurück. Antworten erscheinen auf einer kleinen dunklen Tafel, die Gesichter
+    und Hände frei lässt: volle Raute = neu, hohle Raute = schon gefragt (Tasten 1–9). Ein Tipp, der eine Zeile
+    weiterschaltet, wählt nie mit. „Zeigen“ an der Tafel oder ein Gegenstand aus dem
     Beutel zeigt ihn der Figur; danach geht das Gespräch an derselben Stelle weiter. Erzähler, Stimmen ohne sichtbare
     Figur und das Kreuzverhör stehen im dunklen Band mit Porträt; lange Texte scrollen dort. „Verlauf“ (oder Taste L) zeigt
     alles noch einmal. Wer alles im Streifen lesen möchte: Einstellungen → Gespräche → „im Streifen“. ♥ = Flirt.

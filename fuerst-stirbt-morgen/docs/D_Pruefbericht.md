@@ -1,4 +1,45 @@
-# Prüfbericht – Fassung 2.4 (Bildsprache, Inventar und Gespräche)
+# Prüfbericht – Fassung 2.5 (Verhör in drei Ansichten)
+
+## Was sich geändert hat
+- **Themenblatt:** Eine Seite aus Rens Notizbuch mit Stichworten, gruppiert nach Personen, Orten, Dingen und Spuren. Ren macht aus dem Stichwort die ganze Frage.
+- **Fragentafel:**
+  - Kompakt, so breit wie die Fragen, bevorzugt unten in der Mitte; Köpfe und Hände bleiben frei.
+  - Kleine Rauten, gestellte Fragen grau, „Zurück“ zuletzt.
+  - Beide Porträts stehen dabei oben in den Ecken.
+- **Sprechen und Zuhören:** Sichtbar ist nur, wer spricht; die Plätze bleiben fest. Ren spricht die gewählte Frage wörtlich. Lange Antworten werden an Satzgrenzen geteilt.
+- **Bunzōs Verhör:**
+  - Die Anschuldigung fällt nur einmal.
+  - Die Folgefrage „Wirst du vor dem Hof bezeugen …?“ erscheint erst nach seiner Enthüllung und verschwindet, sobald sie gestellt ist.
+  - „Zurück“ führt aufs Themenblatt.
+  - Der Zustand liegt im Spielstand.
+- **Im Raum:** Bunzō weicht mit seinem Ausruf vom Pult zurück, hebt die Hände und bleibt so, bis Ren das Thema verlässt.
+- **Eingabe:** Ein Eintrag zählt nur, wenn der Druck nach dem Erscheinen der Tafel auf ihm begann.
+
+Ablauf, Regeln, Bilder und Aufnahmen: `H_Verhoer_Gespraechsansichten.md`, `bilder/g25/`.
+
+## Geprüft für 2.5
+### Umgebung
+- Chromium (Playwright) unter Linux.
+- Desktop 1280 × 800 mit Maus.
+- Emulation „iPhone 13 quer“ und „iPad Pro 11 quer“ mit Touch.
+- **Kein physisches Telefon, kein Safari/WebKit.**
+
+### Ergebnisse
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| **Verhör Bunzō, Desktop und Telefon** | Themenblatt → Anschuldigung mit Zurückweichen → Fragentafel → Ren fragt → Antwort → Folgefrage → Bitte zurückgezogen → „Zurück“ zum Themenblatt. Keine Konsolenfehler. ✓ |
+| **Speichern über das Menü → Seite neu laden → Laden** | Gefragtes gedämpft, erledigte Bitte und Anschuldigung bleiben zurückgezogen. ✓ |
+| **Durchtipp-Schutz, Telefon (Touch über CDP)** | Weitertippen auf die künftige Zeile: nichts gewählt. Finger liegt schon, als die Tafel erscheint: nichts gewählt. Normaler Tipp: wählt. ✓ |
+| **Längste Wahlzeile (104 Zeichen)** | In der Tafel auf dem Telefon: 4 Zeilen, ganze Zeile tippbar. ✓ |
+| **Zu lange Liste** | Scrollt in der Tafel; Wischen wählt nichts. ✓ |
+| **Anderes Gespräch (Ayame, Akt II), Desktop und Telefon** | Fragentafel neben den Figuren, „Zeigen“-Reiter, Porträts in den Ecken. ✓ |
+| **Gesamtdurchlauf (`pt_full.js`)** | Akt I–V, alle sieben Filme, Kämpfe k1–k6, beide Kreuzverhöre, Ende „Das offene Tor“, 742 s. Keine Konsolenfehler. ✓ |
+| **Akt I mit Touch, iPad quer (`pt_act1.js`)** | Bis Akt II. Keine Konsolenfehler. ✓ |
+| **Kino, Speichern/Laden, Offline** (`pt_kino`, `pt_saveload`, `pt_offline`) | Alle bestanden; Offline-Cache `fsm-2.5.0-…`, 50 Einträge. ✓ |
+| **Aufnahmen aus dem gebauten Spiel (dist 2.5.0)** | `bilder/g25/verhoer_desktop.mp4` (47 s), `verhoer_telefon.mp4` (40 s, Touch); Einzelbilder geprüft. ✓ |
+
+# Fassung 2.4 (Bildsprache, Inventar und Gespräche)
 
 ## Was sich geändert hat
 - **Bild:**

@@ -234,6 +234,7 @@ ACT3.verbotNehmen = async function (A) {
 ACT3.bunzoZettel = async function (A, id) {
   if (!A.f('a2.bestellung') && id === 'zettel') return A.sagt('bunzo', 'Ein Lieferzettel. Saubere Hand. Nicht meine. Vielleicht. Warum zeigst du mir das?');
   A.G.seen['q:bunzo:zettel'] = 1;
+  if (A.f('a3.bunzoWackelt')) { await A.sag('Noch einmal zu den Lieferzetteln.'); return bunzoZettelSeite(A); }   // gestanden ist gestanden: kein zweites Mal
   await A.sag(id === 'bestellung' ? 'Die Abschrift aus dem Bestellbuch. Und die Zettel in derselben Hand. Deiner.' : 'Dieser Lieferzettel. Die Hand kenne ich jetzt.');
   return bunzoZettelAussage(A);
 };
@@ -246,38 +247,48 @@ ACT3.heroldWeg = async function (A) {
   await A.npcGeste('bunzo', 'wipe', 600);
 };
 async function bunzoZettelAussage(A) {
-  A.npcGeste('bunzo', 'wipe', 800);
+  // 2.5: Die Anschuldigung trifft ihn. Mit seinem Ausruf weicht Bunzō vom Pult zurück, die Hände abwehrend vor der Brust – und bleibt so,
+  // solange es um die Zettel geht. Die Fragentafel steht unten in der Mitte, die Porträts oben: seine Haltung bleibt im Bild.
+  A.npcHaltung('bunzo', 'seizaAbwehr', { x: 166, ms: 380 });
   await A.sagt('bunzo', 'Ich … ich schreibe, was man mir diktiert! Ich bin eine Hand! Hände haben kein Gewissen! Sagt der Kanzler.'); await A.sag('Und was sagst du?'); await A.sagt('bunzo', '… Ich sage, meine Hand zittert seit drei Monaten. Das muss etwas bedeuten.'); A.set('a3.bunzoWackelt'); A.notiz('Bunzō gibt zu, die Zettel auf Diktat geschrieben zu haben. Sein Gewissen wackelt – ein möglicher Zeuge.');
-  // Nachfragen (2.4): kleine Tafel mit genauen Fragen und einem Weg zurück; die Hauptliste merkt sich, wo man war
+  return bunzoZettelSeite(A);
+}
+// Fragenseite „Lieferzettel“ (2.5): ganze Fragen, Ren stellt sie wörtlich. Gestellte Fragen bleiben (gedämpft) stehen; die Bitte um
+// Aussage taucht erst auf, nachdem Bunzō vom „Mund, der diktiert“ gesprochen hat, an ihrem festen Platz vor „Zurück“, und verschwindet,
+// sobald sie gestellt ist. „Zurück“ führt aufs Themenblatt; Bunzō setzt sich wieder ans Pult.
+async function bunzoZettelSeite(A) {
   for (;;) {
     const k = await A.wahl([
-      { t: 'Wer hat dir die Zettel diktiert?', k: 'diktat', thema: 'Wer diktierte?' },
-      { t: 'Drei Monate? Seit wann genau zittert deine Hand?', k: 'hand', thema: 'Seine Hand' },
-      { t: 'Zurück zu den anderen Fragen.', k: 'zurueck' }
-    ], { nach: 'Lieferzettel' });
-    if (k === 'zurueck') return;
-    if (k === 'diktat') { A.npcGeste('bunzo', 'wipe', 600); await A.sagt('bunzo', 'Wer diktiert, steht nie auf dem Zettel. Darum sind meine Zettel so sauber.'); await A.sagt('bunzo', 'Frag nicht die Hand, Hayami-dono. Frag den Mund, der zu ihr spricht.'); }
+      { t: 'Wer hat dir die Zettel diktiert?', k: 'diktat' },
+      { t: 'Drei Monate? Seit wann genau zittert deine Hand?', k: 'hand' },
+      { t: 'Wirst du vor dem Hof bezeugen, dass man dir diktiert hat?', k: 'zeuge', einmal: true, when: !!A.f('a3.bunzoMund') },
+      { t: 'Zurück', k: 'zurueck' }
+    ], { nach: 'Lieferzettel', fragen: true });
+    if (k === 'zurueck') { A.npcHaltung('bunzo', 'seizaSchreib', { x: 158, ms: 900 }); return; }
+    if (k === 'diktat') { A.npcGeste('bunzo', 'wipe', 600); await A.sagt('bunzo', 'Wer diktiert, steht nie auf dem Zettel. Darum sind meine Zettel so sauber.'); await A.sagt('bunzo', 'Frag nicht die Hand, Hayami-dono. Frag den Mund, der zu ihr spricht.'); A.set('a3.bunzoMund'); }
     if (k === 'hand') await A.sagt('bunzo', 'Seit dem ersten Zettel. Beim zweiten habe ich Tusche verschüttet. Beim dritten habe ich aufgehört zu zählen.');
+    if (k === 'zeuge') { await A.sagt('bunzo', 'Vor dem Hof? Für diese Frage habe ich zwei Fassungen. In der einen sage ich Ja.'); await A.sagt('bunzo', 'Frag mich wieder, wenn der Mund, der diktiert, nicht mehr im Saal sitzt. Dann schreibe ich die richtige.'); A.notiz('Bunzō würde aussagen – sobald der Kanzler nicht mehr im Saal sitzt.'); }
   }
 }
 async function dlgBunzo3(A) {
   for (;;) {
     const k = await A.wahl([
-      { t: 'Was schreibst du da?', k: 'was', thema: 'Seine Arbeit' },
-      { t: 'Du schreibst Gedichte für einen Kampf, der noch nicht stattgefunden hat?', k: 'gedicht', thema: 'Siegesgedicht', when: !A.f('a3.duell') },
-      { t: 'Wer hat das Gedicht auf mich bezahlt?', k: 'wer', thema: 'Wer bezahlte das Gedicht?', notiz: 'Gedicht|Kassenbuch', when: !!A.f('a3.duell') && !A.f('a3.absicht') },
-      { t: 'Du hast die Lieferzettel geschrieben. Ich weiß es.', k: 'zettel', thema: 'Lieferzettel', notiz: 'Lieferzettel|Bestellbuch|Zettel', item: 'bestellung', when: !!A.f('a2.bestellung') },
+      { t: 'Was schreibst du da?', k: 'was', thema: 'Seine Arbeit', art: 'ding' },
+      { t: 'Du schreibst Gedichte für einen Kampf, der noch nicht stattgefunden hat?', k: 'gedicht', thema: 'Siegesgedicht', art: 'ding', when: !A.f('a3.duell') },
+      { t: 'Wer hat das Gedicht auf mich bezahlt?', k: 'wer', thema: 'Bezahltes Gedicht', art: 'spur', notiz: 'Gedicht|Kassenbuch', when: !!A.f('a3.duell') && !A.f('a3.absicht') },
+      // Die Anschuldigung fällt nur einmal; danach führt das Stichwort ruhig zurück auf die Fragenseite
+      { t: A.f('a3.bunzoWackelt') ? 'Noch einmal zu den Lieferzetteln.' : 'Du hast die Lieferzettel geschrieben. Ich weiß es.', k: 'zettel', thema: 'Lieferzettel', art: 'spur', notiz: 'Lieferzettel|Bestellbuch|Zettel', item: 'bestellung', when: !!A.f('a2.bestellung') },
       { t: 'Bis später.', k: 'ende' }
     ]);
     if (k === 'ende') return;
     if (k === 'was') await A.sagt('bunzo', 'Eine Ankündigung, eine Liste, eine Entschuldigung, ein Nachruf. Am Hof weiß man nie, was man zuerst braucht.');
     if (k === 'gedicht') { await A.sagt('bunzo', 'Das ist üblich! Bei jedem Zweikampf schreibe ich zwei. Eins für jeden. Das andere verbrenne ich hinterher.'); await A.sagt('bunzo', 'Heute habe ich nur eins geschrieben. Das macht mich nervös. Ich bin ein Mann der zwei Fassungen.'); A.notiz('Bunzō hat für das Duell nur EIN Siegesgedicht geschrieben.'); }
     if (k === 'wer') { await A.sagt('bunzo', 'Der Hauptmann. Sōma. Er kam gestern Abend, legte zwei Silberstücke hin und sagte: „Auf Hayami Ren. Und schreib es schön.“'); A.set('a3.kassenbuch'); A.set('a3.absicht'); A.notiz('Bunzō: Daigo hat das Gedicht auf meinen Sieg bezahlt („Und schreib es schön.“).'); A.aufgabe(); }
-    if (k === 'zettel') await bunzoZettelAussage(A);
+    if (k === 'zettel') await (A.f('a3.bunzoWackelt') ? bunzoZettelSeite(A) : bunzoZettelAussage(A));
   }
 }
 async function dlgGonsuke3(A) {
-  const k = await A.wahl([{ t: 'Was wirst du nach dem Duell verkünden?', k: 'was', thema: 'Die Verkündung', notiz: 'Herold|Ärmel|Rede' }, { t: 'Deine Stimme ist wirklich beeindruckend.', k: 'lob', thema: 'Seine Stimme' }, { t: 'Nichts.', k: 'ende' }]);
+  const k = await A.wahl([{ t: 'Was wirst du nach dem Duell verkünden?', k: 'was', thema: 'Die Verkündung', art: 'spur', notiz: 'Herold|Ärmel|Rede' }, { t: 'Deine Stimme ist wirklich beeindruckend.', k: 'lob', thema: 'Seine Stimme', art: 'person' }, { t: 'Nichts.', k: 'ende' }]);
   if (k === 'was') { await A.sagt('gonsuke', 'Was in meinem Ärmel steht. Der Kanzler hat es mir gegeben. Ich habe es nicht gelesen, ich lese nie vorher, das nimmt der Stimme die Überraschung.'); A.notiz('Gonsuke liest nach dem Duell, was in seinem Ärmel steckt – ungelesen.'); }
   if (k === 'lob') { await A.sagt('gonsuke', 'Nicht wahr? MA-ME-MI-MO-MU! Ich habe einmal einen Wasserfall übertönt. Der Wasserfall hat sich entschuldigt.'); }
 }

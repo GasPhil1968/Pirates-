@@ -695,11 +695,15 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 #band.on { visibility: visible; opacity: 1; pointer-events: auto; cursor: pointer; }
 #band .bp { flex: none; width: var(--bpw, 84px); height: calc(var(--bpw, 84px) * 76 / 64); overflow: hidden; opacity: 0; transition: opacity .18s, filter .18s;
   box-shadow: 0 0 0 1px rgba(233,234,230,.14), 0 4px 10px rgba(0,0,0,.5); }
-#band .bp.on { opacity: .42; filter: saturate(.55) brightness(.8); }
+#band .bp.on { opacity: 0; }
 #band .bp.on.aktiv { opacity: 1; filter: none; box-shadow: 0 0 0 1px var(--vc, rgba(233,234,230,.4)), 0 4px 12px rgba(0,0,0,.55); }
+/* 2.5: Während der Wahl stehen beide Gesichter in den oberen Ecken, ohne Zeile und ohne Band dahinter – an demselben Platz wie beim Sprechen */
+#band.waehlt { background: none; pointer-events: none; cursor: default; }
+#band.waehlt .bp.on { opacity: 1; filter: none; transition-delay: .06s; }
+#band.waehlt #band-tx { opacity: 0; }
+#band.wartet:not(.waehlt) .bp.on:not(.aktiv) { opacity: .9; transition-delay: .5s; }
 #band .bp canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
 #band-tx { flex: 1; min-width: 0; padding-top: .15em; font: 500 var(--dfs, 16px)/1.36 var(--f-text); color: var(--vc, var(--washi)); }
-#band-tx.rechts { text-align: right; }
 #band-who { display: block; font: 600 calc(var(--dfs,16px) * .72)/1.2 var(--f-title, var(--f-text)); letter-spacing: .12em; text-transform: uppercase; opacity: .8; margin-bottom: .2em; }
 #band-t { display: block; text-shadow: 0 1px 1px rgba(0,0,0,.7); overflow-wrap: break-word; }
 #band.cont #band-t::after { content: '\2009\203A'; opacity: .6; }
@@ -724,3 +728,43 @@ i.neu { display: inline-block; width: 5px; height: 5px; margin: 0 8px 2px 0; bac
 #aktsatz.on { display: flex; }
 #aktsatz img { width: 26px; height: 26px; image-rendering: pixelated; }
 .hovername.satz { font-weight: 600; }
+
+/* ---------------------------------------------------------------- Verhör (2.5)
+   (2) Fragentafel: kompakt, unten in der Mitte, so breit wie ihre Fragen. Linksbündig, kleine Rauten, ein leiser Schimmer
+       für den Eintrag unter dem Zeiger – keine Knöpfe, keine Kästen je Antwort. „Zurück“ abgesetzt zuletzt. */
+#wahl.fragen { padding: 5px 2px 5px; background: var(--grain), linear-gradient(180deg, rgba(14,16,22,.93), rgba(10,12,17,.95)); box-shadow: 0 0 0 1px rgba(233,234,230,.13), 0 6px 18px rgba(0,0,0,.45); }
+#wahl.fragen .opt { min-height: 0; padding: 5px 16px 5px 25px; font-size: calc(var(--dfs, 16px) * .95); line-height: 1.3; color: var(--washi2); }
+#wahl.fragen .opt::before { left: 11px; top: calc(5px + .66em); width: 4px; height: 4px; background: var(--washi3); opacity: .75; }
+#wahl.fragen .opt.asked { color: var(--ash); }
+#wahl.fragen .opt.asked::before { background: none; box-shadow: inset 0 0 0 1px var(--ash); opacity: .9; }
+#wahl.fragen .opt:hover, #wahl.fragen .opt:focus-visible { background: linear-gradient(90deg, rgba(233,234,230,.075), rgba(233,234,230,.02) 80%, transparent); color: var(--washi); }
+#wahl.fragen .opt:hover::before, #wahl.fragen .opt:focus-visible::before { background: var(--shu2); opacity: 1; box-shadow: none; }
+#wahl.fragen .opt:hover span { box-shadow: none; }
+#wahl.fragen .opt.zuletzt { box-shadow: none; }
+#wahl.fragen .opt.exit { margin-top: 2px; padding-top: 6px; font-size: calc(var(--dfs, 16px) * 1.02); color: var(--washi3); box-shadow: inset 0 1px 0 rgba(233,234,230,.09); }
+#wahl.fragen .opt.exit::before { top: calc(6px + .62em); width: 5px; height: 5px; background: none; opacity: .8; }
+#wahl .zeig.tab { position: absolute; right: 6px; bottom: 100%; min-height: 26px; padding: 3px 9px 2px; margin: 0; font-size: 11px; background: rgba(10,12,17,.92); box-shadow: 0 0 0 1px rgba(233,234,230,.13); border-radius: 2px 2px 0 0; }
+#wahl .zeig.tab::before { width: 12px; height: 9px; border-top-width: 2px; }
+@media (pointer: coarse) { #wahl.fragen .opt { min-height: 42px; padding-top: 10px; padding-bottom: 10px; } #wahl.fragen .opt::before { top: calc(10px + .66em); } #wahl.fragen .opt.exit::before { top: calc(10px + .62em); } #wahl .zeig.tab { min-height: 34px; } }
+/* (1) Themenblatt: eine Seite aus Rens Notizbuch – Kohlegrund, feine Linien, links die Heftung mit vier Stichen,
+       Siegelfeld 帳. Stichworte statt Sätze, gruppiert; Gefragtes wird grau, bleibt aber wählbar. */
+#wahl.themen { padding: 6px 4px 5px 20px; background: var(--grain), repeating-linear-gradient(180deg, transparent 0 25px, rgba(233,234,230,.045) 25px 26px), linear-gradient(180deg, #23262d, #191b21); box-shadow: 0 0 0 1px rgba(233,234,230,.12), 0 8px 22px rgba(0,0,0,.45); }
+#wahl.themen::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 13px; pointer-events: none; box-shadow: inset -1px 0 0 rgba(233,234,230,.08);
+  background: radial-gradient(circle at 6px 50%, rgba(233,234,230,.42) 0 1.3px, transparent 1.8px) 0 12% / 13px 25.33% repeat-y, linear-gradient(90deg, #111318, #1b1d22); background-clip: content-box, border-box; }
+#wahl.themen .wk.nbk { padding: 1px 2px 5px 4px; margin-bottom: 3px; box-shadow: inset 0 -1px 0 rgba(233,234,230,.1); gap: 7px; }
+#wahl .nbz { flex: none; display: inline-grid; place-items: center; width: 19px; height: 19px; font: 600 12px/1 var(--f-title); font-style: normal; color: var(--shu2); box-shadow: inset 0 0 0 1px rgba(200,74,48,.7); border-radius: 1px; }
+#wahl.themen .wk b { letter-spacing: .18em; font-size: 11px; color: var(--washi3); }
+#wahl.themen .wk em { font: italic 400 12px/1 var(--f-text); color: var(--ash); white-space: nowrap; }
+#wahl.themen .grp { padding: 6px 8px 1px 6px; font: 600 10px/1.2 var(--f-title, var(--f-text)); letter-spacing: .2em; text-transform: uppercase; color: var(--ash); opacity: .85; }
+#wahl.themen .opt { min-height: 0; padding: 4px 12px 4px 18px; font-size: calc(var(--dfs, 16px) * .96); line-height: 1.32; color: var(--washi2); }
+#wahl.themen .opt.thema { font-weight: 600; }
+#wahl.themen .opt::before { left: 6px; top: calc(4px + .66em); width: 4px; height: 4px; background: var(--washi3); opacity: .7; }
+#wahl.themen .opt.asked { color: var(--ash); font-weight: 500; }
+#wahl.themen .opt.asked::before { background: none; box-shadow: inset 0 0 0 1px var(--ash); }
+#wahl.themen .opt:hover, #wahl.themen .opt:focus-visible { background: linear-gradient(90deg, rgba(233,234,230,.07), transparent 85%); color: var(--washi); }
+#wahl.themen .opt:hover::before { background: var(--shu2); opacity: 1; box-shadow: none; }
+#wahl.themen .opt:hover span { box-shadow: none; }
+#wahl.themen .opt.zuletzt { box-shadow: none; }
+#wahl.themen .opt.exit { margin-top: 4px; }
+#wahl.themen .zeig { min-height: 28px; }
+@media (pointer: coarse) { #wahl.themen .opt { min-height: 40px; padding-top: 9px; padding-bottom: 9px; } #wahl.themen .opt::before { top: calc(9px + .66em); } }

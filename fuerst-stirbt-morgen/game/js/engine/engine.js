@@ -482,6 +482,14 @@ const API = {
   npcBlick: function (id, d) { const a = ACT[id]; return a ? faceActor(a, d) : Promise.resolve(); },
   npcPose: function (id, n, ms) { const a = ACT[id]; return a ? poseHold(a, n, ms) : Promise.resolve(); },
   npcGeste: function (id, n, ms) { const a = ACT[id]; return a ? gesture(a, n || a.cast.gesture, ms) : Promise.resolve(); },
+  // 2.5: Haltung wechseln und dabei rücken – bleibt danach stehen (zurückweichen, sich setzen, sich vorbeugen). o.x = Zielort, o.dx = relativ
+  npcHaltung: function (id, n, o) {
+    const a = ACT[id]; if (!a) return Promise.resolve(); o = o || {};
+    const to = typeof n === 'string' ? FS.POSES[n] : n, from = Object.assign({}, poseOf(a)), x0 = a.x, x1 = o.x !== undefined ? o.x : x0 + (o.dx || 0), ms = o.ms || 450;
+    const ease = function (k) { k = Math.min(1, Math.max(0, k)); return k < 0.5 ? 2 * k * k : 1 - Math.pow(2 - 2 * k, 2) / 2; };
+    a.pose = null; a.idleT = 9000;
+    return new Promise(function (res) { a.gest = { keepSit: false, ms: ms, t0: gt, fn: function (k) { const e = ease(k); a.x = x0 + (x1 - x0) * e; return FS.lerpPose(from, to, e); }, res: function () { a.x = x1; a.pose = to; dirty = true; gridDirty = true; res(); } }; });
+  },
   npcNeu: function (key, o) { const a = new Actor(key, o); a.hot = o.hot !== false; a.name = o.name; a.idleAnim = o.idle || null; ACT[key] = a; return a; },
   npcWeg: function (key) { if (key !== 'ren') delete ACT[key]; },
   zeige: function (v) { ren.visible = v !== false; },
@@ -492,7 +500,13 @@ const API = {
   gib: function (id, quiet) { if (!ITEMS[id]) throw new Error('Ding fehlt: ' + id); if (GS.inv.indexOf(id) < 0) { GS.inv.push(id); if (!quiet) { FS.audio.sfx('nimm'); FS.UI.itemGained(id); } } FS.UI.renderInv(); },
   weg: function (id) { const i = GS.inv.indexOf(id); if (i >= 0) GS.inv.splice(i, 1); FS.UI.renderInv(); if (FS.UI.heldItem() === id) FS.UI.holdItem(null); },
   erstmals: function (k) { if (GS.seen[k]) return false; GS.seen[k] = 1; return true; },
-  wahl: function (opts, o) { return FS.UI.choices(opts.filter(function (x) { return x && (x.when === undefined || x.when); }), Object.assign({ npc: API._talkTo }, o || {})); },
+  // 2.5: einmal-Fragen verschwinden, sobald sie gestellt sind; bleibt nur „Zurück“, gibt es nichts zu entscheiden – keine Tafel
+  wahl: function (opts, o) {
+    o = Object.assign({ npc: API._talkTo }, o || {});
+    const l = opts.filter(function (x) { return x && (x.when === undefined || x.when) && !(x.einmal && o.npc && GS.seen['q:' + o.npc + ':' + x.k]); });
+    if (l.length === 1 && l[0].k === 'zurueck') return Promise.resolve('zurueck');
+    return FS.UI.choices(l, o);
+  },
   entscheidung: function (frage, opts, text) { return FS.UI.bigChoice(frage, opts, text); },
   herz: function (id, d) { GS.heart[id] = (GS.heart[id] || 0) + (d || 1); if (d > 0 || d === undefined) { FS.audio.sfx('herz'); FS.UI.heart(id, ACT[id] ? G.toScreen(ACT[id].x, ACT[id].y - 60) : null); } return GS.heart[id]; },
   herzen: function (id) { return GS.heart[id] || 0; },

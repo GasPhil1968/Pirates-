@@ -170,3 +170,21 @@ Hergeleitet in `F_KathyRain_Redesign.md`. Zustände und Spielstände bleiben unv
 - **API:** `A.greifZu(x, y, {dann, halt})` (Ren greift sichtbar, wählt Hocke/Beugen/Stehen/Hochgreifen nach Höhe), `A.ruf(id, text, [x, y], wer)` (unsichtbarer Sprecher an einem Weltpunkt).
 - **Gesprächsoptionen** können `thema` (Kurzname), `notiz` (Regex auf Notizbucheinträge) und `item` (Beweis) tragen; `A.wahl(opts, {nach})` öffnet Nachfragen mit Brotkrume. Das Notizbuch bietet bei offener Wahl „{Figur} fragen: {Thema}“ an.
 - **Aktionssatz:** Hotspots können `satz:{item:'…'}` tragen; sonst „{Ding} {Dativ der Figur} zeigen“ (`cast.dat`) bzw. „{Ding} an der/am … benutzen“ (Dativregel `G.datOrt`).
+
+## 11. Fassung 2.5 – Verhör in drei Ansichten
+
+- **Themenblatt** (`#wahl.themen`): Es entsteht automatisch, wenn alle Einträge `thema` haben, oder mit `A.wahl(…, {ansicht:'themen'})`. Einträge mit `art` (`person`, `ort`, `ding`, `spur`) werden gruppiert.
+- **Fragentafel** (`#wahl.fragen`):
+  - So breit wie ihr Inhalt, bevorzugt unten in der Mitte.
+  - Die Platzwahl hält Köpfe und Oberkörper der Figuren frei.
+  - Beide Porträts stehen dabei im Band (`#band.waehlt`).
+- **Band:** Sichtbar ist nur, wer spricht; der Platz des anderen bleibt leer. Der Text ist linksbündig.
+- **Verhör:**
+  - Mit `A.wahl(opts, {fragen:true, nach:'Thema'})` spricht Ren die gewählte Zeile wörtlich.
+  - `einmal:true` zieht eine Frage zurück, sobald sie gestellt ist.
+  - Bleibt nur „Zurück“, erscheint keine Tafel.
+- **Inszenierung:** `A.npcHaltung(id, pose, {x|dx, ms})` wechselt weich Haltung und Ort einer Figur und hält beides danach. Neue Haltung: `seizaAbwehr`.
+- **Durchtipp-Schutz:** Ein Eintrag zählt nur, wenn der Druck auf genau diesem Eintrag nach dem Erscheinen der Tafel begann. Tastatur und Programm sind ausgenommen. Zusätzlich gibt es die Sperrzeit von 320 ms.
+- **Beispiel:** Bunzō (Akt III), Thema „Lieferzettel“, mit den Merkern `a3.bunzoWackelt` und `a3.bunzoMund`.
+
+Beschreibung und Prüfungen: `H_Verhoer_Gespraechsansichten.md`.

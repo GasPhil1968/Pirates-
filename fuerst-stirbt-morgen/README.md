@@ -27,7 +27,7 @@ Das Spiel ist eine eigene Entwicklung. Als Referenz für Bedienung und Technik d
 | `game/css/game.css`, `game/fonts/` | Gestaltungssystem „Sumi, Indigo, Washi“: Tusche/Anthrazit, Indigo, kühles Washi, dunkles Holz, sehr wenig Zinnober; je Oberfläche ein eigenes Material (Dialog, Verlauf, Notizbuch, Beutel, Pause); Typografie Shippori Mincho + Cormorant Garamond (OFL) |
 | `game/js/art/` | Besetzung (`cast.js`), Porträts, Gegenstandssymbole, Kulissen-Helfer und Titelbild |
 | `game/js/content/` | Gegenstände, je Akt eine Datei mit Räumen, Dialogen, Aufgaben und Tipps, Kämpfe (`fights.js`, lange filmische Fassung in `choreo.js` + `fights2.js`), Enden (`endings.js`) |
-| `docs/` | A Bauplan (Auflösung, Zeitreiseregel, Rätselabhängigkeiten, Enden) · B Lösungsweg · C Spielzeit · D Prüfbericht · E Vergleich mit zwei Adventure-Videos und abgeleitete Gestaltungsregeln · F Inventar, Gespräche und Bild nach Kathy-Rain-Abläufen (mit Bildern in `docs/bilder/`) · G Bildsprache, Inventar und Gespräche 2.4 (Bilder in `docs/bilder/g24/`) · LIESMICH |
+| `docs/` | A Bauplan (Auflösung, Zeitreiseregel, Rätselabhängigkeiten, Enden) · B Lösungsweg · C Spielzeit · D Prüfbericht · E Vergleich mit zwei Adventure-Videos und abgeleitete Gestaltungsregeln · F Inventar, Gespräche und Bild nach Kathy-Rain-Abläufen (mit Bildern in `docs/bilder/`) · G Bildsprache, Inventar und Gespräche 2.4 (Bilder in `docs/bilder/g24/`) · H Verhör: drei Gesprächsansichten 2.5 (Bilder und Aufnahmen in `docs/bilder/g25/`) · LIESMICH |
 | `tools/` | Testfahrer und Durchläufe (Playwright, nur über die Oberfläche), Prüfbilder, Symbolerzeugung, Build |
 
 **Fassung 2.0:** sieben Zwischensequenzen mit Rückblenden, die die Figuren entwickeln (Ren, Kaede, Kiri, Daigo, Sugino); Kämpfe als lange, gefilmte Sequenzen, die in der Geschichte von selbst weiterlaufen; neue Rätsel (Himitsu-bako, zwei Kreuzverhöre mit Beweisen aus Beutel und Notizbuch); Aktkarten mit 第一幕 … 第五幕, Haiku und Hyōshigi-Klanghölzern.
@@ -48,6 +48,18 @@ Details, Zeitmarken, Messwerte und Testbericht stehen in `docs/F_KathyRain_Redes
 - **Gespräche:** Unsichtbare Sprecher als Text an der Quelle; Band oben mit beiden Porträts; kurze Themen, aus denen Ren die ganze Frage stellt; Nachfragen mit „Zurück“ und Merkzeichen; Notizbucheinträge führen direkt zur Frage.
 
 Herleitung, Audit, Stilguide, Vorher/Nachher, Eingabezählung und Restarbeit stehen in `docs/G_Bildsprache_Redesign.md`.
+
+**Fassung 2.5:** Verhöre in drei Ansichten nach dem Ablauf eines Gesprächs aus Kathy Rain.
+- **Themenblatt:** eine Seite aus Rens Notizbuch mit kurzen Stichworten, gruppiert nach Personen, Orten, Dingen und Spuren.
+- **Fragentafel:** kompakt unten in der Mitte, mit ganzen Fragen und „Zurück“ zuletzt. Beide Porträts stehen dabei oben in den Ecken.
+- **Sprechen und Zuhören:** Ren spricht die gewählte Frage wörtlich, und nur wer spricht, ist zu sehen.
+- **Bunzōs Verhör:**
+  - Eine Folgefrage erscheint erst nach seiner Enthüllung und wird zurückgezogen, sobald sie gestellt ist.
+  - Bunzō weicht bei der Anschuldigung sichtbar vom Pult zurück.
+  - Der Zustand bleibt beim Speichern erhalten.
+- **Eingabe:** Ein Tipp, der die letzte Zeile weiterschaltet, wählt nie die Frage, die darunter erscheint.
+
+Ablauf, Regeln, Prüfungen und zwei Aufnahmen aus dem Build stehen in `docs/H_Verhoer_Gespraechsansichten.md`.
 
 Inhalte sind von der Engine getrennt. Jeder Akt lässt sich über „Akt wählen“ mit einem vorbereiteten Stand starten, damit man einen fehlerhaften Rätselzweig gezielt prüfen kann.
 

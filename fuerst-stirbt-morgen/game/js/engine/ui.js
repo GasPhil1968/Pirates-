@@ -239,7 +239,7 @@ function bandPor(slot, id, expr, aktiv) {
 function bandSize() { const w = Math.round(Math.max(50, Math.min(L.phone ? 66 : 108, L.sh * 0.19))); band.style.setProperty('--bpw', w + 'px');
   // Handy: Eselsohr links und Register rechts hängen oben im Bild – das Band lässt ihnen Platz, statt sie zu überdecken
   if (L.mode === 'overlay') { band.style.paddingLeft = '46px'; band.style.paddingRight = ((ctl.offsetWidth || 170) + 12) + 'px'; } else { band.style.paddingLeft = ''; band.style.paddingRight = ''; } }
-function dropLoc() { Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (c) { if (c._weg) return; c._weg = true; try { c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); } catch (e) { } setTimeout(function () { c.remove(); }, 220); }); }
+function dropLoc() { $('loc').classList.remove('on'); Array.prototype.forEach.call(stage.querySelectorAll('.loccard'), function (c) { if (c._weg) return; c._weg = true; try { c.animate([{ opacity: getComputedStyle(c).opacity }, { opacity: 0 }], { duration: 200, fill: 'forwards' }); } catch (e) { } setTimeout(function () { c.remove(); }, 220); }); }
 function bandHide() { band.classList.remove('on', 'wartet', 'cont'); }
 UI.bandEnd = bandHide;
 UI.bandRect = function () { return band.classList.contains('on') ? band.getBoundingClientRect() : null; };
@@ -301,32 +301,67 @@ function choiceNpc() { return curC && curC.npc && !curC.busy && wahl.classList.c
 UI.choiceNpc = choiceNpc;
 // „Seit dem letzten Gespräch neu im Beutel und noch nicht gezeigt“ – verrät nicht, ob die Figur darauf anspringt
 function newFor(npc, id) { const last = FS.GS.seen['t:' + npc]; return Array.isArray(last) && last.indexOf(id) < 0 && !FS.GS.seen['z:' + npc + ':' + id]; }
+// 2.5 – drei Ansichten wie in einem Verhör: (1) Themenseite im Notizbuch: kurze Stichworte, nach Personen/Orten/Dingen/Spuren;
+// (2) Fragentafel: kompakt unten in der Mitte, ganze Fragen, „Zurück“ zuletzt – die Gesichter bleiben im Band oben in den Ecken;
+// (3) Sprechen und Zuhören im Band (bandLine). Ob eine Seite ein Themenblatt ist, entscheidet c.ansicht oder: alle Einträge sind Themen.
+const ARTEN = [['person', 'Personen'], ['ort', 'Orte'], ['ding', 'Dinge'], ['spur', 'Spuren']];
+let wDown = null;   // Durchtipp-Schutz: welcher Eintrag wurde seit dem Erscheinen der Tafel gedrückt?
+wahl.addEventListener('pointerdown', function (e) { wDown = { b: e.target.closest('button'), t: performance.now() }; });
+function isExit(k) { return k === 'ende' || k === 'zurueck'; }
+function choiceView(c) { if (c.ansicht) return c.ansicht; return c.opts.some(function (op) { return op.thema; }) && c.opts.every(function (op) { return op.thema || isExit(op.k); }) ? 'themen' : 'fragen'; }
+function inBand(c) { return !!(c.npc && FS.API && FS.API._band === c.npc && FS.ACTORS[c.npc] && bandAllowed({ talk: c.npc })); }
+// Während der Wahl: beide Gesichter in den oberen Ecken, keine Zeile – sie stehen an ihrem festen Platz und bleiben dort
+function bandChoice(npc) { bandSize(); dropLoc(); bandPor(bandL, 'ren', '', false); bandPor(bandR, npc, '', false); bandShown.classList.remove('on'); bandT.textContent = ''; bandWho.textContent = ''; band.classList.remove('cont', 'fresh', 'wartet'); band.classList.add('on', 'waehlt'); }
+function zeigKnopf(cls) {
+  const z = el('button', 'zeig' + (cls ? ' ' + cls : ''), '<span>Zeigen</span>'); z.dataset.k = '_zeigen'; z.title = L.mode === 'below' ? 'Gegenstand unten im Beutel antippen' : 'Beutel öffnen und Gegenstand antippen';
+  z.addEventListener('click', function (ev) { ev.stopPropagation(); if (wahl.classList.contains('arming')) return; if (L.mode === 'below') { tray.classList.remove('puls'); void tray.offsetWidth; tray.classList.add('puls'); UI.toast('Gegenstand im Beutel antippen, um ihn zu zeigen', 2200); } else toggleTray(); });
+  return z;
+}
 function showChoice(c) {
-  wahl.innerHTML = ''; const a = c.npc && FS.ACTORS[c.npc];
-  // Kopfzeile: Gesicht und Name des Gegenübers, rechts „Zeigen“ (öffnet den Beutel; auf dem Desktop liegt er schon offen darunter)
-  if (a) { const hd = el('div', 'wk'); const pc = FS.portrait ? FS.portrait(a.cast.id, '') : null; if (pc) { const pw = el('span', 'wp'); pw.appendChild(pc); hd.appendChild(pw); } hd.appendChild(el('b', '', esc(a.name || a.cast.name)));
-    if (FS.GS.inv.length) { const z = el('button', 'zeig', '<span>Zeigen</span>'); z.dataset.k = '_zeigen'; z.title = L.mode === 'below' ? 'Gegenstand unten im Beutel antippen' : 'Beutel öffnen und Gegenstand antippen';
-      z.addEventListener('click', function (ev) { ev.stopPropagation(); if (wahl.classList.contains('arming')) return; if (L.mode === 'below') { tray.classList.remove('puls'); void tray.offsetWidth; tray.classList.add('puls'); UI.toast('Gegenstand im Beutel antippen, um ihn zu zeigen', 2200); } else toggleTray(); }); hd.appendChild(z); }
-    wahl.appendChild(hd); }
-  if (c.nach) wahl.appendChild(el('div', 'crumb', esc(c.nach) + ' \u203A'));
+  wahl.innerHTML = ''; const a = c.npc && FS.ACTORS[c.npc], view = choiceView(c), banded = a && inBand(c);
+  c.view = view; wahl.classList.toggle('themen', view === 'themen'); wahl.classList.toggle('fragen', view !== 'themen'); wahl.classList.toggle('imband', !!banded);
+  if (banded) bandChoice(c.npc);
+  const nm = a ? esc(a.name || a.cast.name) : '';
+  if (a && view === 'themen') {
+    // Notizbuchkopf: Siegelfeld 帳 (Notizbuch), „Notizbuch“, das Gegenüber; rechts „Zeigen“
+    const hd = el('div', 'wk nbk'); hd.appendChild(el('i', 'nbz', '帳')); hd.appendChild(el('b', '', 'Notizbuch')); hd.appendChild(el('em', '', nm));
+    if (FS.GS.inv.length) hd.appendChild(zeigKnopf()); wahl.appendChild(hd);
+  } else if (a && !banded) {
+    // ohne Band (Einstellung „Streifen“): Gesicht und Name in der Kopfzeile wie bisher
+    const hd = el('div', 'wk'); const pc = FS.portrait ? FS.portrait(a.cast.id, '') : null; if (pc) { const pw = el('span', 'wp'); pw.appendChild(pc); hd.appendChild(pw); } hd.appendChild(el('b', '', nm));
+    if (FS.GS.inv.length) hd.appendChild(zeigKnopf()); wahl.appendChild(hd);
+    if (c.nach) wahl.appendChild(el('div', 'crumb', esc(c.nach) + ' ›'));
+  } else if (a && !c.nach && FS.GS.inv.length) wahl.appendChild(zeigKnopf('tab'));   // Fragentafel ohne Themenblatt: „Zeigen“ als kleiner Reiter über der Tafel
   const box = el('div'); box.id = 'dlg'; const last = c.npc ? FS.GS.seen['l:' + c.npc + (c.nach ? ':' + c.nach : '')] : null;
-  c.opts.forEach(function (op, i) {
-    const k = op.k !== undefined ? op.k : String(i), back = k === 'zurueck', exit = k === 'ende' || back, asked = !exit && c.npc && FS.GS.seen['q:' + c.npc + ':' + k];
+  const item = function (op, i) {
+    const k = op.k !== undefined ? op.k : String(i), back = k === 'zurueck', exit = isExit(k), asked = !exit && c.npc && FS.GS.seen['q:' + c.npc + ':' + k];
     // Thema: kurzes Stichwort (wie im Notizbuch); die ganze Frage stellt Ren beim Wählen selbst. Marke = steht im Notizbuch, Bild = passender Gegenstand im Beutel
     const nb = op.notiz && noteHit(op.notiz), it = op.item && FS.GS.inv.indexOf(op.item) >= 0 ? op.item : null;
-    const inner = op.thema ? (it ? '<img class="it" src="' + UI.icon(it) + '" alt="">' : '') + (nb ? '<i class="nb" title="steht im Notizbuch"></i>' : '') + esc(op.thema) : esc(op.t);
-    const b = el('button', 'opt' + (exit ? ' exit' : asked ? ' asked' : ' new') + (back ? ' zurueck' : '') + (op.thema ? ' thema' : '') + (String(last) === String(k) ? ' zuletzt' : '') + (op.heart ? ' flirt' : '') + (op.alt ? ' alt' : ''), '<span>' + inner + '</span>');
+    const inner = op.thema ? (it ? '<img class="it" src="' + UI.icon(it) + '" alt="">' : '') + (nb && view !== 'themen' ? '<i class="nb" title="steht im Notizbuch"></i>' : '') + esc(op.thema) : esc(op.t);
+    const b = el('button', 'opt' + (exit ? ' exit' : asked ? ' asked' : ' new') + (back ? ' zurueck' : '') + (op.thema ? ' thema' : '') + (op.einmal ? ' einmal' : '') + (String(last) === String(k) ? ' zuletzt' : '') + (op.heart ? ' flirt' : '') + (op.alt ? ' alt' : ''), '<span>' + inner + '</span>');
     if (op.thema) b.title = op.t;
     b.dataset.k = k; if (i < 9) b.dataset.n = i + 1;
-    b.addEventListener('click', function (ev) { ev.stopPropagation(); pickChoice(c, op, i); }); box.appendChild(b);
-  });
+    // Ein Tipp zählt nur, wenn er auf DIESEM Eintrag begonnen hat, nachdem die Tafel erschien (Tastatur/Programm: detail 0)
+    b.addEventListener('click', function (ev) { ev.stopPropagation(); if (ev.detail && (!wDown || wDown.b !== b || wDown.t < c.shownAt)) return; pickChoice(c, op, i); });
+    return b;
+  };
+  const idx = c.opts.map(function (op, i) { return i; });
+  const grouped = view === 'themen' && c.opts.some(function (op) { return op.art; });
+  if (grouped) {
+    ARTEN.concat([[null, 'Weiteres']]).forEach(function (ar) {
+      const l = idx.filter(function (i) { const op = c.opts[i]; return !isExit(op.k) && (ar[0] ? op.art === ar[0] : !ARTEN.some(function (x) { return x[0] === op.art; })); });
+      if (!l.length) return; box.appendChild(el('div', 'grp', ar[1])); l.forEach(function (i) { box.appendChild(item(c.opts[i], i)); });
+    });
+    idx.filter(function (i) { return isExit(c.opts[i].k); }).forEach(function (i) { box.appendChild(item(c.opts[i], i)); });
+  } else idx.forEach(function (i) { box.appendChild(item(c.opts[i], i)); });
   wahl.appendChild(box);
+  c.shownAt = performance.now(); wDown = null;
   wahl.classList.add('on', 'arming'); dlgOpen = true; renderInv(); placeChoice(); if ($('toast').classList.contains('on')) placeToast();
   const more = function () { wahl.classList.toggle('mehr', box.scrollHeight - box.clientHeight - box.scrollTop > 4); }; box.addEventListener('scroll', more); more();
   box.addEventListener('wheel', function (e) { e.stopPropagation(); }, { passive: true });
   clearTimeout(c.armTm); c.armTm = setTimeout(function () { wahl.classList.remove('arming'); }, 320);
 }
-function hideChoice() { wahl.classList.remove('on', 'arming'); hideTray(); }
+function hideChoice() { wahl.classList.remove('on', 'arming'); band.classList.remove('waehlt'); hideTray(); }
 function noteHit(re) { try { const r = new RegExp(re, 'i'); return (FS.GS.notes || []).some(function (n) { return r.test(n); }); } catch (e) { return false; } }
 // Notizbuch ↔ Gespräch: welche Themen der offenen Antworttafel passen zu einem Eintrag? (für „… fragen“ im Notizbuch)
 UI.topics = function () { if (!curC || curC.busy || !wahl.classList.contains('on') || !curC.npc) return []; const a = FS.ACTORS[curC.npc]; return curC.opts.filter(function (op) { return op.notiz; }).map(function (op) { return { k: op.k, thema: op.thema || op.t, notiz: op.notiz, wer: a ? (a.name || a.cast.name) : '' }; }); };
@@ -339,7 +374,8 @@ function pickChoice(c, op, i) {
   LOG.push({ who: 'Ren', text: op.t, choice: true });
   curC = cStack.pop() || null; dlgOpen = !!curC; hideChoice(); renderInv();
   if (curC && !curC.busy) showChoice(curC);
-  if (op.thema && G.renFragt) G.renFragt(op.t).then(function () { c.res(k); }); else c.res(k);   // Ren stellt die ausgeschriebene Frage
+  // Ren stellt die ausgeschriebene Frage: bei Themen immer, auf Fragentafeln eines Verhörs (fragen: true) wörtlich so, wie sie dastand
+  if ((op.thema || (c.fragen && !isExit(k))) && op.sag !== false && G.renFragt) G.renFragt(op.t).then(function () { c.res(k); }); else c.res(k);
 }
 async function presentItem(npc, id) {
   const c = curC; if (!c || c.busy) return;
@@ -347,44 +383,48 @@ async function presentItem(npc, id) {
   LOG.push({ who: 'Ren', text: '(zeigt: ' + FS.G.itemName(id) + ')', choice: true });
   try { await G.showItemTo(npc, id); } finally { c.busy = false; if (curC === c) showChoice(c); }
 }
-// Platz suchen: Kandidaten oben/Mitte/unten × links/rechts/über Ren; bewertet nach überdeckten Köpfen und Körpern, dann Nähe zu Ren
+// Platz suchen. Fragentafel (2.5): so breit wie ihr Inhalt, bevorzugt unten in der Mitte; Köpfe und Hände (Oberkörper)
+// der Figuren bleiben frei, sonst weicht sie seitlich aus. Themenblatt: schmal, nah bei Ren, weg von den Gesichtern.
 function placeChoice() {
   if (!curC || !wahl.classList.contains('on')) return;
-  const W = L.sw, H = L.sh, m = Math.max(8, W * 0.014);
+  const W = L.sw, H = L.sh, m = Math.max(8, W * 0.014), fr = curC.view !== 'themen';
   const trayH = tray.classList.contains('on') && L.mode !== 'below' ? tray.offsetHeight : 0;
-  const maxH = Math.min(H - trayH - 2 * m, L.phone ? H * 0.66 : H * 0.8); wahl.style.maxHeight = maxH + 'px';
+  const top0 = band.classList.contains('on') ? band.querySelector('.bp').offsetHeight + (parseFloat(getComputedStyle(band).paddingTop) || 0) + 4 : 0;   // unter den Porträts
+  const maxH = Math.min(H - trayH - 2 * m - (fr ? 0 : top0 * 0.6), L.phone ? H * (fr ? 0.62 : 0.76) : H * (fr ? 0.56 : 0.8)); wahl.style.maxHeight = maxH + 'px';
   const boxes = (G.actorBoxes ? G.actorBoxes() : []).map(function (b) { return { x: b.fx * W, y: b.fy * H, w: b.fw * W, h: b.fh * H, ren: b.id === 'ren', npc: b.id === curC.npc }; });
   const ren = boxes.filter(function (b) { return b.ren; })[0];
   const ui = L.mode !== 'below' ? [{ x: (parseFloat(ctl.style.left) || 0) - L.sx - 4, y: 0, w: ctl.offsetWidth + 8, h: ctl.offsetHeight + 6 }, { x: 0, y: 0, w: 50, h: 50 }] : [];   // Register und Eselsohr bleiben frei
-  if (band.classList.contains('on')) ui.push({ x: 0, y: 0, w: W, h: band.offsetHeight * 0.9 });   // Gesprächsband oben bleibt frei
+  if (band.classList.contains('on')) { const bp = band.querySelectorAll('.bp'); Array.prototype.forEach.call(bp, function (e) { const r = e.getBoundingClientRect(), s0 = stage.getBoundingClientRect(); if (r.width) ui.push({ x: r.left - s0.left - 4, y: 0, w: r.width + 8, h: r.bottom - s0.top + 6 }); }); if (!band.classList.contains('waehlt')) ui.push({ x: 0, y: 0, w: W, h: band.offsetHeight * 0.9 }); }
   const ov = function (x, y, ww, wh, r) { return Math.max(0, Math.min(x + ww, r.x + r.w) - Math.max(x, r.x)) * Math.max(0, Math.min(y + wh, r.y + r.h) - Math.max(y, r.y)); };
-  // mehrere Breiten probieren: schmaler ist erlaubt, wenn die Tafel dann neben die Figuren passt (etwas Strafe für Höhe)
-  const topics = curC.opts.every(function (op) { return op.thema || op.k === 'ende' || op.k === 'zurueck'; });   // reine Themenliste: schmal
-  const widths = (topics ? (L.phone ? [0.36, 0.3] : [0.28, 0.24]) : (L.phone ? [0.52, 0.42, 0.36] : [0.42, 0.34])).map(function (k) { return Math.round(Math.min(W * k, 540)); });
+  const caps = fr ? (L.phone ? [0.56, 0.46, 0.38] : [0.44, 0.36, 0.3]) : (L.phone ? [0.36, 0.3] : [0.28, 0.24]);
   let best = null;
-  widths.forEach(function (ww) {
-    wahl.style.width = ww + 'px'; const wh = Math.min(wahl.offsetHeight, maxH);
-    const xs = [m, W - ww - m, W / 2 - ww / 2]; if (ren) { xs.push(ren.x + ren.w / 2 - ww / 2, ren.x - ww - m, ren.x + ren.w + m); }
-    const ys = [m, Math.max(m, (H - trayH - wh) / 2), Math.max(m, H - trayH - wh - m)];
+  caps.forEach(function (k) {
+    const cap = Math.round(Math.min(W * k, fr ? 560 : 540));
+    if (fr) { wahl.style.width = ''; wahl.style.maxWidth = cap + 'px'; wahl.style.left = '0px'; } else { wahl.style.maxWidth = ''; wahl.style.width = cap + 'px'; }
+    const ww = Math.min(cap, Math.ceil(wahl.getBoundingClientRect().width) + 1), wh = Math.min(wahl.offsetHeight, maxH);
+    const xs = [m, W - ww - m, W / 2 - ww / 2]; if (fr) [-0.3, -0.18, -0.09, 0.09, 0.18, 0.3].forEach(function (d) { xs.push(W / 2 - ww / 2 + d * W); }); if (ren) { xs.push(ren.x + ren.w / 2 - ww / 2, ren.x - ww - m, ren.x + ren.w + m); }
+    const yb = Math.max(m, H - trayH - wh - m), ys = [Math.max(m, top0), Math.max(m, (H - trayH - wh) / 2), yb]; if (fr) ys.push(Math.max(m, yb - (H - trayH) * 0.08));
     xs.forEach(function (x0) { const x = Math.max(m, Math.min(W - ww - m, x0)); ys.forEach(function (y) {
       let sc = (wh * ww) * 0.02;
       ui.forEach(function (r) { sc += ov(x, y, ww, wh, r) * 40; });
       boxes.forEach(function (b) {
-        const head = { x: b.x - b.w * 0.2, y: b.y - 4, w: b.w * 1.4, h: b.h * 0.3 };
-        sc += ov(x, y, ww, wh, head) * (b.npc || b.ren ? 8 : 3) + ov(x, y, ww, wh, b) * (b.npc || b.ren ? 1.5 : 0.6);
+        const head = { x: b.x - b.w * 0.2, y: b.y - 4, w: b.w * 1.4, h: b.h * 0.3 }, hands = { x: b.x - b.w * 0.35, y: b.y + b.h * 0.25, w: b.w * 1.7, h: b.h * 0.4 };
+        const who = b.npc || b.ren;
+        sc += ov(x, y, ww, wh, head) * (who ? 8 : 3) + ov(x, y, ww, wh, b) * (who ? 1.5 : 0.6) + (fr ? ov(x, y, ww, wh, hands) * (who ? 4 : 1) : 0);
       });
-      if (ren) sc += Math.hypot(x + ww / 2 - (ren.x + ren.w / 2), y + wh / 2 - (ren.y + ren.h * 0.4)) * 2;
-      if (!best || sc < best.sc) best = { sc: sc, x: x, y: y, w: ww };
+      if (fr) sc += (Math.abs(x + ww / 2 - W / 2) * 1.2 + Math.abs(yb - y) * 2.5) * Math.sqrt(ww * wh) * 0.02;   // unten Mitte ist der Normalfall
+      else if (ren) sc += Math.hypot(x + ww / 2 - (ren.x + ren.w / 2), y + wh / 2 - (ren.y + ren.h * 0.4)) * 2;
+      if (!best || sc < best.sc) best = { sc: sc, x: x, y: y, w: ww, cap: cap };
     }); });
   });
-  wahl.style.width = best.w + 'px';
+  if (fr) { wahl.style.width = best.w + 'px'; wahl.style.maxWidth = best.cap + 'px'; } else { wahl.style.maxWidth = ''; wahl.style.width = best.w + 'px'; }
   wahl.style.left = Math.round(L.sx + best.x) + 'px'; wahl.style.top = Math.round(L.sy + best.y) + 'px';
 }
 UI.choices = function (opts, o) {
   return new Promise(function (res) {
     closeMenus(); if (speechQ) { clearTimeout(speechQ.tm); const r = speechQ.res; speechQ = null; r(); }
     hideSay(true); hudQuiet(false); clearTimeout(hideTm); dbox.classList.remove('on', 'more');
-    const c = { opts: opts, npc: o && o.npc, nach: o && o.nach, res: res, busy: false };
+    const c = { opts: opts, npc: o && o.npc, nach: o && o.nach, fragen: !!(o && o.fragen), ansicht: o && o.ansicht, res: res, busy: false };
     if (curC) cStack.push(curC);
     curC = c; showChoice(c);
   });

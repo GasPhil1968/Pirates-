@@ -26,6 +26,7 @@ const POSES = FS.POSES = {
   seizaBow: P({ sit: 1, lean: 1.0, head: 0.2, lF: [1.55, 3.0], lB: [1.5, 3.0], aF: [1.3, 0.2], aB: [1.25, 0.2] }),
   bendReach: P({ lean: 0.6, lF: [0.55, 1.0], lB: [-0.05, 0.7], aB: [0.3, 0.4] }),   // über ein Pult oder einen Tisch greifen, Füße bleiben stehen
   seizaSchreib: P({ sit: 1, lF: [1.55, 3.0], lB: [1.5, 3.0], lean: 0.24, head: 0.12, aF: [1.05, 0.55], aB: [0.8, 0.7] }),
+  seizaAbwehr: P({ sit: 1, lF: [1.55, 3.0], lB: [1.5, 3.0], lean: -0.3, head: -0.22, aF: [1.75, 1.55], aB: [1.5, 1.7] }),   // 2.5: kniend zurückgewichen, Hände abwehrend vor der Brust
   crouch: P({ lean: 0.4, lF: [1.1, 1.9], lB: [0.35, 1.7], aF: [0.8, 0.6], aB: [0.6, 0.5] }),
   peek: P({ lean: 0.25, head: 0.15, aF: [1.1, 1.2], aB: [0.2, 0.3] }),
   shrug: P({ aF: [0.5, 1.9], aB: [0.45, 1.8], head: -0.1 }),
