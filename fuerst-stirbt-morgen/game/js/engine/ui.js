@@ -514,7 +514,7 @@ document.addEventListener('keydown', function (e) {
   if (e.key === 'h' || e.key === 'H') showMarks();
 });
 
-// ------------------------------------------------------------------ Zeigen: Pinselkreise an allen Stellen, kurz
+// ------------------------------------------------------------------ Zeigen: Klammern an allen Stellen, kurz
 function MARK_SVG(m) { return '<svg viewBox="-20 -20 40 40"><path d="M3 -14 C12 -12 15 -4 14 3 C12 11 4 15 -3 14 C-11 12 -15 4 -14 -3 C-12 -10 -6 -14 1 -14" fill="none" stroke="#101216" stroke-width="4.5" stroke-linecap="round"/><path d="M3 -14 C12 -12 15 -4 14 3 C12 11 4 15 -3 14 C-11 12 -15 4 -14 -3 C-12 -10 -6 -14 1 -14" fill="none" stroke="' + (m.exit ? '#9fb8c0' : '#e9eae6') + '" stroke-width="2" stroke-linecap="round"/></svg>'; }
 let markTm = null, heldMarkTm = null;
 function clearMarks() { clearTimeout(markTm); clearInterval(heldMarkTm); heldMarkTm = null; Array.prototype.forEach.call(fx.querySelectorAll('.mark, .mlab'), function (m) { m.remove(); }); }

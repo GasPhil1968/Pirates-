@@ -188,3 +188,23 @@ Hergeleitet in `F_KathyRain_Redesign.md`. Zustände und Spielstände bleiben unv
 - **Beispiel:** Bunzō (Akt III), Thema „Lieferzettel“, mit den Merkern `a3.bunzoWackelt` und `a3.bunzoMund`.
 
 Beschreibung und Prüfungen: `H_Verhoer_Gespraechsansichten.md`.
+
+## 12. Fassung 2.6 – Gang, Schrift, Pixelraster
+
+- **Gang** (`figure.js` „Gang“, `engine.js` `updActor`/`poseOf`):
+  - Feste Hüfthöhe; Zwei-Knochen-Beine, Fußziele in ganzen Weltpixeln.
+  - `FS.gaitStart`, `gaitMove` (liefert den Fußkontakt für den Schrittklang), `gaitStop`, `gaitTick` (Ausgleichsschritte), `gaitApply` (Beine, Hüfte, Armschwung in die Pose).
+  - Die Phase rückt nach Strecke vor, nicht nach Zeit. `GA` enthält Schrittverhältnis, Hub, Fersenhub und Überblendzeiten.
+  - Sitzen, Bücken oder ein Sprung von mehr als drei Schrittweiten setzen den Gang zurück; `loadRoom` und `platz` ebenso.
+- **Schrift:**
+  - `tools/pixelfont.py` erzeugt `game/fonts/fuerstpixel-regular|bold.woff2`; nach einer Glyphenänderung neu ausführen.
+  - CSS-Größen nur über `--t-s`, `--t-b`, `--t-t`, `--t-h`, gesetzt in `UI.font()` / `fontTiers()` in ganzen Gerätepixeln.
+  - Zeilenhöhen `--lh` und `--lh2`; Kontur `--out`, 1 Schriftpixel = `--px1`.
+- **Pixelraster:**
+  - `layout()` vergrößert die Welt in ganzen Gerätepixeln; `pxFit(native, wunsch)` macht dasselbe für Porträts (`porGrid`) und Gegenstandsbilder (`--ico`).
+  - `WORLD.post`: keine Glättung. `snapPal(out, grade, kx)` setzt jeden Pixel auf die Raumpalette, mit einem Dither, das an der Welt verankert ist.
+  - UI-Bausteine aus `tools/ui_pixels.py` (`game/img/ui/`): Rahmen als `border-image` im Maß `--fpx`, Zeiger `#zeiger` im Maß `--zpx`.
+- **Regeln für neue Oberfläche:** keine Verläufe (höchstens gestufte Bänder), keine Rundungen, keine weichen Schatten. Text nur in Fuerst Pixel, Kanji in Shippori.
+
+Beschreibung, Messungen und Grenzen: `I_Gang_Schrift_Pixelkunst.md`.
+

@@ -1,5 +1,5 @@
 DER FÜRST STIRBT ERST MORGEN
-Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.5
+Ein Point-and-Click-Adventure im Japan der ausgehenden Sengoku-Zeit · fünf Akte · Fassung 2.6
 Für Erwachsene: Intrige, blutige Schwertkämpfe, Shinobi, Seppuku und Enthauptung (als Schattenspiel hinter einem
 Papierschirm), erwachsener Humor, Flirts und intime Szenen (im Menü auf „nur andeuten“ stellbar). Ren kann nicht sterben und nicht steckenbleiben.
 
@@ -15,7 +15,7 @@ BEDIENUNG
   • Die Welt ist die Oberfläche. Tippen/Klicken auf den Boden: Ren geht hin. Auf ein Ding oder eine Person: ein
     kleiner Papierzettel mit den Handlungen, die dort Sinn ergeben (Ansehen, Nehmen, Reden, Benutzen, Schieben …).
     Gibt es nur „Ansehen“, schaut Ren direkt hin. Ausgänge: einmal tippen. Liegen zwei Ziele dicht beieinander,
-    fragt das Spiel „Welches?“. Am Computer zeigt ein Pinselkreis, wo man etwas tun kann.
+    fragt das Spiel „Welches?“. Am Computer zeigt der Pixelzeiger mit Eckklammern, wo man etwas tun kann.
   • Alle Stellen kurz zeigen: lange auf die Welt drücken (oder Taste H).
   • Tablet und Computer: Über dem Bild liegt nichts. Beutel, „Notizbuch“ und „Innehalten“ liegen unter dem Bild.
   • Handy: Oben rechts hängen zwei schmale Register – „Notizbuch“ und „Beutel“. Das Eselsohr in der Ecke oben links
@@ -92,4 +92,4 @@ DATEIEN
   sw.js                   Offline-Speicher (jede neue Fassung bekommt eine neue Prüfsumme)
   manifest.webmanifest    App-Angaben für „Zum Home-Bildschirm“
   icon-*.png              App-Symbole
-  fonts/                  Schriften Shippori Mincho und Cormorant Garamond (SIL Open Font License, siehe fonts/OFL*.txt)
+  fonts/                  Pixelschrift „Fuerst Pixel“ (eigener Entwurf) und Shippori Mincho für Kanji (SIL OFL, siehe fonts/OFL*.txt)

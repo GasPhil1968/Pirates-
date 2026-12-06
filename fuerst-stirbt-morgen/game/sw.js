@@ -1,18 +1,13 @@
 /* sw.js — Offline-Speicher für „Der Fürst stirbt erst morgen“. Von tools/build.py erzeugt.
    Neue Fassung = neuer Cache-Name; alte Caches werden beim Aktivieren gelöscht. */
-var CACHE = 'fsm-2.5.0-c4c1c0ae1f';
+var CACHE = 'fsm-2.6.0-a486e367db';
 var DATEIEN = [
 "./",
 "./css/game.css",
-"./fonts/OFL-CormorantGaramond.txt",
 "./fonts/OFL-ShipporiMincho.txt",
 "./fonts/OFL.txt",
-"./fonts/cormorantgaramond-500-italic-latin-ext.woff2",
-"./fonts/cormorantgaramond-500-italic-latin.woff2",
-"./fonts/cormorantgaramond-500-normal-latin-ext.woff2",
-"./fonts/cormorantgaramond-500-normal-latin.woff2",
-"./fonts/cormorantgaramond-600-normal-latin-ext.woff2",
-"./fonts/cormorantgaramond-600-normal-latin.woff2",
+"./fonts/fuerstpixel-bold.woff2",
+"./fonts/fuerstpixel-regular.woff2",
 "./fonts/shipporimincho-500-normal-latin-ext.woff2",
 "./fonts/shipporimincho-500-normal-latin.woff2",
 "./fonts/shipporimincho-700-kanji.woff2",
@@ -21,6 +16,12 @@ var DATEIEN = [
 "./icon-180.png",
 "./icon-192.png",
 "./icon-512.png",
+"./img/ui/rahmen.png",
+"./img/ui/rahmen_hell.png",
+"./img/ui/reiter.png",
+"./img/ui/ring.png",
+"./img/ui/zeiger.png",
+"./img/ui/zeiger_hot.png",
 "./index.html",
 "./js/art/cast.js",
 "./js/art/cineart.js",

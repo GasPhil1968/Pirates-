@@ -24,10 +24,10 @@ Das Spiel ist eine eigene Entwicklung. Als Referenz für Bedienung und Technik d
 | `game/js/content/notebook.js` | Inhalt des Notizbuchs: Personen, Orte, Spuren, Fragen, Vermutungen, Widersprüche – alles an Spielstand-Flags gebunden |
 | `game/js/content/cines.js`, `game/js/art/cineart.js` | Die sieben Zwischensequenzen (Rückblenden mit Charakterentwicklung) und ihre Bildbibliothek, dazu die gemalten Großaufnahmen der Kämpfe |
 | `game/js/content/raetsel.js` | Kreuzverhör (Akt II Kaede, Akt V Sugino), Meister Jōuns Rätselkästchen (Himitsu-bako) mit Wandschirm, zugehörige Spuren, Tipps und Aufgaben |
-| `game/css/game.css`, `game/fonts/` | Gestaltungssystem „Sumi, Indigo, Washi“: Tusche/Anthrazit, Indigo, kühles Washi, dunkles Holz, sehr wenig Zinnober; je Oberfläche ein eigenes Material (Dialog, Verlauf, Notizbuch, Beutel, Pause); Typografie Shippori Mincho + Cormorant Garamond (OFL) |
+| `game/css/game.css`, `game/fonts/` | Gestaltungssystem „Sumi, Indigo, Washi“: Tusche/Anthrazit, Indigo, kühles Washi, dunkles Holz, sehr wenig Zinnober; je Oberfläche ein eigenes Material (Dialog, Verlauf, Notizbuch, Beutel, Pause); Schrift „Fuerst Pixel“ (eigene Pixelschrift, `tools/pixelfont.py`), Kanji Shippori Mincho (OFL); Pixelrahmen und Zeiger aus `tools/ui_pixels.py` |
 | `game/js/art/` | Besetzung (`cast.js`), Porträts, Gegenstandssymbole, Kulissen-Helfer und Titelbild |
 | `game/js/content/` | Gegenstände, je Akt eine Datei mit Räumen, Dialogen, Aufgaben und Tipps, Kämpfe (`fights.js`, lange filmische Fassung in `choreo.js` + `fights2.js`), Enden (`endings.js`) |
-| `docs/` | A Bauplan (Auflösung, Zeitreiseregel, Rätselabhängigkeiten, Enden) · B Lösungsweg · C Spielzeit · D Prüfbericht · E Vergleich mit zwei Adventure-Videos und abgeleitete Gestaltungsregeln · F Inventar, Gespräche und Bild nach Kathy-Rain-Abläufen (mit Bildern in `docs/bilder/`) · G Bildsprache, Inventar und Gespräche 2.4 (Bilder in `docs/bilder/g24/`) · H Verhör: drei Gesprächsansichten 2.5 (Bilder und Aufnahmen in `docs/bilder/g25/`) · LIESMICH |
+| `docs/` | A Bauplan (Auflösung, Zeitreiseregel, Rätselabhängigkeiten, Enden) · B Lösungsweg · C Spielzeit · D Prüfbericht · E Vergleich mit zwei Adventure-Videos und abgeleitete Gestaltungsregeln · F Inventar, Gespräche und Bild nach Kathy-Rain-Abläufen (mit Bildern in `docs/bilder/`) · G Bildsprache, Inventar und Gespräche 2.4 (Bilder in `docs/bilder/g24/`) · H Verhör: drei Gesprächsansichten 2.5 (Bilder und Aufnahmen in `docs/bilder/g25/`) · I Gang, Schrift und Pixelkunst 2.6 (Aufnahmen in `docs/bilder/g26/`) · LIESMICH |
 | `tools/` | Testfahrer und Durchläufe (Playwright, nur über die Oberfläche), Prüfbilder, Symbolerzeugung, Build |
 
 **Fassung 2.0:** sieben Zwischensequenzen mit Rückblenden, die die Figuren entwickeln (Ren, Kaede, Kiri, Daigo, Sugino); Kämpfe als lange, gefilmte Sequenzen, die in der Geschichte von selbst weiterlaufen; neue Rätsel (Himitsu-bako, zwei Kreuzverhöre mit Beweisen aus Beutel und Notizbuch); Aktkarten mit 第一幕 … 第五幕, Haiku und Hyōshigi-Klanghölzern.
@@ -58,6 +58,16 @@ Herleitung, Audit, Stilguide, Vorher/Nachher, Eingabezählung und Restarbeit ste
   - Bunzō weicht bei der Anschuldigung sichtbar vom Pult zurück.
   - Der Zustand bleibt beim Speichern erhalten.
 - **Eingabe:** Ein Tipp, der die letzte Zeile weiterschaltet, wählt nie die Frage, die darunter erscheint.
+
+**Fassung 2.6:** Gang, Schrift und Bild aus einem Pixelguss.
+- **Gang:** Ren hüpft nicht mehr. Die Hüfte bleibt auf fester Höhe, ein aufgesetzter Fuß bleibt auf seiner Diele stehen, bis die Ferse hebt. Die Schrittlänge passt zur zurückgelegten Strecke. Das gilt in allen Richtungen, auch beim Umkehren und Anhalten.
+- **Schrift:** „Fuerst Pixel“, eine eigens gezeichnete Bitmap-Schrift mit Umlauten, ß und deutschen Anführungszeichen. Sie gilt für alle Zeilen, Antworten, Namen, den Beutel und das Notizbuch und erscheint nur in ganzen Gerätepixeln.
+- **Pixelkunst:**
+  - Keine Weichzeichnung mehr. Licht und Schatten rasten auf die Raumpalette ein.
+  - Welt, Porträts und Gegenstände werden ganzzahlig vergrößert.
+  - Pixelrahmen statt Verläufen und Rundungen, dazu ein Pixel-Zeiger.
+  - Kein Flimmern beim Kameraschwenk.
+
 
 Ablauf, Regeln, Prüfungen und zwei Aufnahmen aus dem Build stehen in `docs/H_Verhoer_Gespraechsansichten.md`.
 

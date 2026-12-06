@@ -1,4 +1,46 @@
-# Prüfbericht – Fassung 2.5 (Verhör in drei Ansichten)
+# Prüfbericht – Fassung 2.6 (Gang, Schrift, Pixelkunst)
+
+## Was sich geändert hat
+- **Gang:**
+  - Neu gebaut um die Fußarbeit: Aufsetzen, Gewichtsverlagerung, Fersenhub, Durchgang, Schwung.
+  - Feste Hüfthöhe; Fußziele in ganzen Weltpixeln.
+  - Die Phase rückt nach Strecke vor, nicht nach Zeit. Das gilt in allen Richtungen, mit Anlaufen und Ausgleichsschritten beim Halten.
+- **Schrift:** „Fuerst Pixel“ ist eine eigene Bitmap-Schrift, normal und fett, mit 136 Zeichen, darunter ä ö ü Ä Ö Ü ß und „“. Sie gilt überall und erscheint nur in ganzen Gerätepixeln. Gesprochene Zeilen stehen mit Pixelkontur direkt über dem Bild. Cormorant ist entfernt.
+- **Pixelraster:**
+  - Keine Glättung der Räume mehr. Palettenraster mit Dither, das an der Welt verankert ist.
+  - Welt, Porträts und Gegenstandsbilder werden ganzzahlig vergrößert.
+  - 9-Teil-Pixelrahmen, Pixelzeiger und Klammerring.
+  - Keine Verläufe, Rundungen oder weichen Schatten in der Oberfläche.
+
+Herleitung, Messungen, Grenzen: `I_Gang_Schrift_Pixelkunst.md`. Aufnahmen: `bilder/g26/`.
+
+## Geprüft für 2.6
+### Umgebung
+- Chromium (Playwright) unter Linux, Desktop 1280 × 720 / 1280 × 800 mit Maus.
+- Emulation „iPhone 13 quer“ (750 × 342, DPR 3) mit Touch.
+- **Kein physisches Telefon, kein Safari/WebKit** (WebKit ist in dieser Umgebung nicht installiert).
+
+### Ergebnisse
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| **Gang Bild für Bild** (lange Querung, zwei Schritte, Umkehr, Halt) | Kopf im gleichmäßigen Gang konstant (y 75). Standfuß: Zehenspalte 0 px Abweichung in allen vollen Schritten, 1 px einmal beim Anlaufen. 21–22 px je Schritt, 2,1 Schritte/s. ✓ |
+| **Kameraschwenk** (Galerie, Steg, Tor, je 480 px) | Je Kamerapixel ändern sich im Median 0,5–1,1 % der Hintergrundpixel; der Rest sind Wasser, Laternen und Teilchen. Mit am Schirm verankertem Dither wären es 57 %. ✓ |
+| **Schrift im echten Dialog**, Desktop und Telefon | „Wer öffnete die Tür?“, „Woher weißt du das?“ und die längste Frage (104 Zeichen) in der Fragentafel: scharf, gleichmäßig, Umlaute nicht abgeschnitten, keine Ersatzzeichen. `document.fonts.check` für 400 und 700 ✓. Stufen Desktop k 1/2/3/5, Telefon k 3/4/6/8. ✓ |
+| **Pixelzeiger** | Mit Maus sichtbar, Klammern über Hotspots. Auf Touch-Geräten nie sichtbar, auch nicht nach einem emulierten Mausklick. ✓ |
+| **Abnahmesequenz aus dem Build (dist 2.6.0)** | Querung → Kassenbuch → erste Zeile → Bunzō → „Lieferzettel“ → Antwort, ohne Schnitt, Tempo 1, keine Seitenfehler. Dazu dieselbe Sequenz aus 2.5.0 und der Vergleich. ✓ |
+| **Gesamtdurchlauf (`pt_full.js`)** | Akt I–V, sieben Filme, Kämpfe k1–k6, beide Kreuzverhöre, Ende „Das offene Tor“, 805 s. Keine Konsolenfehler. ✓ |
+| **Akt I + II mit Touch, iPhone 13 quer (`pt_act1.js`, `MIT2=1`)** | Bis Akt III. Keine Konsolenfehler. ✓ |
+| **Kino (`pt_kino`)** | Film aus dem Hauptmenü, zurück zur Liste, zuletzt gesehener markiert. ✓ |
+| **Speichern/Laden (`pt_saveload`)** | Fortsetzen nach dem Neuladen; Platz 2 stellt Bunzōs Fesseln wieder her; Ende „Die andere Zeit“. ✓ |
+| **Offline (`pt_offline`)** | Offline bereit; Cache `fsm-2.6.0-…`, 51 Einträge inkl. Pixelschrift und UI-Bilder; ohne Netz neu geladen und gespielt. ✓ |
+| **Artefakt (Einzelseite)** | Schrift und UI-Bilder sind als Daten eingebettet, die Schrift lädt, keine Seitenfehler. ✓ |
+
+### Nicht geprüft
+- iOS/Safari auf einem echten Gerät; das Laden der Schrift unter WebKit.
+- Bildschirme mit gebrochenem DPR (z. B. Windows mit 125 %): rechnerisch abgedeckt (Größen und Bühne in Gerätepixeln), aber nicht angesehen.
+
+# Frühere Prüfung – Fassung 2.5 (Verhör in drei Ansichten)
 
 ## Was sich geändert hat
 - **Themenblatt:** Eine Seite aus Rens Notizbuch mit Stichworten, gruppiert nach Personen, Orten, Dingen und Spuren. Ren macht aus dem Stichwort die ganze Frage.
