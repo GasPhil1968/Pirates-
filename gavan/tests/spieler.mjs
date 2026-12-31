@@ -41,7 +41,7 @@ export class Spieler{
  merke(t){this.protokoll.push(t);if(this.laut)console.log('   ',this.name,t)}
  stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
  /* Im Zeitraffer wäre schon ein gewöhnliches Tippen ein langes Drücken. Darum wartet das Spiel beim Tippen länger. */
- async geduld(ms){if(this.faktor>1)await this.page.evaluate(ms=>{griff.lang=ms},ms)}
+ async geduld(ms){if(this.faktor>1)await this.page.evaluate(ms=>{if(typeof griff!=="undefined")griff.lang=ms},ms)}
  async tippe(x,y){await this.geduld(430*this.faktor*4);if(this.touch)await this.page.touchscreen.tap(x,y);else await this.page.mouse.click(x,y)}
  /* Drückt an einer Stelle, bis fertig() gilt, und lässt dann los. */
  async halte(x,y,fertig=()=>this.page.waitForFunction(()=>!['room','moveFree'].includes(mode))){

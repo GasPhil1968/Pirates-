@@ -135,7 +135,7 @@ Zwischen Phase 3 und 4 eingeschoben. Neue Dateien statt Umbauten: Jeder Teil lä
 
 ## Prüfstand
 
-Gefahren am 31. Dezember 2026 auf den fertigen Auslieferungen. Ganzes Spiel: Fassung `cb0c0be89e4f`. Demo: `6f85cc131749`.
+Gefahren am 31. Dezember 2026 auf den fertigen Auslieferungen. Ganzes Spiel: Fassung `ada9ade85b7e`. Demo: `b3bfaeff8302`. Zuletzt kam nur noch der zweispaltige Hilfetext dazu. Die drei langen Prüfungen (`durchlauf`, `sackgassen`, `demo`) liefen auf dem Stand unmittelbar davor, alle übrigen auf den genannten Fassungen.
 
 | Prüfung | Was sie tut | Ergebnis |
 | --- | --- | --- |
@@ -146,6 +146,10 @@ Gefahren am 31. Dezember 2026 auf den fertigen Auslieferungen. Ganzes Spiel: Fas
 | `demo.mjs` | Spielt die Demo auf beiden Wegen, mit Maus, mit Touch und im Telefonformat | bestanden |
 | `adresse.mjs` | Legt V4, Demo und ganzes Spiel nacheinander unter dieselbe Adresse | bestanden, alte Stände bleiben erhalten |
 | `statisch.mjs` | Prüft Quelltexte, Gegenstände, Bilder, gesperrte Wörter und die Länge der Dialogzeilen | bestanden |
+| `bedienung.mjs` | Tippt und hält auf Tablet, Telefon und mit der Maus: jede Figur ansprechen und ansehen, Gegenstände benutzen, Erklärung, weggezogener Finger, verspäteter Klick | 1120 Prüfungen, keine Befunde |
+| `reise.mjs` | Jede Reisekarte bewegt und still, Überspringen mit einem Tipp, Lage der Linie auf der Karte | bestanden |
+| `rueckmeldung.mjs` | Aufnehmen, Ablegen und Verbinden bei offener und geschlossener Tasche, mit und ohne Schalter | bestanden |
+| `leben.mjs` | Bewegung in allen Räumen, Atmen, Blinzeln, Sprechen, Reaktion auf Nähe, alle Schalter, Sparsamkeit auf langsamen Geräten | bestanden |
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt.
 

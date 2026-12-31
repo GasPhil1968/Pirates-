@@ -36,4 +36,6 @@
 @keyframes regungheld{from{opacity:0;scale:.75}}
 @keyframes regungneustueck{50%{filter:brightness(1.45) drop-shadow(0 0 .7cqw #ffcf7a)}}
 /* Einstellungen in zwei Spalten, damit alle Schalter auf eine Seite passen. */
-.box:has(.zwei){width:76%}.list.zwei{grid-template-columns:1fr 1fr;gap:.65cqw 1cqw}
+.box:has(.zwei){width:76%}.box:has(.hilfe){width:82%;font-size:1.55cqw}
+.hilfe{columns:2;column-gap:3cqw;text-align:left}.hilfe p{break-inside:avoid}.hilfe p:first-child{margin-top:0}
+.list.zwei{grid-template-columns:1fr 1fr;gap:.65cqw 1cqw}

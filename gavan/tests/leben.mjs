@@ -56,16 +56,22 @@ async function figuren(){
   const stelle=(weit,seite=1)=>p.evaluate(([wer,weit,seite])=>{const a=roomActors[wer],x=pxX(parseFloat(a.style.left)),y=pxY(100-parseFloat(a.style.bottom)),h=pxY(a._size)*a._depth;fit(roomActors.j,x+seite*weit*h,y)},[wer,weit,seite]);
   const nah=()=>p.evaluate(wer=>roomActors[wer].classList.contains('nah'),wer);
   const kopf=()=>p.evaluate(wer=>{const k=roomActors[wer].querySelector('.kopf');return k?getComputedStyle(k).rotate:'kein Kopf'},wer);
-  await stelle(2.6);await p.waitForTimeout(700);const vorher=await maße();gilt(!await nah(),`${r}: ${wer} reagiert aus der Ferne`);
-  const ruhig=await kopf();gilt(ruhig==='none'||Math.abs(parseFloat(ruhig))<.05,`${r}: Der Kopf von ${wer} steht nicht in Ruhe (${ruhig})`);
+  /* Wartet, bis etwas eintritt. Die Uhr allein taugt nicht: Ist der Rechner beschäftigt,
+     hinken Übergänge hinterher. Was nach fünf Sekunden nicht da ist, kommt nicht mehr. */
+  const bis=async(frage)=>{for(let n=0;n<50;n++){if(await frage())return true;await p.waitForTimeout(100)}return false};
+  /* Ester stützt in Pausen das Kinn in die Hand. Diese Haltung hat keinen eigenen Kopf. */
+  const kopfDa=async()=>{await bis(async()=>await kopf()!=='kein Kopf');return kopf()};
+  const steht=()=>p.evaluate(wer=>{const k=roomActors[wer].querySelector('.kopf');return !k||!k.getAnimations().some(a=>a instanceof CSSTransition&&a.playState!=='finished')},wer);
+  await stelle(2.6);await p.waitForTimeout(100);await bis(steht);const vorher=await maße();gilt(!await nah(),`${r}: ${wer} reagiert aus der Ferne`);
+  const ruhig=await kopfDa();gilt(ruhig==='none'||Math.abs(parseFloat(ruhig))<.05,`${r}: Der Kopf von ${wer} steht nicht in Ruhe (${ruhig})`);
   await stelle(.9);gilt(await nah(),`${r}: ${wer} bemerkt Jakov nicht`);
   gilt(await p.evaluate(wer=>roomActors[wer].classList.contains('merkt'),wer),`${r}: ${wer} atmet nicht auf`);
-  await p.waitForTimeout(700);const vorn=await kopf();gilt(!['none','0deg','kein Kopf'].includes(vorn),`${r}: Der Kopf von ${wer} wendet sich nicht`);
+  await bis(async()=>!['none','0deg','kein Kopf'].includes(await kopf()));await bis(steht);const vorn=await kopfDa();gilt(!['none','0deg','kein Kopf'].includes(vorn),`${r}: Der Kopf von ${wer} wendet sich nicht (${vorn}, ${await p.evaluate(wer=>roomActors[wer].className+" "+mode,wer)})`);
   if(bilder)await p.screenshot({path:`${bilder}/nah-${r}.png`});
   gilt(await maße()===vorher,`${r}: Die Nähe hat ${wer} oder die Tippfläche verschoben`);
   await stelle(1.3);gilt(await nah(),`${r}: Die Reaktion von ${wer} flackert an der Grenze`);
-  await stelle(.9,-1);await p.waitForTimeout(700);gilt(await kopf()!==vorn,`${r}: ${wer} unterscheidet vorn und hinten nicht`);
-  await p.waitForTimeout(700);gilt(!await p.evaluate(wer=>roomActors[wer].classList.contains('merkt'),wer),`${r}: Das Aufatmen von ${wer} hört nicht auf`);
+  await stelle(.9,-1);await bis(async()=>await kopf()!==vorn);gilt(await kopf()!==vorn,`${r}: ${wer} unterscheidet vorn und hinten nicht`);
+  gilt(await bis(()=>p.evaluate(wer=>!roomActors[wer].classList.contains('merkt'),wer)),`${r}: Das Aufatmen von ${wer} hört nicht auf`);
   await stelle(2.6);gilt(!await nah(),`${r}: ${wer} bleibt zugewandt, obwohl Jakov fort ist`);
   gilt(await maße()===vorher,`${r}: Nach der Nähe steht ${wer} anders`)
  }
@@ -80,7 +86,8 @@ async function gespraech(){
  const eins=await lage();gilt(eins.redet==='r'&&eins.mund.join()==='runningtrue'&&eins.lider===4&&eins.nah,'Rahela spricht, aber: '+JSON.stringify(eins));
  if(bilder)await p.screenshot({path:`${bilder}/gespraech.png`});
  for(const a of await bewegt(p))gilt(a.eigen.every(k=>erlaubt.has(k)),`Gespräch: ${a.wer} bewegt ${a.eigen}`);
- await p.waitForTimeout(4200);gilt(!(await lage()).mund.includes('runningtrue'),'Der Mund geht weiter, wenn die Zeile längst gelesen ist');
+ let redet=true;for(let n=0;n<80&&redet;n++){await p.waitForTimeout(100);redet=(await lage()).mund.includes('runningtrue')}
+ gilt(!redet,'Der Mund geht weiter, wenn die Zeile längst gelesen ist');
  await p.keyboard.press(' ');await p.waitForTimeout(200);const zwei=await lage();gilt(zwei.redet==='j','Jakov spricht, aber: '+JSON.stringify(zwei));
  await p.keyboard.press(' ');await p.waitForTimeout(200);gilt(!(await lage()).redet,'Nach dem Gespräch redet noch jemand');
  gilt(!sp.fehler?.length,'Konsolenfehler: '+sp.fehler?.join(' · '));await sp.context.close()
