@@ -179,6 +179,6 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 git tag gavan-v5-phase1 927cff9
 git tag gavan-v5-phase2 7c87911
 git tag gavan-v5-phase3 8b03bc3
-git tag gavan-v5-phase4 PHASE4
+git tag gavan-v5-phase4 05b2a26
 git push origin gavan-v5-phase1 gavan-v5-phase2 gavan-v5-phase3 gavan-v5-phase4
 ```
