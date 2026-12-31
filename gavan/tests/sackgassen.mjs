@@ -19,7 +19,7 @@ const zufall=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Mat
 
 async function lauf(browser,ch,saat){
  const r=zufall(saat*7919+ch*104729),eins=a=>a[Math.floor(r()*a.length)],t0=Date.now();
- const wahl=(...a)=>eins(a),w={relief:r()<.5,mappe:r()<.5,siegel:wahl('tasche','tisch'),berichtigung:wahl(0,1),abschied:wahl(0,1),
+ const wahl=(...a)=>eins(a),w={relief:r()<.5,freigabe:wahl('siegel','ester'),ausrede:r()<.4,mappe:r()<.5,siegel:wahl('lejla','tisch','thema'),berichtigung:wahl(0,1),abschied:wahl(0,1),
   pulver:wahl('buch','tablett'),zeichen:wahl('buch','teller',''),zeuge:wahl(0,1,2),post:wahl('faecher','rahela'),spiegel:wahl('tablett','teller','amboss','ester'),korn:wahl('leine','ester','tasche'),gewicht:wahl('hand','hammer'),bildZuerst:r()<.5,
   druck:wahl('presse','hand'),wachs:wahl('lampe','ester'),koffer:wahl('hand','ester','thema'),pfeife:wahl('ester','pinzette'),plan:wahl('aushang','branko'),anruf:wahl(0,1,2),
   licht:wahl('laterne','ester'),sead:wahl(0,1,2),fahrt:wahl(0,1,2),waesche:wahl('tasche','bon','buch'),angebot:wahl(0,1,2),kuvert:wahl('voll','name'),durchschlag:wahl('post','vuk'),

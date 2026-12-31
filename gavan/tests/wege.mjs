@@ -13,23 +13,20 @@ function museum(z,w){
  if(w.relief&&!f.stone)return {raum:'court',ziel:'Relief am Stećak'};
  if(!f.file)return {raum:'archive',ziel:'Fundkartei'};
  if(!f.unlocked){
-  if(!hat(z,'key')){
-   if(!hat(z,'stampC','signed')){
-    if(!hat(z,'disc')){
-     if(f.flow)return {raum:'court',ziel:'Brunnengitter'};
-     if(!hat(z,'stopPin')){
-      if(w.lejla&&!f.lejla)return {raum:'lab',ziel:'Lejla Babić',ant:[w.lejla-1]};
-      return {raum:'archive',ziel:'Gerahmte Aufnahme'}
-     }
-     return {raum:'court',ziel:'Handrad am Brunnen',mit:'stopPin'}
-    }
-    if(!hat(z,'mold'))return {raum:'lab',ziel:'Formtisch',mit:w.siegel==='tisch'?'disc':null};
-    return {kombi:['disc','mold']}
+  if(hat(z,'key'))return {raum:'archive',ziel:'Plattenschrank',mit:'key'};
+  /* Mit Esters Unterschrift, gleich oder nach einer Ausrede. */
+  if(w.ausrede&&!f.setter)return {raum:'lab',ziel:'Ester Altarac',mit:'record',ant:[/Setzer/]};
+  if(w.freigabe==='ester')return w.mappe?{raum:'lab',ziel:'Ester Altarac',mit:'record',ant:[0]}:{raum:'lab',ziel:'Ester Altarac',ant:[/Steht dein Name/,0]};
+  /* Mit Lejlas Siegel. */
+  if(!hat(z,'disc')){
+   if(f.flow)return {raum:'court',ziel:'Brunnengitter'};
+   if(!hat(z,'stopPin')){
+    if(w.lejla&&!f.lejla)return {raum:'lab',ziel:'Lejla Babić',ant:[w.lejla-1]};
+    return {raum:'archive',ziel:'Gerahmte Aufnahme'}
    }
-   if(w.mappe&&hat(z,'stampC')&&hat(z,'record'))return {kombi:['stampC','record']};
-   return {raum:'lab',ziel:'Lejla Babić',mit:hat(z,'signed')?'signed':'stampC'}
+   return {raum:'court',ziel:'Handrad am Brunnen',mit:'stopPin'}
   }
-  return {raum:'archive',ziel:'Plattenschrank',mit:'key'}
+  return {tisch:{raum:'lab',ziel:'Formtisch',mit:'disc'},thema:{raum:'lab',ziel:'Lejla Babić',ant:[/Im Brunnen lagen/]}}[w.siegel]||{raum:'lab',ziel:'Lejla Babić',mit:'disc'}
  }
  if(!f.layers)return {raum:'lab',ziel:'Streiflichtlampe',mit:'old'};
  if(!f.corrected)return {raum:'archive',ziel:'Fundkartei',mit:'proof',ant:[w.berichtigung??0]};

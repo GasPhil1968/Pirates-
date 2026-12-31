@@ -252,7 +252,7 @@ async function nightEsterStation(h){
   sound('coin');
   await say('n|Spedition Soldo.','Niko? Ich bin auf dem Weg nach Mostar.','n|Wenn du Geld brauchst, bist du zu spät dran.','Ich brauche zehn Minuten. Wir könnten uns im Hof treffen.','n|Warte beim Tabakladen. Und lass Ester da raus.','Seit wann …','e|War das eben mein Name?','Ja. Ich hatte ihm nur gesagt, dass ich komme.')
  }else await say('Ich habe meinen Bruder noch nie überrascht. Er stand immer an der Tür, bevor ich die Klinke berührt hatte.','e|Damit habe ich bei David erst vor einem Jahr aufgehört.','Weil er erwachsen ist?','e|Weil er mir einmal von außen „Ich bin noch gar nicht da“ zugerufen hat.');
- if(f.apology==='ester')await say('e|Auf deinem Brief fehlten übrigens drei Wörter.','Es tut mir leid.','e|Ja. Wenn es das nächste Mal um mich geht, möchte ich schon den ersten Entwurf lesen.','Abgemacht.');
+ if(f.apology==='ester')await say('e|Auf deinem Brief fehlten übrigens vier Wörter.','Es tut mir leid.',(f.toldEarly?'e|Ja. Unten bei Lejla haben sie auch schon gefehlt.':'e|Ja.')+' Wenn es das nächste Mal um mich geht, möchte ich schon den ersten Entwurf lesen.','Abgemacht.');
  else await say('e|Ich habe ein paar Zeilen für die Redaktion geschrieben. Meine Fassung erscheint unter meinem Namen.','Das wird den Herausgeber freuen.','e|Dann muss ich noch etwas ändern.');
  sound('coin');f.verified=true;take('passB');
  await say('e|Unsere Fahrkarten. Zwei Plätze am Fenster.','Ich sehe aber nur ein Fenster.','e|Es hat zwei Seiten.');

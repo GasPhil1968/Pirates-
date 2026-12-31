@@ -41,7 +41,7 @@ async function combine(a,b){
  if(keys.includes('hook')&&(keys.includes('photo')||keys.includes('sketch')))return say('Der letzte Kratzer auf einem ihrer Bilder hat mich vier Jahre gekostet.');
  if(keys.includes('ledger'))return say('Zwischen diesen Seiten hat mein Bruder schon genug Dinge zusammengebracht, die sich gegenseitig ausschließen.');
  if(keys.includes('glass')||keys.includes('old'))return say('Der Rand kratzt schon. Die Emulsion ist empfindlicher als mein Ruf.');
- if(keys.includes('mold'))return say('Erinnert mich an meine erste Ausgrabung. Alles voller Fingerabdrücke. Meine eigenen.');
+
  sound('reject');
  return say(['Das Ergebnis wäre ein ziemlich teures Lesezeichen.','Die passen so gut zusammen wie mein Bruder und eine Steuererklärung.','Zwei Dinge, die ich in genau diesem Zustand wiederhaben möchte.','So hält das keine drei Sekunden.'][(a.length+b.length)%4])
 }

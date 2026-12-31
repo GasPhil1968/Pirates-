@@ -26,10 +26,10 @@ function travel(){
  lock();mode='panel';panelClose=idle;sound('map');selected='';
  el('panel',`<div class="city"><section class="atlas"><button class="x" aria-label="Schließen">×</button><div class="eyebrow">Sarajevo · Kapitel ${roman[s.ch]}</div><h2>${chapterNames[s.ch]}</h2><div class="panorama" style="background-image:url('${art('sarajevo')}')"></div><div class="traces">${locs.map(k=>`<button data-to="${k}" ${lockedPlace(k)?"disabled":""} ${s.room===k?'class="here"':''}><span style="background-image:url('${art(k)}')"></span>${k==='museum'?'Vortragssaal':k==='archive'?'Fotoarchiv':rooms[k][1]}<small>${k===s.room?'Hier bist du':travelLabel(k)}</small></button>`).join('')}</div><div class="cityGoal">${['','Landesmuseum  ·  25. März 1941  ·  Über der Stadt noch Gewitter, im Garten schon Sonne','Baščaršija  ·  Spätnachmittag','Sarajevo  ·  Von der Abendpost bis zum ersten Zug'][s.ch]}</div></section></div>`);
  one('.atlas .x').onclick=idle;one('.city').onclick=e=>{if(e.target===e.currentTarget)idle()};
- all('[data-to]').forEach(x=>x.onclick=()=>{let target=x.dataset.to;lock();if(target!==s.room){sound('door');place(target,...coordinates[target]);badge()}idle()})
+ all('[data-to]').forEach(x=>x.onclick=async()=>{let target=x.dataset.to;lock();if(target!==s.room)await go(target,...coordinates[target]);idle()})
 }
 function lockedPlace(k){return k==='post'&&!f.carbon?'Später am Abend':k==='station'&&!f.green?'Öffnet um fünf Uhr':''}
-function travelLabel(k){return lockedPlace(k)||{museum:'Ester · Leuchttisch',archive:'Fundkartei · Schrank C',court:'Brunnen · Wasserlauf',lab:'Lejla · Werkbank',cafe:'Rahela',bazaar:'Hamdija',studio:'Ester',print:'Vito',post:'Anka',station:'Branko · Ester'}[k]}
+function travelLabel(k){const unten=esterInLab()&&f.eBook;return lockedPlace(k)||{museum:unten?'Leuchttisch':'Ester · Leuchttisch',archive:'Fundkartei · Schrank C',court:'Brunnen · Wasserlauf',lab:unten?'Lejla · Ester':'Lejla · Werkbank',cafe:'Rahela',bazaar:'Hamdija',studio:'Ester',print:'Vito',post:'Anka',station:'Branko · Ester'}[k]}
 function localRoom(){
  if(s.ch===2)return mahaRoom(s.room);
  if(s.ch===3)return pressRoom(s.room);
