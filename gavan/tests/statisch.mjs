@@ -1,0 +1,53 @@
+#!/usr/bin/env node
+/* Prüft die Quellen, ohne sie auszuführen: Texte, Gegenstände, Entscheidungen, Bilder.
+
+     node tests/statisch.mjs                                                          */
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+
+const src=path.join(path.dirname(fileURLToPath(import.meta.url)),'../src'),lies=p=>fs.readFileSync(path.join(src,p),'utf8');
+const dateien=[...fs.readdirSync(path.join(src,'js')).filter(f=>f.endsWith('.js')).map(f=>'js/'+f),...fs.readdirSync(path.join(src,'js/kapitel')).map(f=>'js/kapitel/'+f)];
+const quelle=Object.fromEntries(dateien.map(d=>[d,lies(d)])),alles=Object.values(quelle).join('\n'),fehler=[];
+const zeile=(d,i)=>`${d}:${quelle[d].slice(0,i).split('\n').length}`;
+
+/* Alle Zeichenketten einer Datei, ohne Kommentare und Vorlagen mit HTML. */
+function* texte(d){
+ const t=quelle[d],muster=/\/\*[\s\S]*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\\n])*'/g;
+ for(const m of t.matchAll(muster))if(m[0][0]==="'")yield [m[0].slice(1,-1),m.index]
+}
+/* 1. Keine Gedankenstriche im Dialog. Auslassungspunkte als ein Zeichen, deutsche Anführungszeichen. */
+for(const d of dateien.filter(d=>d.includes('kapitel')||/ablauf|wechsel|menue/.test(d)))for(const [t,i] of texte(d)){
+ if(!/[a-zäöü] [a-zäöüA-ZÄÖÜ]/.test(t))continue;
+ if(/[–—]| - /.test(t))fehler.push(`Gedankenstrich in ${zeile(d,i)}: ${t.slice(0,90)}`);
+ if(/\.\.\./.test(t))fehler.push(`Drei Punkte statt … in ${zeile(d,i)}: ${t.slice(0,90)}`);
+ if(/"/.test(t)&&!/[<=]/.test(t))fehler.push(`Gerade Anführungszeichen in ${zeile(d,i)}: ${t.slice(0,90)}`);
+ if((t.match(/„/g)||[]).length!==(t.match(/“/g)||[]).length)fehler.push(`Anführungszeichen nicht geschlossen in ${zeile(d,i)}: ${t.slice(0,90)}`);
+ if(/ {2,}\S/.test(t)&&!/·/.test(t))fehler.push(`Doppeltes Leerzeichen in ${zeile(d,i)}: ${t.slice(0,90)}`)
+}
+/* 2. Gegenstände: Was genommen, abgelegt, geprüft oder auf ein Ziel gelegt wird, steht im Verzeichnis. */
+const gegenstaende=new Set();
+for(const d of dateien)for(const m of quelle[d].matchAll(/(?:Object\.assign\(inventory,|const inventory=)\{([\s\S]*?)\]\s*\}\)?;/g))for(const k of m[1].matchAll(/^\s*([A-Za-z]\w*):\[/gm))gegenstaende.add(k[1]);
+for(const d of dateien){
+ for(const m of quelle[d].matchAll(/\b(?:take|drop|got)\(([^()]*)\)/g))for(const k of m[1].matchAll(/'(\w+)'/g))if(!gegenstaende.has(k[1]))fehler.push(`Unbekannter Gegenstand ${k[1]} in ${zeile(d,m.index)}`);
+ for(const m of quelle[d].matchAll(/,'([a-z][A-Za-z]*(?: [a-z][A-Za-z]*)*)'\);?\n/g)){const w=m[1].split(' ');if(w.some(k=>gegenstaende.has(k)))for(const k of w)if(!gegenstaende.has(k))fehler.push(`Unbekannter Gegenstand ${k} an einem Ziel in ${zeile(d,m.index)}`)}
+}
+const benutzt=k=>new RegExp(`take\\([^)]*'${k}'|'${k}'\\]`).test(alles);
+for(const k of gegenstaende)if(!benutzt(k)&&!new RegExp(`take\\([^)]*\\?[^)]*'${k}'`).test(alles))fehler.push(`Gegenstand ${k} wird nirgends genommen`);
+/* 3. Entscheidungen: Was in einem späteren Kapitel gelesen wird, steht in decisions. */
+const kapitel={museum:1,basar:2,nacht:3,mostar:4,split:5,roskopolje:6,see:7,schluss:7},gesetzt={},gelesen={};
+for(const [n,k] of Object.entries(kapitel))for(const m of quelle[`js/kapitel/${n}.js`].matchAll(/\bf\.([A-Za-z]\w*)(\s*=(?!=))?/g))((m[2]?gesetzt:gelesen)[m[1]]??=new Set()).add(k);
+for(const m of alles.matchAll(/\bf\.(\w+)=f\.(\w+)=/g)){for(const k of gesetzt[m[1]]||[])(gesetzt[m[2]]??=new Set()).add(k)}
+const liste=Object.fromEntries([...(/const decisions=\{([^}]*)\}/.exec(quelle['js/kern.js'])[1]).matchAll(/(\w+):(\d)/g)].map(m=>[m[1],+m[2]]));
+for(const [k,wo] of Object.entries(gelesen)){
+ const frueh=Math.min(...(gesetzt[k]||[9]));if(frueh===9){if(!/contentWindow/.test(k))fehler.push(`f.${k} wird gelesen, aber nie gesetzt`);continue}
+ if([...wo].some(n=>n>frueh&&!gesetzt[k].has(n))&&!(liste[k]===frueh))fehler.push(`f.${k} aus Kapitel ${frueh} wird später gelesen, fehlt aber in decisions`)
+}
+for(const [k,ch] of Object.entries(liste)){if(!gesetzt[k]?.has(ch))fehler.push(`decisions nennt ${k} für Kapitel ${ch}, dort wird es nicht gesetzt`);if(![...(gelesen[k]||[])].some(n=>n>ch))fehler.push(`decisions nennt ${k}, aber kein späteres Kapitel liest es`)}
+/* 4. Bilder: Jeder Schlüssel, der gemalt wird, liegt als Datei vor. */
+const bilder=new Set(fs.readdirSync(path.join(src,'assets')).map(f=>f.replace(/\.webp$/,'')));
+for(const d of dateien)for(const m of quelle[d].matchAll(/\bart\('(\w+)'\)|\bclip\('(\w+)'|\bstill\('(\w+)'|\bscenePic\('(\w+)'\)/g)){const k=m[1]||m[2]||m[3]||m[4];if(!bilder.has(k))fehler.push(`Kein Bild ${k} (${zeile(d,m.index)})`)}
+
+for(const t of new Set(fehler))console.log('! '+t);
+console.log(fehler.length?`${new Set(fehler).size} Befunde`:`Quellen in Ordnung: ${dateien.length} Dateien, ${gegenstaende.size} Gegenstände, ${bilder.size} Bilder, ${Object.keys(liste).length} Entscheidungen`);
+process.exit(fehler.length?1:0);

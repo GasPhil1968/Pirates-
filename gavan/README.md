@@ -35,13 +35,16 @@ ist die Prüfsumme der fertigen Seite und ändert sich mit jedem geänderten Bui
 node tests/durchlauf.mjs      alle Kapitel, alle Wege, alle Enden, mit Maus und mit Touch
 node tests/sackgassen.mjs     erst wahllos spielen, dann muss jedes Kapitel lösbar sein
 node tests/altstaende.mjs     echte Spielstände aus V4 öffnen und einordnen
+node tests/offline.mjs        Service Worker, neue Fassung, einzelne Datei ohne Netz
+node tests/statisch.mjs       Texte, Gegenstände, Entscheidungen und Bilder in den Quellen
 ```
 
-Alle drei spielen über die Oberfläche und melden Konsolenfehler. Sie brauchen Playwright
-und lesen `dist/index.html`. Während sie laufen, nicht neu bauen, oder mit
-`--seite <html>` eine Kopie prüfen. `sackgassen.mjs --kapitel 1,2` prüft nur einzelne
-Kapitel. `tests/wege.mjs` nennt zu jedem Spielstand den nächsten Schritt. Kommt ein
-neuer Schritt ins Spiel, gehört er dort hinein.
+Die ersten vier spielen über die Oberfläche und melden Konsolenfehler. Sie brauchen
+Playwright und lesen `dist/`. Während sie laufen, nicht neu bauen, oder mit
+`--seite <html>` eine Kopie prüfen, bei `offline.mjs` mit `--ordner <auslieferung>`.
+`sackgassen.mjs --kapitel 1,2` prüft nur einzelne Kapitel. `tests/wege.mjs` nennt zu
+jedem Spielstand den nächsten Schritt. Kommt ein neuer Schritt ins Spiel, gehört er
+dort hinein. `statisch.mjs` braucht nur Node.
 
 ## Kapitel und Spielstände
 
