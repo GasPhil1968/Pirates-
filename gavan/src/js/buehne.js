@@ -92,8 +92,27 @@ function idle(){closeConversation();
 function press(z,alt){
  if(mode==='moveFree'){walkSerial++;roomActors.j.classList.remove('moving');pose(roomActors.j);mode='room'}
  if(mode!=='room'&&mode!=='fan')return;
- hideTips();if(!selected&&z.look&&!alt){mode='fan';el('tools',`<div class="fan" style="left:${lim(z.x,22,78)}%;top:${lim(z.y-13,15,86)}%"><span class="fanName">${z.title}</span><button id="look"><b>◇</b>Ansehen</button><button id="act"><b>✦</b>${z.verb}</button></div>`);$('act').onclick=()=>act(z);$('look').onclick=()=>act(z,true);sound('click')}
+ hideTips();if(!selected&&z.look&&!alt){mode='fan';el('tools',`<div class="fan"><span class="fanName">${z.title}</span><button id="look"><b>◇</b>Ansehen</button><button id="act"><b>✦</b>${z.verb}</button></div>`);placeFan(z);$('act').onclick=()=>act(z);$('look').onclick=()=>act(z,true);sound('click')}
  else act(z,alt&&!!z.look)
+}
+/* Das Verbmenü steht neben dem Ziel. Es probiert Plätze rundherum und nimmt den,
+   der keinen Kopf, keine Schaltfläche und möglichst wenig vom Ziel verdeckt. */
+function placeFan(z){
+ const fan=one('#tools .fan'),W=stage.clientWidth,H=stage.clientHeight,w=fan.offsetWidth,h=fan.offsetHeight,edge=W*.012;
+ const box=[(z.x-z.w/2)*W/100,(z.y-z.h/2)*H/100,z.w*W/100,z.h*H/100],[X,Y,B,T]=box;
+ const heads=Object.values(roomActors).map(a=>{
+  const tall=a._size*(a._depth||1)*H/100,x=parseFloat(a.style.left)*W/100,top=H-parseFloat(a.style.bottom)*H/100-tall;
+  return [x-tall*.15,top-tall*.03,tall*.3,tall*.27]
+ });
+ const frame=stage.getBoundingClientRect(),keys=all('#hud .sq').map(b=>{const r=b.getBoundingClientRect();return [r.left-frame.left,r.top-frame.top,r.width,r.height]});
+ const shared=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
+ let best=null;
+ for(const x of [X+B+edge,X-w-edge,X+B/2-w/2,X,X+B-w])for(const y of [Y+T*.18-h/2,Y+T/2-h/2,Y+T-h,Y-h-edge,Y+T+edge]){
+  const u=lim(x,edge,W-w-edge),v=lim(y,edge,H-h-edge),r=[u,v,w,h];
+  const cost=(heads.reduce((n,a)=>n+shared(r,a),0)*9+keys.reduce((n,a)=>n+shared(r,a),0)*5+shared(r,box))/(w*h)+Math.hypot(u+w/2-X-B/2,v+h/2-Y-T/2)/W*.6;
+  if(!best||cost<best[0]-1e-6)best=[cost,u,v]
+ }
+ fan.style.left=(best[1]+w/2)/W*100+'%';fan.style.top=(best[2]+h/2)/H*100+'%'
 }
 function lock(){if(mode==='moveFree'){roomActors.j?.classList.remove('moving');pose(roomActors.j)}mode='busy';walkSerial++;hideTips();el('hud');el('tools');el('panel');el('zones');panelClose=null}
 async function act(z,look=false){
