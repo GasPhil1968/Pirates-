@@ -112,8 +112,9 @@ function archive(){
   if(!f.handTaken)return say('Geordnet nach Fundnummern. Ich habe das System selbst vorgeschlagen. Das werde ich hier für mich behalten.');
   if(f.file)return say(f.layers?'Auf der Karte steht unter „Verantwortlich“ mein Name. Zum ersten Mal auf dieser Seite stimmt er.':'Auf der Karte ist Platz für das Ausgabesiegel. Im Papier ist ein Abdruck wie von einer Blüte.');
   f.file=true;take('record');sound('drawer');
-  note('Aufnahme zu Fund 17. „Ausgabe durch die Restaurierung.“ In der Mappe kleben ein paar gelbe Krümel.');
-  await say('August siebenunddreißig. Drei Zelte, vierundzwanzig Dosen Sardinen und ein Fotografenhonorar von null Dinar.','„Ausgabe durch die Restaurierung.“ Der Direktor hat Papier immer mehr vertraut als den Leuten, die es ausfüllen.');
+  note('Aufnahme zu Fund 17. „Ausgabe durch die Restaurierung.“ In der Mappe kleben ein paar gelbe Krümel. Im Kasten lag außerdem ein Laufzettel. Dem Gartenbau fehlt der Stift vom Handrad.');
+  await say('August siebenunddreißig. Drei Zelte, vierundzwanzig Dosen Sardinen und ein Fotografenhonorar von null Dinar.','„Ausgabe durch die Restaurierung.“ Der Direktor hat Papier immer mehr vertraut als den Leuten, die es ausfüllen.',
+   'Dazwischen steckt ein Laufzettel. „Am Handrad fehlt der Stift. Gartenbau.“ Und in anderer Schrift darunter: „Nägel sind auch aus. Der Hausmeister.“');
  },'Im Buchrücken steckt ein alter Zettel. „Ausgabe C · Sichtvermerk L. Babić.“','hand proof record signed stampC old pair');
  hot('pin','Gerahmte Aufnahme',0,0,0,0,0,!f.sorted?'Rahmen richten':'Betrachten',async k=>{
   if(!f.sorted){
@@ -135,7 +136,7 @@ function garden(){
  hot('water',f.flow?'Festgestelltes Handrad':'Handrad am Brunnen',0,0,0,0,0,'Drehen',async k=>{
   if(f.disc)return say('Das Wasser läuft wieder. Bis der Gärtner kommt, bin ich über alle Berge.');
   if(f.flow)return say('Das Rad hält. Der Pegel ist schon fast bis auf den Boden gesunken.');
-  if(k!=='stopPin'){sound('lever');f.triedWheel=true;return say(k==='hand'?'Die Finger sind zu dick für die Bohrung. Ich habe eben fünfhundert Jahre Patina aufs Spiel gesetzt.':'Nach einer halben Umdrehung liegen zwei Bohrungen genau übereinander. Sobald ich loslasse …','… springt das Rad zurück.','Der Gärtner hat einen ausgesprochen kräftigen Händedruck. Jetzt weiß ich auch, warum.')}
+  if(k!=='stopPin'){sound('lever');f.triedWheel=true;return say(k==='hand'?'Die Finger sind zu dick für die Bohrung. Ich habe eben fünfhundert Jahre Patina aufs Spiel gesetzt.':'Nach einer halben Umdrehung liegen zwei Bohrungen genau übereinander. Sobald ich loslasse …','… springt das Rad zurück. An der Nabe baumelt eine leere Kette. Da hing einmal ein Stift.','Der Gärtner hat einen ausgesprochen kräftigen Händedruck. Jetzt weiß ich auch, warum.')}
   f.flow=true;drop('stopPin');sound('water');applyChanges();
   note('Die Feder ist arretiert. Das Laub am Brunnenrand hat sich gesenkt. Etwas im Gitter fängt das Licht.');
   await say('Passt genau. Dieselbe Goldbronze unter dem Rost.','Ich schulde dem Gärtner eine Entschuldigung. Und dem Direktor einen Nagel.');
