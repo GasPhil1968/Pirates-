@@ -22,6 +22,7 @@ function makeGround(plan,cast){
   block.push(Array.from({length:12},(_,i)=>[x+r*Math.cos(i*Math.PI/6),y+r*.4*Math.sin(i*Math.PI/6)]))
  }
  const clear=(x,y)=>inside(x,y,plan.floor)&&!block.some(p=>inside(x,y,p));
+ const bare=(x,y)=>inside(x,y,plan.floor)&&!plan.block.some(p=>inside(x,y,p));
  const cell=5,w=960/cell,h=540/cell;
  const point=i=>[(i%w)*cell+cell*.5,Math.floor(i/w)*cell+cell*.5];
  const open=new Uint8Array(w*h),space=[];
@@ -34,6 +35,20 @@ function makeGround(plan,cast){
   }return index
  }
  function snap(x,y){return clear(x,y)?[x,y]:point(nearest(x,y))}
+ // Vorbeigehen darf Jakov dicht an einem Menschen. Stehen bleibt er mit Abstand,
+ // nie genau davor oder dahinter, wo einer den anderen verdeckt.
+ const rest=cast.map(([id,x,y,scale])=>[x,y,heightAt(y,plan)*scale]);
+ const free=(x,y)=>clear(x,y)&&!rest.some(([a,b,h])=>{
+  const u=Math.abs(x-a)/h,v=Math.abs(y-b)/h;
+  return (u/.43)**2+(v/.3)**2<1||u<.3&&v<.8
+ });
+ const stops=space.filter(i=>free(...point(i)));
+ function halt(x,y){
+  if(free(x,y))return [x,y];
+  let d=Infinity,best=null;
+  for(const i of stops){const p=point(i),q=(p[0]-x)**2+1.35*(p[1]-y)**2;if(q<d){d=q;best=p}}
+  return best||snap(x,y)
+ }
  // Test the whole segment against each contour. Sampling every few pixels
  // can otherwise cut the tip of a pointed obstruction on a long route.
  const edges=[plan.floor,...block].flatMap(poly=>poly.map(([x,y],i)=>{
@@ -100,16 +115,39 @@ function makeGround(plan,cast){
    way.push(nodes[j])
   }return way
  }
- return {snap,route,clear,plan}
+ return {snap,halt,route,clear,bare,plan}
 }
-function makeOccluders(){
- const root=$('people');
- for(const [depth,shape] of ground.plan.layers){
-  const cut=document.createElement('div');cut.className='sceneryCut';
-  cut.style.backgroundImage=$('painting').style.backgroundImage;
-  cut.style.zIndex=Math.round(depth*2);cut.style.clipPath=screenPoly(shape);
-  root.appendChild(cut)
+/* Möbel stehen schräg im Raum, haben aber nur eine Tiefe. Damit niemand vor einer
+   Tischkante verschwindet, liest frontEdge aus der Lauffläche, wo der Boden vor
+   einer Kulisse beginnt. Wer davor steht, bekommt sie in den Rücken. */
+let scenery=[];
+function frontEdge(shape,depth){
+ const xs=shape.map(p=>p[0]),a=Math.max(4,Math.min(...xs)),b=Math.min(956,Math.max(...xs)),margin=Math.min(10,(b-a)/3),edge=[];
+ for(let x=a+margin;;x+=12){
+  if(x>b-margin)x=b-margin;
+  let foot=0,y;
+  shape.forEach(([u,v],i)=>{const [p,q]=shape[(i+1)%shape.length];if((u>x)!==(p>x))foot=Math.max(foot,v+(x-u)*(q-v)/(p-u))});
+  for(y=foot-12;y<depth&&!ground.bare(x,y);)y+=2;
+  edge.push([x,Math.min(y,depth)]);
+  if(x>=b-margin)return edge
  }
+}
+function before(edge,x,y){
+ let i=edge.findIndex(e=>e[0]>=x);if(i<0)i=edge.length-1;
+ const [b,v]=edge[i],[a,u]=edge[Math.max(0,i-1)];
+ return y>=(b>a?u+(v-u)*lim((x-a)/(b-a),0,1):v)-3
+}
+function makeOccluders(cast){
+ const root=$('people');scenery=[];
+ for(const [depth,shape] of ground.plan.layers){
+  const cut=document.createElement('div'),edge=frontEdge(shape,depth);cut.className='sceneryCut';
+  cut.style.backgroundImage=$('painting').style.backgroundImage;cut.style.clipPath=screenPoly(shape);
+  const base=Math.min(depth*2,...cast.filter(([,x,y])=>before(edge,x,y)).map(([,,y])=>y*2-1));
+  scenery.push({cut,edge,base});root.appendChild(cut)
+ }
+}
+function orderScenery(x,y){
+ for(const {cut,edge,base} of scenery)cut.style.zIndex=Math.round(before(edge,x,y)?Math.min(base,y*2-1):Math.max(base,y*2+1))
 }
 function lookDir(x,y){
  const i=Math.round(Math.atan2(1.48*y,x)*4/Math.PI);
@@ -120,7 +158,7 @@ function alignActor(a,x,y,h){
  stand(a,pcX(x),pcY(y));face(a,a._sign||1)
 }
 function fit(a,x,y){
- s.x=pcX(x);s.y=pcY(y);alignActor(a,x,y,heightAt(y))
+ s.x=pcX(x);s.y=pcY(y);alignActor(a,x,y,heightAt(y));orderScenery(x,y)
 }
 function dress(id,x,y,scale=1,dir=1){
  const height=heightAt(y)*scale;
@@ -128,11 +166,11 @@ function dress(id,x,y,scale=1,dir=1){
  alignActor(a,x,y,height);return a
 }
 function players(){
- el('people');roomActors={};ground=null;
+ el('people');roomActors={};ground=null;scenery=[];
  if(s.room==='threshold')return;
  const plan=world[s.room],cast=castForRoom();
- ground=makeGround(plan,cast);makeOccluders();
- const [x,y]=ground.snap(pxX(s.x),pxY(s.y));
+ ground=makeGround(plan,cast);makeOccluders(cast);
+ const [x,y]=ground.halt(pxX(s.x),pxY(s.y));
  const hero=actor('j',pcX(x),pcY(y),32,s.heading==='N'||s.heading==='S'?1:s.dir);
  fit(hero,x,y);pose(hero);
  for(const [k,x,y,scale,dir] of cast){
@@ -147,7 +185,7 @@ function markFeet([x,y]){
 }
 async function walkTo(point,target){
  if(!ground)return;
- const a=roomActors.j,start=[pxX(s.x),pxY(s.y)],end=ground.snap(...point);
+ const a=roomActors.j,start=[pxX(s.x),pxY(s.y)],end=ground.halt(...point);
  const serial=++walkSerial,route=ground.route(start,end);
  if(!route.length){notice('Da bleibe ich mit der Tasche hängen.');return false}
  if(target==null)markFeet(end);
