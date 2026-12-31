@@ -10,14 +10,17 @@ const griff={
  finger:46,    // so viel Platz lässt das Schild um den Finger (Bildpunkte)
  lehre:11000   // so lange steht die Erklärung, wenn niemand sie braucht
 };
-let gehalten=null,taubBis=0,gemeint=null,bestaetigt='',lehreUhr;
+let gehalten=null,taubBis=0,taubFinger=null,gemeint=null,bestaetigt='',lehreUhr;
 
 /* Nach einer Berührung liefert der Browser oft noch einen Klick. Der träfe schon die erste
    Zeile der Beschreibung. Darum ist das Spiel für Klicks taub, solange der Finger nach dem
-   langen Drücken noch liegt, und einen Augenblick nach dem Loslassen. */
-for(const n of ['pointerdown','keydown'])document.addEventListener(n,()=>{taubBis=0},true);
-for(const n of ['pointerup','pointercancel'])document.addEventListener(n,()=>{if(taubBis)taubBis=performance.now()+400},true);
-for(const n of ['click','contextmenu'])document.addEventListener(n,e=>{if(performance.now()<taubBis){e.preventDefault();e.stopImmediatePropagation()}},true);
+   langen Drücken noch liegt, und danach für den Klick desselben Fingers. Wie spät er
+   ankommt, ist gleich: Auf einem langsamen Gerät kann das dauern. Browser, die beim Klick
+   keinen Finger nennen, werden an der Zeit der Berührung gemessen, nicht an der Ankunft. */
+const taub=(p,ms=400)=>{taubBis=p.timeStamp+ms;taubFinger=p.pointerId};
+for(const n of ['pointerdown','keydown'])document.addEventListener(n,()=>{taubBis=0;taubFinger=null},true);
+for(const n of ['pointerup','pointercancel'])document.addEventListener(n,p=>{if(taubBis)taub(p)},true);
+for(const n of ['click','contextmenu'])document.addEventListener(n,e=>{if(e.timeStamp<taubBis||taubFinger!==null&&e.pointerId===taubFinger){e.preventDefault();e.stopImmediatePropagation()}},true);
 
 /* Macht ein Element haltbar. tipp: kurz angetippt · lang: gehalten · an/aus: Finger liegt
    auf oder ist weg. Maus und Tastatur lösen tipp über den gewöhnlichen Klick aus. */
@@ -47,7 +50,7 @@ document.addEventListener('pointerup',p=>{
  if(gehalten?.id!==p.pointerId)return;
  const h=loslassen();
  // Auch wenn der Finger etwas gerutscht ist: Hebt er sich über dem Ziel, war es ein Tippen.
- if(h.finger&&h.e.isConnected&&h.e.contains(document.elementFromPoint(p.clientX,p.clientY))){taubBis=performance.now()+400;h.tipp()}
+ if(h.finger&&h.e.isConnected&&h.e.contains(document.elementFromPoint(p.clientX,p.clientY))){taub(p);h.tipp()}
 });
 document.addEventListener('pointercancel',loslassen);
 function ring(x,y,voll=false){

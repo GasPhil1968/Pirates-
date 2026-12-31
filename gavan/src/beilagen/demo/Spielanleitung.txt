@@ -49,6 +49,7 @@ eine Person oder einen Gegenstand in der Szene. Langes Drücken
 beschreibt das Stück, ohne es zu wählen. Zum Kombinieren
 öffnest du die Tasche erneut und wählst das zweite Stück. Ein Klick
 auf den ausgewählten Gegenstand am unteren Rand hebt die Auswahl auf.
+Kommt etwas in die Tasche oder geht etwas hinaus, leuchtet sie kurz auf.
 
 Im Feldbuch stehen Jakovs Beobachtungen und eine offene Frage.
 Nur wenn du „Denkanstoß“ wählst, erscheint ein Hinweis. Erst danach
@@ -58,6 +59,8 @@ Klicke oder tippe im Gespräch, um weiterzulesen. Nach einem Thema kehrt
 das Gespräch zur Themenliste zurück, bis du dich verabschiedest. Was du
 schon gefragt hast, ist abgedunkelt. „Orte“ öffnet die Karte mit den
 Schauplätzen.
+
+In den Einstellungen lassen sich Geräusche und Bewegung abschalten.
 
 TASTEN
 

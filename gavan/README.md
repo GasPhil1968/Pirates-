@@ -12,12 +12,19 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 | Ort | Inhalt |
 | --- | --- |
 | `src/index.html` | Gerüst. Legt fest, welche Datei an welcher Stelle steht. |
-| `src/css/` | Schriften, Spieloberfläche, Querformat |
+| `src/css/` | Schriften, Spieloberfläche, je eine Datei für Bedienung, Rückmeldung, Reisekarte und Bewegung, Querformat |
 | `src/js/anzeige.js` | Vollbild und Drehhinweis |
 | `src/js/bilder.js` | Bildtabelle, Service Worker anmelden |
 | `src/js/atmosphaere.js` | Regen, Staub, Licht je Raum |
 | `src/js/ton.js` | Tonregie (WebAudio) |
-| `src/js/kern.js`, `welt.js`, `laufen.js`, `buehne.js` | Engine: Zustand, Räume, Laufflächen, Wegsuche, Dialog, Verben, Tasche, Feldbuch |
+| `src/js/kern.js`, `welt.js`, `laufen.js`, `buehne.js` | Engine: Zustand, Räume, Laufflächen, Wegsuche, Dialog, Tasche, Feldbuch |
+| `src/js/bedienung.js` | Tippen, Halten, Schild und Ring. Oben stehen alle Zeiten und Abstände. |
+| `src/js/personen.js` | was Jakov über jede Figur notiert, wenn er sie ansieht |
+| `src/js/leben.js` | Bewegung in den Gemälden: eine Tabelle, je Raum einige Zeilen |
+| `src/js/mimik.js` | Kopf, Atem, Nähe, Sprechen und Blinzeln der Figuren, je Figur eine Zeile |
+| `src/js/rueckmeldung.js` | Schild, Leuchten und Ton der Tasche |
+| `src/js/reise.js` | Reisekarte zwischen den Kapiteln: Stationen, Wege, Sätze |
+| `src/js/ersatz.js` | welcher Ausschnitt ein fehlendes Bild vertritt |
 | `src/js/ablauf.js`, `wechsel.js`, `menue.js` | Abschnitte, Raumwechsel, Menüs, Spielstände, Tasten |
 | `src/js/kapitel/` | Inhalte, je Kapitel eine Datei |
 | `src/assets/` | Bilder (WebP). Ein neues Bild genügt als Datei. |
@@ -47,6 +54,10 @@ node tests/durchlauf.mjs      alle Kapitel, alle Wege, alle Enden, mit Maus und 
 node tests/sackgassen.mjs     erst wahllos spielen, dann muss jedes Kapitel lösbar sein
 node tests/altstaende.mjs     echte Spielstände aus V4 öffnen und einordnen
 node tests/offline.mjs        Service Worker, neue Fassung, einzelne Datei ohne Netz
+node tests/bedienung.mjs      Tippen, Halten, Maus, Tasten und Größe aller Ziele auf vier Formaten
+node tests/leben.mjs          Bewegung in Räumen und Figuren, Nähe, Sprechen, Schalter
+node tests/reise.mjs          Reisekarte: Linie, Überspringen, Beschriftung auf jedem Format
+node tests/rueckmeldung.mjs   Tasche: Aufnehmen, Abgeben, Kombinieren
 node tests/statisch.mjs       Texte, Gegenstände, Entscheidungen und Bilder in den Quellen
 node tests/demo.mjs           Demo auf allen Wegen, auch im hochformatigen Fenster und ohne Speicher
 node tests/adresse.mjs a b    zwei oder mehr Auslieferungen nacheinander unter derselben Adresse

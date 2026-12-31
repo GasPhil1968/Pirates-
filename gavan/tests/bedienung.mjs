@@ -67,6 +67,15 @@ async function finger(format){
  // Verrutscht, aber noch auf der Figur: zählt als Tippen.
  await sp.finger('touchStart',[[x,y]]);for(const d of [8,16,24])await sp.finger('touchMove',[[x,y+d]]);await sp.finger('touchEnd',[]);await p.waitForTimeout(350);
  gilt(await sp.modus()==='dlg',wo('Ein leicht verrutschtes Tippen geht verloren'));await sp.raus();
+ /* Auf einem langsamen Gerät kommt der nachgereichte Klick spät und trifft, was inzwischen
+    unter dem Finger liegt. Er darf einen gerade gewählten Gegenstand nicht wieder ablegen. */
+ const gewaehlt=await p.evaluate(async()=>{
+  s.bag=['key'];bag();const b=document.querySelector('[data-prop="key"]'),r=b.getBoundingClientRect(),d={bubbles:true,cancelable:true,composed:true,pointerId:77,pointerType:'touch',isPrimary:true,button:0,clientX:r.x+r.width/2,clientY:r.y+r.height/2};
+  b.dispatchEvent(new PointerEvent('pointerdown',d));b.dispatchEvent(new PointerEvent('pointerup',d));const gleich=selected;
+  await new Promise(f=>setTimeout(f,700));(document.getElementById('held')||stage).dispatchEvent(new PointerEvent('click',d));
+  const danach=selected;selected='';s.bag=[];idle();return [gleich,danach]
+ });
+ gilt(gewaehlt.join()==='key,key',wo('Ein später Klick legt den gewählten Gegenstand ab: '+gewaehlt));await sp.raus();
  // Weggezogen: nichts.
  [x,y]=await sp.frei1(wer);const weg=await p.evaluate(()=>{const r=document.getElementById('stage').getBoundingClientRect();return [r.left+r.width*.4,r.top+r.height*.12]});
  await sp.finger('touchStart',[[x,y]]);for(const d of [.3,.6,1])await sp.finger('touchMove',[[x+(weg[0]-x)*d,y+(weg[1]-y)*d]]);await p.waitForTimeout(500);await sp.finger('touchEnd',[]);await p.waitForTimeout(250);

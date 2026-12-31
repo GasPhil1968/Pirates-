@@ -1198,4 +1198,5 @@ Nach jeder Phase laufen alle Prüfungen, es gibt einen Eintrag in `CHANGELOG.md`
 | 2.8 Drei Fragen | drei Runden | Jede falsche Antwort bringt Ester einen Schritt weiter, jede andere kostet einen. Nach drei Fragen fängt Veit von vorn an, solange Jakov will. | So kann nichts verloren gehen. |
 | 2.8 Der zweite Weg | Ester am Motor | Jakov bittet Veit, ihn vorzuführen. Der Motor steht deshalb von Anfang an neben der Winde. | Der Spieler muss den Weg sehen können. |
 | 2.8 Sechs Namen | Lindner und Marbach | Blumau und Lichtenau | siehe [Entscheidung 7](#entscheidungen) |
+| 3.6 Reisekarte | gemalte Karte, auch im Epilog | Schon vor Phase 4 gebaut, mit angedeuteter Küste bis zum gemalten Bild. Sarajevo hat einen eigenen Stadtplan. | Drei der sieben Kapitel spielen in Sarajevo, auf der Landkarte stünde die Linie still. |
 | 2.9 Drei Angebote | nur Ester spricht | Dora, Kata, Vuk, David und Niko haben je einen Satz | Sie stehen im Raum und lassen sich ansprechen. |

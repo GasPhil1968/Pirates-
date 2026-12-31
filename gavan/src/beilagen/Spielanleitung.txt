@@ -49,6 +49,8 @@ eine Person oder einen Gegenstand in der Szene. Langes Drücken
 beschreibt das Stück, ohne es zu wählen. Zum Kombinieren
 öffnest du die Tasche erneut und wählst das zweite Stück. Ein Klick
 auf den ausgewählten Gegenstand am unteren Rand hebt die Auswahl auf.
+Kommt etwas in die Tasche oder geht etwas hinaus, leuchtet sie kurz auf
+und ein kleines Schild nennt das Stück.
 
 Alle Rätsel spielen sich in den Schauplätzen, der Tasche und den
 Gesprächen ab. Einige Situationen lassen sich auf mehrere Arten lösen.
@@ -67,11 +69,18 @@ Themenliste zurück, bis du dich verabschiedest. Was du schon gefragt
 hast, ist abgedunkelt. Auch Zwischentafeln blättern beim Antippen weiter.
 
 Das Spiel hat sieben Kapitel. Die ersten drei spielen in Sarajevo. Dort
-öffnet „Orte“ die Karte mit den Schauplätzen des Kapitels.
+öffnet „Orte“ die Karte mit den Schauplätzen des Kapitels. Zwischen den
+Kapiteln zeigt eine Reisekarte den bisherigen und den nächsten Weg. Das
+erste Tippen zieht die Linie zu Ende, das zweite führt weiter.
 
 Im Menü „Einstellungen“ regelst du die Geräusche. Mausklänge sind
 beim ersten Start ausgeschaltet. Die Effekte entstehen lokal im Browser.
 Es gibt keine Sprachausgabe. Auch akustische Hinweise sind lesbar.
+
+Dort lassen sich auch die Bewegungen abschalten. „Atmosphäre und
+Animationen“ hält alles an. Einzeln regelbar sind „Figuren reagieren auf
+Nähe“, „Reisekarte“ und „Taschen-Hinweise“. Auf langsamen Geräten stellt
+das Spiel die Bewegung in den Gemälden von selbst ein.
 
 TASTEN
 

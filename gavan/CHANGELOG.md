@@ -75,6 +75,53 @@ Stand in Git: Markierung `gavan-v5-phase3`, siehe [Noch offen](#noch-offen)
 - **Bilder, die noch fehlen,** sind im Spiel beschriftet: dunkle Kacheln für neue Gesichter, gestrichelte Felder für Gegenstände, getönte Ausschnitte für Orte.
 - **Spielstände** behalten ihr Format. Vor der Schwelle wird zusätzlich gesichert, damit „Zurück zur Schwelle“ auch nach dem Epilog noch geht.
 
+## Bedienung und Bewegung
+
+Zwischen Phase 3 und 4 eingeschoben. Neue Dateien statt Umbauten: Jeder Teil lässt sich für sich ändern oder abschalten.
+
+**Tippen und Halten** (`bedienung.js`, `personen.js`)
+
+| Bisher | Jetzt |
+| --- | --- |
+| Tippen auf eine Figur öffnet ein schwebendes Feld mit „Ansehen“ und „Ansprechen“. | Tippen spricht an, nimmt oder benutzt. Langes Drücken sieht an. Das Feld gibt es nicht mehr. |
+| Was ein Ziel ist, zeigt nur das Auge oben rechts. | Unter Finger oder Maus wird das Ziel hell, ein kleines Schild nennt es. Beim Halten schließt sich ein Ring, dann kommt die Beschreibung. Das Schild weicht Köpfen, Tasten und dem Finger aus. |
+| Personen haben keine Einträge im Feldbuch. | Wer eine Figur zum ersten Mal ansieht, bekommt einen Eintrag. |
+| Nikos Hand und der Riegel haben je zwei Knöpfe. | Einmal tippen wählt, noch einmal tippen bestätigt. Ein Versehen beendet das Spiel nicht. |
+
+- Am Rechner sieht die rechte Maustaste an, auf der Tastatur die Taste A.
+- Eine Zeile im ersten Raum erklärt Tippen und Halten. Sie kommt einmal und hält nichts auf. Hilfe und Anleitung sagen dasselbe.
+- Jedes Ziel ist auf Tablet und Telefon mindestens 44 Punkte groß.
+
+**Tasche** (`rueckmeldung.js`)
+
+- Aufnehmen, Abgeben und Kombinieren zeigen das Stück kurz über der Tasche, die dabei aufleuchtet. Dazu kommt ein leiser Ton aus der Tonregie. Das geht auch bei geschlossener Tasche.
+- Passen zwei Stücke nicht zusammen, rücken sie wieder auseinander, und das Schild sagt „Bleibt, wie es ist“.
+
+**Reisekarte** (`reise.js`)
+
+- Vor den Kapiteln II bis VII wächst eine rote Linie von der letzten zur nächsten Station. Der bisherige Weg liegt blass darunter. In Sarajevo ist es ein Stadtplan, danach das Land bis zum See.
+- Das erste Tippen zieht die Linie zu Ende, das zweite beginnt das Kapitel. Ohne Tippen geht es nach wenigen Sekunden weiter.
+- Küste, Flüsse und Straßen sind bis zu den gemalten Karten nur angedeutet und als Platzhalter beschriftet. Beide Aufträge stehen in [ASSETS_TODO.md](ASSETS_TODO.md).
+
+**Räume** (`leben.js`)
+
+- In allen 16 Räumen und in den gemalten Zwischenbildern bewegt sich etwas, in jedem etwas anderes: Kirschzweige und Brunnen im Garten, Vorhänge und Laterne im Kaffeehaus, Kannen und Laubschatten in der Marktgasse, Fotos an der Leine im Atelier, Boote und Palmen am Kai, Chilischoten und Feuerschein bei Kata.
+- Nichts davon ist neu gezeichnet. Jede Ebene ist ein weich auslaufender Ausschnitt desselben Gemäldes und liegt über seiner eigenen Stelle.
+- Regen, Staub, Lampen und Wasserglanz aus V4 bleiben.
+
+**Figuren** (`mimik.js`)
+
+- Jede Figur atmet, verlagert das Gewicht und neigt gelegentlich den Kopf, jede in eigenem Takt. Der Kopf kommt aus derselben Bildtafel und dreht sich am Hals.
+- Kommt Jakov nah, hebt sie den Kopf zu ihm und atmet einmal auf. Steht er in ihrem Rücken, geht der Kopf nach hinten. Geht er weg, ist alles wie zuvor.
+- Wer spricht, nickt im eigenen Takt, solange die Zeile zu lesen ist. In den Porträts bewegt sich der Mund, und beide blinzeln. Auf der Bühne sind die Augen dafür zu klein.
+- Füße, Laufflächen, Haltepunkte und Tippflächen sind unverändert.
+
+**Schalter in den Einstellungen**
+
+- „Atmosphäre und Animationen“ hält alles an. Wer am Gerät weniger Bewegung eingestellt hat, beginnt so.
+- „Figuren reagieren auf Nähe“, „Reisekarte · Bewegt/Still“ und „Taschen-Hinweise“ gelten einzeln.
+- Schafft ein Gerät zweimal hintereinander keine dreißig Bilder in der Sekunde, bleiben die Gemälde bis zum nächsten Laden still.
+
 ## Demo mit Kapitel I
 
 - Als einzelne Datei: `node tools/build.mjs --demo 1`
