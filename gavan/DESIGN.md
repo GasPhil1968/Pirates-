@@ -670,7 +670,7 @@ Keiner dieser Schritte kann scheitern. Falsche Antworten und falsche Plätze kos
 | --- | --- |
 | Wandapparat (IV) | „Ein Apparat für den ganzen Hof. Der Hörer riecht nach Öl, die Muschel nach Tabak.“ |
 | Quittung (V) | „Zimmer 7, ein Bett. Der Stempel sitzt gerade. Also hat Dora ihn selbst gesetzt.“ |
-| Schlüsselbrett (V) | „Zehn Haken, zehn Schlüssel. Entweder schlafen hier alle bei offener Tür, oder es schläft hier keiner.“ |
+| Schlüsselbrett (V) | „Zwölf Haken, zwölf Schlüssel. Entweder schlafen hier alle bei offener Tür, oder es schläft hier keiner.“ |
 | Wäschetruhe (V) | „Laken, vierfach gefaltet und noch nie benutzt. Wenigstens die Wäsche hat Ruhe.“ |
 | Graue Passhülle (Epilog) | „Grauer Stoff, grünes Garn. Die siebte von sechs.“ |
 | Glasplatte Nr. 3 (Epilog) | „Vom Bild ist noch nichts zu sehen. Drauf ist sie trotzdem.“ |
@@ -863,7 +863,7 @@ Die Leute sind fort: zur Arbeit im Ausland, zu Verwandten, zur Armee. Tagsüber 
 | --- | --- | --- | --- |
 | Lage | Vier Teller stehen noch da. Unten auf der Straße fährt eine Streife. | Die Armee holt im Tal Pferde. Ein Junge hat seines in der Stube versteckt. | Kein Dach mehr. Vor dem Haus ein alter Stein mit einer Mulde für eine Hand. |
 | Aufgabe | Das Relief über dem Herd lesen, ohne dass Licht hinausfällt | Das Pferd ruhig halten, während Jakov den Korporal an der Tür aufhält | Die Hand mit fünf Fingern stellen |
-| Lösung | Decke mit Wäscheklammern vor das Fenster, Kerze flach an die Wand, mit Veits Bleistift abreiben | Ester legt dem Pferd ihr Halstuch über die Augen, Jakov hält dem Korporal einen Vortrag über Grenzsteine | Fassung nach Relief, krummer Finger aus der Sage |
+| Lösung | Decke mit Wäscheklammern vor das Fenster, Kerze flach an die Wand, mit Veits Bleistift abreiben | Ester legt dem Pferd ihr Kopftuch über die Augen, Jakov hält dem Korporal einen Vortrag über Grenzsteine | Fassung nach Relief, krummer Finger aus der Sage |
 | Zweiter Weg | Bis zur Dämmerung warten. Dann fällt die Sonne flach durch die Tür. | Dem Korporal Jakovs Wehrpass zeigen. Er vergisst das Pferd und notiert Jakov. | Mit Papier und Bleistift die Mulde abreiben und abzählen |
 | Fehlschlag | Licht am Fenster: Die Streife hält, geht weiter, neuer Versuch | Das Pferd schnaubt. Der Korporal hört es und erzählt von seinem eigenen, neuer Versuch | Die Hand nennt die Zahl der Finger ohne Halt |
 | Weg weiter | Schuh, Kohlblatt oder Hand | Der Junge zeigt ihn, wenn das Pferd bleibt. Sonst sagt ihn das Relief. | Es dämmert. Vom See kommt ein dumpfer Schlag. |

@@ -1,0 +1,342 @@
+{
+  "kitchen-morgen": {
+    "titel": "Katas Küche am Morgen des 6. April",
+    "figur": [[140, 94], [530, 264]],
+    "boden": [[38, 372], [110, 346], [213, 278], [369, 174], [420, 136], [596, 159], [714, 212], [896, 269], [926, 297], [922, 437], [829, 512], [796, 529], [160, 529], [32, 488]],
+    "dinge": [["Fenster, grauer Morgen", 118, 36, 150, 156], ["Radio", 176, 134, 60, 44], ["Tisch", 200, 186, 210, 136], ["Wandtelefon", 434, 92, 28, 42], ["Tür, zu und offen", 472, 10, 114, 128], ["Herd, fast aus", 705, 95, 130, 110]],
+    "figuren": [["David in der Tür", 528, 150], ["Ester", 550, 368], ["Jakov", 432, 400], ["Dora", 620, 430]],
+    "platzhalter": {
+      "quelle": "kitchen",
+      "ausschnitt": [0, 0, 960],
+      "gespiegelt": false,
+      "toenung": "#d3dcf0",
+      "hell": 1.35,
+      "boden": [[160, 529], [32, 488], [38, 372], [420, 136], [596, 159], [926, 297], [922, 437], [796, 529]],
+      "figur": [[136, 92], [529, 264]]
+    }
+  },
+  "bank": {
+    "titel": "Die Bank am Bahnsteig",
+    "dinge": [["Lampe", 455, 20, 50, 70], ["Bank", 215, 330, 530, 130], ["Bahnhofsuhr", 770, 150, 86, 86], ["Signal, Gleise", 60, 190, 120, 160], ["Kameratasche", 455, 340, 56, 56]],
+    "sitzend": [["Ester", 370, 150, 190], ["Jakov", 580, 140, 200]],
+    "platzhalter": {
+      "quelle": "station",
+      "ausschnitt": [150, 130, 260],
+      "gespiegelt": false,
+      "toenung": "#7f8cc8",
+      "hell": 0.8
+    }
+  },
+  "karte": {
+    "titel": "Reisekarte",
+    "dinge": [],
+    "orte": {
+      "Sarajevo": [798, 87],
+      "Mostar": [599, 325],
+      "Metković": [546, 458],
+      "Split": [146, 247],
+      "Roško Polje": [386, 214],
+      "Roter See": [397, 272]
+    },
+    "linien": {
+      "rot": [["Sarajevo", "Mostar", "Split", "Roško Polje", "Roter See"]],
+      "blau": [["Mostar", "Metković", "Split"]]
+    },
+    "nebenkarte": {
+      "feld": [650, 326, 290, 196],
+      "orte": {"Roško Polje": [742, 372], "Hof 1": [724, 402], "Hof 2": [764, 430], "Hof 3": [742, 460], "Roter See": [776, 494], "Pass Vranbaba": [862, 350]}
+    },
+    "satz": [24, 424, 470, 96],
+    "platzhalter": {
+      "quelle": "archive",
+      "ausschnitt": [300, 60, 300],
+      "gespiegelt": false,
+      "toenung": null,
+      "hell": 1,
+      "unscharf": true
+    }
+  },
+  "huelle": {
+    "titel": "Letztes Bild: die Passhülle",
+    "dinge": [["Passhülle, aufgeklappt", 236, 160, 486, 292], ["Platte in schwarzem Papier", 456, 190, 240, 234], ["Etikett, leer", 482, 250, 188, 108], ["Licht aus der offenen Tür", 640, 0, 320, 540]]
+  },
+  "saal": {
+    "titel": "Vortragssaal am Abend",
+    "figur": [[145, 71], [530, 267]],
+    "boden": [[126, 214], [136, 148], [196, 148], [197, 185], [612, 194], [745, 290], [700, 330], [270, 330], [200, 527], [60, 527], [39, 420], [32, 278]],
+    "dinge": [["Leinwand", 476, 94, 152, 100], ["Projektor", 286, 171, 74, 79], ["Leuchttisch, zugedeckt", 777, 244, 146, 78], ["Stuhlreihen, Publikum von hinten", 285, 350, 645, 190], ["Tür zum Archiv", 138, 60, 58, 90]],
+    "figuren": [["Jakov", 560, 262], ["Lejla", 150, 300], ["Veit sitzt", 820, 520]],
+    "platzhalter": {
+      "quelle": "museum",
+      "ausschnitt": [0, 0, 960],
+      "gespiegelt": false,
+      "toenung": null,
+      "hell": 0.92,
+      "boden": [[159, 527], [157, 447], [39, 420], [32, 278], [126, 214], [136, 148], [196, 148], [197, 185], [612, 194], [930, 461], [930, 527]],
+      "figur": [[148, 73], [527, 265]]
+    }
+  },
+  "kontor": {
+    "titel": "Nikos Kontor",
+    "figur": [[262, 130], [530, 268]],
+    "boden": [[60, 530], [95, 410], [175, 310], [330, 264], [560, 264], [640, 330], [770, 440], [890, 530]],
+    "dinge": [["Ofen", 62, 180, 92, 185], ["Fenster zum Hof", 180, 84, 140, 140], ["Kopierpresse auf Tisch", 345, 172, 112, 96], ["Regal mit Ordnern", 470, 56, 126, 206], ["Tür", 610, 84, 84, 196], ["Schreibtisch", 650, 290, 280, 190], ["Telefon", 690, 246, 62, 50], ["Kaffeetasse", 800, 266, 30, 26], ["Kalender", 718, 110, 46, 62]],
+    "figuren": [["Jakov", 430, 400], ["Ester", 250, 360]],
+    "platzhalter": {
+      "quelle": "archive",
+      "ausschnitt": [60, 40, 620],
+      "gespiegelt": true,
+      "toenung": "#e6c79c",
+      "hell": 1.05,
+      "boden": [[0, 540], [0, 297], [46, 303], [108, 259], [499, 273], [960, 449], [960, 540]],
+      "figur": [[259, 166], [540, 304]]
+    }
+  },
+  "tabak": {
+    "titel": "Nikos Tabakladen",
+    "figur": [[258, 132], [530, 268]],
+    "boden": [[300, 530], [350, 420], [430, 320], [520, 260], [700, 260], [800, 330], [890, 430], [925, 530]],
+    "dinge": [["Schubladenwand", 40, 56, 360, 220], ["Tresen", 30, 300, 390, 230], ["Kalender mit Kreuzen", 436, 96, 58, 78], ["Tür zur Straße", 590, 70, 112, 192], ["Schaufenster", 744, 76, 170, 196], ["Stuhl für Kunden", 830, 330, 86, 130]],
+    "figuren": [["Niko", 215, 360], ["Jakov", 560, 400]],
+    "platzhalter": {
+      "quelle": "bazaar",
+      "ausschnitt": [300, 40, 660],
+      "gespiegelt": true,
+      "toenung": "#ffe0b0",
+      "hell": 1.0,
+      "boden": [[229, 540], [509, 396], [624, 289], [864, 167], [928, 167], [960, 196], [960, 540]],
+      "figur": [[167, 66], [540, 283]]
+    }
+  },
+  "bruecke": {
+    "titel": "An der Alten Brücke",
+    "figur": [[215, 96], [530, 264]],
+    "boden": [[40, 530], [60, 410], [150, 310], [300, 245], [470, 216], [640, 236], [800, 322], [925, 430], [930, 530]],
+    "dinge": [["Turm, wirft Schatten bis x 430", 10, 0, 220, 290], ["Mauer, Sitzplatz", 110, 268, 150, 66], ["Brückenbogen", 400, 84, 400, 130], ["Steinbrüstung, dahinter Fluss", 640, 196, 310, 170]],
+    "figuren": [["Sead sitzt", 185, 318], ["Veit", 335, 392], ["Jakov", 520, 410], ["Ester", 660, 430]],
+    "platzhalter": {
+      "quelle": "truck",
+      "ausschnitt": [430, 20, 410],
+      "gespiegelt": false,
+      "toenung": "#ffe2ba",
+      "hell": 1.05,
+      "boden": [[0, 540], [0, 222], [63, 222], [96, 288], [590, 431], [588, 540]],
+      "figur": [[222, 95], [540, 236]]
+    }
+  },
+  "cafesplit": {
+    "titel": "Café an der Riva",
+    "figur": [[250, 102], [530, 262]],
+    "boden": [[40, 530], [70, 440], [200, 340], [390, 270], [560, 250], [720, 292], [860, 390], [930, 530]],
+    "sperren": {
+      "Tisch 1": [[225, 392], [340, 372], [360, 410], [240, 432]],
+      "Tisch 2": [[440, 318], [530, 310], [545, 338], [452, 348]]
+    },
+    "dinge": [["Markise", 0, 40, 420, 92], ["Cafétür", 180, 140, 76, 150], ["Schaukasten mit Fotos", 300, 150, 66, 96], ["Zeitungsständer", 88, 250, 58, 130], ["Tisch 1", 228, 340, 128, 84], ["Tisch 2", 442, 286, 100, 58], ["Laterne", 806, 84, 30, 330], ["Kai und Dampfer", 600, 120, 340, 110]],
+    "figuren": [["Vuks Mann", 252, 408], ["Bote sitzt", 344, 392], ["Jakov", 660, 430], ["Ester", 780, 470]],
+    "platzhalter": {
+      "quelle": "quay",
+      "ausschnitt": [300, 60, 640],
+      "gespiegelt": true,
+      "toenung": "#fff2da",
+      "hell": 1.03,
+      "boden": [[28, 540], [86, 466], [256, 372], [843, 183], [908, 135], [960, 166], [960, 540]],
+      "figur": [[135, 57], [540, 281]]
+    }
+  },
+  "riva1": {
+    "titel": "Riva, Stationen 1 und 2",
+    "figur": [[330, 132], [530, 250]],
+    "boden": [[30, 530], [40, 410], [170, 352], [500, 330], [800, 336], [920, 400], [940, 530]],
+    "dinge": [["1 Schaufenster mit Hüten", 110, 120, 240, 222], ["Zeitungsstand", 392, 196, 100, 176], ["Laterne", 548, 90, 24, 250], ["2 Anlegestelle, Steg", 620, 186, 310, 146], ["Palme", 26, 70, 64, 320]],
+    "figuren": [["Bote", 235, 420], ["Jakov", 450, 480], ["Bote am Steg", 770, 430]],
+    "platzhalter": {
+      "quelle": "quay",
+      "ausschnitt": [100, 0, 860],
+      "gespiegelt": false,
+      "toenung": "#fff2da",
+      "hell": 1.0,
+      "boden": [[0, 540], [31, 288], [94, 228], [107, 262], [151, 280], [262, 167], [310, 203], [747, 344], [874, 414], [916, 461], [924, 540]],
+      "figur": [[167, 42], [540, 248]]
+    }
+  },
+  "riva2": {
+    "titel": "Riva, Stationen 3 und 4",
+    "figur": [[330, 132], [530, 250]],
+    "boden": [[20, 530], [40, 400], [200, 340], [480, 330], [780, 338], [920, 390], [940, 530]],
+    "dinge": [["Bank", 50, 290, 150, 84], ["3 Schuhputzer mit Stuhl", 250, 220, 150, 150], ["Anschlagsäule", 470, 140, 84, 214], ["4 Kirchentür mit Stufen", 640, 84, 230, 264]],
+    "figuren": [["Bote sitzt", 325, 360], ["Jakov", 560, 480], ["Bote", 740, 410]],
+    "platzhalter": {
+      "quelle": "quay",
+      "ausschnitt": [0, 60, 700],
+      "gespiegelt": true,
+      "toenung": "#fff2da",
+      "hell": 1.0,
+      "boden": [[0, 540], [0, 307], [442, 167], [501, 123], [539, 139], [638, 262], [691, 240], [708, 197], [739, 215], [784, 272], [793, 457], [839, 540]],
+      "figur": [[123, 52], [540, 282]]
+    }
+  },
+  "strasse": {
+    "titel": "Fahrt ohne Licht, Blick durch die Frontscheibe",
+    "dinge": [["Fels", 0, 110, 250, 300], ["Straße, nur etwas heller als der Hang", 330, 200, 300, 220], ["Abgrund", 710, 200, 250, 210], ["Motorhaube und Rahmen, eigenes Bild", 110, 420, 740, 120], ["Sterne", 250, 20, 460, 150]],
+    "platzhalter": {
+      "quelle": "ruin",
+      "ausschnitt": [0, 60, 760],
+      "gespiegelt": false,
+      "toenung": "#5d6fae",
+      "hell": 0.6
+    }
+  },
+  "tischhof": {
+    "titel": "Hof 1: der gedeckte Tisch",
+    "figur": [[242, 122], [530, 264]],
+    "boden": [[60, 530], [80, 430], [205, 330], [385, 252], [560, 242], [690, 290], [860, 380], [920, 530]],
+    "sperren": {
+      "Tisch": [[250, 372], [470, 340], [530, 400], [290, 440]]
+    },
+    "dinge": [["Tisch, vier Teller", 240, 300, 300, 140], ["Fenster", 205, 96, 104, 100], ["Haustür", 420, 80, 112, 164], ["Relief über dem Herd", 742, 112, 92, 66], ["Herd, kalt", 690, 190, 200, 170], ["Truhe mit Decke", 62, 300, 140, 100]],
+    "figuren": [["Jakov", 620, 410], ["Ester", 400, 320]],
+    "platzhalter": {
+      "quelle": "kitchen",
+      "ausschnitt": [0, 0, 960],
+      "gespiegelt": true,
+      "toenung": "#8fa3dc",
+      "hell": 0.9,
+      "boden": [[164, 529], [38, 437], [34, 297], [364, 159], [540, 136], [922, 372], [928, 488], [800, 529]],
+      "figur": [[136, 92], [529, 264]]
+    }
+  },
+  "pferdehof": {
+    "titel": "Hof 2: das Pferd in der Stube",
+    "figur": [[246, 124], [530, 266]],
+    "boden": [[60, 530], [85, 420], [215, 318], [385, 254], [580, 248], [740, 300], [880, 400], [920, 530]],
+    "dinge": [["Haustür, Korporal", 330, 82, 112, 168], ["Relief im Türsturz", 346, 46, 80, 34], ["Verhängtes Fenster", 170, 100, 96, 96], ["Pferd, eigenes Bild", 540, 150, 300, 290], ["Krippe und Stroh", 800, 280, 130, 130], ["Tischbank", 70, 300, 130, 90]],
+    "figuren": [["Jakov", 385, 340], ["Junge", 500, 400], ["Ester", 840, 470]],
+    "platzhalter": {
+      "quelle": "ruin",
+      "ausschnitt": [330, 40, 620],
+      "gespiegelt": true,
+      "toenung": "#b9c4e6",
+      "hell": 0.8,
+      "boden": [[254, 540], [181, 451], [489, 310], [334, 158], [305, 111], [319, 94], [386, 158], [609, 242], [830, 279], [960, 273], [960, 540]],
+      "figur": [[94, 53], [540, 261]]
+    }
+  },
+  "grenzhof": {
+    "titel": "Hof 3: der Grenzstein",
+    "figur": [[240, 112], [530, 262]],
+    "boden": [[40, 530], [70, 420], [190, 325], [350, 262], [620, 250], [790, 300], [900, 400], [930, 530]],
+    "sperren": {
+      "Stein": [[440, 352], [545, 346], [560, 384], [446, 392]]
+    },
+    "dinge": [["Grenzstein mit Mulde", 438, 212, 118, 176], ["Mauerreste ohne Dach", 90, 130, 330, 170], ["Türloch", 250, 150, 74, 130], ["Weg zum See", 640, 170, 150, 90], ["Horizont, hier der Feuerschein", 620, 90, 300, 60]],
+    "figuren": [["Jakov", 400, 430], ["Ester", 650, 400]],
+    "platzhalter": {
+      "quelle": "court",
+      "ausschnitt": [0, 150, 640],
+      "gespiegelt": true,
+      "toenung": "#b9a0d0",
+      "hell": 0.85,
+      "boden": [[0, 540], [0, 213], [92, 190], [134, 60], [176, 60], [186, 86], [406, 192], [411, 243], [456, 285], [579, 342], [862, 400], [832, 442], [693, 453], [637, 540]],
+      "figur": [[60, 66], [540, 355]]
+    }
+  },
+  "keller": {
+    "titel": "Backstube unter dem Hühnerstall",
+    "figur": [[286, 140], [530, 262]],
+    "boden": [[80, 530], [120, 452], [395, 410], [425, 300], [640, 288], [760, 400], [900, 440], [930, 530]],
+    "dinge": [["Backofen", 60, 130, 320, 300], ["Gang hinter dem Ofen", 384, 250, 44, 130], ["Schutt, alter Eingang", 440, 110, 210, 180], ["Tür mit Mulde", 752, 120, 140, 280], ["Spalt mit Licht", 888, 150, 8, 220], ["Decken und Koffer", 560, 440, 180, 80]],
+    "figuren": [["Dora", 720, 430], ["Emil, Else", 520, 370], ["Selma, Irma", 250, 490], ["David sitzt", 620, 500]],
+    "platzhalter": {
+      "quelle": "kitchen",
+      "ausschnitt": [440, 0, 520],
+      "gespiegelt": false,
+      "toenung": "#9a7666",
+      "hell": 0.8,
+      "boden": [[0, 540], [0, 256], [288, 294], [506, 391], [842, 497], [888, 540]],
+      "figur": [[256, 172], [540, 296]]
+    }
+  },
+  "vorhof": {
+    "titel": "Gavans Vorhof",
+    "figur": [[250, 120], [530, 262]],
+    "boden": [[60, 530], [110, 390], [255, 295], [420, 252], [600, 252], [760, 312], [885, 425], [930, 530]],
+    "dinge": [["Felstür nach außen", 90, 110, 130, 240], ["Lichtschlitz", 246, 90, 14, 120], ["Relief", 455, 96, 110, 80], ["Innere Tür mit Mulde", 690, 90, 130, 220], ["Klopfstein", 600, 200, 52, 60]],
+    "figuren": [["Jakov", 560, 400]],
+    "platzhalter": {
+      "quelle": "lake",
+      "ausschnitt": [480, 0, 480],
+      "gespiegelt": true,
+      "toenung": "#9fb0dc",
+      "hell": 0.85,
+      "boden": [[191, 540], [148, 472], [160, 392], [258, 330], [242, 288], [370, 272], [584, 192], [626, 194], [570, 228], [388, 298], [960, 432], [960, 540]],
+      "figur": [[192, 76], [540, 240]]
+    }
+  },
+  "sommerhof": {
+    "titel": "Gavans Sommerhof",
+    "figur": [[246, 118], [530, 262]],
+    "boden": [[60, 530], [100, 400], [240, 300], [400, 250], [600, 250], [770, 304], [890, 415], [930, 530]],
+    "sperren": {
+      "Steintisch": [[350, 382], [420, 340], [590, 340], [660, 382], [590, 424], [420, 424]]
+    },
+    "dinge": [["Steintisch, sieben Mulden", 345, 300, 320, 126], ["Lichtschlitz", 470, 60, 18, 110], ["Durchgang vorher", 120, 120, 100, 210], ["Durchgang weiter", 770, 110, 110, 220], ["Relief", 300, 110, 96, 72]],
+    "figuren": [["Jakov", 250, 450]],
+    "platzhalter": {
+      "quelle": "lab",
+      "ausschnitt": [120, 0, 620],
+      "gespiegelt": true,
+      "toenung": "#ffd9a0",
+      "hell": 0.8,
+      "boden": [[0, 540], [29, 342], [82, 262], [156, 262], [266, 365], [421, 365], [823, 540]],
+      "figur": [[262, 127], [540, 287]]
+    }
+  },
+  "winterhof": {
+    "titel": "Gavans Winterhof",
+    "figur": [[250, 120], [530, 262]],
+    "boden": [[60, 530], [100, 410], [240, 310], [400, 256], [590, 252], [770, 308], [890, 420], [930, 530]],
+    "sperren": {
+      "Rinne hinten": [[520, 256], [560, 256], [540, 390], [471, 390]],
+      "Rinne vorn": [[455, 434], [534, 434], [520, 528], [420, 528]]
+    },
+    "dinge": [["Schieber innen", 210, 150, 90, 150], ["Wasserrinne", 400, 256, 170, 274], ["Steg", 430, 390, 110, 44], ["Rad draußen, hinter Gitter", 620, 120, 96, 110], ["Durchgang weiter", 780, 110, 110, 220], ["Relief", 430, 96, 96, 72]],
+    "figuren": [["Jakov", 330, 430]],
+    "platzhalter": {
+      "quelle": "court",
+      "ausschnitt": [420, 110, 540],
+      "gespiegelt": true,
+      "toenung": "#86b4dc",
+      "hell": 0.85,
+      "boden": [[44, 540], [73, 448], [677, 297], [727, 142], [777, 142], [789, 172], [960, 258], [960, 540]],
+      "figur": [[142, 78], [540, 318]]
+    }
+  },
+  "schacht": {
+    "titel": "Der Korb am Seil",
+    "dinge": [["Ruine mit Winde", 300, 36, 360, 100], ["Seil", 478, 130, 6, 300], ["Korb, eigenes Bild", 430, 250, 100, 96], ["Sims mit Felstür", 330, 420, 330, 84], ["See", 0, 500, 960, 40]],
+    "platzhalter": {
+      "quelle": "lake",
+      "ausschnitt": [330, 0, 560],
+      "gespiegelt": false,
+      "toenung": "#9fb0dc",
+      "hell": 0.9
+    }
+  },
+  "grabung": {
+    "titel": "Grabung am Roten See, Juli 1937",
+    "figur": [[105, 36], [530, 235]],
+    "boden": [[137, 530], [29, 443], [30, 352], [190, 299], [147, 224], [414, 220], [557, 196], [753, 112], [634, 240], [833, 331], [799, 380], [539, 528]],
+    "dinge": [["Säule", 278, 196, 76, 108], ["Mauer mit Fries", 470, 150, 150, 74], ["Winde, neu", 808, 190, 150, 134], ["Schnitt mit Schnüren", 120, 420, 190, 90], ["Zelt und Tisch", 60, 150, 150, 110], ["Korb mit Huhn", 720, 300, 70, 60]],
+    "figuren": [["Jakov 1937", 430, 400], ["Ester 1937", 600, 360]],
+    "platzhalter": {
+      "quelle": "ruin",
+      "ausschnitt": [0, 0, 960],
+      "gespiegelt": false,
+      "toenung": "#ffe2a8",
+      "hell": 1.12,
+      "boden": [[137, 530], [29, 443], [30, 352], [190, 299], [53, 206], [133, 171], [96, 213], [147, 224], [414, 220], [557, 196], [753, 112], [634, 240], [833, 331], [799, 380], [539, 528]],
+      "figur": [[101, 34], [530, 235]]
+    }
+  }
+}

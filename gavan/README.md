@@ -3,6 +3,10 @@
 Point-and-Click-Adventure, FG Arkada. Deutsch, Querformat, PC, Mac und Tablet.
 Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielbar.
 
+- [CHANGELOG.md](CHANGELOG.md): was sich seit V4 geändert hat
+- [DESIGN.md](DESIGN.md): Entwurf für die Phasen 3 bis 6
+- [ASSETS_TODO.md](ASSETS_TODO.md): Aufträge für die fehlenden Bilder
+
 ## Aufbau
 
 | Ort | Inhalt |
@@ -18,6 +22,7 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 | `src/js/kapitel/` | Inhalte, je Kapitel eine Datei |
 | `src/assets/` | Bilder (WebP). Ein neues Bild genügt als Datei. |
 | `src/schriften/`, `src/beilagen/` | Schriften, Service Worker, Manifest, Texte |
+| `entwurf/` | Maße und Lageskizzen der neuen Räume. Das Spiel benutzt sie noch nicht. |
 
 ## Bauen
 
