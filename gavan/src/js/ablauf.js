@@ -4,7 +4,8 @@ async function startChapter(c){
  delete s.imported;s.ch=c;
  await chapterMovie(c);place(room,x,dir);
  if(c===1){f.phase=1;await opening()}
- if(c===2||c===3)await coastStart(c);
+ if(c===2)await mostarStart();
+ if(c===3)await splitStart();
  if(c===4)await homeStart();
  if(c===5)await hillStart();
  write('start'+c,s);badge()
@@ -20,8 +21,7 @@ async function resumeOld(){
 }
 function objective(){
  if(s.ch===1)return f.phase===3?pressObjective():f.phase===2?mahaObjective():museumQuestion();
- if(s.ch<=3)return coastObjective();
- return homeQuestion()
+ return [,,mostarQuestion,splitQuestion,homeQuestion,hillQuestion][s.ch]()
 }
 function refusal(held,z){
  if(z.verb==='Gehen')return 'Auf Reisen bleibe ich gern in der Nähe meines Gepäcks.';
@@ -46,7 +46,7 @@ function refusal(held,z){
  return ['Ein Versuch. Kein besonders denkwürdiger.','Das wäre ein interessanter Eintrag für die Schadensmeldung.','Das lasse ich lieber, bevor jemand fragt, was ich da tue.','Meine erste Idee war besser. Ich wünschte, ich wüsste sie noch.','Kein Halt. Das rutscht mir sofort wieder aus der Hand.'][(held.length*2+z.id.charCodeAt(0))%5]
 }
 async function combine(a,b){
- let test=s.ch===1?(f.phase===1?museumCombine:f.phase===2?window.mahaCombine:pressCombine):s.ch<=3?coastCombine:homeCombine;
+ let test=s.ch===1?(f.phase===1?museumCombine:f.phase===2?window.mahaCombine:pressCombine):[,,mostarCombine,splitCombine,homeCombine,hillCombine][s.ch];
  const reply=test?.(a,b);if(reply)return reply;
  const keys=[a,b];
  if(keys.includes('hand')&&keys.includes('photo'))return say('Dasselbe Loch am Handgelenk. Auf dem Foto liegt mein Daumen genau darüber.');

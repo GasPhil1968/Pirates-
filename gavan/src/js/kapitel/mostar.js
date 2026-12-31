@@ -1,0 +1,141 @@
+/* Mostar. Derselbe Beleg hat eine öffentliche Seite und einen privaten Preis. */
+'use strict';
+Object.assign(inventory,{
+ bill:[8,'Frachtbrief','Wagen 17. „Leer nach Imotski, 2.860 kg.“ Quer durch Nikos Unterschrift laufen ganz feine Rillen.'],
+ weight:[12,'Doppelbeleg','Nikos Unterschrift und die Rillen des Wiegescheins. 2.860 gegen 3.260 Kilo.'],
+ yHook:[13,'Wiegehaken','Einer von Ibros Reservehaken. Seine Spitze ist stumpf, das Auge am Schaft fast kreisrund.'],
+ yRope:[15,'Rest einer Leine','Ein Stück dünne Hanfleine. Sie riecht nach der Neretva und einem ziemlich toten Fisch.'],
+ yFishing:[15,'Haken an Leine','Ein Mastwurf, zwei halbe Schläge. Dafür bekam ich mit zwölf die Erlaubnis, allein ans Ufer zu gehen.'],
+ tickets:[10,'Sechs Fahrkarten','Nach Split, alle sechs ohne Loch. Ein ordentlicher Packen steifer Pappe.']
+});
+
+async function mostarStart(){
+ s.bag=['hand','photo'];
+ for(const key of ['weighed','fender','yTrust','yDriver','ySon','ySlit','yPhoto'])delete f[key];
+ sound('truck');
+ note('27. März, Mostar. In Belgrad hat das Militär die Regierung gestürzt. Hier am Fluss schließt Niko den Hof. Ibro hat noch den Schlüssel.');
+ if(f.warned)await say('p|Wenn ein gewisser Herr aus Paris kommt, soll ich mich taub stellen.','Wie viel zahlt mein Bruder dafür?','p|Wie bitte?','e|Ich dachte, er erwartet uns beim Tabakladen.','Mein Bruder lässt sich ungern überraschen.','e|Das habt ihr gemeinsam.');
+ else await say('p|Dein Bruder hat einen Boten am Bahnhof stehen. Der sucht seit zwei Stunden einen großen Herrn in einem französischen Anzug.','e|Da hat sich der Umweg durch die Gärten ja gelohnt.','Der Anzug ist aus Travnik.','p|Dann hatte der Mann sowieso keine Aussicht auf Erfolg.');
+ await say('p|Die Armee hat gerade sämtliche Wagen beschlagnahmt. An der Brücke wartet ein Deutscher, der behauptet, die Wagen gehören ihm.','Und Niko?','p|Lässt mich nachsehen, ob wir genug Benzin für beide haben.','Ester hat am Samstag einen unserer Wagen am Roten See gesehen. Wir vermissen sechs Menschen.','p|Seit einundzwanzig Jahren bin ich hier der Mann für die Pakete. Bis Feierabend wäre ich das gern noch.');
+}
+
+function mostarQuestion(){
+ const who='Welcher Wagen war am See?',cargo='Was hat Niko überhaupt abgerechnet?',son='Wessen Zukunft hängt an diesen vierhundert Kilo?',load='Was ist in Wagen 17 zurückgeblieben?';
+ if(!f.fender)return [who,'Benutze Esters Foto am hellen Kotflügel des Lastwagens.','Ein schlechtes Stück Handarbeit erkennt der Urheber selbst nach Jahren.'];
+ if(!got('bill')&&!f.weighed)return [cargo,'Nimm im Waaghaus den Frachtbrief vom Tisch.','Ibro muss auch für leere Fahrten Buch führen.'];
+ if(!f.weighed)return [cargo,'Halte den Frachtbrief an die brennende Lampe oder zeige ihn Ester.','Manche Schrift besteht aus winzigen Schatten.'];
+ if(!f.yTrust)return [son,'Zeige Ibro den Doppelbeleg. Entscheide, wie Jakov mit dem Namen des Lehrlings umgeht.','Welchen Grund hätte Ibro, eine Zahl auf einem Blatt zu fürchten?'];
+ if(got('tickets'))return ['Warum ist niemand zugestiegen?','Zeige Ibro die sechs Fahrkarten.','Einer auf dem Hof kennt die Fahrgäste inzwischen beim Namen.'];
+ if(!f.ySlit)return [load,'Untersuche die Plane des Wagens.','Das Siegel ist heil. Der Stoff hat weniger Glück gehabt.'];
+ if(!got('yFishing')&&!got('yHook'))return [load,'Nimm den Reservehaken an der Paketwaage.','An einem Sack Getreide hat immer etwas Halt gefunden.'];
+ if(!got('yFishing')&&!got('yRope'))return [load,'Nimm den Leinenrest am Poller im Vordergrund.','Die Männer am Fluss werfen kaum je einen Rest Tauwerk fort.'];
+ if(!got('yFishing'))return [load,'Kombiniere Wiegehaken und Leinenrest in der Tasche.','Ein Fischer käme an die Schlaufe heran.'];
+ return [load,'Benutze den Haken an der Leine mit der Plane des Lastwagens.','Eine Schlaufe aus Papier hält weniger aus als ein Sack Getreide.'];
+}
+
+function mostarCombine(a,b){
+ const both=(x,y)=>(a===x&&b===y)||(a===y&&b===x);
+ if(both('yHook','yRope')){
+  drop(a,b);take('yFishing');sound('rope');
+  return say('Vor meinem ersten Angelwettbewerb habe ich diesen Knoten im Schlaf geübt.','e|Wie hast du abgeschnitten?','Mein Bruder hat mich am Kragen aus dem Fluss gezogen. Ich hatte einen Schwan am anderen Ende.');
+ }
+ if(both('bill','photo')||both('weight','photo'))return say('Auf dem Bild verschwimmt die Nummer. Der Rand des Kotflügels ist gestochen scharf.');
+ if(both('yHook','hand'))return say('So müsste ich den Fund als frühen Versuch eines Kleiderständers veröffentlichen. Mit einer falschen Deutung komme ich aus.');
+ if(both('tickets','photo'))return say('Auf der Aufnahme erkenne ich mich selbst besser als die Leute, die an dem Abend wirklich dort waren.');
+}
+
+async function coastLight(viaCamera){
+ if(f.weighed)return say('Die Kerben sind tief genug. Wer da geschrieben hat, hat die Feder beinahe durchs Holz gedrückt.');
+ if(viaCamera){
+  await say('Ester, du hast in Wien doch mal einen Brief lesbar gemacht, den dein Vermieter ausradiert hatte.','e|Du meinst die Mieterhöhung. Ich habe sie ihm fein säuberlich abfotografiert. Vor dem Radieren.','Diesmal bin ich dafür wohl zu spät.','e|Einen Augenblick. Die Sonne streift gerade noch den Rand meines Spiegels.');
+  sound('shutter');wipe('flash');
+ }else{
+  sound('paper');await say('So dicht am Lampenglas riecht das Papier nach verbranntem Haar.','p|Das ist dein Ärmel, Herr Doktor.');
+ }
+ f.weighed=true;drop('bill');take('weight');sound('reveal');
+ note('Der Frachtbrief für Wagen 17 war die Schreibunterlage für den Wiegeschein. Zwischen Meldung und Ausfahrt liegen vierhundert Kilo Unterschied. Als Fahrer ist Sead Hadžić eingetragen.');
+ await say('In den Rillen auf der Rückseite steht „Wagen 17, Ausfahrt am 22. März, 3.260 Kilo“. Darunter steht ein Fahrer.','e|Vierhundert Kilo Luft. Die haben in Mostar wohl einen besonders schweren Frühling.','S. Hadžić. Das ist Ibros Junge. Der kann doch noch gar nicht fahren.');
+}
+
+async function coastIbro(k){
+ if(k==='tickets'){
+  const a=await ask('p','Ach, du meine Güte. Dora hat mir die sechs Karten vor der Abfahrt zum Aufheben gegeben. Ich hab sie in die Tüte mit den Kifle gesteckt.','Erzähl mir von der Fahrt.','Wie geriet dein Junge da hinein?','Wer hat den Wagen bezahlt?');
+  if(a===1)await say('p|Er saß zu Hause über seinen Vokabeln. Niko hat eine ganze Lage Blankoscheine von ihm unterschreiben lassen. Einer für jeden Tag seiner Lehre.','Wie lange geht die noch?','p|Gestern hätte ich gesagt, noch zwei Jahre.');
+  if(a===2)await say('p|Dora hat mich bezahlt. Und ehe ich den Lohn in die Tasche stecken konnte, hatte sie mir schon die diesjährige Steuer abgezogen.','e|Dann hat sie dich gern. Bei mir rechnet sie bis ins nächste Jahr.');
+  await say('p|Ich saß am Steuer. Dora und die fünf anderen hinten. Kurz vor dem See stand ein Wagen quer. Dora hat die Männer deines Bruders erkannt.','Und die sechs?','p|Alle runter. Da war ein Weg in den Büschen. Ich bin zum See weiter, damit seine Männer mir folgen.','e|Wie lange warst du weg? Als ich ankam, stand dort bloß der Wagen.','p|Eine Viertelstunde. Ich lag hinter der Mauer und hab meiner Frau im Geist schon alles gebeichtet, sogar die Sache mit dem Kegelabend.','Was hatten die Männer gegen Dora?','p|Sie hat entdeckt, dass für jeden Laster zweimal Geld kommt. Von diesem deutschen Erzankäufer Veit und von einem Büro in Zadar.','e|Seit Samstag fehlt von allen sechs jede Nachricht.','p|Heute früh kam ein Telegramm aus Split. Pension Jadran. Dora und ihre Begleiter hätten dort am Sonntag die Zimmer bezogen.','Ich hätte den Fall für meinen Vortrag in Sarajevo gebrauchen können.','e|Welchen Teil?','Über den Wert einer schriftlichen Quelle, sobald ein zweiter Zeuge auftaucht.');
+  f.yDriver=true;
+  await startChapter(3);return
+ }
+ if(k==='weight'){
+  if(f.yTrust)return say('p|Den Rest meines Lebens kann ich auch ohne diese Zahlen auswendig.');
+  if(!f.fender)return say('p|Wagen 17. Die Nummernschilder lagen zur Inspektion alle in einem Eimer. Deine Frage ist, ob der Siebzehner am Samstag wirklich am See war.');
+  await say('Ibro. Hier steht Seads Name.','p|Niko hat ihm versprochen, dass er mit achtzehn den ersten Laster bekommt. Er ist sechzehn. Und jetzt fährt er auf dem Papier schon Menschen über die Berge.','e|Der Schein ist eine Fälschung?','p|Wenn dein Bruder erfährt, dass ich das gesagt habe, geht der Junge heute zu Fuß nach Hause. Wenn er Glück hat.');
+  const a=await ask('p','Und wenn morgen jemand wegen der vierhundert Kilo fragt?','Auf meiner Abschrift gibt es keinen Lehrling.','Ich stehe deinem Jungen als Zeuge bei.','Dein Sohn soll selbst über das Blatt entscheiden.');
+  f.yTrust=true;f.ySon=a;
+  if(a===0)await say('Ich habe hier die Zahlen und das Datum. Der Rest war wohl unleserlich.','p|Für einen Mann, der vom Lesen lebt, bist du erstaunlich kurzsichtig.');
+  if(a===1)await say('Ich kenne seine Schrift. Er hat im Abendkurs als Einziger auf der zweiten Seite noch leserlich geschrieben.','p|Er sagt, du hast ihn einmal gelobt. Ich hab ihm nie geglaubt.');
+  if(a===2)await say('p|Dann komme ich heute mit einem Auftrag für ihn nach Hause. Er wollte immer mal was Wichtiges machen.','Der Wunsch vergeht.');
+  drop('weight');note('Sead wird als Fahrer geführt, obwohl er erst sechzehn ist. Ibro fürchtet um seinen Sohn.');
+  await say('p|Mein Junge hat den Laster heute früh von vorne bis hinten mit Schmierseife geschrubbt. Auf der Sitzbank liegt schon wieder Mohn.','e|Mein Beileid.','p|Die Backstube am Bahnhof. Die schaffen es, dass man ihren Mohn bis ins Schlafzimmer trägt. Für jedes geplatzte Bleisiegel streicht Niko übrigens einen Wochenlohn.');
+  return
+ }
+ if(k==='photo'){
+  f.yPhoto=true;
+  return say('p|Die Beule hat Niko schon mal auf Papier gesehen.','e|Also war da schon jemand mit einer Kamera?','p|Ein Mann von der Versicherung mit einem Bleistift. Dein Bruder musste ihm erklären, wie das Auto beim Parken mit einem Baum zusammenstößt.');
+ }
+ if(k==='bill')return say('p|Seine Unterschrift ist echt. Sie ist an der Stelle extra fett, wo das Papier schon eingedrückt war.');
+ if(k==='yHook'||k==='yFishing')return say('p|Meine erste Forelle hab ich mit einem Nagel gefangen. Mein Vater hat den ganzen Abend versucht, den Fensterladen zu richten.');
+ const a=await ask('p','Wie lange bleibst du diesmal, Jakove?',f.pencils||f.yDriver?'Was hat Niko mit Veit zu tun?':'Was will der Deutsche an der Brücke?','Wie geht es deiner Familie?','Bis mir wieder einer Arbeit anbietet.');
+ if(a===0)return say('p|'+(f.pencils||f.yDriver?'':'Veit? ')+'Wenn dein Bruder von Veit redet, sagt er „mein Geologe“. Wenn Veit von deinem Bruder spricht, sagt er „mein Fahrer“.','e|Die beiden müssten sich mal unterhalten.','p|Das tun sie dauernd. Ich habe den Eindruck, jeder hört bloß seinen eigenen Satz.');
+ if(a===1)return say('p|Sead lernt jetzt bei deinem Bruder. Am Sonntag hat er sich extra die Hände eingeschmiert, damit ihn die Mädchen für einen Schlosser halten.','Und?','p|Seine Mutter hat ihn für einen Schweinehund gehalten. Den Anzug schrubbt sie immer noch.');
+ return say('p|Wir hätten Arbeit. Nachts fährt einer von hier leere Kisten zum Bahnhof.','Ich habe einen Doktortitel.','p|Deshalb sage ich ja nachts.');
+}
+
+function yard(){
+ hot('fender','Heller Kotflügel',74,68,11,12,65,'Prüfen',async k=>{
+  if(f.fender)return say('Papas Hammer hatte eine Kerbe in der Bahn. Hier hat er sich gleich sechsmal verewigt.');
+  if(k!=='photo'&&!f.yPhoto)return say('Sämtliche Wagen im Hof tragen solche Flicken. Die Firma ist sehr stolz auf ihre einheitliche Erscheinung.','e|Die Nummernschilder fehlen.');
+  f.fender=true;note('Unter der letzten Niete am Wagen vom See sitzt die schiefe Kerbe von Vaters Hammer. Hier auf dem Hof steht derselbe Lastwagen. Innen im Blech steht die 17.');
+  await say('Der Flicken stimmt bis auf die schiefe Kerbe unter der letzten Niete. Innen ist die Siebzehn ins Blech geschlagen.','p|Dein Bruder ist damals einen ganzen Tag lang ohne Haube herumgefahren. „Schau, was mir der Kleine gemacht hat.“','Er hat mich nie auch nur in die Nähe der Werkstatt gelassen.','p|Er hat die Werkstatt gern. Dich hat er lieber gehabt.');
+ },'Im hellen Blech sieht man jede Delle. Die Nummer am Kühler fehlt.','photo');
+ hot('bill','Frachtblock',13,79,14,11,24,f.weighed||got('bill')?'Lesen':'Blatt lösen',async()=>{
+  if(f.weighed||got('bill'))return say('Auf der nächsten Seite steht „ein Ballen Baumwolle“. Manchmal gibt es hier auch einen ganz gewöhnlichen Dienstag.');
+  take('bill');sound('paper');await say('„Wagen 17. Leerfahrt nach Imotski. 2.860 Kilo.“ Niko hat am Samstag selbst unterschrieben.','e|Ist da ein Schnitt quer durch seinen Namen?','Nur eine Rille. Da ist jemand mit einer sehr harten Feder drübergefahren.');
+ },'Die obere Seite wellt sich unter der Unterschrift.');
+ hot('yLamp','Stalllaterne',pcX(85),pcY(169),pcX(66),pcY(85),[227,360],'Abschirmen',async k=>{
+  if(k==='bill')return coastLight(false);
+  if(k==='weight')return say('Der zweite Schriftzug hebt sich selbst im schwachen Licht vom Papier ab.');
+  if(k==='photo')return say('Das Licht macht meinen Anzug braun. Für die Ermittlung eine kleine, für die Mode eine große Katastrophe.');
+  return say('Die Kratzer im Tisch werfen im flachen Schein der Laterne Schatten wie Eisenbahnschienen.');
+ },'Die Flamme flackert über dem Waagtisch.','bill weight photo');
+ if(!got('yHook')&&!got('yFishing')&&!got('tickets'))
+ hot('scale','Paketwaage',10,58,17,22,25,'Haken lösen',async k=>{
+  if(k==='hand')return say('p|Ein Pfund und ein bisschen.','Der erste Mensch seit fünfhundert Jahren, der die Hand eines Gastes gewogen hat.','p|Und wie war ich?');
+  take('yHook');sound('chain');await say('Am Fuß der Waage hängt ein zweiter Haken.','p|Der hat jahrelang den Postbeutel gehalten. Jetzt darf nur noch der Herr Direktor an die Post.','Und wohin mit dem Herrn Direktor?','p|Der ist für die Waage zu schwer.');
+ },'Am Fuß liegt ein zweiter Haken, blank bis auf einen Faden Sackleinen.','hand');
+ if(!got('yRope')&&!got('yFishing')&&!got('tickets'))
+ hot('yBollard','Poller mit Leine',pcX(863),pcY(457),pcX(127),pcY(77),[776,432],'Losmachen',async()=>{
+  sound('rope');take('yRope');await say('Ein ganzer Meter Restleine. Der Kahn bleibt, wo er ist.','e|In deiner Familie erwähnt man das vorsichtshalber?','Niko hat hier einmal ein Boot losgemacht. Vater hat es in Čapljina abgeholt. Mit einem sehr strengen Herrn von der Polizei.');
+ },'Ein loses Ende ist zwischen die schweren Windungen gestopft.');
+ hot('tarp','Versiegelte Plane',91,53,15,28,82,'Anheben',async k=>{
+  if(got('tickets'))return say('Das Siegel ist noch dran. Hinter der Bank liegt ein einzelnes Mohnkorn.');
+  f.ySlit=true;
+  if(k==='yHook')return say('Mit dem ausgestreckten Arm reicht der Haken gerade bis zum Sitzbrett. Dahinter ist noch eine Handbreit Luft.');
+  if(k==='yRope')return say('Das Seil gleitet über die Papierschlaufe hinweg.');
+  if(k!=='yFishing')return say('Das Siegel sitzt fest. Durch einen schmalen Riss sehe ich unter der Bank eine Tüte mit einer Papierschlaufe.','e|Ich sehe nur deinen Hintern.','Der Riss ist wirklich sehr schmal.');
+  if(!f.yTrust)return say('p|Jakove, um Himmels willen. Wenn etwas fehlt und sie den Namen des Fahrers lesen, ist mein Junge erledigt.','Hat er etwas damit zu tun?','p|Ich weiß nicht, was du schwarz auf weiß gegen ihn hast.');
+  sound('rope');await wait(250);sound('paper');drop(k);take('tickets');
+  note('Eine Bäckertüte hinter der Bank enthält sechs Fahrscheine nach Split. Keiner wurde entwertet. Das Bleisiegel ist noch ganz.');
+  await say('Da ist die Schlaufe. Langsam …','e|Sechs Fahrkarten nach Split. Und ein paar Krümel.','p|Der Mohn ist von meinem Frühstück.','Du hast doch heute gesagt, du bist der Mann für die Pakete.','p|In meinem Vertrag steht nirgends, wie groß die Pakete sein müssen.');
+ },'Die Plombe ist frisch. Weiter unten hat das Segeltuch einen Riss.','yHook yRope yFishing tickets');
+ npc('p',coastIbro,'Ibro hat sich für heute den besten Rock angezogen. Am Ellbogen steckt noch eine Stecknadel.','tickets photo bill weight yFishing yHook');
+ npc('e',async k=>{
+  if(k==='bill')return coastLight(true);
+  if(k==='tickets')return say('e|David sammelt Fahrscheine. Nach jeder Reise schickt er mir einen. Inzwischen kann ich an der Form des Lochs erkennen, welcher Schaffner Dienst hatte.');
+  if(k==='weight')return say('e|Man kann sechs Menschen so schwer machen, dass in einem ganzen Land kein Platz mehr für sie ist. Dann schreibt einer „leer“ auf einen Zettel.');
+  const a=await ask('e','Ganz schön kalt hier, sobald die Sonne hinter den Dächern ist.','Was war am See, bevor du den Wagen gefunden hast?','Erinnerst du dich an unseren letzten Abend hier?','Wem vertraust du auf diesem Hof?');
+  if(a===0)return say('e|Ein Wagen ohne Licht ist an mir vorbeigefahren. Ich habe so viel Staub geschluckt, dass ich erst wieder atmen konnte, als ich am Wasser war.','Hast du jemanden erkannt?','e|Ich habe gehofft, dass David hinten sitzt und mir die Zunge herausstreckt. Es war niemand zu sehen.');
+  if(a===1)return say('e|Du hast mit einem Jungen gewettet, dass du von der Brücke springst.','Ich hatte den Anzug schon ausgezogen.','e|Du hast ihm dann fünf Dinar dafür gegeben, dass er es niemandem erzählt.','Vier.','e|Er wollte mir die Geschichte für drei verkaufen.');
+  return say('e|Ibro. Er hatte David zum Bajram versprochen, ihm einen Drachen zu bauen.','Hat er sein Wort gehalten?','e|Er hat ein Telegramm nach Wien geschickt. „Fenster auf.“ Zwei Minuten später war das Ding da. Mit dem Postboten.');
+ },'Ester hat den Deckel auf dem Objektiv. Das ist ihre Art, Ibro in Ruhe zu lassen.','photo weight tickets bill');
+}
