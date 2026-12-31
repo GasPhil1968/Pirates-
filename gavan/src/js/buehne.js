@@ -139,13 +139,13 @@ function tell(title,content,close=idle,label=''){
 }
 function bag(){
  lock();mode='panel';s.newBag=false;const dismiss=()=>{sound('bagClose');idle()};panelClose=dismiss;sound('bag');
- el('panel',`<div class="deck"><div class="bag"><button class="x" aria-label="Schließen">×</button><div class="eyebrow">Jakovs Tasche</div><div class="rack">${s.bag.map(k=>`<button data-prop="${k}" class="${selected===k?'active':''}">${itemPic(inventory[k][0])}${inventory[k][1]}</button>`).join('')}</div><div class="hint">${selected?inventory[selected][2]:s.bag.length?'Antippen: wählen  ·  Lange drücken: ansehen  ·  Zum Kombinieren die Tasche noch einmal öffnen.':'Noch leer. Fundstücke und Werkzeuge kommen hier hinein.'}</div></div></div>`);
- one('.deck').onclick=e=>{if(e.target===e.currentTarget)dismiss()};one('.bag .x').onclick=dismiss;
+ el('panel',`<div class="deck"><div class="bag"><button class="x" aria-label="Schließen">×</button><div class="eyebrow">Jakovs Tasche</div><div class="rack">${s.bag.map(k=>`<button data-prop="${k}" class="${selected===k?'active':''}${neueStuecke.has(k)?' neu':''}">${itemPic(inventory[k][0])}${inventory[k][1]}</button>`).join('')}</div><div class="hint">${selected?inventory[selected][2]:s.bag.length?'Antippen: wählen  ·  Lange drücken: ansehen  ·  Zum Kombinieren die Tasche noch einmal öffnen.':'Noch leer. Fundstücke und Werkzeuge kommen hier hinein.'}</div></div></div>`);
+ neueStuecke.clear();one('.deck').onclick=e=>{if(e.target===e.currentTarget)dismiss()};one('.bag .x').onclick=dismiss;
  all('[data-prop]').forEach(b=>{
  const describe=()=>{one('.bag .hint').textContent=inventory[b.dataset.prop][2]};
  b.onpointerenter=e=>{if(e.pointerType==='mouse')describe()};b.onfocus=describe;
  haltbar(b,{lang:describe,tipp:()=>{let k=b.dataset.prop;
- if(selected&&k!==selected){let a=selected;selected='';lock();sound('combine');combine(a,k).then(idle).catch(e=>{console.error(e);idle()});return}
+ if(selected&&k!==selected){let a=selected;selected='';lock();fuege(a,k).then(idle).catch(e=>{console.error(e);idle()});return}
  let pick=selected===k?'':k;idle();selected=pick;el('tools');toolbars();sound(selected?'select':'put')
  }})})
 }

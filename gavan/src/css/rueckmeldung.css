@@ -1,0 +1,39 @@
+/* Schild der Tasche (js/rueckmeldung.js). Ohne Bewegung steht es einfach da. */
+#tasche{position:absolute;z-index:27;pointer-events:none;left:calc(var(--wx) + var(--left));bottom:calc(var(--wy) + var(--bottom) + max(5.65cqw,44px) + 1cqw)}
+#speaking:has(.viele)~#tasche{bottom:auto;top:calc(var(--wy) + var(--top) + 17cqw)}
+.regung{display:grid;gap:.4cqw;justify-items:start;font:max(1.5cqw,12.5px)/1.15 Lora,Georgia,serif;color:#fff2d6}
+.regung>div{position:relative;display:flex;align-items:center;gap:.7cqw;padding:.35cqw 1.2cqw .35cqw .5cqw;background:#131226f2;border:1px solid #d99f5f;box-shadow:0 .25cqw 1cqw #0509;animation:regungda .22s ease-out}
+.regung small{display:block;font:700 .72em/1.3 Lato,Arial,sans-serif;letter-spacing:.06em;color:#f5bf7d}
+.regung i{position:relative;display:block;width:max(4.6cqw,36px);aspect-ratio:1;font-style:normal}
+.regung .prop{width:100%;height:100%}
+.regung .beutel{width:max(3.4cqw,27px);opacity:.9}
+.regung .ding:before{content:'';position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(closest-side,#ffe7ab99,#ffc66a40 55%,transparent);opacity:0;animation:regungglanz 1.1s ease-out}
+.regung .rein .ding{animation:regungrein .5s cubic-bezier(.2,1.5,.5,1)}
+.regung .rein .beutel{animation:regungbeutel .5s .3s ease-out}
+.regung .raus .ding{animation:regungraus .6s ease-out}
+.regung .raus .ding:before{animation:none}
+.regung .paar .ding:nth-child(1),.regung .fuegt .ding:nth-child(1),.regung .nicht .ding:nth-child(1){--weg:-1}
+.regung .paar .ding:nth-child(2),.regung .fuegt .ding:nth-child(2),.regung .nicht .ding:nth-child(2){--weg:1}
+.regung .paar{padding:.35cqw 1.4cqw}.regung .paar .ding:before,.regung .nicht .ding:before{display:none}
+.regung .paar .ding{animation:regungpaar .45s ease-in both;transform:translateX(calc(var(--weg)*-22%))}
+.regung .nicht .ding{animation:regungnicht .55s ease-out}
+.regung .fuegt .ding:not(.neu){position:absolute;left:.5cqw;opacity:0;animation:regungfuegt .4s ease-in}
+.regung .fuegt .neu{animation:regungneu .7s cubic-bezier(.2,1.5,.5,1)}
+.regung .fuegt .neu:before{animation-duration:1.7s}
+#stage.regt #bag{border-color:#ffdf9b}#stage.regt #bag .prop{animation:regungbeutel .55s .25s ease-out}
+#stage #held{animation:regungheld .3s cubic-bezier(.2,1.5,.5,1)}
+.bag .rack button.neu{border-color:#ffd58c;background:#8a5a2a40}
+.bag .rack button.neu .prop{animation:regungneustueck 1.5s ease-in-out 2}
+@keyframes regungda{from{opacity:0;transform:translateY(.8cqw)}}
+@keyframes regungrein{from{transform:scale(.3);opacity:0}}
+@keyframes regungraus{from{transform:translateX(-90%) scale(.5);opacity:0}}
+@keyframes regungbeutel{35%{transform:scale(1.2) rotate(-6deg)}70%{transform:scale(.96) rotate(3deg)}}
+@keyframes regungglanz{25%{opacity:1}}
+@keyframes regungpaar{from{transform:translateX(calc(var(--weg)*45%))}}
+@keyframes regungnicht{0%{transform:translateX(calc(var(--weg)*-22%))}35%{transform:translateX(calc(var(--weg)*14%)) rotate(calc(var(--weg)*7deg))}65%{transform:translateX(calc(var(--weg)*-4%))}}
+@keyframes regungfuegt{from{opacity:1;transform:translateX(calc(var(--weg)*30%))}80%{opacity:1}to{opacity:0;transform:none}}
+@keyframes regungneu{0%,35%{transform:scale(.35);opacity:0}}
+@keyframes regungheld{from{opacity:0;scale:.75}}
+@keyframes regungneustueck{50%{filter:brightness(1.45) drop-shadow(0 0 .7cqw #ffcf7a)}}
+/* Einstellungen in zwei Spalten, damit alle Schalter auf eine Seite passen. */
+.box:has(.zwei){width:76%}.list.zwei{grid-template-columns:1fr 1fr;gap:.65cqw 1cqw}

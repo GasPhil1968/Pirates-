@@ -32,7 +32,7 @@ function earlier(k,d){
 function read(k,d=null){try{if(k in temp)return copy(temp[k]);let v=localStorage.getItem(storeName+k);return v?JSON.parse(v):earlier(k,d)}catch{return temp[k]??d}}
 
 function write(k,v){temp[k]=copy(v);try{localStorage.setItem(storeName+k,JSON.stringify(v))}catch{noDisk=true}}
-let settings=read('prefs',{mute:false,motion:true,fast:false});
+let settings=read('prefs',{mute:false,motion:!matchMedia('(prefers-reduced-motion:reduce)').matches,fast:false});
 const names={j:'Jakov Soldo',e:'Ester Altarac',p:'Ibro Hadžić',v:'Dr. Konrad Veit',u:'Vuk Radović',m:'Mama · Kata Soldo',d:'Dora Winter',n:'Niko Soldo',k:'David Altarac',s:'Selma Blumau',i:'Irma Blumau',w:'Emil Lichtenau',x:'Else Lichtenau',z:'Vermittlung'};
 const roles='pvumdn';
 const chapterNames=['','Der Mann auf dem Glas','Die Stunden am Basar','Der Bogen ohne Namen','Vierhundert Kilo Luft','Unberührte Betten','Das Brot der Fremden','Gavans letzter Gast'];
@@ -72,12 +72,12 @@ function itemPic(i){
  if(Array.isArray(i)){const k='ding-'+i[0];if(gibt(k))return `<span class="prop" style="background-image:url('${art(k)}');background-size:100% 100%"></span>`;ton=i[2]?`;filter:${i[2]}`:'';i=i[1]}
  const file=i>=32?'props':i>=16?'caseitems':'items';i%=16;return `<span class="prop" style="background-image:url('${art(file)}');background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%${ton}"></span>`}
 function icon(name){const d={eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',menu:'M5 6H19M5 12H19M5 18H19',off:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',on:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6M19 6q6 6 0 12',full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15'};return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d[name]}"/></svg>`}
-function cleanUI(){closeConversation();$('home').inert=false;for(const id of ['panel','speaking','badge','hud','tools','zones','hover','home','movie','msg','lehre'])el(id);clearTimeout(autoHide);panelClose=null;selected='';advancer=null;markers=false;walkSerial++}
+function cleanUI(){closeConversation();$('home').inert=false;for(const id of ['panel','speaking','badge','hud','tools','zones','hover','home','movie','msg','lehre'])el(id);regungWeg();clearTimeout(autoHide);panelClose=null;selected='';advancer=null;markers=false;walkSerial++}
 function scenePic(id){ground=null;scenery=[];kulisse(id);atmosphere(id);el('changes');el('people');roomActors={}}
 function saveGame(k='auto'){if(!s)return;s.stamp=Date.now();write(k,s)}
 function got(k){return s.bag.includes(k)}
-function take(k){if(!got(k)){s.bag.push(k);s.newBag=true;sound(({hand:'metal',glass:'glass',old:'glass',key:'key',mhTray:'metal',line:'rope',bill:'paper',weight:'paper',copy:'paper',satz:'metal',foil:'paper',lastkey:'key',tape:'telegraph',tag:'paper'})[k]||'take')}}
-function drop(...ids){s.bag=s.bag.filter(k=>!ids.includes(k))}
+function take(k){if(!got(k)){s.bag.push(k);s.newBag=true;regt('rein',k);sound(({hand:'metal',glass:'glass',old:'glass',key:'key',mhTray:'metal',line:'rope',bill:'paper',weight:'paper',copy:'paper',satz:'metal',foil:'paper',lastkey:'key',tape:'telegraph',tag:'paper'})[k]||'take')}}
+function drop(...ids){for(const k of ids)if(got(k))regt('raus',k);s.bag=s.bag.filter(k=>!ids.includes(k))}
 function note(t){if(!s.notes.some(n=>n.t===t)){s.notes.push({n:s.ch,t});s.newNote=true}}
 function framed(a,src,rect,center,bottom,h){
  const [w,H,x,y,x2,y2]=rect;let c=a.firstElementChild.firstElementChild;

@@ -183,6 +183,9 @@ x('door','Holztür mit Falle','M',-12,4,1.26,'Raum betreten','Falle, gedämpftes
 x('lever','Hebel ziehen','M',-12,3,.69,'Schweren Mechanismus betätigen','Metall bewegt sich unter Zug, das Gelenk schlägt satt in die Kerbe.',({brass,creak,hit})=>{brass(.011,.42,.71);creak(.06,.269,387,.24);hit(.354,121,.95,.18,.41);brass(.368,.55,.72)});
 x=add(2);
 x('select','Gegenstand auswählen','M',-18,3,.218,'In der Tasche antippen','Leichter Fingerschlag mit trockenem Lederrand.',({hit,rasp})=>{rasp(.001,.125,1170,.48);hit(.048,320,.79,.071,.26)});
+x('eingesteckt','In der Tasche','S',-21,3,.3,'Nach jedem neuen Gegenstand','Kurzes Rascheln, dann schließt die Schnalle. Die Bestätigung nach dem Ton des Gegenstands.',({rasp,hit,brass})=>{rasp(.001,.12,1420,.34);hit(.118,290,.52,.066,.22);brass(.13,.11,.52,.052)});
+x('abgegeben','Aus der Hand','S',-22,3,.32,'Nach dem Weggeben eines Gegenstands','Stoff gleitet zurück, die Klappe fällt leise zu.',({rasp,hit})=>{rasp(.001,.15,860,.36);hit(.152,176,.5,.09,.2)});
+x('fuegt','Passt zusammen','M',-18,3,.52,'Zwei Teile ergeben ein neues','Ein Anschlag, dann ein klarer Klang, der stehen bleibt.',({hit,brass,rasp})=>{rasp(.001,.05,940,.3);hit(.046,410,.68,.06,.24);brass(.058,.4,.86,.12)});
 x('combine','Zwei Teile zusammenlegen','M',-14,3,.475,'Zweites Inventarstück wählen','Zwei unterschiedlich schwere Teile streifen und berühren sich.',({rasp,hit,brass})=>{rasp(.001,.175,692,.4);hit(.064,241,.62);hit(.202,163,.86);brass(.216,.24,.92,.091)});
 x('use','Am Ziel verwenden','M',-15,3,.356,'Mit einem Hotspot benutzen','Kurzes Ansetzen und belasteter Materialkontakt.',({hit,rasp})=>{rasp(.001,.16,654,.5);hit(.113,236,.97,.136,.48);rasp(.152,.1,421,.24)});
 x('paper','Dokument entfalten','M',-15,4,.74,'Brief, Beleg oder Register','Knickende Papierfasern, danach liegt das Blatt flach.',({crinkle,rasp,hit})=>{crinkle(.003,.302,.71);rasp(.171,.343,1680,.64);crinkle(.39,.196,.48);hit(.536,181,.24,.087,.17)});

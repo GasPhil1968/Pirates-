@@ -70,11 +70,9 @@ document.addEventListener('pointerover',e=>{
 },true);
 document.addEventListener('click',e=>{
  let target=e.target.closest('button');if(!target||target.disabled)return;
- if(target.closest('.titles')||target.matches('#yes,#pause,#cfg,#save,#slots,#learn,#full,#help,#again,#screen,#fast,#motion'))sound('menu');
+ if(target.closest('.titles')||target.matches('#yes,#pause,#cfg,#save,#slots,#learn,#full,#help,#again,#screen,#fast,#motion,#naehe,#reise,#hinweise'))sound('menu');
  if(target.matches('.x:not(.bag .x),#back,#no,#go'))sound('back');
- 
  if(target.matches('#next,#prev'))return;
-
  if(target.matches('#homeAgain,#returnDoor'))sound('page')
 },true);
 document.addEventListener('pointerdown',()=>{lastAction=Date.now()},{passive:true});

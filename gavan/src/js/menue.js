@@ -104,11 +104,14 @@ function slots(saving,back){
  })
 }
 function config(back){
- tell('Einstellungen',`<div class="list">${opt('mute','Geräusche · '+(settings.mute?'Aus':'An'))}<label class="volume">Lautstärke <input id="volume" type="range" min="0" max="100" value="${Math.round(100*(settings.volume??.83))}"><output id="volP">${Math.round(100*(settings.volume??.83))} %</output></label>${opt('hoverSound','Mausklänge · '+(settings.hover?'An':'Aus'))}${opt('motion','Umgebungsbewegung · '+(settings.motion?'An':'Reduziert'))}${opt('fast','Lauftempo · '+(settings.fast?'Schnell':'Normal'))}${opt('full','Vollbild umschalten')}${opt('help','Steuerung & Mitwirkende')}</div>`,back);
+ // Was noch niemand umgestellt hat, ist an.
+ const an=k=>settings[k]!==false,schalter=[['naehe','Figuren reagieren auf Nähe',['An','Aus']],['reise','Reisekarte',['Bewegt','Still']],['hinweise','Taschen-Hinweise',['An','Aus']]];
+ tell('Einstellungen',`<div class="list zwei">${opt('mute','Geräusche · '+(settings.mute?'Aus':'An'))}<label class="volume">Lautstärke <input id="volume" type="range" min="0" max="100" value="${Math.round(100*(settings.volume??.83))}"><output id="volP">${Math.round(100*(settings.volume??.83))} %</output></label>${opt('hoverSound','Mausklänge · '+(settings.hover?'An':'Aus'))}${opt('motion','Atmosphäre und Animationen · '+(settings.motion?'An':'Aus'))}${schalter.map(([k,t,w])=>opt(k,t+' · '+w[an(k)?0:1])).join('')}${opt('fast','Lauftempo · '+(settings.fast?'Schnell':'Normal'))}${opt('full','Vollbild umschalten')}${opt('help','Steuerung & Mitwirkende')}</div>`,back);
  $('volume').oninput=e=>{settings.volume=e.target.value/100;S.level(settings.volume);$('volP').textContent=e.target.value+' %';write('prefs',settings)};
  $('volume').onchange=()=>sound('click');
  $on('hoverSound',()=>{settings.hover=!settings.hover;prefs();config(back);sound('click')});
  for(let k of ['mute','motion','fast'])$on(k,()=>{settings[k]=!settings[k];prefs();config(back);sound('click')});
+ for(const [k] of schalter)$on(k,()=>{settings[k]=!an(k);prefs();config(back);sound('click')});
  $on('full',full);$on('help',()=>help(()=>config(back)))
 }
 function help(back){
