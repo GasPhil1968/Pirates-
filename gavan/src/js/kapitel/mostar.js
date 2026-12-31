@@ -24,7 +24,7 @@ function mostarQuestion(){
  if(!f.fender)return [who,'Benutze Esters Foto am hellen Kotflügel des Lastwagens.','Ein schlechtes Stück Handarbeit erkennt der Urheber selbst nach Jahren.'];
  if(!got('bill')&&!f.weighed)return [cargo,'Nimm im Waaghaus den Frachtbrief vom Tisch.','Ibro muss auch für leere Fahrten Buch führen.'];
  if(!f.weighed)return [cargo,'Halte den Frachtbrief an die brennende Lampe oder zeige ihn Ester.','Manche Schrift besteht aus winzigen Schatten.'];
- if(!f.yTrust)return [son,'Zeige Ibro den Doppelbeleg. Entscheide, wie Jakov mit dem Namen des Lehrlings umgeht.','Welchen Grund hätte Ibro, eine Zahl auf einem Blatt zu fürchten?'];
+ if(!f.yTrust)return [son,'Zeige Ibro den Doppelbeleg. Entscheide, wie Jakov mit dem Namen des Lehrlings umgeht.','Auf dem Wiegeschein steht der Name eines Sechzehnjährigen. Ibro kennt ihn.'];
  if(got('tickets'))return ['Warum ist niemand zugestiegen?','Zeige Ibro die sechs Fahrkarten.','Einer auf dem Hof kennt die Fahrgäste inzwischen beim Namen.'];
  if(!f.ySlit)return [load,'Untersuche die Plane des Wagens.','Das Siegel ist heil. Der Stoff hat weniger Glück gehabt.'];
  if(!got('yFishing')&&!got('yHook'))return [load,'Nimm den Reservehaken an der Paketwaage.','An einem Sack Getreide hat immer etwas Halt gefunden.'];
@@ -59,9 +59,12 @@ async function coastLight(viaCamera){
 
 async function coastIbro(k){
  if(k==='tickets'){
-  const a=await ask('p','Ach, du meine Güte. Dora hat mir die sechs Karten vor der Abfahrt zum Aufheben gegeben. Ich hab sie in die Tüte mit den Kifle gesteckt.','Erzähl mir von der Fahrt.','Wie geriet dein Junge da hinein?','Wer hat den Wagen bezahlt?');
+  const a=await ask('p','Gefunden ist etwas anderes als gegeben. Das kann ich jetzt sogar deinem Bruder schwören.','Erzähl mir von der Fahrt.','Wie geriet dein Junge da hinein?','Wer hat den Wagen bezahlt?');
   if(a===1)await say('p|Er saß zu Hause über seinen Vokabeln. Niko hat eine ganze Lage Blankoscheine von ihm unterschreiben lassen. Einer für jeden Tag seiner Lehre.','Wie lange geht die noch?','p|Gestern hätte ich gesagt, noch zwei Jahre.');
   if(a===2)await say('p|Dora hat mich bezahlt. Und ehe ich den Lohn in die Tasche stecken konnte, hatte sie mir schon die diesjährige Steuer abgezogen.','e|Dann hat sie dich gern. Bei mir rechnet sie bis ins nächste Jahr.');
+  await say('p|Dora hat mir die sechs Karten vor der Abfahrt zugesteckt. Wer einen Laster anhält, sucht zuerst in den Taschen. Unter meinem Frühstück sucht keiner.',
+   'Und da liegen sie seit Samstag.',
+   'p|Am Sonntag hing schon das Blei dran. Mit Seads Namen. Und mir schauen sie auf die Finger, sobald ich bloß die Plane abwische.');
   await say('Niko schreibt mit eigener Hand „leer“. Und dann lässt er den Wagen unterwegs anhalten?',
    'p|Weil er es selbst geglaubt hat. Der Siebzehner fährt jeden Samstag leer nach Imotski und voll zurück. Mit Kisten, nach denen ich nicht frage. Den Schein dafür lässt er keinen anderen unterschreiben.',
    'e|Und wo der Chef unterschreibt, hebt kein Gendarm die Plane.',
@@ -75,14 +78,16 @@ async function coastIbro(k){
  if(k==='weight'){
   if(f.yTrust)return say('p|Den Rest meines Lebens kann ich auch ohne diese Zahlen auswendig.');
   if(!f.fender)return say('p|Wagen 17. Die Nummernschilder lagen zur Inspektion alle in einem Eimer. Deine Frage ist, ob der Siebzehner am Samstag wirklich am See war.');
-  await say('Ibro. Hier steht Seads Name.','p|Niko hat ihm versprochen, dass er mit achtzehn den ersten Laster bekommt. Er ist sechzehn. Und jetzt fährt er auf dem Papier schon Menschen über die Berge.','e|Der Schein ist eine Fälschung?','p|Wenn dein Bruder erfährt, dass ich das gesagt habe, geht der Junge heute zu Fuß nach Hause. Wenn er Glück hat.');
+  await say('Ibro. Hier steht Seads Name.','p|Niko hat ihm versprochen, dass er mit achtzehn den ersten Laster bekommt. Er ist sechzehn. Und jetzt fährt er auf dem Papier schon Menschen über die Berge.','e|Der Schein ist eine Fälschung?','p|Die Unterschrift ist echt. Der Rest nicht. Niko meint, solange ich den Mund halte, fragt niemand nach dem Unterschied.','Und wer saß am Steuer?','p|Ich habe gerade gesagt, dass ich den Mund halte.');
   const a=await ask('p','Und wenn morgen jemand wegen der vierhundert Kilo fragt?','Auf meiner Abschrift gibt es keinen Lehrling.','Ich stehe deinem Jungen als Zeuge bei.','Dein Sohn soll selbst über das Blatt entscheiden.');
   f.yTrust=true;f.ySon=a;
   if(a===0)await say('Ich habe hier die Zahlen und das Datum. Der Rest war wohl unleserlich.','p|Für einen Mann, der vom Lesen lebt, bist du erstaunlich kurzsichtig.');
   if(a===1)await say('Ich kenne seine Schrift. Er hat im Abendkurs als Einziger auf der zweiten Seite noch leserlich geschrieben.','p|Er sagt, du hast ihn einmal gelobt. Ich hab ihm nie geglaubt.');
   if(a===2)await say('p|Dann komme ich heute mit einem Auftrag für ihn nach Hause. Er wollte immer mal was Wichtiges machen.','Der Wunsch vergeht.');
-  drop('weight');note('Sead wird als Fahrer geführt, obwohl er erst sechzehn ist. Ibro fürchtet um seinen Sohn.');
-  await say('p|Mein Junge hat den Laster heute früh von vorne bis hinten mit Schmierseife geschrubbt. Auf der Sitzbank liegt schon wieder Mohn.','e|Mein Beileid.','p|Die Backstube am Bahnhof. Die schaffen es, dass man ihren Mohn bis ins Schlafzimmer trägt. Für jedes geplatzte Bleisiegel streicht Niko übrigens einen Wochenlohn.');
+  drop('weight');note('Sead wird als Fahrer geführt, obwohl er erst sechzehn ist. Mit diesem Namen hält Niko Ibro den Mund zu.');
+  await say('p|Seit Sonntag hängt auch noch Blei an der Plane. Im Plombenbuch steht S. Hadžić. Geht es auf, war es mein Junge.','Was ist denn noch im Wagen?','p|Das hat Niko mich dreimal gefragt. Ich hab dreimal gesagt, nichts.','e|Dann fragen wir lieber nicht.',
+   'p|Auf der Sitzbank liegt Mohn. Das darf ein Mann ja wohl noch sehen. Und der Riss in der Plane steht in keinem Buch.');
+  note('Das Siegel am Wagen hängt an Seads Namen und muss heil bleiben. Ibro darf mir nichts geben. Von einem Riss in der Plane hat er trotzdem gesprochen.');
   return
  }
  if(k==='photo'){
@@ -129,7 +134,7 @@ function yard(){
   if(k==='yHook')return say('Mit dem ausgestreckten Arm reicht der Haken gerade bis zum Sitzbrett. Dahinter ist noch eine Handbreit Luft.');
   if(k==='yRope')return say('Das Seil gleitet über die Papierschlaufe hinweg.');
   if(k!=='yFishing')return say('Das Siegel sitzt fest. Durch einen schmalen Riss sehe ich unter der Bank eine Tüte mit einer Papierschlaufe.','e|Ich sehe nur deinen Hintern.','Der Riss ist wirklich sehr schmal.');
-  if(!f.yTrust)return say('p|Jakove, um Himmels willen. Wenn etwas fehlt und sie den Namen des Fahrers lesen, ist mein Junge erledigt.','Hat er etwas damit zu tun?','p|Ich weiß nicht, was du schwarz auf weiß gegen ihn hast.');
+  if(!f.yTrust)return say('p|Jakove, lass die Hände davon. An dem Blei hängt ein Name, und es ist nicht deiner.','Wessen dann?','p|Frag das Papier. Von mir hast du nichts.');
   sound('rope');await wait(250);sound('paper');drop(k);take('tickets');
   note('Eine Bäckertüte hinter der Bank enthält sechs Fahrscheine nach Split. Keiner wurde entwertet. Das Bleisiegel ist noch ganz.');
   await say('Da ist die Schlaufe. Langsam …','e|Sechs Fahrkarten nach Split. Und ein paar Krümel.','p|Der Mohn ist von meinem Frühstück.','Du hast doch heute gesagt, du bist der Mann für die Pakete.','p|In meinem Vertrag steht nirgends, wie groß die Pakete sein müssen.');
