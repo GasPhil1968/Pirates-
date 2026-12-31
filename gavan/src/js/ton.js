@@ -16,7 +16,8 @@ function stream(label){
  return function(){n^=n<<13;n^=n>>>17;n^=n<<5;return (n>>>0)*2.3283064365386963e-10};
 }
 // Offline physical model. One small resonator bank per contact; each friction grain
-// has a separate time, bandwidth, length and amplitude. No note or score data.
+// has a separate time, bandwidth, length and amplitude. Only tone() holds a pitch:
+// for whistles, voices behind a window and what a small loudspeaker leaves of music.
 function render(key,take){
  const u=units[key],loop=u.loop,T=u.seconds,N=sample(T),buf=new Float32Array(N);
  const r=stream(key+'-'+take),rand=(l,h)=>l+r()*(h-l),jitter=()=>rand(.92,1.08);
@@ -41,6 +42,26 @@ function render(key,take){
    const z=PI2*f*mod/fs,loss=Math.exp(-7.3/n),a=2*Math.cos(z)*loss,b=-loss*loss;
    let y=0,p=-v*Math.sin(z),k=s;
    for(let i=0;i<n;i++){const x=a*y+b*p;p=y;y=x;buf[k]+=x;if(++k>=N)k=0}
+ }
+ // Gehaltener Ton aus Teiltönen, mit Einschwingen und etwas Bewegung in der Höhe.
+ function tone(t,d,f,v,parts=[1],attack=.03,sway=0){
+   const [s,n]=span(t,d);if(n<4)return;
+   const a=Math.max(2,Math.min(n>>1,sample(attack))),w=PI2*f*mod/fs,o=r()*PI2;let k=s;
+   for(let i=0;i<n;i++){
+     const p=w*i+sway*Math.sin(PI2*5.3*i/fs+o),e=Math.min(1,i/a,(n-i)/a);let y=0;
+     for(let h=0;h<parts.length;h++)if(parts[h])y+=parts[h]*Math.sin(p*(h+1)+o*h);
+     buf[k]+=y*v*e;if(++k>=N)k=0;
+   }
+ }
+ // Eine Stimme, von der nur Höhe und Vokalfarbe übrig sind.
+ function murmur(t,end,f,v){
+   while(t<end-.12){
+     const d=rand(.09,.21),a=rand(320,720),b=rand(950,1900),g=f*(1.05-.11*Math.max(0,1-(end-t)))*rand(.96,1.05),parts=[];
+     for(let h=1;h*g<2500;h++)parts.push(.06+Math.exp(-(((h*g-a)/150)**2))+.55*Math.exp(-(((h*g-b)/230)**2)));
+     tone(t,d,g,v*rand(.55,1)*.4,parts,.024,.3);
+     if(r()<.5)noise(t+d*.8,rand(.03,.08),rand(1700,2900),1.6,v*.3,.01);
+     t+=d+rand(.008,.06)
+   }
  }
  function grains(t,d,count,f,v,len=.04,q=1){
    for(let i=0;i<count;i++){
@@ -109,7 +130,7 @@ function render(key,take){
    noise(t,d,610,.68,v*.71,d*.26);noise(t+.012,d*.83,1350,1.34,v*.31,d*.36);noise(t,d*.9,3020,.7,v*.15,d*.21);
  }
  function thud(t,v){hit(t,85,v,.29,.12);noise(t,.218,138,.66,.59*v,.013,3);}
- const kit={T,take,r,rand,jitter,stress,noise,mode,grains,hit,brass,rasp,crinkle,creak,drop,splash,clack,grind,roomTone,scatter,crackle,breathe,thud};
+ const kit={T,take,r,rand,jitter,stress,noise,mode,tone,murmur,grains,hit,brass,rasp,crinkle,creak,drop,splash,clack,grind,roomTone,scatter,crackle,breathe,thud};
  u.recipe(kit);
  // De-emphasise subsonic content, preserve transient headroom and close tails.
  let x=0,y=0,peak=0,energy=0;
@@ -240,6 +261,13 @@ x('reject','Fehlversuch','M',-19,3,.391,'Unpassendes Teil oder falsche Stellung'
 x('success','Mechanismus gelöst','S',-15,3,.977,'Längerer Erfolgsmoment','Spannung im Holz lässt nach, eine Klinke fällt mit Nachdruck.',({creak,hit,brass,noise})=>{creak(.006,.34,312,.21);hit(.392,134,.83,.232);brass(.427,.34,.62,.181);noise(.456,.457,307,.74,.31,.073)});
 x('chapter','Kapitelblende','S',-17,3,1.137,'Kapitelkarte erscheint','Eine Filmrolle läuft kurz an und rastet unter einem weichen Luftzug ein.',({grind,noise,clack})=>{noise(.008,1.037,216,.77,.62,.47,1);grind(.117,7,.072,.16);clack(.64,.42)});
 x('end','Schlussbild','S',-17,2,1.386,'Abblende und Abspann','Langer Papierstrich. Der Buchdeckel fällt leise zu.',({crinkle,rasp,hit,noise})=>{crinkle(.009,.294,.33);rasp(.228,.454,657,.51);hit(.67,118,.76,.319,.22);noise(.693,.612,178,.76,.39,.012)});
+x=add(4);
+x('kurbel','Kurbel am Wandapparat','M',-15,3,1.42,'Das Fernamt rufen','Eine Handkurbel surrt, im Kasten schlägt der Wecker schwach mit an.',({grind,mode,rasp})=>{grind(.01,15,.066,.34);rasp(.01,1.02,520,.3);for(let i=0;i<9;i++){mode(.06+i*.11,.2,1610,.12);mode(.115+i*.11,.2,2040,.1)}});
+x('telefon','Telefon','M',-15,2,2.35,'Ein Anruf in Katas Küche','Zwei Glockenschalen und ein Klöppel, zwei lange Zeichen.',({mode,hit})=>{for(const a of [.01,1.22])for(let i=0;i<19;i++){const t=a+i*.049;hit(t,900,.1,.02,.8);mode(t,.36,i%2?1480:1870,.34);mode(t,.22,i%2?3620:4410,.1)}});
+x('auflegen','Hörer einhängen','M',-17,3,.62,'Ende eines Gesprächs','Der Haken gibt nach, die Glocke im Kasten klingt noch einen Augenblick.',({hit,brass,mode})=>{hit(.01,268,.7,.1,.5);brass(.05,.4,.8,.12);mode(.07,.42,1720,.14)});
+x('rangieren','Rangierlokomotive','S',-18,2,4.1,'Nachts am Bahnhof','Fünf schwere Auspuffschläge, dann stoßen weit hinten Puffer aneinander.',({noise,brass,thud})=>{for(let i=0;i<5;i++){noise(.05+i*.47,.4,330,.6,.55-.05*i,.05);noise(.07+i*.47,.3,1250,.7,.2,.06)}for(const [t,g] of [[2.72,.9],[2.95,.55],[3.13,.38],[3.28,.24]]){thud(t,g*.7);brass(t+.01,g*.6,.52,.5)}});
+x('pfiffe','Zwei Pfiffe','M',-18,2,1.5,'Davids Zeichen','Eine Blechpfeife, zweimal kurz hintereinander.',({tone,noise})=>{for(const [t,d] of [[.02,.34],[.6,.46]]){tone(t,d,1690,.6,[1,.16,.05],.03,.5);noise(t,d,1690,9,.2,.04,1);noise(t,.05,3300,1.2,.25,.004)}});
+x('ansage','Anfang einer Ansage','M',-19,2,1.24,'Radio am 6. April','Eine Stimme holt aus und kommt nicht weiter.',({murmur,noise})=>{noise(0,1.2,1500,.6,.05,.02,1);murmur(.05,1.22,112,.8)});
 
 function bed(id,title,T,character,recipe){
  object(id,title,4,'S',-17,2,T,'Raumspur',character,recipe);units[id].loop=true;
@@ -275,6 +303,20 @@ bed('wheel','Transmissionsriemen',7.47,'Gummiband auf einer großen Rolle, dumpf
 bed('leaves','Laub am Gartenweg',8.73,'Leichtes, ungleichmäßiges Reiben nasser Blätter in den Kronen.',({scatter,noise,grains,roomTone,rand})=>{roomTone(548,.28);scatter(21,t=>{noise(t,rand(.314,1.427),1322,.77,.32,.2,1);grains(t,.314,23,2240,.24,.116)})});
 bed('porcelain','Geschirr im Nebenraum',13.79,'Entfernte Untertassen, Stoff und ein Stuhl, der kurz über den Boden scharrt.',({roomTone,hit,brass,rasp,scatter})=>{roomTone(363,.22);scatter(9,t=>{hit(t,362,.43,.115,.23);brass(t,.22,1.36,.134);hit(t+.096,297,.16,.161,.19)});rasp(4.826,.39,228,.32);rasp(10.3,.7,246,.24)});
 bed('workshop','Handwerk hinter der Wand',12.22,'Kleine Serien gedämpfter Werkstattschläge, dazwischen ein Schleifstein.',({roomTone,hit,brass,rasp,rand})=>{roomTone(278,.39);for(const t of [1.32,6.84,10.43])for(let i=0;i<4;i++){const u=t+i*.249+rand(0,.054);hit(u,269,.47,.19,.37);brass(u,.25,.71,.151)}rasp(3.22,.84,928,.34)});
+bed('funk','Radio hinter einem Fenster',13.1,'Eine Männerstimme liest vor. Satz für Satz, kein Wort ist zu verstehen.',({murmur,roomTone,rand})=>{
+ roomTone(1250,.03,1.1);for(let t=.2;t<12;){const satz=Math.min(rand(1.5,3),12.8-t);murmur(t,t+satz,rand(103,114),.8);t+=satz+rand(.4,.85)}
+});
+bed('gesang','Viele singen, weit weg',19.2,'Männer und Frauen auf der Brücke. Der Wind bringt die Töne, die Worte nicht.',({tone,roomTone,noise,rand})=>{
+ roomTone(520,.05);const zeile=[[0,1.5,3],[1.5,.7,5],[2.2,1.5,7],[3.8,2,5],[6,1.5,3],[7.5,.7,2],[8.3,2.7,0],[11.6,1.5,5],[13.1,.7,7],[13.8,1.4,8],[15.3,.8,7],[16.1,2.6,3]];
+ for(const [t,d,n] of zeile){const g=165*2**(n/12);for(const [m,v] of [[1,.5],[1,.45],[2,.3],[2,.24],[1.5,.13]])tone(t+rand(0,.13),d*rand(.94,1.12),g*m*rand(.989,1.011),v,m<2?[.5,1,.55,.22]:[1,.4,.12],.16,.9);noise(t,d,g*3,3,.12,.2,1)}
+});
+bed('uhr','Bahnhofsuhr',8,'Ein Zeiger, der jede Sekunde einzeln nimmt.',({hit,brass,roomTone})=>{roomTone(180,.02);for(let i=0;i<8;i++){hit(.1+i,i%2?520:610,.5,.045,.55);brass(.108+i,.12,1.5,.05)}});
+bed('tanz','Musik im kleinen Radio',14.4,'Ein Walzer, von dem der Lautsprecher nur die Mitte übrig lässt.',({tone,noise,roomTone})=>{
+ roomTone(1900,.02,1);const takt=1.2,H=n=>523.25*2**(n/12);
+ [[0,4,7],[0,4,7],[2,5,-1],[2,5,-1],[-3,0,4],[-3,0,5],[-5,-1,2],[-5,-1,5],[0,4,7],[0,4,-3],[-1,2,5],[0,4,7]].forEach((a,i)=>{for(const b of [1,2])for(const n of a)tone(i*takt+b*takt/3,.2,H(n)/2,.13,[.3,1,.5,.2],.02)});
+ [[0,.8,7],[.8,.4,9],[1.2,1.1,7],[2.4,.8,5],[3.2,.4,7],[3.6,1.1,5],[4.8,.4,4],[5.2,.4,5],[5.6,.4,4],[6,1.1,0],[7.2,.8,2],[8,.4,4],[8.4,1.1,2],[9.6,.8,4],[10.4,.4,7],[10.8,.8,9],[11.6,.4,7],[12,.8,5],[12.8,.4,2],[13.2,1.1,0]].forEach(([t,d,n])=>tone(t,d,H(n),.3,[1,.45,.3,.12],.04,.7));
+ for(let i=0;i<60;i++)noise(i*.24,.02,2600,1,.03,.002,3)
+});
 // Room mix = independent stems, volume relative to the nominal level, drift and pan.
 function space(id,title,surface,environment,wet,...layers){
  rooms[id]={id,title,surface,environment,wet,layers};
@@ -293,7 +335,7 @@ space('print','Druckerei','wood','Die große Maschine arbeitet hörbar hinter de
 space('post','Hauptpost','stone','Hohe Schalterhalle. Stimmen und Schritte verschwimmen im Raum.',.28,['people',-6,1.02,.37],['air',-4,1.15,-.29],['street',-9,.93,-.33]);
 space('station','Bahnhof Sarajevo','wet','Nasser Bahnsteig im ersten Licht. Der nächste Zug rollt an.',.18,['rails',-1,.87,.4],['drip',-10,.9,-.31],['people',-8,.99,-.48]);
 space('rail','Im Zug','wood','Reise bei Tagesanbruch. Räder laufen rascher über die Stöße.',.07,['rails',-1,1.23,-.33],['wind',-5,.97,.36],['air',-6,1.05,.14]);
-space('truck','Frachthof Mostar','wet','Letzte Sonne am Fluss. Verkehr auf der anderen Seite der Neretva.',.1,['river',-1,.87,.22],['street',-6,1.04,-.31],['wind',-7,.94,.46]);
+space('truck','Frachthof Mostar','wet','Letzte Sonne am Fluss. Verkehr auf der anderen Seite der Neretva.',.1,['river',-1,.87,.22],['street',-6,1.04,-.31],['wind',-7,.94,.46],['gesang',-9,1,-.12]);
 space('quay','Riva in Split','stone','Offener Kai mit Seegang, Bootsmotor und nassen Kaimauern.',.12,['shore',0,1.06,-.37],['ripples',-6,1.09,.29],['harbour',-4,.93,.47]);
 space('inn','Pension Jadran','carpet','Hafengeräusche dringen durch ein geöffnetes Fenster.',.09,['shore',-9,.69,-.38],['harbour',-9,.75,.34],['porcelain',-7,.86,.43]);
 space('kitchen','Roško Polje','wood','Wind in den Läden, Glut im Herd, draußen wird es dunkel.',.08,['wind',-6,.69,.31],['stove',0,1,-.32],['insects',-15,.91,.44]);
@@ -301,6 +343,10 @@ space('ruin','Ruine bei Imotski','gravel','Stille im Gras und einzelne Böen dur
 space('lake','Crveno jezero','rock','Felskessel im letzten Licht. Wasser weit unten.',.29,['wind',0,.82,.22],['ripples',-6,.69,-.34],['shore',-10,.71,.11]);
 space('threshold','Die Schwelle','rock','Ein engerer Raum vor der Entscheidung. Die Außenwelt tritt zurück.',.24,['air',-3,.76,-.28],['wind',-7,.67,.41],['drip',-13,.68,.13]);
 space('end','Epilog','wood','Morgenstille, der Herd brennt noch.',.07,['stove',-5,.85,-.27],['wind',-10,.72,.34]);
+space('cafe-radio','Kaffeehaus, Radio gegenüber','carpet','Drinnen redet keiner. Gegenüber liest jemand vor.',.12,['funk',-1,1,.46],['street',-13,.84,.16]);
+space('bank','Bahnsteig in der Nacht','wet','Die Bahnhofsuhr und ein Tropfen, sonst nichts.',.2,['uhr',-3,1,.34],['drip',-12,.82,-.4]);
+space('morgen','Katas Küche, Radio an','wood','Musik aus dem kleinen Radio auf der Fensterbank.',.07,['tanz',-5,1,-.5],['stove',-10,.85,.32]);
+space('morgen-still','Katas Küche, Radio stumm','wood','Der Herd ist fast aus. Im Radio rauscht es nicht einmal.',.07,['stove',-12,.7,.32],['wind',-13,.66,.34]);
 
 // Runtime: bounded PCM cache, separate room and foreground buses, soft-knee output.
 // The occasional early return on unsupported audio devices deliberately leaves gameplay available.

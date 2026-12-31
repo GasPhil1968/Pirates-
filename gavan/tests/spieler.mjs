@@ -22,8 +22,9 @@ const zeitraffer=k=>{
 };
 
 export class Spieler{
- constructor(page,{touch=false,laut=false,name=''}={}){
-  Object.assign(this,{page,touch,laut,name,fehler:[],verdeckt:new Map(),schritte:0,zeilen:0,feldbuch:new Map(),protokoll:[]});
+ /* einwerfen: drückt „Etwas sagen“, sooft es im Bild steht. Auch als Funktion, die jedes Mal neu entscheidet. */
+ constructor(page,{touch=false,laut=false,name='',einwerfen=false}={}){
+  Object.assign(this,{page,touch,laut,name,einwerfen,einwuerfe:0,fehler:[],verdeckt:new Map(),schritte:0,zeilen:0,feldbuch:new Map(),protokoll:[]});
   page.on('pageerror',e=>this.fehler.push('Seite: '+e.message));
   page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/AudioContext was not allowed|autoplay/i.test(m.text()))this.fehler.push('Konsole: '+m.text())});
   page.on('requestfailed',r=>{if(!r.url().startsWith('blob:'))this.fehler.push('Ladefehler: '+r.url().slice(0,120))});
@@ -69,7 +70,7 @@ export class Spieler{
       für einen Augenblick frei. */
    const z=await this.page.evaluate(filme=>new Promise(fertig=>{
     let ruhe=0;const ende=performance.now()+4e5;
-    const lies=()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),themen:!!document.querySelector('.topics'),film:!!document.getElementById('skip')});
+    const lies=()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),themen:!!document.querySelector('.topics'),film:!!document.getElementById('skip'),zwischen:!!document.getElementById('zwischen')});
     const takt=()=>{
      if(mode==='dlg'&&document.querySelector('.dlg'))return fertig(lies());
      if(mode==='film'&&!filme&&document.getElementById('skip'))return fertig(lies());
@@ -87,6 +88,9 @@ export class Spieler{
      if(a instanceof RegExp){const i=z.wahl.findIndex(t=>a.test(t));if(i<0)throw Error(`Antwort ${a} fehlt in: ${z.wahl.join(' | ')}`);a=i}
      a=Math.min(a,z.wahl.length-1);this.merke('      → '+z.wahl[a]);
      if(this.touch)await this.treffe(`[data-ans="${a}"]`);else await this.page.keyboard.press(String(a+1));
+    }else if(z.zwischen&&(typeof this.einwerfen==='function'?this.einwerfen():this.einwerfen)){
+     this.einwuerfe++;this.merke('      → Etwas sagen');
+     if(this.touch||this.einwuerfe%2)await this.treffe('#zwischen');else await this.page.keyboard.press('1')
     }else{
      /* Auf dem Tablet wird jede vierte Zeile wirklich angetippt. Bei den übrigen prüft
         frei(), dass die Zeile zu treffen wäre, und die Leertaste blättert schneller. */

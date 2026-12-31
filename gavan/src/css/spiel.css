@@ -491,3 +491,16 @@ body{height:100vh;height:100dvh;isolation:isolate}
 /* Zwischentitel: Antippen blättert weiter. */
 #stage.film #movie{pointer-events:auto;cursor:pointer}
 #movie .turn{display:block;color:var(--gold);font-size:1.1cqw;margin-top:.9cqw;animation:pulse 1.56s infinite}
+
+/* Was zu hören oder zu sehen ist, ohne dass jemand spricht. */
+.speech.regie{font-style:italic;color:#e9d3b4}
+/* „Etwas sagen“ steht nur da, solange jemand anders redet. */
+#zwischen{position:absolute;right:var(--right);bottom:var(--bottom);min-width:17cqw;pointer-events:auto}
+/* Bilder, die noch fehlen, sagen das selbst. */
+#fehlt{position:absolute;z-index:25;pointer-events:none;right:calc(var(--wx) + 1cqw);bottom:calc(var(--wy) + .3cqw);font:700 .98cqw/1.2 Lato,Arial,sans-serif;letter-spacing:.04em;color:#f3d6a5;background:#100f22b8;padding:.15cqw .6cqw}
+.face b{position:absolute;inset:0;display:grid;place-items:center;font:700 1.36cqw/1.2 Lato,Arial,sans-serif;letter-spacing:.05em;color:#d9b98c;background:radial-gradient(circle at 50% 38%,#262440,#100f22 72%)}
+.actor.umriss .cel{filter:brightness(0) opacity(.84)}
+.actor .schild{position:absolute;bottom:101%;left:0;width:max-content;transform:translateX(-50%) scaleX(var(--sinn,1));font:700 1cqw/1.2 Lato,Arial,sans-serif;color:#f3d6a5;background:#100f22c9;padding:.2cqw .6cqw}
+#changes .auflage{position:absolute;inset:0;background:center/100% 100% no-repeat}
+#changes .feld{position:absolute;border:.14cqw dashed #f3d6a5;background:#100f2299}
+#changes .feld span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:.12cqw .5cqw;background:#100f22c9;color:#f3d6a5;font:700 1cqw/1.2 Lato,Arial,sans-serif}

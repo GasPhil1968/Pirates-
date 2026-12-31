@@ -1,26 +1,41 @@
 
-function portrait(id,active){let town=townIDs.includes(id),n=(town?townIDs:roles).indexOf(id),url=art(town?'townFaces':n<0?'faces':'cast'),bg=n<0?(id==='j'?'0 0':'100% 0'):`${n%3*50}% ${n>2?100:0}%`;
+function portrait(id,active){if(stimmen[id])return kopf(id,active);let town=townIDs.includes(id),n=(town?townIDs:roles).indexOf(id),url=art(town?'townFaces':n<0?'faces':'cast'),bg=n<0?(id==='j'?'0 0':'100% 0'):`${n%3*50}% ${n>2?100:0}%`;
  return `<div class="face ${active?'active':'dim'}" style="${id==='p'?'transform:scaleX(-1)':''}"><i style="background-image:url('${url}');background-position:${bg};background-size:${n<0?'200% 100%':'300% 200%'}"></i></div>`}
-/* Eine Zeile oder eine Auswahl. Ohne Text steht nur die Themenliste unten im Bild. */
-function speak(id,text,choices=[],other='',list=null){
- openConversation();mode='dlg';owner=text?id:'';let second=id==='j'?other:id;
+/* Eine Zeile oder eine Auswahl. Ohne Text steht nur die Themenliste unten im Bild.
+   Sprecher 0 ist niemand: Was zu hören oder zu sehen ist, steht schräg und ohne Gesicht.
+   Mit offen steht „Etwas sagen“ im Bild. Wer es drückt, liefert -1. */
+function speak(id,text,choices=[],other='',list=null,offen=false){
+ openConversation();mode='dlg';owner=text?id:'';let second=id==='j'?other:id==='0'?'':id;
  if(second&&roomActors[second]){
  let delta=parseFloat(roomActors[second].style.left)-s.x;s.heading=delta<0?'W':'E';
  face(roomActors.j,delta);face(roomActors[second],-delta);s.dir=Math.sign(delta)||1;
  }
  for(let [k,a] of Object.entries(roomActors))pose(a,text&&k===id?(k==='j'?2:k==='e'?2:1):0)
- const voices=text?`<div class="voices">${portrait('j',id==='j')}<div class="speech ${text.length>165?"verylong":text.length>124?"long":""}" aria-live="polite"><div class="eyebrow">${names[id]}</div>${text}${!choices.length?'<small>◆</small>':''}</div>${second?portrait(second,second===id):''}</div>`:'';
- el('speaking',`<div class="dlg ${second?'':'single'}">${voices}${choices.length?`<div class="choices${list?' topics':''}">`+choices.map((v,i)=>`<button data-ans="${i}"${!list?'':i===choices.length-1?' class="leave"':list[i]?' class="asked" aria-description="schon gefragt"':''}>${v}</button>`).join('')+'</div>':''}</div>`);
+ const voices=text?`<div class="voices">${id==='0'?'':portrait('j',id==='j')}<div class="speech ${id==='0'?'regie ':''}${text.length>165?"verylong":text.length>124?"long":""}" aria-live="polite">${id==='0'?'':`<div class="eyebrow">${names[id]}</div>`}${text}${!choices.length?'<small>◆</small>':''}</div>${second?portrait(second,second===id):''}</div>`:'';
+ el('speaking',`<div class="dlg ${second?'':'single'}">${voices}${choices.length?`<div class="choices${list?' topics':''}">`+choices.map((v,i)=>`<button data-ans="${i}"${!list?'':i===choices.length-1?' class="leave"':list[i]?' class="asked" aria-description="schon gefragt"':''}>${v}</button>`).join('')+'</div>':''}${offen?'<button id="zwischen" class="orn">Etwas sagen</button>':''}</div>`);
  let a=roomActors[id];const my=++stamp;
  setTimeout(()=>{if(my===stamp&&a===roomActors[id])pose(a)},1270);
  return new Promise(resolve=>{
  const end=v=>{if(stamp!==my)return;stamp++;owner='';pose(a);advancer=null;el('speaking');mode='busy';resolve(v)};
  if(choices.length){all('[data-ans]').forEach((b,i)=>b.onclick=()=>{sound('choice');end(i)})}
  else{advancer=()=>end(0);one('.dlg').onclick=advancer}
+ if(offen)$('zwischen').onclick=e=>{e.stopPropagation();sound('choice');end(-1)}
  })
 }
-async function say(...lines){let other=lines.find(t=>t[1]==='|'&&t[0]!=='j')?.[0]||'';
- for(let l of lines){let id=l[1]==='|'?l[0]:'j';if(id!=='j')other=id;await speak(id,l[1]==='|'?l.slice(2):l,[],other)}
+async function say(...lines){let other=lines.find(t=>t[1]==='|'&&!'j0'.includes(t[0]))?.[0]||'';
+ for(let l of lines){let id=l[1]==='|'?l[0]:'j';if(!'j0'.includes(id))other=id;await speak(id,l[1]==='|'?l.slice(2):l,[],other)}
+}
+/* Zuhören. Eine Zeile [Text, '#Marke'] lässt sich unterbrechen: Dann folgt der Einwurf,
+   und es geht erst bei der Marke weiter. Was dazwischen stand, wird nicht nachgeholt.
+   Nach dem ersten Mal ist der Knopf weg. Liefert, ob unterbrochen wurde. */
+async function zuhoeren(zeilen,einwurf){
+ let frei=true,other='e';
+ for(let i=0;i<zeilen.length;i++){
+  const [l,marke]=[].concat(zeilen[i]);if(l[0]==='#')continue;
+  const id=l[1]==='|'?l[0]:'j';if(!'j0'.includes(id))other=id;
+  if(await speak(id,l[1]==='|'?l.slice(2):l,[],other,null,frei&&!!marke)<0){frei=false;await say(...einwurf);i=zeilen.indexOf(marke)}
+ }
+ return !frei
 }
 const ask=(id,text,...opt)=>speak(id,text,opt);
 /* Gespräch mit Themen. Nach jedem Thema kommt die Liste wieder, bis der Spieler geht.

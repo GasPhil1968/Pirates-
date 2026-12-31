@@ -33,7 +33,7 @@ function read(k,d=null){try{if(k in temp)return copy(temp[k]);let v=localStorage
 
 function write(k,v){temp[k]=copy(v);try{localStorage.setItem(storeName+k,JSON.stringify(v))}catch{noDisk=true}}
 let settings=read('prefs',{mute:false,motion:true,fast:false});
-const names={j:'Jakov Soldo',e:'Ester Altarac',p:'Ibro Hadžić',v:'Dr. Konrad Veit',u:'Vuk Radović',m:'Mama · Kata Soldo',d:'Dora Winter',n:'Niko Soldo'};
+const names={j:'Jakov Soldo',e:'Ester Altarac',p:'Ibro Hadžić',v:'Dr. Konrad Veit',u:'Vuk Radović',m:'Mama · Kata Soldo',d:'Dora Winter',n:'Niko Soldo',k:'David Altarac',s:'Selma Lindner',i:'Irma Lindner',w:'Emil Marbach',x:'Else Marbach',z:'Vermittlung'};
 const roles='pvumdn';
 const chapterNames=['','Der Mann auf dem Glas','Die Stunden am Basar','Der Bogen ohne Namen','Vierhundert Kilo Luft','Unberührte Betten','Das Brot der Fremden','Gavans letzter Gast'];
 const roman=['','I','II','III','IV','V','VI','VII'];
@@ -64,10 +64,14 @@ function prefs(){stage.dataset.reduced=String(!settings.motion);S.level(settings
 function sound(n,o){S.fx(n,o)}
 function notice(t,d=2100){clearTimeout(msgTimer);$('msg').textContent=t;msgTimer=setTimeout(()=>el('msg'),d)}
 function wipe(k='change'){let a=$('fade');a.className='';void a.offsetWidth;a.className=k}
-function itemPic(i){const file=i>=32?'props':i>=16?'caseitems':'items';i%=16;return `<span class="prop" style="background-image:url('${art(file)}');background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%"></span>`}
+/* Eine Zahl meint ein Feld der drei Tafeln, ein Name eine eigene Datei ding-<name>.
+   Fehlt die, vertritt sie das Feld, das der Eintrag als zweites nennt: ['huelle',44]. */
+function itemPic(i){
+ if(Array.isArray(i)){const k='ding-'+i[0];if(gibt(k))return `<span class="prop" style="background-image:url('${art(k)}');background-size:100% 100%"></span>`;i=i[1]}
+ const file=i>=32?'props':i>=16?'caseitems':'items';i%=16;return `<span class="prop" style="background-image:url('${art(file)}');background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%"></span>`}
 function icon(name){const d={eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',menu:'M5 6H19M5 12H19M5 18H19',off:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',on:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6M19 6q6 6 0 12',full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15'};return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d[name]}"/></svg>`}
 function cleanUI(){closeConversation();$('home').inert=false;for(const id of ['panel','speaking','badge','hud','tools','zones','hover','home','movie','msg'])el(id);clearTimeout(autoHide);panelClose=null;selected='';advancer=null;markers=false;walkSerial++}
-function scenePic(id){ground=null;$('painting').style.backgroundImage=`url("${art(id)}")`;$('frieze').style.setProperty('--art',$('painting').style.backgroundImage);atmosphere(id);el('changes');el('people');roomActors={}}
+function scenePic(id){ground=null;scenery=[];kulisse(id);atmosphere(id);el('changes');el('people');roomActors={}}
 function saveGame(k='auto'){if(!s)return;s.stamp=Date.now();write(k,s)}
 function got(k){return s.bag.includes(k)}
 function take(k){if(!got(k)){s.bag.push(k);s.newBag=true;sound(({hand:'metal',glass:'glass',old:'glass',key:'key',mhTray:'metal',line:'rope',bill:'paper',weight:'paper',copy:'paper',satz:'metal',foil:'paper',lastkey:'key',tape:'telegraph',tag:'paper'})[k]||'take')}}
@@ -94,14 +98,14 @@ function pose(a,n=0,walk=false){
   let r=(id==='e'||walk)?1:0;let x=r&&isW?[0,411,700,1090,1448]:[0,354,703,1075,1448];
   n=n%4;
   framed(a,isW?'wrapped':'couple',[1448,1086,x[n],r*543,x[n+1],r*543+543],(r?(isW?[217,521,884,1231]:[209,532,867,1210]):[212,532,852,1184])[n],r?1057:528,r?494:506);return}
- if(townIDs.includes(id))return townPose(a,id,n);let k=roles.indexOf(id),x=n?[0,288,505,764,1024,1244,1536]:[0,277,513,752,1023,1244,1536];
+ if(stimmen[id])return fremdPose(a,id,n);if(townIDs.includes(id))return townPose(a,id,n);let k=roles.indexOf(id),x=n?[0,288,505,764,1024,1244,1536]:[0,277,513,752,1023,1244,1536];
  framed(a,'npcs',[1536,1024,x[k],n*512,x[k+1],(n+1)*512],(n?[136,374,629,868,1113,1362]:[151,398,630,884,1136,1364])[k],n?1001:488,id==='m'?437:466)
 }
 function face(a,dir){
  if(!a)return;
  a._sign=dir<0?-1:1;
  const factor=a._depth||1;
- a.style.transform='scale('+(a._sign*factor)+','+factor+')'
+ a.style.transform='scale('+(a._sign*factor)+','+factor+')';a.style.setProperty('--sinn',a._sign)
 }
 function stand(a,x,y){a.style.left=x+'%';a.style.bottom=(100-y)+'%';a.style.zIndex=Math.round(pxY(y)*2)}
 
