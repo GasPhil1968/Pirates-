@@ -17,7 +17,7 @@ async function opening(){
  f.greeting=a;
  if(a===1)await say('e|Ich konnte mich an jeden einzelnen Stein erinnern. An das Gesicht deines Bruders nicht mehr.');
  if(a===2)await say('e|Ich habe den anderen Anfang auf der Treppe ausprobiert. Da bin ich nur bis zu deinem Namen gekommen.');
- await say('e|Dora Winter hätte am Samstag mit fünf anderen an der alten Mauer auf mich warten sollen. Ich hatte Zimmer für sie in Split.','Dora aus der Pension in Wien? Sie hat uns drei Monate Miete vorgestreckt.','e|Es sind sechs jüdische Flüchtlinge, Jakov. Einer davon ist David. Mein Vetter.','Und am See?','e|Ein leerer Lastwagen. Ich habe zweimal die Mauer fotografiert. Die erste Aufnahme siehst du da an der Wand.','Die zweite?','e|Auf der stehst du.');
+ await say('e|Dora Winter hätte am Samstag mit fünf anderen an der alten Mauer auf mich warten sollen. Ich hatte Zimmer für sie in Split.','Dora aus der Pension in Wien? Sie hat uns drei Monate Miete vorgestreckt.','e|Die Pension führt seit drei Jahren ein anderer. Man hat ihr eine Woche Zeit gelassen. Zuletzt hat sie deinem Bruder in Mostar die Bücher gemacht.','Davon hat Niko mir nie geschrieben.','e|Es sind fünf jüdische Flüchtlinge, Jakov. Dora ist eine davon. Der Sechste ist David, mein Vetter. Er sollte sie zur Küste bringen.','Und am See?','e|Ein leerer Lastwagen. Ich habe zweimal die Mauer fotografiert. Die erste Aufnahme siehst du da an der Wand.','Die zweite?','e|Auf der stehst du.');
  note('25. März 1941. Dora Winter und fünf weitere Menschen sind am Roten See verschwunden. Laut Ester war ich dort. Ich habe den Samstag hier vor diesen achtzig Stühlen verbracht.');
 }
 function museumQuestion(){
@@ -90,7 +90,7 @@ function museum(){
   if(k==='hand')return say('e|Ich habe sie einmal in die Hand genommen. Die Finger zeigen zum eigenen Körper.','Wer etwas abwehrt, dreht die Hand andersherum.','e|Genau das stand in meinem ersten Entwurf.');
   if(k==='glass'||k==='pair')return say('e|Du trägst die Tasche auf der falschen Schulter.','Nur wenn ich auf dem Heimweg bin.','e|Ich weiß.');
   const a=await ask('e','Du ziehst schon wieder an der Naht deiner Tasche.','Wie geht es David?','Was ist nach der Grabung passiert?','Warum ausgerechnet ich, Ester?');
-  if(a===0)return say('e|Er ist siebzehn. Als er zuletzt schrieb, hatte er schon eine Wohnung in Split gefunden. Direkt über einem Kino.','Und was läuft?','e|Er hat geschrieben, wenn wir kommen, könnte er sich zum ersten Mal eine Karte leisten.');
+  if(a===0)return say('e|Er ist siebzehn. Seit dem Herbst hat er ein Zimmer in Split. Direkt über einem Kino.','Und trotzdem saß er am Samstag auf dem Wagen?','e|Ich habe ihn darum gebeten. Er kennt jeden Schaffner bis hinunter zum Hafen. Die fünf kennen hier niemanden.','Was läuft in dem Kino?','e|Er hört es nur durch den Fußboden. Für eine Karte hat es noch nie gereicht.');
   if(a===1)return say('e|Dein Aufsatz kam in einer schönen blauen Mappe. Meine Bilder darin sahen großartig aus.','Ich wollte dich damals anrufen.','e|Das Telefon hätte ich schlechter abbestellen können als die Zeitschrift.');
   return say('e|Mit einem Bild von dir kann ich schlecht zur Polizei gehen. Und du warst der Einzige, der in dem Sommer die andere Seite der Mauer gesehen hat.','Zweiunddreißig Platten von einem Haufen Steine.','e|Dreiunddreißig. Eine von dir, schlafend.');
  },'Sie hat den rechten Handschuh ausgezogen. So wartet sie auf gutes Licht.','hand glass old pair proof record')
