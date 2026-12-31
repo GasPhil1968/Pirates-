@@ -10,7 +10,7 @@ Stand: V5 in Arbeit. Phase 1 und 2 sind fertig und geprüft, dazu gibt es eine D
 
 ## Phase 1 · Fehler und Brüche
 
-Markierung in Git: `gavan-v5-phase1`
+Stand in Git: Commit `927cff9`, Markierung `gavan-v5-phase1`
 
 **Handlung**
 
@@ -44,7 +44,7 @@ Markierung in Git: `gavan-v5-phase1`
 
 ## Phase 2 · Aufbau
 
-Markierung in Git: `gavan-v5-phase2`
+Stand in Git: Commit `7c87911`, Markierung `gavan-v5-phase2`
 
 - **Aus Kapitel I sind drei geworden:** I „Der Mann auf dem Glas“, II „Die Stunden am Basar“, III „Der Bogen ohne Namen“. Das Spiel hat damit sieben Kapitel. Kapitelmenü, Zählung, Ortskarte, Hilfe und Spielanleitung ziehen mit.
 - **Die Siegelkette ist kürzer:** vier Schritte und drei Gegenstände weniger. Entweder findet Jakov den Siegelstock im Brunnengitter, oder er sagt Ester, wer ihren Namen gestrichen hat. Dann gibt sie die Platte frei.
@@ -84,3 +84,10 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 - Phase 3 bis 6. Davon ist nichts eingebaut.
 - Alle 78 Bilder aus [ASSETS_TODO.md](ASSETS_TODO.md).
 - Das Spiel nennt sich bis Phase 6 „V5 in Arbeit“.
+- Die beiden Markierungen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt drei Zeilen:
+
+```
+git tag gavan-v5-phase1 927cff9
+git tag gavan-v5-phase2 7c87911
+git push origin gavan-v5-phase1 gavan-v5-phase2
+```
