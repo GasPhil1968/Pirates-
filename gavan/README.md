@@ -28,3 +28,15 @@ node tools/build.mjs --zip Gavans-letzter-Gast.zip
 
 Es braucht nur Node. Das Ergebnis liegt in `dist/`. Die Fassung im Service Worker
 ist die Prüfsumme der fertigen Seite und ändert sich mit jedem geänderten Build.
+
+## Prüfen
+
+```
+node tests/durchlauf.mjs      alle Kapitel, alle Wege, alle Enden, mit Maus und mit Touch
+node tests/sackgassen.mjs     erst wahllos spielen, dann muss jedes Kapitel lösbar sein
+```
+
+Beide spielen über die Oberfläche und melden Konsolenfehler. Sie brauchen Playwright.
+`tests/wege.mjs` nennt zu jedem Spielstand den nächsten Schritt. Kommt ein neuer
+Schritt ins Spiel, gehört er dort hinein. `tests/altstaende-v4.json` enthält echte
+Spielstände aus V4.
