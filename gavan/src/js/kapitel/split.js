@@ -98,20 +98,21 @@ async function coastVuk(k){
  if(got('mail')){
   if(k==='copy')return coastCopy('vuk');
   if(k==='mail')return say('Die erste Seite ist privat.','u|Im Allgemeinen bin ich für die zweite zuständig.');
-  const a=await ask('u','Inzwischen hat man dem Herrn vor der Pension sogar einen Stuhl hingestellt. Haben Sie mit ihm gesprochen?','Ihr Kollege scheint sich sehr für den Inhalt des Briefes zu interessieren.','Wie lange kennen Sie meinen Bruder?','Ich habe jetzt einen Zug zu erreichen.');
-  if(a===0)return say('u|Der Bote weiß, wie Doras Abrechnung aussieht. Mit einer echten Seite käme mein Mann an ihn heran.','e|Einen Käufer dafür findet er auch.','u|Sie und ich sind beide auf das Urteil anderer Leute angewiesen. Das ist das Berufsrisiko.');
-  if(a===1)return say('u|Seit drei Jahren. Im ersten Bericht über ihn ging es um fünfzig Liter Benzin. Im zweiten um zwei Fahrer aus einem Lager in Italien.','Und im dritten?','u|Da ging es um eine Ortschaft, in der meine Mutter wohnt.');
-  return say('u|Man kann auch langsam verreisen. In diesem Land besonders bequem.');
+  return talk('u','quay.u2','Inzwischen hat man dem Herrn vor der Pension sogar einen Stuhl hingestellt. Haben Sie mit ihm gesprochen?',()=>[
+   ['brief','Ihr Kollege scheint sich sehr für den Inhalt des Briefes zu interessieren.',()=>say('u|Der Bote weiß, wie Doras Abrechnung aussieht. Mit einer echten Seite käme mein Mann an ihn heran.','e|Einen Käufer dafür findet er auch.','u|Sie und ich sind beide auf das Urteil anderer Leute angewiesen. Das ist das Berufsrisiko.')],
+   ['bruder','Wie lange kennen Sie meinen Bruder?',()=>say('u|Seit drei Jahren. Im ersten Bericht über ihn ging es um fünfzig Liter Benzin. Im zweiten um zwei Fahrer aus einem Lager in Italien.','Und im dritten?','u|Da ging es um eine Ortschaft, in der meine Mutter wohnt.')]
+  ],{gehen:'Ich habe jetzt einen Zug zu erreichen.',abschied:['u|Man kann auch langsam verreisen. In diesem Land besonders bequem.']});
  }
  if(f.offer)return say('u|Er sieht von seinem Platz aus jedes Fach. Den zweiten Eingang haben meine Leute erst heute entdeckt.','Sie müssen bessere Leute einstellen.','u|Sie sind der dritte Mann, der mir das sagt. Die ersten beiden arbeiten für mich.');
  if(f.clean&&f.mirror)return coastOffer();
  if(k==='yFalse')return say('u|Ich wünsche Ihnen viel Erfolg bei Ihrer Klage gegen die Wäscherei.','Es geht um sechs Unterschriften in derselben Handschrift.','u|In der Schule habe ich fünfunddreißig Kinder mit derselben Handschrift gekannt.');
  if(k==='tag'||k==='yNamed'||k==='yDecoy')return say('u|Ein schöner Schriftzug. Der lange Strich in der Vier ist fast schon eine Unterschrift.','Wo haben Sie ihn schon mal gesehen?','u|Sie haben ihn mir vor zehn Sekunden gezeigt.');
  if(f.mirror)return say('Die Gardine steht Ihnen übrigens ausgezeichnet.','u|Ein Geschenk meiner Tante. Alle Zimmer sind damit ausgestattet.','e|Sie haben also ein Zimmer in der Pension?','u|Der Satz war im Plural, gnädige Frau.');
- const a=await ask('u','Herr Soldo. Vergraben Sie diesmal etwas, oder holen Sie wieder etwas heraus?','Wem gehört das Gepäck?','Sie waren in Mostar.','Wie geht es Ihrem Minister?');
- if(a===0)return say('u|Die Koffer stehen dort seit heute früh. Zweimal hat schon jemand versucht, sie gegen ein Entgelt ins Hotel zu tragen. Sehr anständige Stadt.','Und wer hat abgelehnt?','u|Ich.');
- if(a===1)return say('u|Seit wann ist es für einen Herrn aus Mostar eine Überraschung, wenn jemand nach Mostar fährt?','Ich komme aus Roško Polje.','u|Das weiß ich. Wollte nur hören, ob Sie es noch sagen.');
- return say('u|Heute müsste ich erst einmal fragen, wer das ist. Seit Donnerstag ist man mit Dienstwegen sehr vorsichtig geworden.');
+ return talk('u','quay.u','Herr Soldo. Vergraben Sie diesmal etwas, oder holen Sie wieder etwas heraus?',()=>[
+  ['koffer','Wem gehört das Gepäck?',()=>say('u|Die Koffer stehen dort seit heute früh. Zweimal hat schon jemand versucht, sie gegen ein Entgelt ins Hotel zu tragen. Sehr anständige Stadt.','Und wer hat abgelehnt?','u|Ich.')],
+  ['mostar','Sie waren in Mostar.',()=>say('u|Seit wann ist es für einen Herrn aus Mostar eine Überraschung, wenn jemand nach Mostar fährt?','Ich komme aus Roško Polje.','u|Das weiß ich. Wollte nur hören, ob Sie es noch sagen.')],
+  ['minister','Wie geht es Ihrem Minister?',()=>say('u|Heute müsste ich erst einmal fragen, wer das ist. Seit Donnerstag ist man mit Dienstwegen sehr vorsichtig geworden.')]
+ ])
 }
 async function coastEster(k){
  if(f.route){
@@ -124,10 +125,11 @@ async function coastEster(k){
  if(k==='tickets')return say('e|Ich mag diese alten Pappkarten. Wenn man eine unter ein Tischbein schiebt, steht der Tisch das ganze Abendessen lang still.');
  if(k==='yFalse')return say('e|Die Wäscherin hätte sechs Laken mehr berechnen können. Stattdessen ist sie hier die Einzige, die die Wahrheit aufschreibt.');
  if(k==='log'||k==='wash')return say('e|Meine Mutter führt so Buch über unser Haus. Jeder zum Essen, jeder zur Nacht. Für David nimmt sie immer noch eine halbe Portion an.');
- const a=await ask('e','Ich würde gern eine Stunde hier sitzen, bis einer von den sechs um die Ecke kommt.','Was glaubst du, was David zuerst sagen würde?','Wie lange kennst du Dora?','Was glaubst du, wem Vuk Bericht erstattet?');
- if(a===0)return say('e|„Ich kann das erklären.“ Das sagt er auch, wenn er gerade hereingekommen ist und noch gar nichts angestellt hat.','Er plant voraus.','e|Ja. Für den Teil danach.');
- if(a===1)return say('e|Sie hat mir in Wien ihre erste Kamera verkauft. Und mich am nächsten Morgen zum Arbeiten abgeholt.','Sie hat dich eingestellt?','e|Sie hat mich zu einem Mann gebracht, der sonst niemanden bezahlen konnte.','Ich habe dich bezahlt.','e|Im November. Für März.');
- return say('e|Wenn ich jeden Tag mit meinem Leben für einen Namen geradestehen müsste, würde ich ihn gelegentlich ändern.','Meinst du seinen Minister?','e|Seinen eigenen.');
+ return talk('e','quay.e','Ich würde gern eine Stunde hier sitzen, bis einer von den sechs um die Ecke kommt.',()=>[
+  ['david','Was glaubst du, was David zuerst sagen würde?',()=>say('e|„Ich kann das erklären.“ Das sagt er auch, wenn er gerade hereingekommen ist und noch gar nichts angestellt hat.','Er plant voraus.','e|Ja. Für den Teil danach.')],
+  ['dora','Wie lange kennst du Dora?',()=>say('e|Sie hat mir in Wien ihre erste Kamera verkauft. Und mich am nächsten Morgen zum Arbeiten abgeholt.','Sie hat dich eingestellt?','e|Sie hat mich zu einem Mann gebracht, der sonst niemanden bezahlen konnte.','Ich habe dich bezahlt.','e|Im November. Für März.')],
+  ['vuk','Was glaubst du, wem Vuk Bericht erstattet?',()=>say('e|Wenn ich jeden Tag mit meinem Leben für einen Namen geradestehen müsste, würde ich ihn gelegentlich ändern.','Meinst du seinen Minister?','e|Seinen eigenen.')]
+ ])
 }
 function quay(){
  hot('inn','Pension Jadran',18,54,13,39,20,'Gehen',()=>go('inn',16,1));

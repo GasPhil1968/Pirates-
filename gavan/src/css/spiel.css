@@ -482,3 +482,9 @@ body{height:100vh;height:100dvh;isolation:isolate}
 #stage .fanName{white-space:nowrap;max-width:43cqw;text-overflow:ellipsis;overflow:hidden}
 
 
+/* Themenliste: Gefragtes tritt zurück, Gehen ist abgesetzt. */
+#stage .topics .asked{color:#b9aa92}
+#stage .topics .asked:before{background:#8d6b48;border-color:#8d6b48}
+#stage .topics .asked:hover,#stage .topics .asked:focus-visible{color:#ffd799}
+#stage .topics .leave{border-top:1px solid #8e61467a;font:1.55cqw Lato,Arial,sans-serif;letter-spacing:.03em;color:#e8c597}
+#stage .topics .leave:before{content:'‹';width:auto;height:auto;rotate:none;border:0;background:none;box-shadow:none;color:var(--gold)}

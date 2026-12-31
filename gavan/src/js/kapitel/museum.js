@@ -89,10 +89,11 @@ function museum(){
   if(k==='proof')return say('e|Weißt du noch, was du gesagt hast? Der Setzer sei schuld.','Ich weiß.','e|Der Mann hat sich bei mir entschuldigt, Jakov.');
   if(k==='hand')return say('e|Ich habe sie einmal in die Hand genommen. Die Finger zeigen zum eigenen Körper.','Wer etwas abwehrt, dreht die Hand andersherum.','e|Genau das stand in meinem ersten Entwurf.');
   if(k==='glass'||k==='pair')return say('e|Du trägst die Tasche auf der falschen Schulter.','Nur wenn ich auf dem Heimweg bin.','e|Ich weiß.');
-  const a=await ask('e','Du ziehst schon wieder an der Naht deiner Tasche.','Wie geht es David?','Was ist nach der Grabung passiert?','Warum ausgerechnet ich, Ester?');
-  if(a===0)return say('e|Er ist siebzehn. Seit dem Herbst hat er ein Zimmer in Split. Direkt über einem Kino.','Und trotzdem saß er am Samstag auf dem Wagen?','e|Ich habe ihn darum gebeten. Er kennt jeden Schaffner bis hinunter zum Hafen. Die fünf kennen hier niemanden.','Was läuft in dem Kino?','e|Er hört es nur durch den Fußboden. Für eine Karte hat es noch nie gereicht.');
-  if(a===1)return say('e|Dein Aufsatz kam in einer schönen blauen Mappe. Meine Bilder darin sahen großartig aus.','Ich wollte dich damals anrufen.','e|Das Telefon hätte ich schlechter abbestellen können als die Zeitschrift.');
-  return say('e|Mit einem Bild von dir kann ich schlecht zur Polizei gehen. Und du warst der Einzige, der in dem Sommer die andere Seite der Mauer gesehen hat.','Zweiunddreißig Platten von einem Haufen Steine.','e|Dreiunddreißig. Eine von dir, schlafend.');
+  return talk('e','museum.e','Du ziehst schon wieder an der Naht deiner Tasche.',()=>[
+   ['david','Wie geht es David?',()=>say('e|Er ist siebzehn. Seit dem Herbst hat er ein Zimmer in Split. Direkt über einem Kino.','Und trotzdem saß er am Samstag auf dem Wagen?','e|Ich habe ihn darum gebeten. Er kennt jeden Schaffner bis hinunter zum Hafen. Die fünf kennen hier niemanden.','Was läuft in dem Kino?','e|Er hört es nur durch den Fußboden. Für eine Karte hat es noch nie gereicht.')],
+   ['danach','Was ist nach der Grabung passiert?',()=>say('e|Dein Aufsatz kam in einer schönen blauen Mappe. Meine Bilder darin sahen großartig aus.','Ich wollte dich damals anrufen.','e|Das Telefon hätte ich schlechter abbestellen können als die Zeitschrift.')],
+   ['ich','Warum ausgerechnet ich, Ester?',()=>say('e|Mit einem Bild von dir kann ich schlecht zur Polizei gehen. Und du warst der Einzige, der in dem Sommer die andere Seite der Mauer gesehen hat.','Zweiunddreißig Platten von einem Haufen Steine.','e|Dreiunddreißig. Eine von dir, schlafend.')]
+  ])
  },'Sie hat den rechten Handschuh ausgezogen. So wartet sie auf gutes Licht.','hand glass old pair proof record')
 }
 
@@ -172,18 +173,16 @@ function workshop(){
   if(!f.lejla){
    f.lejla=true;note('Lejla vermisst ihren Siegelstock. Gestern lag er am Rand des Hofbrunnens. Heute war dort nur noch gelber Staub.');
    await say('l|Wenn du zum Direktor willst, sein Büro ist jetzt im kleinen Lesesaal.','Schon wieder ein Umzug?','l|Die Decke ist auf seinen Schreibtisch gefallen. Laut Protokoll war er noch da.');
-   let a=await ask('l','Du siehst aus, als wolltest du etwas von mir.','Ich suche die Aufnahmen von Imotski.','Hat Ester dich schon besucht?','Du hast da etwas im Haar.');
-   if(a===0)await say('l|Dein Jahrhundertfund. Es hat mich immer gewundert, dass der Herr Doktor so gut fotografiert.','Den Herrn Doktor auch.');
-   if(a===1)await say('l|Sie hat hier auf dich gewartet. Vier Tassen Kaffee lang.','Hat sie etwas gesagt?','l|Ab der dritten Tasse ziemlich viel.');
-   if(a===2)await say('l|Kalk. Neuerdings übernehmen wir hier auch die Restaurierung der Restauratorin.');
-   await say('l|Ich kann dir heute keine einzige Mappe siegeln. Gestern lag der Siegelstock noch auf dem Brunnenrand.','Und dann kam das Gewitter.','l|Um drei Uhr früh stand ich hier mit zwei Eimern. Der Direktor nennt das Dach übrigens immer noch „fast dicht“.');
-   return
+   await say('l|Und falls du mit Akten kommst, ich kann dir heute keine einzige Mappe siegeln. Gestern lag der Siegelstock noch auf dem Brunnenrand.','Und dann kam das Gewitter.','l|Um drei Uhr früh stand ich hier mit zwei Eimern. Der Direktor nennt das Dach übrigens immer noch „fast dicht“.');
   }
   if(k==='record')return say('l|Mein Name, mein Datum. Und hier fehlt die Rosette. Die mit dem kleinen abgebrochenen Blatt.','Der Direktor bemerkt so etwas?','l|Er hat den Schaden damals selbst angerichtet.');
-  const a=await ask('l','Der Tee ist kalt, der Kaffee war nie warm.','Wie geht es deiner Schwester?','Was hatte das Siegel am Brunnen zu suchen?','Ich nehme ein Glas Regenwasser.');
-  if(a===0)return say('l|Sie studiert jetzt in Zagreb. Hat schon dreimal geschrieben, dass sie mich vermisst.','Das freut mich.','l|Am Monatsende. Jedes Mal am Monatsende.');
-  if(a===1)return say('l|Ich habe den roten Siegellack abgekocht. Siehst du den Fleck da? Unser einziges Waschbecken fehlt.','Eingestürzt?','l|In der Direktion. Für die neue Espressomaschine.');
-  return say('l|Mit oder ohne Putz?','Ohne, ich muss nachher noch lächeln.');
+  return talk('l','lab.l','Du siehst aus, als wolltest du etwas von mir.',()=>[
+   ['imotski','Ich suche die Aufnahmen von Imotski.',()=>say('l|Dein Jahrhundertfund. Es hat mich immer gewundert, dass der Herr Doktor so gut fotografiert.','Den Herrn Doktor auch.')],
+   ['ester','Hat Ester dich schon besucht?',()=>say('l|Sie hat hier auf dich gewartet. Vier Tassen Kaffee lang.','Hat sie etwas gesagt?','l|Ab der dritten Tasse ziemlich viel.')],
+   ['siegel','Was hatte das Siegel am Brunnen zu suchen?',()=>say('l|Ich habe den roten Siegellack abgekocht. Siehst du den Fleck da? Unser einziges Waschbecken fehlt.','Eingestürzt?','l|In der Direktion. Für die neue Espressomaschine.')],
+   ['schwester','Wie geht es deiner Schwester?',()=>say('l|Sie studiert jetzt in Zagreb. Hat schon dreimal geschrieben, dass sie mich vermisst.','Das freut mich.','l|Am Monatsende. Jedes Mal am Monatsende.')],
+   ['haar','Du hast da etwas im Haar.',()=>say('l|Kalk. Neuerdings übernehmen wir hier auch die Restaurierung der Restauratorin.','Dazu ein Glas Regenwasser, bitte.','l|Mit oder ohne Putz?','Ohne, ich muss nachher noch lächeln.')]
+  ])
  },'Am Ärmel klebt ein Stückchen Blattgold. Das ist vermutlich ihre letzte Gehaltserhöhung.','disc record mold signed stampC old proof key');
  if(!got('mold')&&!f.seal)hot('bench','Formtisch',0,0,0,0,0,'Probe nehmen',async k=>{
   take('mold');sound('cloth');await say('Unter der Gipsform liegt ein Rest Bienenwachs. Sogar der Abdruck von Lejlas Ehering ist zu erkennen.','l|Das ist eine Unterlegscheibe.','Ich werde nie wieder eine Auskunft über dich erteilen.');
@@ -198,9 +197,9 @@ function workshop(){
  },'Das Licht streift fast waagerecht über die Arbeitsfläche. Jede Unebenheit wirft einen langen Schatten.','old glass record proof')
 }
 async function leaveMuseum(){
- const a=await ask('e','Niko hat dir das Studium bezahlt. Wie viel von deiner Antwort hast du ihm schon versprochen?',
+ const a=await ask('e',f.waited?'Und? Wessen Wagen ist es?':'Niko hat dir das Studium bezahlt. Wie viel von deiner Antwort hast du ihm schon versprochen?',
  'Der Lastwagen gehört Niko. Den Kotflügel kenne ich.','Ich habe Angst, was ich über ihn erfahren werde.','Gib mir noch einen Moment.');
- if(a===2)return say('e|Ich bin hier, Jakov.');
+ if(a===2){f.waited=true;return say('e|Ich bin hier, Jakov.')}
  if(a===1)await say('e|Ich auch.','Es ist Nikos Wagen. In Mostar haben wir ihn zusammen repariert.');
  await say('Es gibt noch eine zweite Sache. Ich habe deinen Namen damals selbst gestrichen. Der Setzer hatte damit nichts zu tun.',f.apology==='ester'?'Die Berichtigung liegt hier. Du entscheidest, ob sie so hinausgeht.':'Die Berichtigung liegt schon im Postkorb. Sie geht mit der ersten Leerung hinaus.','e|Ich habe die Geschichte mit dem Setzer geglaubt. Vier ganze Tage lang.');
  if(f.apology==='ester')await say('e|Da fehlt noch etwas.','Sag es.','e|Mein Honorar. Ich schicke denen eine Rechnung. Vier Jahre Zinsen.');

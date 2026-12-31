@@ -77,13 +77,15 @@ async function nightPrinter(h){
  if(h==='photo')return say('t|Ist das dein Bruder?','Ich bin das.','t|Ich dachte immer, er sei der mit den Ohren.','Wir haben beide welche, Vito.');
  if(h==='nWhistle')return say('t|Bei uns im Haus durfte man nach neun Uhr nicht pfeifen. Bis mein Vater sich einen Kanarienvogel kaufte.');
  if(h==='foil'||h==='satz')return say('t|Ich habe mir einmal auf der Rechnung für einen Sarg die Adresse meiner Braut notiert. Jetzt kriegt sie jedes Jahr zu Allerseelen einen Brief vom Tischler.');
- let a=await ask('t','Ich kann beim Reden weiterarbeiten. Du auch?','Was hatte der Mann für ein Gesicht?','Was schuldete dir Niko für mein Buch?',f.nTrust?'Warum hast du das Risiko auf dich genommen?':'Du weißt, dass ich für Ester hier bin.');
- if(a===0){
-  f.pencils=true;note('Ein Kunde mit österreichischem Akzent kaufte sämtliche Formulare. Die beiden Bleistifte erinnern mich an Veit. Eine Vermutung.');
-  return say('t|Ich sehe die Leute immer nur bis zur Brusttasche. Zwei frisch gespitzte Stifte. Roter Staub unter den Nägeln. Deutsch, aus der Gegend von Graz.','In Wien hat ein Dozent bei jeder Vorlesung zwei Stifte gespitzt. Konrad Veit.','t|Meiner hieß Herr Doktor. Genau wie du und die halbe Stadt.');
- }
- if(a===1)return say('t|Für deine Arbeit? Drei Monatslöhne. Die zweite Auflage ging auf mich.','Es gab eine zweite?','t|Auf dem ersten Titelblatt war ein R zu viel. Deine Mutter hat seinerzeit darauf bestanden, dass sie das erste Exemplar behält.','Sie hat es ihrem Bruder in Livno gezeigt. Der ist Lehrer.','t|Dann weiß ich jetzt, warum er seine Weihnachtskarten in Split drucken lässt.');
- return say(...(f.nTrust?['t|Dora hat meiner Frau 1935 auf dem Weg zur Entbindung den Wagen bezahlt. Vor dem Krankenhaus hat sie den Fahrer noch um vier Dinar heruntergehandelt.','Wie viel schuldest du ihr heute?','t|Zwei Töchter. Die vier Dinar habe ich ihr zurückgegeben.']:['t|Heut Mittag war der Herr hier für Niko. Dann kam einer für die Polizei. Ihr drei habt zusammen genau ein ehrliches Gesicht.','Ich habe eine Chance von eins zu drei?','t|Das Gesicht gehört deiner Mutter.']))
+ return talk('t','print.t','Ich kann beim Reden weiterarbeiten. Du auch?',()=>[
+  ['mann','Was hatte der Mann für ein Gesicht?',()=>{
+   f.pencils=true;note('Ein Kunde mit österreichischem Akzent kaufte sämtliche Formulare. Die beiden Bleistifte erinnern mich an Veit. Eine Vermutung.');
+   return say('t|Ich sehe die Leute immer nur bis zur Brusttasche. Zwei frisch gespitzte Stifte. Roter Staub unter den Nägeln. Deutsch, aus der Gegend von Graz.','In Wien hat ein Dozent bei jeder Vorlesung zwei Stifte gespitzt. Konrad Veit.','t|Meiner hieß Herr Doktor. Genau wie du und die halbe Stadt.')
+  }],
+  ['buch','Was schuldete dir Niko für mein Buch?',()=>say('t|Für deine Arbeit? Drei Monatslöhne. Die zweite Auflage ging auf mich.','Es gab eine zweite?','t|Auf dem ersten Titelblatt war ein R zu viel. Deine Mutter hat seinerzeit darauf bestanden, dass sie das erste Exemplar behält.','Sie hat es ihrem Bruder in Livno gezeigt. Der ist Lehrer.','t|Dann weiß ich jetzt, warum er seine Weihnachtskarten in Split drucken lässt.')],
+  f.nTrust?['risiko','Warum hast du das Risiko auf dich genommen?',()=>say('t|Dora hat meiner Frau 1935 auf dem Weg zur Entbindung den Wagen bezahlt. Vor dem Krankenhaus hat sie den Fahrer noch um vier Dinar heruntergehandelt.','Wie viel schuldest du ihr heute?','t|Zwei Töchter. Die vier Dinar habe ich ihr zurückgegeben.')]
+  :['ester','Du weißt, dass ich für Ester hier bin.',()=>say('t|Heut Mittag war der Herr hier für Niko. Dann kam einer für die Polizei. Ihr drei habt zusammen genau ein ehrliches Gesicht.','Ich habe eine Chance von eins zu drei?','t|Das Gesicht gehört deiner Mutter. Von dir hätte ich gern etwas Schriftliches.')]
+ ])
 }
 function nightShop(){
  npc('t',nightPrinter,'Er riecht nach Flieder. Der schwarze Rand unter seinen Nägeln hat die Seife überlebt.','mhLetter photo foil satz docket tape cleanTape nWhistle');
@@ -133,31 +135,36 @@ async function nightAnka(h){
  }
  
  if(!f.anka){
-  let a=await ask('a','Geht es um die Anschlüsse nach Wien?','Was ist dort los?','Ich suche eine Nachricht von Dora Winter.','Wie lange haben Sie heute Dienst?');
-  if(!a)return say('a|Seit dem Mittag legen sie dort alle auf, bevor ich meine Ansage beende. Jetzt weiß ich, was die Leute von meiner Stimme halten.','Sie haben eine Stimme, mit der man sich im Dunkeln zurechtfindet.','a|So eine hatte ich schon als Kind. Meine Mutter nannte es vorlaut.');
-  if(a===1)return say('a|Die letzte Frau Winter wollte ihr Telegramm nach dem dritten Wort zurück. Ihre Tochter hatte am Telefon „verlobt“ gesagt. Es war „verlobt gewesen“.','Meine Bekannte hat aus Mostar geschrieben.','a|Meine vorige Schicht hatte über dreihundert Eingänge. Alle mit einer eigenen Nummer.');
-  return say('a|Bis der Kollege mich ablöst oder bis ich ihn ablöse. Je nachdem, wer zuerst wieder aufwacht.')
+  return talk('a','post.a','Geht es um die Anschlüsse nach Wien?',()=>[
+   ['wien','Was ist dort los?',()=>say('a|Seit dem Mittag legen sie dort alle auf, bevor ich meine Ansage beende. Jetzt weiß ich, was die Leute von meiner Stimme halten.','Sie haben eine Stimme, mit der man sich im Dunkeln zurechtfindet.','a|So eine hatte ich schon als Kind. Meine Mutter nannte es vorlaut.')],
+   ['dora','Ich suche eine Nachricht von Dora Winter.',()=>say('a|Die letzte Frau Winter wollte ihr Telegramm nach dem dritten Wort zurück. Ihre Tochter hatte am Telefon „verlobt“ gesagt. Es war „verlobt gewesen“.','Meine Bekannte hat aus Mostar geschrieben.','a|Meine vorige Schicht hatte über dreihundert Eingänge. Alle mit einer eigenen Nummer.')],
+   ['dienst','Wie lange haben Sie heute Dienst?',()=>say('a|Bis der Kollege mich ablöst oder bis ich ihn ablöse. Je nachdem, wer zuerst wieder aufwacht.')]
+  ])
  }
  if(h==='tape')return say('a|„Zustellung an Lager III.“ Jedes Mal, wenn ich darüberstreiche, bleibt mir etwas Gelbes am Finger kleben.');
  if(h==='green')return say('a|Das Siegel ist trocken. Ich habe einmal zu früh zugegriffen. Meine Daumenkuppe hatte danach den Rang eines Abteilungsleiters.');
- let a=await ask('a','Im Amt bin ich für die Nacht zuständig. Für den Morgen ist hier niemand zuständig.','Wer hat für Ester angerufen?',f.nProof?'Sie und Ihr Vater haben dieselbe Nachtschicht?':'Wie viele Leute arbeiten nachts hier?','Ihr Nachtdienst dauert bis morgen früh?');
- if(!a)return say('a|Ein Mann mit einem Sprachfehler. Er setzte jedes Mal ab, bevor er „Lager“ sagte.','Vielleicht, weil das Wort nicht auf seinem Zettel stand.','a|Oder weil die Frau neben ihm ihren Finger auf der Zeile hatte. Ich konnte sie atmen hören.');
- if(a===1){
-  if(!f.nProof)return say('a|Ich, der Nachtwächter und der Spatz über dem mittleren Fenster. Der Spatz ist der Einzige mit Aussicht auf eine feste Stelle.');
+ return talk('a','post.a2','Im Amt bin ich für die Nacht zuständig. Für den Morgen ist hier niemand zuständig.',()=>[
+  ['anruf','Wer hat für Ester angerufen?',()=>say('a|Ein Mann mit einem Sprachfehler. Er setzte jedes Mal ab, bevor er „Lager“ sagte.','Vielleicht, weil das Wort nicht auf seinem Zettel stand.','a|Oder weil die Frau neben ihm ihren Finger auf der Zeile hatte. Ich konnte sie atmen hören.')],
+  f.nProof?['vater','Sie und Ihr Vater haben dieselbe Nachtschicht?',nightElder]
+  :['leute','Wie viele Leute arbeiten nachts hier?',()=>say('a|Ich, der Nachtwächter und der Spatz über dem mittleren Fenster. Der Spatz ist der Einzige mit Aussicht auf eine feste Stelle.')],
+  ['morgen','Ihr Nachtdienst dauert bis morgen früh?',()=>say('a|Ja. Mein Kollege heiratet morgen.','Und Sie haben ihn deshalb nach Hause geschickt?','a|Er fängt nur immer wieder von der Hochzeit an. Mir kam das Amt auf einmal so klein vor.')]
+ ])
+}
+async function nightElder(){
   if(f.delivered)return say('a|Dann wartet er wieder auf mich. Wenn man ihm die Wahrheit sagt, ist es genauso.');
   if(f.letterHome)return say('a|Der Holunder hat bei uns noch jeden Winter überstanden. Beim Vater bin ich mir von Jahr zu Jahr weniger sicher.');
   f.letterHome=true;note('Anka und ihr Vater haben einen alten Familienspruch. „Der Holunder blüht“ bedeutet, sie kommt allein nach Hause.');
   return say('a|Nach dem Tod meiner Mutter hat er mich im Morgengrauen abgeholt. „Der Holunder blüht“ heißt, er kann ohne mich heimgehen.','Es ist März.','a|Angefangen haben wir im Mai. Damals stimmte es.','Wir treffen ihn morgen früh am Bahnhof.','a|Für den alten Mann wäre das gerade früh genug.')
- }
- return say('a|Ja. Mein Kollege heiratet morgen.','Und Sie haben ihn deshalb nach Hause geschickt?','a|Er fängt nur immer wieder von der Hochzeit an. Mir kam das Amt auf einmal so klein vor.')
 }
 async function nightEsterPost(h){
  if(h==='tape')return nightPeel(true);
  if(h==='green')return say('e|Mein Name, meine Adresse, meine Unterschrift. Im Moment gefällt mir der Anblick besser als jedes Foto von mir.');
- const a=await ask('e','In dieser Halle hört man jedes Wort zweimal.','Hast du eine Ahnung, wer deinen Namen benutzt?','David. Wie lange kennst du ihn schon?',f.letterHome?'Bei euch gab es auch solche Sprüche?':'Was ist mit Dora und dir passiert?');
- if(a===0)return say('e|Mein Vetter und ich standen mal zwei Stunden vor dem Büro eines Mannes, der behauptete, er sei ich. Er stritt es ab.','Dass er du sei?','e|Dass ich es sei. Er hatte Papiere. Ich hatte einen steinernen Blumentopf.','Wer hat nachgegeben?','e|Der Topf.');
- if(a===1)return say('e|Sein erster Schrei war gleichzeitig mein erster Schultag. Niemand aus der Familie hat auf mein neues Kleid geachtet.','Und seither trägst du Schwarz?','e|Seither bin ich diejenige, die die Bilder macht.');
- return say(...(f.letterHome?['e|„Der Kaffee wird kalt.“ Das sagte bei uns die Tante, wenn sie einen Gast loswerden wollte.','Deine Tante hat bei meinem letzten Besuch dreimal frischen gebracht.','e|Meine Mutter hat jedes Mal heimlich den Ofen angeheizt.']:['e|Sie wollte die Fahrt ohne mich machen. Ich habe ihr vorgeworfen, sich immer zu überschätzen.','Und sie?','e|Sie hat mir recht gegeben. Und mich am Morgen vor einem leeren Bett stehen lassen.']))
+ return talk('e','post.e','In dieser Halle hört man jedes Wort zweimal.',()=>[
+  ['name','Hast du eine Ahnung, wer deinen Namen benutzt?',()=>say('e|Mein Vetter und ich standen mal zwei Stunden vor dem Büro eines Mannes, der behauptete, er sei ich. Er stritt es ab.','Dass er du sei?','e|Dass ich es sei. Er hatte Papiere. Ich hatte einen steinernen Blumentopf.','Wer hat nachgegeben?','e|Der Topf.')],
+  ['david','David. Wie lange kennst du ihn schon?',()=>say('e|Sein erster Schrei war gleichzeitig mein erster Schultag. Niemand aus der Familie hat auf mein neues Kleid geachtet.','Und seither trägst du Schwarz?','e|Seither bin ich diejenige, die die Bilder macht.')],
+  ['dora','Was ist mit Dora und dir passiert?',()=>say('e|Sie wollte die Fahrt ohne mich machen. Ich habe ihr vorgeworfen, sich immer zu überschätzen.','Und sie?','e|Sie hat mir recht gegeben. Und mich am Morgen vor einem leeren Bett stehen lassen.')],
+  f.letterHome&&['spruch','Bei euch gab es auch solche Sprüche?',()=>say('e|„Der Kaffee wird kalt.“ Das sagte bei uns die Tante, wenn sie einen Gast loswerden wollte.','Deine Tante hat bei meinem letzten Besuch dreimal frischen gebracht.','e|Meine Mutter hat jedes Mal heimlich den Ofen angeheizt.')]
+ ])
 }
 function nightPost(){
  npc('a',nightAnka,'An ihrem Finger ist ein heller Streifen, wo sie vor der Schicht den Ring abgezogen hat.','docket tape cleanTape green');
@@ -220,27 +227,27 @@ async function nightBranko(h){
  if(h==='nWhistle')return say('b|Den Lärm erkenne ich auch ohne Ton. Ein paar Tage war ich fest entschlossen, der Mutter des Jungen ein Akkordeon zu kaufen.','Weshalb das denn?','b|Ein Akkordeon trägt man ungern zum Bahnhof.');
  if(h==='tagB')return say(f.nTrunk?'b|Zwei Schlösser. Der Besitzer war offenbar schon einmal bei uns zu Gast.':'b|Einmal habe ich so eine Marke zusammen mit meiner Lohntüte abgegeben. Zum ersten Mal in sieben Jahren hatte ich abends Geld übrig.');
  if(h==='photo')return say('b|Die Straße hinter Imotski kenne ich. Unser Omnibus ist einmal an einem Ochsen gescheitert.','Er wollte nicht zur Seite?','b|Er wollte mit.');
- let a=await ask('b','Ich kann das ganze Land an seinen Koffern erkennen. Bei den Leuten ist es schwieriger.','War noch jemand wegen Frau Altarac hier?',f.letterHome&&!f.delivered?'Ich soll Sie von Anka grüßen. Bei Ihnen blüht schon der Holunder.':'Ist Ihre Tochter schon lange beim Fernamt?','Haben Sie eigentlich eine Lieblingsstrecke?');
- if(!a)return say('b|Ein Mann mit Hut. Wollte mir eine Fahrkarte abkaufen, die schon jemand benutzt hatte.','Einem Sammler sind alte Karten mehr wert als neue.','b|Ein Sammler, der sich für die Namen der Reisenden interessiert, hat bei mir Berufsverbot.');
- if(a===1&&f.letterHome&&!f.delivered){
-  f.delivered=true;note('Ich habe Ankas Gruß ausgerichtet. Ihr Vater lachte. Seine Mütze hängt noch am Haken.');
-  return say('b|Ach. Jetzt schon? Gestern war er noch voller Schnee.','Ich glaube, sie will Ihnen den Weg ersparen.','b|Seit ihrer Hochzeit habe ich acht Paar Schuhe durchgelaufen.','Sie sind stolz darauf.','b|Auf sie. Die Schuhe hatten früher bessere Sohlen.')
- }
- if(a===1)return say('b|Als kleines Kind hat sie uns beim Frühstück schon miteinander verbunden. Wir saßen alle drei am selben Tisch. Die Gebühr war ein halber Pfannkuchen.');
- return say('b|Die letzten drei Meter vorm Prellbock. Da sitzt der Reisende schon mit dem ganzen Wintermantel auf dem Schoß und zählt die Knöpfe. Noch einen Moment, dann sieht er, wer gekommen ist.')
+ return talk('b','station.b','Ich kann das ganze Land an seinen Koffern erkennen. Bei den Leuten ist es schwieriger.',()=>[
+  f.letterHome&&!f.delivered&&['holunder','Ich soll Sie von Anka grüßen. Bei Ihnen blüht schon der Holunder.',()=>{
+   f.delivered=true;note('Ich habe Ankas Gruß ausgerichtet. Ihr Vater lachte. Seine Mütze hängt noch am Haken.');
+   return say('b|Ach. Jetzt schon? Gestern war er noch voller Schnee.','Ich glaube, sie will Ihnen den Weg ersparen.','b|Seit ihrer Hochzeit habe ich acht Paar Schuhe durchgelaufen.','Sie sind stolz darauf.','b|Auf sie. Die Schuhe hatten früher bessere Sohlen.')
+  }],
+  ['altarac','War noch jemand wegen Frau Altarac hier?',()=>say('b|Ein Mann mit Hut. Wollte mir eine Fahrkarte abkaufen, die schon jemand benutzt hatte.','Einem Sammler sind alte Karten mehr wert als neue.','b|Ein Sammler, der sich für die Namen der Reisenden interessiert, hat bei mir Berufsverbot.')],
+  ['anka','Ist Ihre Tochter schon lange beim Fernamt?',()=>say('b|Als kleines Kind hat sie uns beim Frühstück schon miteinander verbunden. Wir saßen alle drei am selben Tisch. Die Gebühr war ein halber Pfannkuchen.')],
+  ['strecke','Haben Sie eigentlich eine Lieblingsstrecke?',()=>say('b|Die letzten drei Meter vorm Prellbock. Da sitzt der Reisende schon mit dem ganzen Wintermantel auf dem Schoß und zählt die Knöpfe. Noch einen Moment, dann sieht er, wer gekommen ist.')]
+ ])
 }
 async function nightEsterStation(h){
  if(h==='tagB'&&f.nTrunk&&!f.luggage)return nightOpen(true);
  if(h==='tagB'&&!f.nTrunk)return say('e|Das Stück hat fast genau den Umriss einer Nase, die ich am Sonntag für einen Pass ins Profil setzen sollte.');
  if(h==='nWhistle')return nightWhistle(true);
  if(h==='green')return say('e|Jemand hat seinen Daumen beim Siegeln in das Wachs gedrückt. Wer weiß, wie viele Familienbilder ich aufnehmen müsste, bis ich ihn wiederfinde.');
- if(!f.trains){
-  let a=await ask('e','Seit wir hier stehen, hat der Mann mit der Zeitung dreimal dieselbe Seite umgeschlagen.',f.nTrunk&&!f.luggage?'Dieser Koffer ist für uns beide bestimmt.':'Findest du, er beobachtet uns?','Hast du überhaupt ein Auge zugetan?','Was glaubst du, was uns in Mostar erwartet?');
-  if(!a&&f.nTrunk&&!f.luggage)return nightOpen(true);
-  if(!a)return say('e|Jetzt sieht er zu dir.','Ich winke einfach zurück.','e|Er winkt auch.','Vielleicht ist er höflich.','e|Dann ist er bestimmt nicht von der Polizei.');
-  if(a===1)return say('e|Zehn Minuten. Dann hat jemand im Schlaf Deutsch gesprochen.','Ich?','e|Du hast die ganze Zeit auf Französisch widersprochen.');
-  return say('e|Vor zwei Wochen schrieb mir Dora, sie habe einen Wagen. Ich hatte sie nur um einen Platz für eine Nacht gebeten.','Das ist eigentlich typisch für sie.','e|Seit ich Dora kenne, habe ich immer eine Zahnbürste in der Kameratasche.')
- }
+ if(!f.trains)return talk('e','station.e','Seit wir hier stehen, hat der Mann mit der Zeitung dreimal dieselbe Seite umgeschlagen.',()=>[
+  f.nTrunk&&!f.luggage&&['koffer','Dieser Koffer ist für uns beide bestimmt.',async()=>{await nightOpen(true);return ENDE}],
+  ['mann','Findest du, er beobachtet uns?',()=>say('e|Jetzt sieht er zu dir.','Ich winke einfach zurück.','e|Er winkt auch.','Vielleicht ist er höflich.','e|Dann ist er bestimmt nicht von der Polizei.')],
+  ['schlaf','Hast du überhaupt ein Auge zugetan?',()=>say('e|Zehn Minuten. Dann hat jemand im Schlaf Deutsch gesprochen.','Ich?','e|Du hast die ganze Zeit auf Französisch widersprochen.')],
+  ['mostar','Was glaubst du, was uns in Mostar erwartet?',()=>say('e|Vor zwei Wochen schrieb mir Dora, sie habe einen Wagen. Ich hatte sie nur um einen Platz für eine Nacht gebeten.','Das ist eigentlich typisch für sie.','e|Seit ich Dora kenne, habe ich immer eine Zahnbürste in der Kameratasche.')]
+ ]);
  if(f.verified)return say(f.warned?'e|Dein Bruder hat meinen Namen gewusst. Ob er wohl auch weiß, in welchem Abteil wir sitzen?':'e|Als ich vor vier Jahren neben dir im Zug saß, hast du den ganzen Weg geschlafen. Diesmal bin ich dran.');
  const a=await ask('e','Ich habe gerade den letzten Dinar für das Telefon in der Faust warm gehalten. Wie gut kennst du deinen Bruder heute?','Ich will sein Gesicht sehen, wenn er uns erkennt.','Ich rufe ihn an. Wenn er Dora noch erreichen kann, zählt jede Stunde.','David ist dein Vetter. Die Münze gehört dir.');
  f.warned=a===1;f.partner=a===2;

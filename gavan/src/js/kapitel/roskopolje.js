@@ -115,15 +115,13 @@ function kitchen(){
   if(k==='photo')return legend();
   if(k==='sketch')return say('m|Ach, der junge Mann mit der langen Nase.','Der bin ich.','m|Dann hatte ich wohl recht.');
   if(f.hLetter&&f.hShared&&!f.tale)return tale();
-  const a=await ask('m','Und? Bist du gekommen, um zu bleiben, oder um dich wieder zu verabschieden?',
-   f.tale?'Was hat dir Niko angeboten?':'Dora hat mich den Kleinen genannt.',
-   'Was hat Großmutter von Gavan erzählt?',
-   'Warum hast du ihm das Geld für Wien durchgehen lassen?');
-  if(a===0&&!f.hLetter)return say('m|So hat sie dich in der Schule schon aufgezogen.','Wir haben uns erst in Wien kennengelernt.','m|Eben. Die halbe Welt ist dir eine Schule. Vor drei Tagen hat einer an der Haustür behauptet, er käme in ihrem Auftrag.','Wie hieß er?','m|Er hat den Namen verwechselt.');
-  if(a===0&&f.tale)return say('m|Ein Haus in der Stadt, mit fließendem Wasser. Ich habe ihn gefragt, wie viel weniger es ohne ihn kostet.','Und?','m|Er hat gelacht. So kurz, dass ich mich heute noch frage, ob er geweint hat.');
-  if(a===0)return say('m|Dora weiß noch, wer an diesem Tisch zuerst zu essen bekommt. Dein Vater hätte es nie gewagt, eine Kruste vor einem Gast anzurühren.');
-  if(a===1)return legend();
-  f.cow=true;return say('m|Für den ersten Winter habe ich deinen Vater überredet, die Kuh zu verkaufen. Die nächsten vier hat Niko bezahlt.','Du hast gesagt, die Kuh wäre ausgerissen.','m|Und du hast mir aus Wien eine Anzeige für die Zeitung geschickt. Mit einem Bild von der falschen Kuh.');
+  return talk('m','kitchen.m','Und? Bist du gekommen, um zu bleiben, oder um dich wieder zu verabschieden?',()=>[
+   f.tale?['niko','Was hat dir Niko angeboten?',()=>say('m|Ein Haus in der Stadt, mit fließendem Wasser. Ich habe ihn gefragt, wie viel weniger es ohne ihn kostet.','Und?','m|Er hat gelacht. So kurz, dass ich mich heute noch frage, ob er geweint hat.')]
+   :['kleiner'+Number(!!f.hLetter),'Dora hat mich den Kleinen genannt.',()=>f.hLetter?say('m|Dora weiß noch, wer an diesem Tisch zuerst zu essen bekommt. Dein Vater hätte es nie gewagt, eine Kruste vor einem Gast anzurühren.')
+    :say('m|So hat sie dich in der Schule schon aufgezogen.','Wir haben uns erst in Wien kennengelernt.','m|Eben. Die halbe Welt ist dir eine Schule. Vor drei Tagen hat einer an der Haustür behauptet, er käme in ihrem Auftrag.','Wie hieß er?','m|Er hat den Namen verwechselt.')],
+   ['gavan','Was hat Großmutter von Gavan erzählt?',legend],
+   ['wien','Warum hast du ihm das Geld für Wien durchgehen lassen?',()=>{f.cow=true;return say('m|Für den ersten Winter habe ich deinen Vater überredet, die Kuh zu verkaufen. Die nächsten vier hat Niko bezahlt.','Du hast gesagt, die Kuh wäre ausgerissen.','m|Und du hast mir aus Wien eine Anzeige für die Zeitung geschickt. Mit einem Bild von der falschen Kuh.')}]
+  ])
  },'Im Ärmel ihres Kleids steckt eine blanke Nadel. Sie hat heute schon einmal etwas ausgebessert.','mail photo slice ledger sketch plan');
  npc('e',async k=>{
   if(k==='slice')return shareBread();
@@ -131,10 +129,11 @@ function kitchen(){
   if(k==='mail')return say('e|Dass sie statt „Jakov“ den Kleinen schreibt, ist gut. Selbst Vuk hat mich gefragt, wer der kleine Mann ist.');
   if(k==='photo')return legend();
   if(k==='parcel')return say('e|Ich würde auf dem Weg das ganze Brot aufessen.','Ich wusste, dass ich dir einmal etwas voraushaben würde.');
-  let a=await ask('e','In dieser Küche traue ich mich kaum, die Stimme zu heben.','Du bist hier öfter gewesen, als ich dachte.','Warum hat Dora dir vertraut?','Hast du eigentlich Hunger?');
-  if(!a)return say('e|Jeden Sommer nach der Grabung. Deine Mutter hat mich auf dem Rückweg hier übernachten lassen.','Und ich habe mich gewundert, woher sie alles wusste.','e|Sie wusste schon alles. Ich kam zum Schlafen.');
-  if(a===1)return say('e|Weil ich ihr Geld schuldete. Klingt komisch, aber wenn du das letzte Bett für jemanden bezahlst, musst du glauben, dass aus ihm noch was wird.');
-  return say(f.hShared?'e|Längst nicht mehr so schlimm. Der Kümmel hat mir gefehlt.':'e|Als ich zuletzt hier war, hat mich deine Mutter nicht vom Tisch gelassen, bevor ich die erste Scheibe gegessen hatte.');
+  return talk('e','kitchen.e','In dieser Küche traue ich mich kaum, die Stimme zu heben.',()=>[
+   ['oft','Du bist hier öfter gewesen, als ich dachte.',()=>say('e|Jeden Sommer nach der Grabung. Deine Mutter hat mich auf dem Rückweg hier übernachten lassen.','Und ich habe mich gewundert, woher sie alles wusste.','e|Sie wusste schon alles. Ich kam zum Schlafen.')],
+   ['dora','Warum hat Dora dir vertraut?',()=>say('e|Weil ich ihr Geld schuldete. Klingt komisch, aber wenn du das letzte Bett für jemanden bezahlst, musst du glauben, dass aus ihm noch was wird.')],
+   ['hunger'+Number(!!f.hShared),'Hast du eigentlich Hunger?',()=>say(f.hShared?'e|Längst nicht mehr so schlimm. Der Kümmel hat mir gefehlt.':'e|Als ich zuletzt hier war, hat mich deine Mutter nicht vom Tisch gelassen, bevor ich die erste Scheibe gegessen hatte.')]
+  ])
  },'Sie hat den schmalen Stuhl am Ofen gewählt. Der zieht als Einziger im Haus nicht.','slice sketch mail photo parcel plan');
  hot('bread','Bauernbrot',0,0,0,0,0,!f.bread?'Anschneiden':'Einpacken',async k=>{
   if(!f.bread){

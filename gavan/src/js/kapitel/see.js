@@ -56,16 +56,22 @@ async function bargain(k){
   await say('v|Ich habe den Motor, den Korb und zwei ausgeruhte Männer. Frau Winter hat Ihrer Mutter ein rotes Buch anvertraut.','Im Buch stehen Ihre Zahlungen. Für Erz haben Sie einen recht hohen Benzinverbrauch.','v|Die Abwehr will bei unserer Ankunft volle Tanks. Ihr Bruder hat der Ustaša dieselben Wagen für denselben Morgen versprochen.','Hat Berlin schon vom zweiten Geschäft erfahren?','v|Ich schätze sehr an Ihnen, dass man eine Frage selten zu Ende stellen muss.');
   note('Veit hat für die deutsche Abwehr Treibstoff und Lastwagen gekauft. Für dieselben Wagen ließ Niko die Ustaša bezahlen. Veit fürchtet den eigenen Bericht nach Berlin.');
  }
- const a=await ask('v',f.deal?'Bei meiner Offerte bleibt es.':'Was ist Ihnen eine Stunde Vorsprung wert?',f.deal?'Das Buch bleibt bei mir.':'Wenn Sie es lesen wollen, besuche ich Sie im Gefängnis.','Das Buch für den Aufzug. Abgemacht.','Warum haben Sie Niko überhaupt eingestellt?');
- if(a===2)return say('v|Er hat mich in Wien aufgesucht. Glauben Sie, er fragte nach dem Lohn?','Er hat nach mir gefragt.','v|Ob Sie gut genug wären. Ich sagte, für ein Stipendium würde es knapp. Im nächsten Monat hat er mir die erste Rechnung geschickt.','Und ich habe ihm vier Jahre lang Postkarten vom Stephansdom geschrieben.');
- if(a===1){
+ return talk('v',f.deal?'ruin.v2':'ruin.v',f.deal?'Bei meiner Offerte bleibt es.':'Was ist Ihnen eine Stunde Vorsprung wert?',()=>[
+  !f.deal&&['nein','Wenn Sie es lesen wollen, besuche ich Sie im Gefängnis.',()=>answerVeit(false)],
+  ['handel','Das Buch für den Aufzug. Abgemacht.',()=>answerVeit(true)],
+  ['niko','Warum haben Sie Niko überhaupt eingestellt?',()=>say('v|Er hat mich in Wien aufgesucht. Glauben Sie, er fragte nach dem Lohn?','Er hat nach mir gefragt.','v|Ob Sie gut genug wären. Ich sagte, für ein Stipendium würde es knapp. Im nächsten Monat hat er mir die erste Rechnung geschickt.','Und ich habe ihm vier Jahre lang Postkarten vom Stephansdom geschrieben.')]
+ ],f.deal?{gehen:'Das Buch bleibt bei mir.',abschied:['v|Dann haben wir einander wenigstens in diesem Punkt genau verstanden.']}:{gehen:'Das muss ich mir überlegen.'})
+}
+async function answerVeit(deal){
+ if(deal){
   drop('ledger');if(got('pin'))drop('pin');readyRig(true);
-  return say('Er blättert bis zum Eintrag vom dritten November. Den erkennt er sogar im Gehen.','e|Für den Preis hätte er uns bis nach Wien fahren können.','Er hat es in die Innentasche gesteckt. Direkt über der Stelle, wo man ein Gewissen vermuten würde.');
+  await say('Er blättert bis zum Eintrag vom dritten November. Den erkennt er sogar im Gehen.','e|Für den Preis hätte er uns bis nach Wien fahren können.','Er hat es in die Innentasche gesteckt. Direkt über der Stelle, wo man ein Gewissen vermuten würde.');
+  return ENDE
  }
- if(f.deal)return say('v|Dann haben wir einander wenigstens in diesem Punkt genau verstanden.');
  f.deal=true;f.traded=false;
  note('Ich habe Veits Angebot ausgeschlagen. Für den Augenblick wartet er noch am Schacht.');
- return say('v|Der Wunsch, ausgerechnet heute ein ehrlicher Mann zu sein, kommt uns beiden ungelegen.','Einem von uns immerhin zum ersten Mal.');
+ await say('v|Der Wunsch, ausgerechnet heute ein ehrlicher Mann zu sein, kommt uns beiden ungelegen.','Einem von uns immerhin zum ersten Mal.');
+ return ENDE
 }
 async function oldWinch(k){
  if(f.rig)return say('Der Korb hängt still. Bei jedem Windstoß reibt die Aufhängung am Rand.');

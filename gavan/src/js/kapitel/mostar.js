@@ -96,10 +96,11 @@ async function coastIbro(k){
  }
  if(k==='bill')return say('p|Seine Unterschrift ist echt. Sie ist an der Stelle extra fett, wo das Papier schon eingedrückt war.');
  if(k==='yHook'||k==='yFishing')return say('p|Meine erste Forelle hab ich mit einem Nagel gefangen. Mein Vater hat den ganzen Abend versucht, den Fensterladen zu richten.');
- const a=await ask('p','Wie lange bleibst du diesmal, Jakove?',f.pencils||f.yDriver?'Was hat Niko mit Veit zu tun?':'Was will der Deutsche an der Brücke?','Wie geht es deiner Familie?','Bis mir wieder einer Arbeit anbietet.');
- if(a===0)return say('p|'+(f.pencils||f.yDriver?'':'Veit? ')+'Wenn dein Bruder von Veit redet, sagt er „mein Geologe“. Wenn Veit von deinem Bruder spricht, sagt er „mein Fahrer“.','e|Die beiden müssten sich mal unterhalten.','p|Das tun sie dauernd. Ich habe den Eindruck, jeder hört bloß seinen eigenen Satz.');
- if(a===1)return say('p|Sead lernt jetzt bei deinem Bruder. Am Sonntag hat er sich extra die Hände eingeschmiert, damit ihn die Mädchen für einen Schlosser halten.','Und?','p|Seine Mutter hat ihn für einen Schweinehund gehalten. Den Anzug schrubbt sie immer noch.');
- return say('p|Wir hätten Arbeit. Nachts fährt einer von hier leere Kisten zum Bahnhof.','Ich habe einen Doktortitel.','p|Deshalb sage ich ja nachts.');
+ return talk('p','truck.p','Wie lange bleibst du diesmal, Jakove?',()=>[
+  ['veit',f.pencils?'Was hat Niko mit Veit zu tun?':'Was will der Deutsche an der Brücke?',()=>say('p|'+(f.pencils?'':'Veit? ')+'Wenn dein Bruder von Veit redet, sagt er „mein Geologe“. Wenn Veit von deinem Bruder spricht, sagt er „mein Fahrer“.','e|Die beiden müssten sich mal unterhalten.','p|Das tun sie dauernd. Ich habe den Eindruck, jeder hört bloß seinen eigenen Satz.')],
+  ['familie','Wie geht es deiner Familie?',()=>say('p|Sead lernt jetzt bei deinem Bruder. Am Sonntag hat er sich extra die Hände eingeschmiert, damit ihn die Mädchen für einen Schlosser halten.','Und?','p|Seine Mutter hat ihn für einen Schweinehund gehalten. Den Anzug schrubbt sie immer noch.')],
+  ['arbeit','Habt ihr hier Arbeit für mich?',()=>say('p|Hätten wir. Nachts fährt einer von hier leere Kisten zum Bahnhof.','Ich habe einen Doktortitel.','p|Deshalb sage ich ja nachts.')]
+ ])
 }
 
 function yard(){
@@ -144,9 +145,10 @@ function yard(){
   if(k==='bill')return coastLight(true);
   if(k==='tickets')return say('e|David sammelt Fahrscheine. Nach jeder Reise schickt er mir einen. Inzwischen kann ich an der Form des Lochs erkennen, welcher Schaffner Dienst hatte.');
   if(k==='weight')return say('e|Man kann sechs Menschen so schwer machen, dass in einem ganzen Land kein Platz mehr für sie ist. Dann schreibt einer „leer“ auf einen Zettel.');
-  const a=await ask('e','Ganz schön kalt hier, sobald die Sonne hinter den Dächern ist.','Was war am See, bevor du den Wagen gefunden hast?','Erinnerst du dich an unseren letzten Abend hier?','Wem vertraust du auf diesem Hof?');
-  if(a===0)return say('e|Ein Wagen ohne Licht ist an mir vorbeigefahren. Ich habe so viel Staub geschluckt, dass ich erst wieder atmen konnte, als ich am Wasser war.','Hast du jemanden erkannt?','e|Ich habe gehofft, dass David hinten sitzt und mir die Zunge herausstreckt. Es war niemand zu sehen.');
-  if(a===1)return say('e|Du hast mit einem Jungen gewettet, dass du von der Brücke springst.','Ich hatte den Anzug schon ausgezogen.','e|Du hast ihm dann fünf Dinar dafür gegeben, dass er es niemandem erzählt.','Vier.','e|Er wollte mir die Geschichte für drei verkaufen.');
-  return say('e|Ibro. Er hatte David zum Bajram versprochen, ihm einen Drachen zu bauen.','Hat er sein Wort gehalten?','e|Er hat ein Telegramm nach Wien geschickt. „Fenster auf.“ Zwei Minuten später war das Ding da. Mit dem Postboten.');
+  return talk('e','truck.e','Ganz schön kalt hier, sobald die Sonne hinter den Dächern ist.',()=>[
+   ['see','Was war am See, bevor du den Wagen gefunden hast?',()=>say('e|Ein Wagen ohne Licht ist an mir vorbeigefahren. Ich habe so viel Staub geschluckt, dass ich erst wieder atmen konnte, als ich am Wasser war.','Hast du jemanden erkannt?','e|Ich habe gehofft, dass David hinten sitzt und mir die Zunge herausstreckt. Es war niemand zu sehen.')],
+   ['abend','Erinnerst du dich an unseren letzten Abend hier?',()=>say('e|Du hast mit einem Jungen gewettet, dass du von der Brücke springst.','Ich hatte den Anzug schon ausgezogen.','e|Du hast ihm dann fünf Dinar dafür gegeben, dass er es niemandem erzählt.','Vier.','e|Er wollte mir die Geschichte für drei verkaufen.')],
+   ['vertrauen','Wem vertraust du auf diesem Hof?',()=>say('e|Ibro. Er hatte David zum Bajram versprochen, ihm einen Drachen zu bauen.','Hat er sein Wort gehalten?','e|Er hat ein Telegramm nach Wien geschickt. „Fenster auf.“ Zwei Minuten später war das Ding da. Mit dem Postboten.')]
+  ])
  },'Ester hat den Deckel auf dem Objektiv. Das ist ihre Art, Ibro in Ruhe zu lassen.','photo weight tickets bill');
 }

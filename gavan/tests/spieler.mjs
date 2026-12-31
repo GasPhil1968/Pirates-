@@ -28,8 +28,8 @@ export class Spieler{
   page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/AudioContext was not allowed|autoplay/i.test(m.text()))this.fehler.push('Konsole: '+m.text())});
   page.on('requestfailed',r=>{if(!r.url().startsWith('blob:'))this.fehler.push('Ladefehler: '+r.url().slice(0,120))});
  }
- static async starte(browser,{url=seiteVon(),faktor=10,touch=false,groesse=touch?{width:1180,height:820}:{width:1280,height:720},speicher=null,offline=false,...rest}={}){
-  const context=await browser.newContext({viewport:groesse,hasTouch:touch,isMobile:touch,deviceScaleFactor:1,locale:'de-DE',offline});
+ static async starte(browser,{url=seiteVon(),faktor=10,touch=false,groesse=touch?{width:1180,height:820}:{width:1280,height:720},ruhig=false,speicher=null,offline=false,...rest}={}){
+  const context=await browser.newContext({viewport:groesse,hasTouch:touch,isMobile:touch,deviceScaleFactor:1,locale:'de-DE',offline,reducedMotion:ruhig?'reduce':'no-preference'});
   if(speicher)await context.addInitScript(d=>{for(const [k,v] of Object.entries(d))if(localStorage.getItem(k)===null)localStorage.setItem(k,v)},speicher);
   if(faktor!==1)await context.addInitScript(zeitraffer,faktor);
   const page=await context.newPage();page.setDefaultTimeout(20000);
@@ -41,7 +41,8 @@ export class Spieler{
  stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],notizen:s?.notes.length||0,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
  async tippe(x,y){if(this.touch)await this.page.touchscreen.tap(x,y);else await this.page.mouse.click(x,y)}
  /* Sucht im Element eine Stelle, die wirklich getroffen wird. Gibt es keine, ist das Ziel für Spieler unerreichbar. */
- async treffe(wahl,name=wahl){
+ async treffe(wahl,name=wahl){const p=await this.frei(wahl,name);await this.tippe(p[0],p[1])}
+ async frei(wahl,name=wahl){
   const p=await this.page.evaluate(w=>{
    const e=[...document.querySelectorAll(w)].find(e=>e.getClientRects().length);if(!e)return null;
    const r=e.getBoundingClientRect(),n=9,frei=[];
@@ -55,28 +56,45 @@ export class Spieler{
   if(!p)throw Error(`Nicht vorhanden: ${name}`);
   if(!p.punkt)throw Error(`Vollständig verdeckt: ${name}`);
   if(p.frei<.4)this.verdeckt.set(name,Math.round(p.frei*100));
-  await this.tippe(p.punkt[0],p.punkt[1]);
+  return p.punkt
  }
  /* Führt Gespräche, Filme und Wege weiter, bis der Raum wieder frei ist.
-    antworten: Liste für die nächsten Fragen (Nummer oder Muster) oder eine Funktion. */
+    antworten: Liste für die nächsten Fragen (Nummer oder Muster) oder eine Funktion.
+    Ist die Liste verbraucht, gilt die erste Antwort. Aus einer Themenliste führt dann der Abschied. */
  async weiter(antworten=[]){
-  const offen=typeof antworten==='function'?null:[...antworten];let ruhe=0;
-  for(let n=0;n<6000;n++){
-   const z=await this.page.evaluate(()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),film:!!document.getElementById('skip')}));
+  const offen=typeof antworten==='function'?null:[...antworten];
+  for(let n=0;n<2000;n++){
+   /* Gewartet wird in der Seite: bis eine Zeile, ein Film oder eine Auswahl steht
+      oder der Raum über mehrere Takte frei bleibt. Zwischen zwei Gesprächen ist er
+      für einen Augenblick frei. */
+   const z=await this.page.evaluate(filme=>new Promise(fertig=>{
+    let ruhe=0;const ende=performance.now()+4e5;
+    const lies=()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),themen:!!document.querySelector('.topics'),film:!!document.getElementById('skip')});
+    const takt=()=>{
+     if(mode==='dlg'&&document.querySelector('.dlg'))return fertig(lies());
+     if(mode==='film'&&!filme&&document.getElementById('skip'))return fertig(lies());
+     if(['room','home','end','panel'].includes(mode)){if(++ruhe>3)return fertig({...lies(),frei:true})}else ruhe=0;
+     if(performance.now()>ende)return fertig({...lies(),haengt:true});
+     setTimeout(takt,60)
+    };
+    takt()
+   }),!!this.filme);
+   if(z.frei)return this.stand();
+   if(z.haengt)break;
    if(z.mode==='dlg'){
-    ruhe=0;
     if(z.wahl.length){
-     let a=!offen?antworten(z.wahl):offen.length?offen.shift():0;
+     let a=!offen?antworten(z.wahl,z.themen):offen.length?offen.shift():z.themen?z.wahl.length-1:0;
      if(a instanceof RegExp){const i=z.wahl.findIndex(t=>a.test(t));if(i<0)throw Error(`Antwort ${a} fehlt in: ${z.wahl.join(' | ')}`);a=i}
      a=Math.min(a,z.wahl.length-1);this.merke('      → '+z.wahl[a]);
      if(this.touch)await this.treffe(`[data-ans="${a}"]`);else await this.page.keyboard.press(String(a+1));
-    }else{this.zeilen++;if(this.touch)await this.treffe('.dlg .speech');else await this.page.keyboard.press('Space')}
-   }else if(z.mode==='film'){
-    ruhe=0;if(z.film&&!this.filme)await this.treffe('#skip').catch(()=>{});else await this.page.waitForTimeout(20)
-   }else if(['room','home','end','panel'].includes(z.mode)){
-    // Zwischen zwei Gesprächen ist der Raum für einen Augenblick frei.
-    if(++ruhe>1)return this.stand();await this.page.waitForTimeout(12)
-   }else{ruhe=0;await this.page.waitForTimeout(12)}
+    }else{
+     /* Auf dem Tablet wird jede vierte Zeile wirklich angetippt. Bei den übrigen prüft
+        frei(), dass die Zeile zu treffen wäre, und die Leertaste blättert schneller. */
+     if(this.touch&&this.zeilen%4)await this.frei('.dlg .speech');
+     if(this.touch&&this.zeilen%4===0)await this.treffe('.dlg .speech');else await this.page.keyboard.press('Space');
+     this.zeilen++
+    }
+   }else await this.treffe('#skip').catch(()=>{})
   }
   throw Error('Kein Ende in Sicht: '+JSON.stringify(await this.stand()))
  }

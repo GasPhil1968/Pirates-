@@ -1,14 +1,16 @@
 
 function portrait(id,active){let town=townIDs.includes(id),n=(town?townIDs:roles).indexOf(id),url=art(town?'townFaces':n<0?'faces':'cast'),bg=n<0?(id==='j'?'0 0':'100% 0'):`${n%3*50}% ${n>2?100:0}%`;
  return `<div class="face ${active?'active':'dim'}" style="${id==='p'?'transform:scaleX(-1)':''}"><i style="background-image:url('${url}');background-position:${bg};background-size:${n<0?'200% 100%':'300% 200%'}"></i></div>`}
-function speak(id,text,choices=[],other=''){
- openConversation();mode='dlg';owner=id;let second=id==='j'?other:id;
+/* Eine Zeile oder eine Auswahl. Ohne Text steht nur die Themenliste unten im Bild. */
+function speak(id,text,choices=[],other='',list=null){
+ openConversation();mode='dlg';owner=text?id:'';let second=id==='j'?other:id;
  if(second&&roomActors[second]){
  let delta=parseFloat(roomActors[second].style.left)-s.x;s.heading=delta<0?'W':'E';
  face(roomActors.j,delta);face(roomActors[second],-delta);s.dir=Math.sign(delta)||1;
  }
- for(let [k,a] of Object.entries(roomActors))pose(a,k===id?(k==='j'?2:k==='e'?2:1):0)
- el('speaking',`<div class="dlg ${second?'':'single'}"><div class="voices">${portrait('j',id==='j')}<div class="speech ${text.length>165?"verylong":text.length>124?"long":""}" aria-live="polite"><div class="eyebrow">${names[id]}</div>${text}${!choices.length?'<small>◆</small>':''}</div>${second?portrait(second,second===id):''}</div>${choices.length?'<div class="choices">'+choices.map((v,i)=>`<button data-ans="${i}">${v}</button>`).join('')+'</div>':''}</div>`);
+ for(let [k,a] of Object.entries(roomActors))pose(a,text&&k===id?(k==='j'?2:k==='e'?2:1):0)
+ const voices=text?`<div class="voices">${portrait('j',id==='j')}<div class="speech ${text.length>165?"verylong":text.length>124?"long":""}" aria-live="polite"><div class="eyebrow">${names[id]}</div>${text}${!choices.length?'<small>◆</small>':''}</div>${second?portrait(second,second===id):''}</div>`:'';
+ el('speaking',`<div class="dlg ${second?'':'single'}">${voices}${choices.length?`<div class="choices${list?' topics':''}">`+choices.map((v,i)=>`<button data-ans="${i}"${!list?'':i===choices.length-1?' class="leave"':list[i]?' class="asked" aria-description="schon gefragt"':''}>${v}</button>`).join('')+'</div>':''}</div>`);
  let a=roomActors[id];const my=++stamp;
  setTimeout(()=>{if(my===stamp&&a===roomActors[id])pose(a)},1270);
  return new Promise(resolve=>{
@@ -21,6 +23,21 @@ async function say(...lines){let other=lines.find(t=>t[1]==='|'&&t[0]!=='j')?.[0
  for(let l of lines){let id=l[1]==='|'?l[0]:'j';if(id!=='j')other=id;await speak(id,l[1]==='|'?l.slice(2):l,[],other)}
 }
 const ask=(id,text,...opt)=>speak(id,text,opt);
+/* Gespräch mit Themen. Nach jedem Thema kommt die Liste wieder, bis der Spieler geht.
+   Die Begrüßung fällt nur beim ersten Mal, gefragte Themen sind abgedunkelt und
+   bleiben wählbar. themen() wird jedes Mal neu gelesen: [[Kennung, Frage, Antwort], …].
+   Liefert eine Antwort ENDE, ist das Gespräch damit vorbei. */
+const ENDE='ende';
+async function talk(id,key,greeting,themen,{gehen='Ich sehe mich weiter um.',abschied=null}={}){
+ const asked=s.asked??={};let text=asked[key]?'':greeting;asked[key]=1;
+ for(;;text=''){
+  const list=themen().filter(Boolean),mark=t=>key+'.'+t[0];
+  const n=await speak(id,text,[...list.map(t=>t[1]),gehen],'',list.map(t=>!!asked[mark(t)]));
+  if(n>=list.length)return abschied&&!asked[key+'.tschuess']?(asked[key+'.tschuess']=1,say(...abschied)):undefined;
+  asked[mark(list[n])]=1;
+  if(await list[n][2]()===ENDE)return ENDE
+ }
+}
 function badge(){let [city,name]=rooms[s.room];el('badge',`<strong>${name}</strong><div class="eyebrow">${city}  ·  ${roman[s.ch]}</div>`);clearTimeout(autoHide);autoHide=setTimeout(()=>el('badge'),2900)}
 function place(room,x,dir=1,restore=false){
  const plan=world[room];

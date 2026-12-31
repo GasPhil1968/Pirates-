@@ -307,12 +307,22 @@ async function rahela(k){
  }
  if(k==='photo')return say('r|Das da ist deine Tasche. Wer hat sie eigentlich so hässlich geflickt?','Ich.','r|Entschuldige. Ich dachte, du hättest dafür bezahlt.');
  if(k==='mhLetter')return say('r|Ich weiß, woher die Nummer kommt. Mein ganzes Brennmaterial für Oktober waren alte Vordrucke aus der Druckerei Fenjer.');
- const a=await ask('r','Machst du mir die Freude und setzt dich für einen Augenblick?',
-   f.mhWitness&&!f.mhWet?'Hamdija hat etwas für Ester hinterlassen.':'Wie kam David ausgerechnet auf die Amsel?',
-   f.mhTrust===2?'Wer saß hier, als du den Koffer neu verschnürt hast?':'Was ist mit Esters Kamerakoffer geschehen?',
-   f.mhMessage?'Wann hat Hamdija bei dir schreiben gelernt?':'Warum dürfen die Leute hier Post empfangen?');
- if(a===0&&f.mhWitness&&!f.mhWet)return post();
- if(a===0){
+ return talk('r','cafe.r','Machst du mir die Freude und setzt dich für einen Augenblick?',()=>[
+  f.mhWitness&&!f.mhWet&&['brief','Hamdija hat etwas für Ester hinterlassen.',()=>post()],
+  ['amsel','Wie kam David ausgerechnet auf die Amsel?',blackbird],
+  ['koffer',f.mhTrust===2?'Wer saß hier, als du den Koffer neu verschnürt hast?':'Was ist mit Esters Kamerakoffer geschehen?',async()=>{
+   if(f.mhTrust!==2)await say('r|Ich habe den Bindfaden vom Griff gelöst und neu zugebunden. Er scheuerte das Leder durch.');
+   return say('r|Zwei Studenten, ein Postbote und ein Geiger. Ich kenne noch alle ihre Witze. Wo ihre Hände waren, weiß ich nicht.')
+  }],
+  ['post','Warum dürfen die Leute hier Post empfangen?',()=>say('r|Wenn bei dir zu Hause jemand erfährt, dass du woanders Arbeit suchst, kostet dich das womöglich deine Stelle.',
+   'Und bei dir fällt es nicht auf?',
+   'r|Bei mir fällt vor allem auf, wenn einer nicht kommt.')],
+  f.mhMessage&&['schreiben','Wann hat Hamdija bei dir schreiben gelernt?',()=>say('r|Letzten Herbst. Er wollte seiner Enkelin schreiben können, ohne dass seine Tochter ihm die Sätze glättet.',
+   'Ist das so schlimm?',
+   'r|Schon. Ein Mann, der beim Fluchen dreimal Luft holt, unterschreibt auf einmal mit „Hochachtungsvoll“.')]
+ ])
+}
+async function blackbird(){
   await say('r|Wegen des Vogels, den er als kleiner Junge immer gefüttert hat. Den hat er uns mit ins Haus gebracht.',
    'In einem Käfig?',
    'r|Im Ärmel. Ich vermisse seine Überraschungen. Wenn sein Mantel sich bewegte, hat man erst einmal die Katze ausgesperrt.');
@@ -323,17 +333,6 @@ async function rahela(k){
   if(b===0)return say('r|Dann hat Ester dir auch erzählt, wer die Rechnung für den Teppich bezahlt hat.','Nein.','r|Eben. Die ist noch offen.');
   if(b===1)return say('r|Das ist der Anzug seines Vaters. Das halbe Foto fehlt. Sonst hätte man die Kiste gesehen, auf der er stand.');
   return say('r|Eine Stunde genügt. Nach einer Stunde kennt man seine ganze Verwandtschaft. Und die vom Fußballverein gleich mit.');
- }
- if(a===1){
-  if(f.mhTrust!==2)await say('r|Ich habe den Bindfaden vom Griff gelöst und neu zugebunden. Er scheuerte das Leder durch.');
-  return say('r|Zwei Studenten, ein Postbote und ein Geiger. Ich kenne noch alle ihre Witze. Wo ihre Hände waren, weiß ich nicht.');
- }
- if(f.mhMessage)return say('r|Letzten Herbst. Er wollte seiner Enkelin schreiben können, ohne dass seine Tochter ihm die Sätze glättet.',
-   'Ist das so schlimm?',
-   'r|Schon. Ein Mann, der beim Fluchen dreimal Luft holt, unterschreibt auf einmal mit „Hochachtungsvoll“.');
- return say('r|Wenn bei dir zu Hause jemand erfährt, dass du woanders Arbeit suchst, kostet dich das womöglich deine Stelle.',
-   'Und bei dir fällt es nicht auf?',
-   'r|Bei mir fällt vor allem auf, wenn einer nicht kommt.');
 }
 async function card(){
  if(f.mhCard)return say('h|Der Umschlag ist zu. Wenn ich ihn noch einmal aufmache, muss ich den Satz neu schreiben.');
@@ -364,19 +363,17 @@ async function hamdija(k){
  if(k==='mhHammer')return say('h|Hat er den Kopf noch?','Ja.','h|Wenigstens einer von uns.');
  if(k==='photo')return say('h|Mit dem Bild könntest du beim Zoll eine ganze Ladung anmelden. Aber was drin war, kann ich dir nicht sagen.');
  if(k==='hand'||k==='mhGrip')return say('h|Die Finger liegen gut in der Hand. Weißt du, wie selten das ist?','Seither achte ich bei jedem Händedruck darauf.');
- const a=await ask('h','Sollen wir vor dem Reden einen Preis vereinbaren?',
-  f.mhWitness?'Wie hat David auf dich gewirkt?':'Die Lieferungen an Frau Levi. Wie rechnet ihr das ab?',
-  f.mhCard?'Was bekommt Hana noch außer dem Brief?':f.mhStrip?'Hast du dir für den Fototermin ein Hemd gekauft?':'Worauf achtest du, wenn du dich fotografieren lässt?',
-  'Was ist so besonders an diesen Tellern?');
- if(a===0&&f.mhWitness)return say('h|Er hat eine Taschenuhr ans Ohr gehalten. Fünf Minuten bevor der Wagen kam, hat er sie der Frau aus Wien in die Hand gedrückt.','Ein Geschenk?','h|Sie hat sie aufgezogen und ihm wiedergegeben. Er wollte wohl, dass sie für eine Minute die Hände aus den Taschen nimmt.');
- if(a===0)return say('h|Jeder in der Werkstatt hat sein Zeichen. Als ich meines machen durfte, hatte ich schon zwei Kinder.','Ein alter Brauch?','h|Ein geiziger Schwiegervater.');
- if(a===1&&f.mhCard)return say('h|Ein kleines Tablett. Es ist an einer Seite ein bisschen schief.','Absicht?','h|Die Seite hat sie schon selber gemacht. Ich lasse sie, wie sie ist.');
- if(a===1)return say('h|Ich habe ein einziges weißes Hemd. Die Ärmel sind zu lang. Fotografen hören aber bei den Schultern auf.',
-  'Da hast du Glück.',
-  'h|Bloß auf dem Bild. Beim Suppeessen schmecke ich, wo ich den Ärmel hatte.');
- return say('h|Du hörst gleich, ob einer sauber gearbeitet hat. Ein guter Teller hat nur einen Ton.',
-  'Das unterscheidet ihn schon mal von einem guten Professor.',
-  'h|Sag das deiner Mutter. Sie hat hier mal einen ganzen Nachmittag lang von deinem ersten Vortrag erzählt.');
+ return talk('h','bazaar.h','Sollen wir vor dem Reden einen Preis vereinbaren?',()=>[
+  f.mhWitness&&['david','Wie hat David auf dich gewirkt?',()=>say('h|Er hat eine Taschenuhr ans Ohr gehalten. Fünf Minuten bevor der Wagen kam, hat er sie der Frau aus Wien in die Hand gedrückt.','Ein Geschenk?','h|Sie hat sie aufgezogen und ihm wiedergegeben. Er wollte wohl, dass sie für eine Minute die Hände aus den Taschen nimmt.')],
+  ['zeichen','Die Lieferungen an Frau Levi. Wie rechnet ihr das ab?',()=>say('h|Jeder in der Werkstatt hat sein Zeichen. Als ich meines machen durfte, hatte ich schon zwei Kinder.','Ein alter Brauch?','h|Ein geiziger Schwiegervater.')],
+  f.mhCard?['hana','Was bekommt Hana noch außer dem Brief?',()=>say('h|Ein kleines Tablett. Es ist an einer Seite ein bisschen schief.','Absicht?','h|Die Seite hat sie schon selber gemacht. Ich lasse sie, wie sie ist.')]
+  :['hemd',f.mhStrip?'Hast du dir für den Fototermin ein Hemd gekauft?':'Worauf achtest du, wenn du dich fotografieren lässt?',()=>say('h|Ich habe ein einziges weißes Hemd. Die Ärmel sind zu lang. Fotografen hören aber bei den Schultern auf.',
+   'Da hast du Glück.',
+   'h|Bloß auf dem Bild. Beim Suppeessen schmecke ich, wo ich den Ärmel hatte.')],
+  ['teller','Was ist so besonders an diesen Tellern?',()=>say('h|Du hörst gleich, ob einer sauber gearbeitet hat. Ein guter Teller hat nur einen Ton.',
+   'Das unterscheidet ihn schon mal von einem guten Professor.',
+   'h|Sag das deiner Mutter. Sie hat hier mal einen ganzen Nachmittag lang von deinem ersten Vortrag erzählt.')]
+ ])
 }
 async function ester(k){
  if(k==='mhSlip')return say('e|Der Brief ist für mich? Er fühlt sich an wie ein Ziegelstein.','Der Umschlag hält das Papier zusammen.','e|Dann darfst du in meinem Namen den Umschlag ruinieren.');
@@ -386,14 +383,10 @@ async function ester(k){
  if(['mhRig','mhGrip','mhWire','mhHammer'].includes(k))return camera(k);
  if(k==='mhStrip')return say('e|Auf dem dritten Bild hat Hamdija gelacht, weil er dachte, ich wäre schon fertig. Das war ich auch. Dann habe ich eben noch eins gemacht.');
  if(f.mhGrain&&f.mhMessage){
-  if(k!=='mhLetter'){
-   const a=await ask('e','Wie viel Zeit bleibt uns noch, bevor die Läden schließen?',
-    'Genug für Doras Nachricht.',
-    'Noch einen Moment. Ich möchte dir etwas Persönliches sagen.',
-    'Ich bin noch verabredet. Wir sehen uns gleich.');
-   if(a===1)return oldPhoto();
-   if(a===2)return say('e|Ich lasse die Tür offen.');
-  }
+  if(k!=='mhLetter')return talk('e','studio.e2','Wie viel Zeit bleibt uns noch, bevor die Läden schließen?',()=>[
+   ['nachricht','Genug für Doras Nachricht.',async()=>{await ester('mhLetter');return ENDE}],
+   ['sommer','Noch einen Moment. Ich möchte dir etwas Persönliches sagen.',oldPhoto]
+  ],{gehen:'Ich bin noch verabredet. Wir sehen uns gleich.',abschied:['e|Ich lasse die Tür offen.']});
   if(!f.mhTold)await say('Hamdija hat alle sechs in Mostar gesehen. Bei der Waage von Nikos Fuhrhof. Samstag, kurz nach zwölf.',
    'e|Alle sechs? David auch?',
    'Er hat mit Dora auf einem Kessel gesessen.');
@@ -413,17 +406,14 @@ async function ester(k){
  if(k==='mhLetter')return say('e|Bei Fenjer arbeitet Vito Barišić. Und die Nummer sieht aus wie eine aus den Büchern deines Bruders.','Das dachte ich auch.','e|Ich will meinem Vetter nicht erklären müssen, dass ich mit einem falschen Bild den einzigen Zeugen verjagt habe.');
  if(k==='photo')return camera(k);
  if(k==='hand')return say('e|Ich hatte einen Moment lang Angst, der Rest des Körpers läge auch noch unter der Erde.','Darum hast du meine Hand gehalten?','e|Das habe ich dich glauben lassen.');
- const a=await ask('e','Was hast du auf dem Herzen, Jakov?',
-  f.mhWitness?'Hamdija hat David am Samstag gesehen.':'Hatte David am Samstag einen Treffpunkt mit dir verabredet?',
-  'Ich denke an den Sommer von damals.',
-  'Was ist aus der Kamera deines Vaters geworden?');
- if(a===0&&f.mhWitness){f.mhTold=true;return say('e|Wo?','Im Hof meines Bruders in Mostar. Er saß neben Dora.','e|Danke. So weiß ich jetzt wenigstens, dass sie ihn gefunden hat.')}
- if(a===0)return say('e|Am See. Wenn er vor mir dort ist, pfeift er zweimal. Er hat das früher jeden Abend unter meinem Fenster gemacht.',
-  'Auch im Winter?',
-  'e|Einmal kam er im Schlafanzug aus dem Haus, weil bei mir der Wasserkessel gepfiffen hat.');
- if(a===1)return oldPhoto();
- if(f.mhBellows)return say('e|Die Kamera ist noch immer die von meinem Vater. Die Lampe, das Objektiv, die Rückwand und das Stativ habe ich ersetzt.','Was ist von ihm?','e|Die Fingerabdrücke auf dem Schild.');
- return camera();
+ return talk('e','studio.e','Was hast du auf dem Herzen, Jakov?',()=>[
+  f.mhWitness&&['gesehen','Hamdija hat David am Samstag gesehen.',()=>{f.mhTold=true;return say('e|Wo?','Im Hof meines Bruders in Mostar. Er saß neben Dora.','e|Danke. So weiß ich jetzt wenigstens, dass sie ihn gefunden hat.')}],
+  ['treffpunkt','Hatte David am Samstag einen Treffpunkt mit dir verabredet?',()=>say('e|Am See. Wenn er vor mir dort ist, pfeift er zweimal. Er hat das früher jeden Abend unter meinem Fenster gemacht.',
+   'Auch im Winter?',
+   'e|Einmal kam er im Schlafanzug aus dem Haus, weil bei mir der Wasserkessel gepfiffen hat.')],
+  ['sommer','Ich denke an den Sommer von damals.',oldPhoto],
+  ['kamera','Was ist aus der Kamera deines Vaters geworden?',()=>f.mhBellows?say('e|Die Kamera ist noch immer die von meinem Vater. Die Lampe, das Objektiv, die Rückwand und das Stativ habe ich ersetzt.','Was ist von ihm?','e|Die Fingerabdrücke auf dem Schild.'):camera()]
+ ])
 }
 async function oldPhoto(){
  if(f.mhOld)return say('e|Bei schönem Wetter ist das Gasthaus bestimmt gar nicht so schön.','Ich habe es bei schönem Wetter noch nie gesehen.','e|Ich auch nicht.');

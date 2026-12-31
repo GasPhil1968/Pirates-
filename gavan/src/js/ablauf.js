@@ -1,7 +1,7 @@
 function castForRoom(){return world[s.room]?.cast()||[]}
 async function startChapter(c){
  const [room,x,dir]=[[],['museum',43,1],['truck',58,-1],['quay',54,-1],['kitchen',46,1],['ruin',47,1]][c];
- delete s.imported;s.ch=c;
+ delete s.imported;s.ch=c;s.asked={};
  await chapterMovie(c);place(room,x,dir);
  if(c===1){f.phase=1;await opening()}
  if(c===2)await mostarStart();

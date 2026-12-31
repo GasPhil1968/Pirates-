@@ -36,7 +36,7 @@ const reisen=[
   druck:'presse',wer:0,wachs:'lampe',telefon:2,koffer:'thema',pfeife:'ester',plan:'aushang',anruf:2,
   licht:'laterne',sead:2,fahrt:2,waesche:'buch',angebot:2,kuvert:'voll',durchschlag:'post',
   gavan:2,karte:'bild',haken:'griff',packen:'tuch',veit:'handel'},
- {name:'Vuk, ohne Handel',touch:true,
+ {name:'Vuk, ohne Handel',touch:true,ruhig:true,
   siegel:'tisch',berichtigung:1,abschied:0,relief:true,
   pulver:'tablett',zeichen:'buch',zeuge:0,post:'rahela',spiegel:'ester',korn:'leine',gestaendnis:0,karteK:0,gewicht:'hand',gewichtBei:'ester',bildZuerst:true,porträts:true,anrede:2,
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:0,holunder:true,koffer:'hand',pfeife:'pinzette',plan:'branko',anruf:1,
@@ -46,7 +46,7 @@ const reisen=[
 const enden=new Set();
 
 async function reise(browser,w,nr){
- const t0=Date.now(),sp=await Spieler.starte(browser,{url,touch:w.touch,laut,name:`[${nr}]`});
+ const t0=Date.now(),sp=await Spieler.starte(browser,{url,touch:w.touch,ruhig:w.ruhig,laut,name:`[${nr}]`});
  const stationen=[],bericht={nr,name:w.name,stationen,fehler:sp.fehler,protokoll:sp.protokoll};
  try{
   await sp.weiter();                                             // Vorspann bis zum Hauptmenü

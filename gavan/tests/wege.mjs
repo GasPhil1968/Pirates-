@@ -53,7 +53,7 @@ function basar(z,w){
    if(!f.mhMark&&w.zeichen==='teller')return {raum:'bazaar',ziel:'Kupferteller',mit:'mhOrder'};
    return {raum:'bazaar',ziel:'Hamdija Kovač',mit:'mhOrder',ant:[w.zeuge??0]}
   }
-  if(!f.mhWet)return w.post==='rahela'?{raum:'cafe',ziel:'Rahela Levi',ant:[0]}:{raum:'cafe',ziel:'Brieffächer'};
+  if(!f.mhWet)return w.post==='rahela'?{raum:'cafe',ziel:'Rahela Levi',ant:[/hinterlassen/]}:{raum:'cafe',ziel:'Brieffächer'};
   if(!f.mhOpen)return {raum:'cafe',ziel:'Tablett und Džezva',mit:'mhSlip'};
   if(!f.mhMessage)return {tablett:{raum:'cafe',ziel:'Tablett und Džezva',mit:'mhBlot'},teller:{raum:'bazaar',ziel:'Kupferteller',mit:'mhBlot'},amboss:{raum:'bazaar',ziel:'Amboss und Werkzeug',mit:'mhBlot'},ester:{raum:'studio',ziel:'Ester Altarac',mit:'mhBlot'}}[w.spiegel||'tablett'];
  };
@@ -72,13 +72,13 @@ function basar(z,w){
  if(w.porträts&&!f.mhStrip&&!f.mhCard)return {raum:'studio',ziel:'Fotoleine'};
  if(w.porträts&&hat(z,'mhStrip'))return {raum:'bazaar',ziel:'Hamdija Kovač',mit:'mhStrip',ant:[w.anrede??0]};
  if(w.hammerZurueck&&hat(z,'mhHammer'))return {raum:'bazaar',ziel:'Hamdija Kovač',mit:'mhHammer'};
- return w.zeilen?{raum:'studio',ziel:'Ester Altarac',mit:'mhLetter'}:{raum:'studio',ziel:'Ester Altarac',ant:[0]}
+ return w.zeilen?{raum:'studio',ziel:'Ester Altarac',mit:'mhLetter'}:{raum:'studio',ziel:'Ester Altarac',ant:[/Dora/]}
 }
 
 function nacht(z,w){
  const f=z.f;
  if(!f.nTrust)return {raum:'print',ziel:'Vito Barišić',mit:'mhLetter'};
- if(w.stifte&&!f.pencils)return {raum:'print',ziel:'Vito Barišić',ant:[0]};
+ if(w.stifte&&!f.pencils)return {raum:'print',ziel:'Vito Barišić',ant:[/Gesicht/]};
  if(!f.carbon){
   if(!hat(z,'satz')){
    if(!hat(z,'foil'))return {raum:'print',ziel:'Violetter Bogen'};
@@ -91,13 +91,13 @@ function nacht(z,w){
  if(!f.tape)return {raum:'post',ziel:'Telegraf mit Papierrolle'};
  if(!f.nPeeled)return w.wachs==='ester'?{raum:'post',ziel:'Ester Altarac',mit:'tape'}:{raum:'print',ziel:'Lampe am Pult',mit:'tape'};
  if(!f.nProof)return {raum:'post',ziel:'Anka Marić',mit:'cleanTape'};
- if(w.holunder&&!f.letterHome)return {raum:'post',ziel:'Anka Marić',ant:[1]};
+ if(w.holunder&&!f.letterHome)return {raum:'post',ziel:'Anka Marić',ant:[/Nachtschicht/]};
  if(!f.wires)return {raum:'post',ziel:'Diensttelefon',ant:[w.telefon??0]};
  if(!f.green)return {raum:'post',ziel:'Postfächer'};
  if(!f.branko)return {raum:'station',ziel:'Branko Perić',mit:'green'};
- if(w.holunder&&!f.delivered)return {raum:'station',ziel:'Branko Perić',ant:[1]};
+ if(w.holunder&&!f.delivered)return {raum:'station',ziel:'Branko Perić',ant:[/Holunder/]};
  if(!f.nTrunk)return {raum:'station',ziel:'Reisegepäck',mit:'tagB'};
- if(!f.luggage)return {ester:{raum:'station',ziel:'Ester Altarac',mit:'tagB'},thema:{raum:'station',ziel:'Ester Altarac',ant:[0]}}[w.koffer]||{raum:'station',ziel:'Roter Koffer',mit:'hand'};
+ if(!f.luggage)return {ester:{raum:'station',ziel:'Ester Altarac',mit:'tagB'},thema:{raum:'station',ziel:'Ester Altarac',ant:[/Koffer/]}}[w.koffer]||{raum:'station',ziel:'Roter Koffer',mit:'hand'};
  if(!f.nStub){
   if(w.pfeife==='pinzette'){if(!hat(z,'nTongs'))return {raum:'print',ziel:'Setzkasten'};return {kombi:['nWhistle','nTongs']}}
   return {raum:'station',ziel:'Ester Altarac',mit:'nWhistle'}
@@ -160,7 +160,7 @@ function polje(z,w){
  const f=z.f;
  if(!f.hLetter)return {raum:'kitchen',ziel:'Mama · Kata Soldo',mit:'mail'};
  if(!f.hShared)return hat(z,'slice')?{raum:'kitchen',ziel:'Ester Altarac',mit:'slice'}:{raum:'kitchen',ziel:'Bauernbrot'};
- if(w.kuh&&!f.cow)return {raum:'kitchen',ziel:'Mama · Kata Soldo',ant:f.tale?[2]:[w.gavan??0]};
+ if(w.kuh&&!f.cow)return {raum:'kitchen',ziel:'Mama · Kata Soldo',ant:f.tale?[/Geld für Wien/]:[w.gavan??0]};
  if(!f.tale)return {raum:'kitchen',ziel:'Mama · Kata Soldo',ant:[w.gavan??0]};
  if(w.haken==='wegzehrung'&&!hat(z,'ledger')&&!hat(z,'padded')&&!hat(z,'parcel')){
   if(!hat(z,'loaf'))return {raum:'kitchen',ziel:'Bauernbrot'};
@@ -187,8 +187,8 @@ function see(z,w){
  if(z.room==='ruin'){
   if(!f.dora)return {raum:'ruin',ziel:'Verschütteter Eingang'};
   if(!f.rig){
-   if(w.veit==='handel'&&!f.deal)return {raum:'ruin',ziel:'Dr. Konrad Veit',ant:[1]};
-   if(w.veit==='nein'&&!f.deal)return {raum:'ruin',ziel:'Dr. Konrad Veit',ant:[0]};
+   if(w.veit==='handel'&&!f.deal)return {raum:'ruin',ziel:'Dr. Konrad Veit',ant:[/Abgemacht/]};
+   if(w.veit==='nein'&&!f.deal)return {raum:'ruin',ziel:'Dr. Konrad Veit',ant:[/Gefängnis/]};
    if(!hat(z,'pin'))return {raum:'ruin',ziel:'Säule am Schacht',mit:'hook'};
    return {raum:'ruin',ziel:'Alte Seilwinde',mit:'pin'}
   }

@@ -70,7 +70,7 @@ function confirmIt(title,desc,done,back){
  $on('yes',()=>{el('panel');done()});$on('no',back)
 }
 async function fresh(){
- cleanUI();s={v:1,ch:1,room:'museum',x:43,dir:1,bag:[],notes:[],flags:{}};f=s.flags;
+ cleanUI();s={v:1,ch:1,room:'museum',x:43,dir:1,bag:[],notes:[],asked:{},flags:{}};f=s.flags;
  await startChapter(1);idle()
 }
 function loadGame(data){
@@ -115,9 +115,9 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
  const key=e.key.toLowerCase();
  if(key==='escape'){
- if(mode==='film')skipMovie?.();else if(panelClose)panelClose();else if(mode==='fan'||selected)idle();else if(['room','moveFree'].includes(mode))pause();return}
+ if(mode==='film')skipMovie?.();else if(mode==='dlg')one('.topics .leave')?.click();else if(panelClose)panelClose();else if(mode==='fan'||selected)idle();else if(['room','moveFree'].includes(mode))pause();return}
  if(mode==='dlg'){
- if(advancer&&[' ','enter'].includes(key)){e.preventDefault();advancer()}else if(['1','2','3','4'].includes(key))one(`[data-ans="${+key-1}"]`)?.click();return}
+ if(advancer&&[' ','enter'].includes(key)){e.preventDefault();advancer()}else if(/^[1-9]$/.test(key))one(`[data-ans="${+key-1}"]`)?.click();return}
  if(!['room','moveFree'].includes(mode))return;
  if(key==='m'&&s.ch===1)travel();if(key==='i')bag();if(key==='f')journal();if(key==='h')$('eye')?.click()
 });
