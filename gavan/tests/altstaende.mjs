@@ -49,7 +49,7 @@ for(const [name,stand] of Object.entries(alt)){
 for(const [bis,frei] of [[1,1],[2,4],[3,5],[4,6],[5,7]])jobs.push({name:`Kapitelmenü nach V4-Kapitel ${bis}`,async lauf(sp,meldet){
  await sp.treffe('#chapters','Kapitel');
  const offen=await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].filter(b=>!b.disabled).length);
- if(offen!==frei)meldet(`${offen} Kapitel offen statt ${frei}`);
+ if(offen!==frei+1)meldet(`${offen} Einträge offen statt ${frei+1} mit dem Auftakt`);
  await sp.treffe(`[data-ch="${frei}"]`,'Kapitel '+frei);
  const z=await sp.weiter();if(z.ch!==frei||z.room!==anfaenge[frei])meldet(`Start in Kapitel ${z.ch}, ${z.room}`)
 },speicher:Object.fromEntries(Array.from({length:bis},(_,i)=>['gavan41-v4-start'+(i+1),text(alt['start'+(i+1)])]))});
@@ -57,7 +57,7 @@ for(const [bis,frei] of [[1,1],[2,4],[3,5],[4,6],[5,7]])jobs.push({name:`Kapitel
 /* Beschädigte oder fremde Einträge dürfen den Start nicht verhindern. */
 jobs.push({name:'Beschädigte Einträge',async lauf(sp,meldet){
  if(await sp.page.evaluate(()=>!!document.getElementById('resume')))meldet('„Fortsetzen“ erscheint trotz unbrauchbarer Stände');
- await sp.treffe('#new','Neues Spiel');const z=await sp.weiter();if(z.ch!==1||z.room!=='museum')meldet('Neues Spiel startet nicht')
+ await sp.treffe('#new','Neues Spiel');const z=await sp.weiter();if(z.ch!==0||z.room!=='saal')meldet('Neues Spiel startet nicht')
 },speicher:{'gavan41-v4-auto':'{"ch":9,"flags":{},"bag":[]}','gavan41-v4-1':'null','gavan41-v2-2':'kein JSON','gavan41-v4-start2':'{"ch":2}'}});
 
 const browser=await chromium.launch({args:['--mute-audio']}),offen=[...jobs];let fehler=0;

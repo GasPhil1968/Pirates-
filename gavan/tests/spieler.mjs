@@ -39,7 +39,7 @@ export class Spieler{
   return sp
  }
  merke(t){this.protokoll.push(t);if(this.laut)console.log('   ',this.name,t)}
- stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
+ stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,tuer:s?.room==='lake'&&typeof krumm==='function'?krumm('tuer'):null,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
  /* Im Zeitraffer wäre schon ein gewöhnliches Tippen ein langes Drücken. Darum wartet das Spiel beim Tippen länger. */
  async geduld(ms){if(this.faktor>1)await this.page.evaluate(ms=>{if(typeof griff!=="undefined")griff.lang=ms},ms)}
  async tippe(x,y){await this.geduld(430*this.faktor*4);if(this.touch)await this.page.touchscreen.tap(x,y);else await this.page.mouse.click(x,y)}
@@ -83,6 +83,7 @@ export class Spieler{
     const lies=()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),themen:!!document.querySelector('.topics'),film:!!document.getElementById('skip'),tafel:document.querySelector('#movie .tafel')?.innerText.trim().replace(/\s*\n\s*/g,' / ')||'',zwischen:!!document.getElementById('zwischen')});
     const takt=()=>{
      if(mode==='dlg'&&document.querySelector('.dlg'))return fertig(lies());
+     if(mode==='hand'&&document.querySelector('.handtisch'))return fertig({...lies(),hand:true});
      if(mode==='film'&&!filme&&document.getElementById('skip'))return fertig(lies());
      if(['room','home','end','panel'].includes(mode)){if(++ruhe>3)return fertig({...lies(),frei:true})}else ruhe=0;
      if(performance.now()>ende)return fertig({...lies(),haengt:true});
@@ -93,6 +94,10 @@ export class Spieler{
    if(z.tafel&&z.tafel!==this.tafeln.at(-1))this.tafeln.push(z.tafel);
    if(z.frei)return this.stand();
    if(z.haengt)break;
+   if(z.hand){
+    /* Die Bronzehand: Der Plan steht als {hand:[0,0,0,1,0],gelenk:2} unter den Antworten. Ohne Plan wird sie erst falsch eingesetzt und dann weggesteckt. */
+    const plan=offen&&typeof offen[0]==='object'&&!(offen[0] instanceof RegExp)?offen.shift():null;await this.stelle(plan);continue
+   }
    if(z.mode==='dlg'){
     if(z.wahl.length){
      let a=!offen?antworten(z.wahl,z.themen):offen.length?offen.shift():z.themen?z.wahl.length-1:0;
@@ -112,6 +117,17 @@ export class Spieler{
    }else await this.treffe('#skip').catch(()=>{})
   }
   throw Error('Kein Ende in Sicht: '+JSON.stringify(await this.stand()))
+ }
+ async stelle(plan){
+  this.merke('      Hand: '+JSON.stringify(plan));
+  const jetzt=()=>this.page.evaluate(()=>({finger:[...document.querySelectorAll('[data-finger]')].map(b=>+(b.getAttribute('aria-pressed')==='true')),gelenk:[...document.querySelectorAll('[data-gelenk]')].findIndex(b=>b.getAttribute('aria-checked')==='true'),offen:mode==='hand',lage:document.querySelector('.lage')?.textContent}));
+  if(!plan){const vorher=(await jetzt()).lage;await this.treffe('#handEin','Hand einsetzen');const z=await jetzt();if(z.offen){if(z.lage===vorher)this.fehler.push('Die Hand sagt nicht, was falsch ist');await this.treffe('#handWeg','Hand zurück')}return}
+  const z=await jetzt();
+  for(const [i,k] of plan.hand.entries())if(k!==z.finger[i]){if(this.touch||i%2)await this.treffe(`[data-finger="${i}"]`,'Finger '+i);else await this.page.keyboard.press(String(i+1))}
+  if(plan.gelenk!==undefined&&plan.gelenk!==z.gelenk)await this.treffe(`[data-gelenk="${plan.gelenk}"]`,'Gelenk '+plan.gelenk);
+  await this.treffe('#handEin','Hand einsetzen');const da=await jetzt();
+  if(da.offen!==!!plan.falsch)throw Error('Die Hand passt nicht: '+da.lage);
+  if(da.offen)await this.treffe('#handWeg','Hand zurück')
  }
  async waehle(k){await this.treffe('#bag','Tasche');await this.treffe(`[data-prop="${k}"]`,'Tasche: '+k);const w=await this.page.evaluate(()=>selected);if(w!==k)throw Error(`${k} ist nicht ausgewählt`)}
  async ziel(name,{mit=null,ansehen=false,ant=[]}={}){

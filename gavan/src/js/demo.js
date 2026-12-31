@@ -13,6 +13,6 @@
  function demoEnde(c){
   sound('end');mode='end';cleanUI();scenePic('sarajevo');S.scene('court');
   el('movie',`<section class="finish"><div class="eyebrow">Ende der Demo &nbsp; · &nbsp; Kapitel ${roman[c]} folgt</div><h2>${chapterNames[c]}</h2>${ausblick[c].map(t=>`<p>${t}</p>`).join('')}<div class="actions">${opt('demoNeu','Noch einmal spielen')}${opt('demoMenue','Hauptmenü')}</div><p class="endcredit">FG ARKADA &nbsp; · &nbsp; Ein Abenteuer mit Jakov Soldo</p></section>`);
-  $on('demoNeu',fresh);$on('demoMenue',menu)
+  $on('demoNeu',()=>fresh());$on('demoMenue',menu)
  }
 }

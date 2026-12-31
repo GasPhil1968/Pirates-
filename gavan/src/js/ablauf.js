@@ -3,14 +3,14 @@ async function startChapter(c){
  const [room,x,dir,bag]=beginnings[c];
  delete s.imported;s.ch=c;s.asked={};s.bag=[...bag];f=s.flags=carried(s.flags,c);
  await chapterMovie(c);place(room,x,dir);
- await [,opening,mahaStart,nightStart,mostarStart,splitStart,homeStart,hillStart][c]();
+ await [saalStart,opening,mahaStart,nightStart,mostarStart,splitStart,homeStart,hillStart][c]();
  write('start'+c,s);badge()
 }
 async function resumeOld(){
  await startChapter(s.ch);
  idle();badge();notice('Älterer Stand · Einstieg am Anfang dieses Kapitels',4200)
 }
-function objective(){return [,museumQuestion,mahaObjective,pressObjective,mostarQuestion,splitQuestion,homeQuestion,hillQuestion][s.ch]()}
+function objective(){return [saalQuestion,museumQuestion,mahaObjective,pressObjective,mostarQuestion,splitQuestion,homeQuestion,hillQuestion][s.ch]()}
 function refusal(held,z){
  if(f.epi)return 'Nicht jetzt.';
  if(z.verb==='Gehen')return 'Auf Reisen bleibe ich gern in der Nähe meines Gepäcks.';
@@ -36,7 +36,7 @@ function refusal(held,z){
 }
 async function combine(a,b){
  if(f.epi)return say('Das bleibt, wie es ist.');
- const test=[,museumCombine,mahaCombine,pressCombine,mostarCombine,splitCombine,homeCombine,hillCombine][s.ch];
+ const test=[null,museumCombine,mahaCombine,pressCombine,mostarCombine,splitCombine,homeCombine,hillCombine][s.ch];
  const reply=test?.(a,b);if(reply)return reply;
  const keys=[a,b];
  if(keys.includes('hand')&&keys.includes('photo'))return say('Dasselbe Loch am Handgelenk. Auf dem Foto liegt mein Daumen genau darüber.');

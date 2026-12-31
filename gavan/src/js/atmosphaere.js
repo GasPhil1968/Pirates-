@@ -100,6 +100,13 @@
       glow(49.7,44,31,16,'255,212,117,.61',2.25,0,'lamp');
       motes(14,35,27.2,5.6,2.04);motes(12,39,19.5,2.7,6);
     }
+    // Derselbe Strahl, aber kein Regen: Am 22. März ist der Himmel klar.
+    function saal() {
+      add('beam',32.25,8.65,9.7,22.9,2.25,{clipPath:'polygon(0 93%,100% 0,100% 72%,0 100%)'},air,0);
+      add('gate',42.74,9.23,14.02,16.33,2.25,{clipPath:'polygon(0 0,100% 0,100% 100%,0 97%)'},air,0);
+      glow(32.4,30.77,3.8,6.53,'255,234,143,.82',2.25,0,'lamp');
+      motes(14,35,27.2,5.6,2.04);
+    }
     function truck() {
       glow(8.76,32.96,9.45,17.4,'255,197,32,.72',2.17,-1.7);
       glow(8.84,33.11,2.7,4.1,'255,248,181,.91',2.17,-1.7);
@@ -197,7 +204,7 @@
       water(44.2,29.52,1.43,6.76,6,'rgba(247,217,154,.55)',.61);
       water(49,33.23,1.7,3.8,3,'rgba(244,210,140,.43)',.58);
     }
-    const scenes={museum,truck,lake,archive,quay,inn,kitchen,ruin,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
+    const scenes={saal,museum,truck,lake,archive,quay,inn,kitchen,ruin,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
     if (Object.prototype.hasOwnProperty.call(scenes,id)) scenes[id]();
     layer.replaceChildren(air);
   };

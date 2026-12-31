@@ -34,11 +34,11 @@ pruefe(z.caches.length===1&&z.caches[0]===version,`Ein Speicher mit der Fassung 
 await sp.context.setOffline(true);anfragen.length=0;
 await sp.page.reload({waitUntil:'load'});await sp.weiter();
 await sp.treffe('#new','Neues Spiel');let lage=await sp.weiter();
-pruefe(lage.mode==='room'&&lage.room==='museum','Ohne Netz startet ein neues Spiel');
+pruefe(lage.mode==='room'&&lage.room==='saal','Ohne Netz startet ein neues Spiel');
 pruefe(!anfragen.length,'Ohne Netz geht keine Anfrage an den Server');
 await sp.page.reload({waitUntil:'load'});await sp.weiter();
 await sp.treffe('#resume','Fortsetzen');lage=await sp.weiter();
-pruefe(lage.mode==='room'&&lage.room==='museum','Der Spielstand überlebt das Neuladen ohne Netz');
+pruefe(lage.mode==='room'&&lage.room==='saal','Der Spielstand überlebt das Neuladen ohne Netz');
 
 /* 3. Eine neue Fassung löst die alte ab, der Spielstand bleibt. */
 await sp.context.setOffline(false);
@@ -59,7 +59,7 @@ try{
  fs.copyFileSync(path.join(ordner,'index.html'),path.join(allein,'index.html'));
  const d=await Spieler.starte(browser,{url:seiteVon(path.join(allein,'index.html')),offline:true,ruhig:true,touch:true});await d.weiter();
  await d.treffe('#new','Neues Spiel');lage=await d.weiter();
- pruefe(lage.mode==='room'&&lage.room==='museum','Die einzelne index.html läuft ohne Netz und ohne Begleitdateien');
+ pruefe(lage.mode==='room'&&lage.room==='saal','Die einzelne index.html läuft ohne Netz und ohne Begleitdateien');
  const aussen=await d.page.evaluate(()=>performance.getEntriesByType('resource').map(e=>e.name).filter(n=>/^https?:/.test(n)));
  pruefe(!aussen.length,'Sie fragt nichts aus dem Netz an');fehler.push(...d.fehler);await d.ende()
 }finally{fs.rmSync(allein,{recursive:true,force:true})}

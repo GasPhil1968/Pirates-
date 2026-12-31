@@ -51,7 +51,7 @@ async function reise(browser,w,nr){
   }
   await sp.treffe('#chapters','Kapitel');
   const n=await sp.page.evaluate(()=>document.querySelectorAll('[data-ch]').length);
-  await sp.treffe('[data-ch="1"]','Kapitel I');let z=await sp.weiter();
+  await sp.treffe('[data-ch="0"]','Auftakt');let z=await sp.weiter();
   while(z.mode!=='end'){kapitel.push(z.ch);z=await spieleAbschnitt(sp,wege,{feldbuch:nr===1})}
   if(kapitel.length!==n)throw Error(`${n} Kapitel im Menü, ${kapitel.length} gespielt`);
   tafel=await sp.page.evaluate(()=>[...document.querySelectorAll('.finish .eyebrow,.finish h2,.finish p:not(.endcredit)')].map(e=>e.textContent).join(' | '));
@@ -60,7 +60,7 @@ async function reise(browser,w,nr){
   await sp.treffe('#demoMenue','Hauptmenü');z=await sp.weiter();if(z.mode!=='home')throw Error('Kein Hauptmenü nach der Schlusstafel');
   await sp.treffe('#resume','Fortsetzen');z=await sp.weiter();if(z.mode!=='room'||z.ch!==kapitel.at(-1))throw Error('Fortsetzen führt nicht zurück ins letzte Kapitel');
   z=await spieleAbschnitt(sp,wege);if(z.mode!=='end')throw Error('Die Schlusstafel kommt kein zweites Mal');
-  await sp.treffe('#demoNeu','Noch einmal spielen');z=await sp.weiter();if(z.ch!==1||z.mode!=='room'||z.bag.length)throw Error('Kein neuer Anfang')
+  await sp.treffe('#demoNeu','Noch einmal spielen');z=await sp.weiter();if(z.ch!==0||z.mode!=='room'||z.bag.length)throw Error('Kein neuer Anfang')
   /* Die getrennte Leitung gehört zur Prüfung und ist kein Fehler des Spiels. */
   if(w.ohneNetz)sp.fehler=sp.fehler.filter(t=>!/ERR_INTERNET_DISCONNECTED/.test(t))
  }catch(e){sp.fehler.push(e.message);await sp.page.screenshot({path:path.join(ergebnis,`demo-abbruch-${nr}.png`)}).catch(()=>{})}

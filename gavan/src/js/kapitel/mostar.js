@@ -94,7 +94,7 @@ async function coastLight(viaCamera){
  }else{
   sound('paper');await say('So dicht am Lampenglas riecht das Papier nach verbranntem Haar.','p|Das ist dein Ärmel, Herr Doktor.');
  }
- f.weighed=true;drop('bill');take('weight');sound('reveal');
+ f.weighed=true;weg('licht',viaCamera?'ester':'laterne');drop('bill');take('weight');sound('reveal');
  note('Der Frachtbrief für Wagen 17 war die Schreibunterlage für den Wiegeschein. Zwischen Meldung und Ausfahrt liegen vierhundert Kilo Unterschied. Als Fahrer ist Sead Hadžić eingetragen.');
  await say('In den Rillen auf der Rückseite steht „Wagen 17, Ausfahrt am 22. März, 3.260 Kilo“. Darunter steht ein Fahrer.','e|Vierhundert Kilo Luft. Die haben in Mostar wohl einen besonders schweren Frühling.','S. Hadžić. Das ist Ibros Junge. Der kann doch noch gar nicht fahren.');
 }

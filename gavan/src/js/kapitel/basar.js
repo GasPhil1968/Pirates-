@@ -59,7 +59,7 @@ async function tray(k){
  }
  if(f.mhMessage)return say('Die Kerben sind trocken. Rahela hat einen Faden darumgebunden, damit niemand sie herauspoliert.');
  if(!got('mhDust')&&!f.mhTab){
-  take('mhDust');sound('paper');
+  take('mhDust');weg('pulver','tablett');sound('paper');
   return say('Sogar in der Falz des Tabletts ist feines Kaffeemehl. Mehr als ein Tütchen voll.','r|Ich lasse keinen Handwerker mehr meine Mühle reinigen.')
  }
  sound('steam');return say('Die Džezva dampft. Sogar die Unterseite des Tabletts ist blank. Ich sehe mich darin bis zum Hemdkragen.')
@@ -75,7 +75,7 @@ async function book(k){
  if(k==='mhStub')return say('Die Ziffern im Buch bezeichnen nur die Tage. Die Kunden haben ein Bild als Unterschrift. Hier glänzt bloß ein Fleck.');
  if(k==='mhOrder')return identify('book');
  if(!got('mhDust')&&!f.mhTab){
-  sound('paper');take('mhDust');
+  sound('paper');take('mhDust');weg('pulver','buch');
   return say('Zwischen zwei Seiten steckt ein Tütchen frisch gemahlener Kaffee.','r|Das war mein Lesezeichen.','Die Seite riecht sogar stärker als der Kaffee von gestern.','r|Der Kaffee von gestern hat sich als Lesezeichen nicht bewährt.')
  }
  if(f.mhMark)return say('Hamdija schuldet Rahela seit drei Jahren einen Fildžan. Sie hat ihm jedes Jahr Zinsen in Zucker berechnet.');
@@ -83,7 +83,7 @@ async function book(k){
 }
 async function identify(where){
  if(f.mhMark)return say('Hamdijas Tulpe. Selbst der winzige Riss neben dem Stiel ist da.');
- f.mhMark=true;sound('paper');
+ f.mhMark=true;weg('zeichen',where);sound('paper');
  if(where==='book')await say('„H. K.“ und eine Tulpe mit einem abgebrochenen Blatt. Das gleiche Zeichen wie auf dem Bon.',
   'r|Hamdija Kovač, aus der Kazandžiluk. Dabei hat er geschworen, nie wieder mit der Nachtbahn aus Mostar zu kommen.',
   'Wegen der harten Bänke?',
@@ -132,7 +132,7 @@ async function post(k){
   'David saß auf Hamdijas Kessel. Die Delle hat er sich mit einer Frau aus Wien geteilt.',
   'r|Da hat er als Kind schon drin gesessen. Damals konnte man den Deckel noch drüberlegen.');
  if(f.mhTrust===1)await say('r|Heute früh hätte ich dir für diesen einen Satz mein Kaffeehaus gegeben. Nun bin ich froh, dass wir uns erst nachmittags begegnet sind.');
- f.mhWet=true;take('mhSlip');
+ f.mhWet=true;take('mhSlip');weg('post',k==='rahela'?'platz':'griff');
  await say('Das Papier ist steif wie ein Brett. Die ganze Hülle klebt am Inhalt.','r|Sein erster selbst geklebter Umschlag. Der Mann hat genug Leim für eine Kommode genommen.');
  await say('r|Fach elf ist frei. Sag das Ester.','Für wen?','r|Das weiß sie.');
  note('Hamdijas blauer Brief ist an den Rändern so fest verklebt, dass das Papier beim Öffnen reißt.')
@@ -169,7 +169,7 @@ async function mirror(where){
  else if(where==='plates')await say('In der Rückseite des großen Tellers spiegelt sich die Schrift. Der Name unten ist jetzt deutlich.');
  else if(where==='bench')await say('Glatt wie Glas. Dein poliertes Kupfer ist besser als mein Rasierspiegel.','h|So siehst du auch aus.');
  else await say('In Esters kleinem Schminkspiegel wird aus dem letzten Wort ein Name.');
- sound('reveal');drop('mhBlot');take('mhLetter');f.mhMessage=true;
+ sound('reveal');drop('mhBlot');take('mhLetter');f.mhMessage=true;weg('spiegel',where==='studio'?'ester':'kupfer');
  await say('„Fenjer · Soldo 43/B · zweiter Bogen für Ester · Dora.“','Der Rest des B steht sogar noch auf Hamdijas Abschrift. Eine halbe Quittung über elf Kaffeelöffel.');
  if(where==='tray')await say('r|Fenjer druckt die Fahrtenbücher für die Spedition deines Bruders.','Wieso weißt du das?','r|Weil bei mir beim Frühstück jeder vergisst, dass ich Ohren habe.');
  if(where==='plates'||where==='bench')await say('h|Ich war mir bei dem B nicht sicher. Deshalb habe ich sogar den kleinen Tintenfleck oben abgezeichnet.');
@@ -242,7 +242,7 @@ async function camera(k){
  }
  f.mhBellows=true;
  const bronze=k==='mhGrip';
- f.mhHand=bronze;drop(k);if(bronze)take('hand');else take('mhHammer');
+ f.mhHand=bronze;weg('gewicht',bronze?'bronze':'hammer');drop(k);if(bronze)take('hand');else take('mhHammer');
  sound('fit');
  if(bronze)await say('Das Ding hängt an der Öse. Nun bleibt der Verschluss offen.',
   'e|Ist das unsere Bronze?',
@@ -276,10 +276,10 @@ async function bath(k){
   'e|Ich hatte vier Jahre Zeit, dir vieles zu erzählen. Du warst ein schwieriges Publikum.');
  sound('water');take('mhProof');note('Die Schlaufen auf der Vergrößerung erinnern uns beide an Mama. Sie hat auch Ester schon so einen Verband angelegt.');
 }
-async function inspect(){
+async function inspect(wo){
  if(f.mhGrain)return say('Die Konturen laufen sauber in den Schatten aus. Die Hand war auf dem Glas.');
  if(!got('mhProof'))return say('Auf dem kleinen Abzug verliert sich die ganze Hand in einem blassen Fleck.');
- f.mhGrain=true;drop('mhProof');sound('glass');
+ f.mhGrain=true;drop('mhProof');weg('korn',wo);sound('glass');
  if(!f.mhStrip)await say('e|Die beiden Beispiele für die Schüler stammen von mir. Der Bräutigam ist hineingeklebt. Die Tauben habe ich wegretuschiert.');
  await say('Beim Bild mit dem Brautpaar ist das Muster an der Schulter unterbrochen. Der Schnitt liegt genau im dunklen Stoff.',
   'e|Und dort, wo ich die Tauben weggemalt habe?',
@@ -297,7 +297,7 @@ async function inspect(){
  note('Das Korn an Hand und Tür ist durchgehend. An Esters Übungsbildern sind Schnitt und Retusche erkennbar, an der Vergrößerung vom See nicht.');
 }
 async function line(k){
- if(k==='mhProof')return inspect();
+ if(k==='mhProof')return inspect('leine');
  if(k==='mhBlot')return say('Im Glanz des Papiers sehe ich mich höchstens als dunklen Fleck.');
  if(k==='photo')return say('Das Bild vom See ist kleiner als die Proben. Der Verband darauf passt unter meinen Fingernagel.');
  if(f.mhStrip)return say('Ein Bräutigam, der gar nicht da war, und ein Dach ohne Tauben. Zwei Bilder aus Esters Kurs über Retuschen.');
@@ -325,7 +325,7 @@ async function rahela(k){
  if(k==='photo')return say('r|Das da ist deine Tasche. Wer hat sie eigentlich so hässlich geflickt?','Ich.','r|Entschuldige. Ich dachte, du hättest dafür bezahlt.');
  if(k==='mhLetter')return say('r|Ich weiß, woher die Nummer kommt. Mein ganzes Brennmaterial für Oktober waren alte Vordrucke aus der Druckerei Fenjer.');
  return talk('r','cafe.r','Machst du mir die Freude und setzt dich für einen Augenblick?',()=>[
-  f.mhWitness&&!f.mhWet&&['brief','Hamdija hat etwas für Ester hinterlassen.',()=>post()],
+  f.mhWitness&&!f.mhWet&&['brief','Hamdija hat etwas für Ester hinterlassen.',()=>post('rahela')],
   ['amsel','Wie kam David ausgerechnet auf die Amsel?',blackbird],
   ['koffer',f.mhTrust===2?'Wer saß hier, als du den Koffer neu verschnürt hast?':'Was ist mit Esters Kamerakoffer geschehen?',async()=>{
    if(f.mhTrust!==2)await say('r|Ich habe den Bindfaden vom Griff gelöst und neu zugebunden. Er scheuerte das Leder durch.');
@@ -401,7 +401,7 @@ async function ester(k){
  }
  if(k==='mhSlip')return say('e|Der Brief ist für mich? Er fühlt sich an wie ein Ziegelstein.','Der Umschlag hält das Papier zusammen.','e|Dann darfst du in meinem Namen den Umschlag ruinieren.');
  if(k==='mhBlot')return mirror('studio');
- if(k==='mhProof')return inspect();
+ if(k==='mhProof')return inspect('ester');
  if(k==='mhSleeve')return say('e|Darin ist noch kein Bild zu sehen. Bloß eine Schicht, die sich an das Licht erinnert.');
  if(['mhRig','mhGrip','mhWire','mhHammer'].includes(k))return camera(k);
  if(k==='mhStrip')return say('e|Auf dem dritten Bild hat Hamdija gelacht, weil er dachte, ich wäre schon fertig. Das war ich auch. Dann habe ich eben noch eins gemacht.');
@@ -479,7 +479,7 @@ window.mahaCombine=function(a,b){
  if(both('mhWire','hand'))return rig('hand');
  if(both('mhWire','mhHammer'))return rig('mhHammer');
  if(both('mhProof','photo')){
-  if(s.room==='studio')return inspect();
+  if(s.room==='studio')return inspect('tasche');
   return say('Der Verband liegt auf beiden Abzügen an derselben Stelle. Ob jemand nachgeholfen hat, sehe ich mit bloßem Auge nicht.');
  }
  if(both('photo','mhLetter'))return say('Der Kotflügel auf dem Foto, der Firmenname auf Doras Nachricht. Beides gehört meinem Bruder.');

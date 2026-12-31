@@ -167,7 +167,7 @@ function dress(id,x,y,scale=1,dir=1){
 }
 function players(){
  el('people');roomActors={};ground=null;scenery=[];
- if(s.room==='threshold')return;
+ if(!world[s.room])return;
  const plan=world[s.room],cast=castForRoom();
  ground=makeGround(plan,cast);makeOccluders(cast);
  const [x,y]=ground.halt(pxX(s.x),pxY(s.y));

@@ -5,10 +5,24 @@
    sind die Antworten für das, was auf dem Weg in den Raum geschieht.
    Mit w.fragen stellt der Wegweiser auch die Fragen, die niemand stellen muss. */
 
-export const abschnitt=z=>['','museum','basar','nacht','mostar','split','polje','see'][z.ch];
+export const abschnitt=z=>['auftakt','museum','basar','nacht','mostar','split','polje','see'][z.ch];
 const hat=(z,...k)=>k.some(x=>z.bag.includes(x));
 /* Der erste Punkt der Liste, der noch offen ist: [Kennung, Frage davor oder null, Schritt]. */
 const offeneFrage=(z,liste)=>liste.find(([k,vor])=>!z.gefragt[k]&&(!vor||z.gefragt[vor]))?.[2];
+
+/* w.hand: 'strahl' oder 'lejla' · w.saal: Antworten auf die Fragen des Abends · w.stift, w.bleistift: hinsehen, aufheben */
+function auftakt(z,w){
+ const f=z.f,fragen=w.saal||[0,0,0,0,0];
+ if(z.room==='prologue')return {ziel:'Auslöser'};
+ if((f.dia||0)<2)return {ziel:'Diaprojektor'};
+ if(!f.veit){
+  if(!hat(z,'hand'))return {ziel:'Bronzehand'};
+  return w.hand==='lejla'?{ziel:'Lejla Babić',mit:'hand',ant:fragen}:{ziel:'Diaprojektor',mit:'hand',ant:[{hand:[0,0,0,0,0]},...fragen]}
+ }
+ if(w.stift&&!f.stift)return {ziel:w.hand==='lejla'?'Lejla Babić':'Diaprojektor',mit:'hand'};
+ if(w.bleistift&&!f.bleistift)return {ziel:'Letzter Platz am Gang'};
+ return {ziel:'Diaprojektor'}
+}
 
 function museum(z,w){
  const f=z.f;
@@ -22,6 +36,7 @@ function museum(z,w){
   if(f.eBook&&!f.unlocked&&!z.gefragt['lab.l.adresse'])return {raum:'lab',ziel:'Lejla Babić',ant:[/danach fragt/]}
  }
  if(w.relief&&!f.stone)return {raum:'court',ziel:'Relief am Stećak'};
+ if(w.relief&&!f.steinhand&&hat(z,'hand'))return {raum:'court',ziel:'Relief am Stećak',mit:'hand',ant:[{hand:[0,0,0,1,1]}]};
  if(!f.file)return {raum:'archive',ziel:'Fundkartei'};
  if(!f.unlocked){
   if(hat(z,'key'))return {raum:'archive',ziel:'Plattenschrank',mit:'key'};
@@ -248,11 +263,11 @@ function see(z,w){
   if(!f.sign&&!w.brotZuerst)return {raum:'lake',ziel:'Spalt unter der Tür'};
   if(!f.fed)return {raum:'lake',ziel:'Spalt unter der Tür',mit:'parcel'};
   if(!hat(z,'fixedHand'))return {kombi:['button','hand']};
-  return {raum:'lake',ziel:'Bronzebeschlag',mit:'fixedHand'}
+  return {raum:'lake',ziel:'Bronzebeschlag',mit:'fixedHand',ant:[...(w.falscheHand&&!w.falsch?(w.falsch=1,[{hand:[1,1,1,1,1],gelenk:1,falsch:true}]):[{hand:z.tuer,gelenk:2}])]}
  }
  return {raum:'threshold',ziel:w.ende==='riegel'?'Der Riegel':'Nikos Hand',schluss:true}
 }
-export const wegweiser={museum,basar,nacht,mostar,split,polje,see};
+export const wegweiser={auftakt,museum,basar,nacht,mostar,split,polje,see};
 
 /* Wie man innerhalb eines Abschnitts den Raum wechselt. */
 export async function geheNach(sp,z,raum,unterwegs){

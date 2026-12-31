@@ -1,0 +1,33 @@
+/* Auftakt und Feldbuch: das Dia auf der Leinwand, die leeren Reihen, die Leisten im Buch. */
+#changes .dia{position:absolute;left:42.6%;top:9.1%;width:14.4%;height:17.4%;overflow:hidden;background:#cdb98f}
+#changes .dia i{position:absolute;inset:0;background-size:290.9% 240%;background-position:15.87% 0;filter:sepia(.75) brightness(1.02);transition:transform .5s ease-in-out}
+#changes .dia b{position:absolute;left:24%;top:-6%;width:52%;aspect-ratio:1;filter:brightness(0) blur(.12cqw);opacity:.86}
+#changes .dia b.krumm{clip-path:polygon(0 0,71% 0,71% 24%,62% 44%,100% 38%,100% 100%,0 100%)}
+#changes .dia .prop{display:block;width:100%;height:100%}
+#changes .saaldunkel{position:absolute;inset:0;background:#070614c9;animation:appear .5s}
+#changes .feld.stuehle{left:23%;top:75%;width:52%;height:21%;background:repeating-linear-gradient(90deg,#1b131d 0 2.6cqw,#2b1c24 2.6cqw 3.4cqw)}
+.vorspann{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;background:#0908166b;animation:appear .9s;text-shadow:0 .36cqw 1cqw #0b0813}
+.vorspann h1{margin:1.6cqw 0 0;font:700 7.4cqw/.96 Lora,Georgia,serif;letter-spacing:-.043em;color:#ffedc5}
+.vorspann em{font-size:6.4cqw;font-style:normal;color:#f8bf79}
+.vorspann .eyebrow{color:#f6cb90}
+/* Im Saal sprechen die Leute unter der Leinwand, damit man das Bild sieht. */
+#stage[data-raum=saal] .dlg{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.7cqw;padding-bottom:var(--bottom);box-sizing:border-box}
+#stage[data-raum=saal] .dlg .voices{position:relative;top:auto;left:auto}
+#stage[data-raum=saal] .dlg .choices{position:relative;order:-1;left:auto;bottom:auto;transform:none}
+/* Leisten oben am Buch */
+.leisten{position:absolute;left:3.4cqw;bottom:100%;display:flex;gap:.5cqw}
+.leisten button{min-height:min(44px,4.35cqw);padding:.3cqw 1.6cqw;font:700 1.42cqw Lato,sans-serif;color:#efdcbb;background:#5d3a2b;border:1px solid #977350;border-bottom:0;border-radius:.5cqw .5cqw 0 0;touch-action:manipulation}
+.leisten button.an{background:#f3dfb8;color:#4d2a1e}.leisten small{font-weight:400;font-size:1.25cqw;opacity:.85;margin-left:.3cqw}
+.book{grid-template-rows:minmax(0,1fr)}.diary{grid-template-rows:minmax(0,1fr)}.diary .ganz{grid-column:1/-1;min-height:0;display:flex;flex-direction:column}
+.fassungen{display:grid;gap:.95cqw 1.4cqw;align-items:start;font:1.5cqw/1.28 Georgia,serif;overflow:auto;touch-action:pan-y;grid-template-columns:8.4cqw 21cqw 1.25fr 1fr}
+.fassungen>:nth-child(4n+3){margin-left:6.6cqw}
+.fassungen b{font:700 1.28cqw/1.45 Lato,sans-serif;color:#844021}
+.fassungen h3{font:700 1.85cqw/1.2 Lora,Georgia,serif;margin:0 0 .3cqw;color:#2e2832}.fassungen .offen{opacity:.45}
+.diary .reliefs{margin:auto 0 0;font-size:1.5cqw;color:#633720;font-style:italic;max-width:31cqw}
+.wegeliste{columns:2;column-gap:6.4cqw;column-fill:auto;min-height:0;flex:1;overflow:auto;touch-action:pan-y}
+.diary .wegeliste p{display:grid;grid-template-columns:5.6cqw 1fr;margin:0 0 .75cqw;font-size:1.36cqw;line-height:1.32;break-inside:avoid}
+.wegeliste b{font:700 1.2cqw/1.5 Lato,sans-serif;color:#844021}.wegeliste i{opacity:.6}
+.diary .ganz h2{margin:.2cqw 0 1cqw}
+/* Das Relief über der Mulde */
+.zeichen{margin:0 0 .4cqw}.zeichen i{display:inline-grid;place-items:center;font:1.12cqw Lato,sans-serif;color:#d9c6ae;border:1px dashed #a98556;padding:.4cqw .9cqw;background-size:cover}
+.zeichen i[style]{width:7cqw;height:7cqw;border-style:solid;padding:0}

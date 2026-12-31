@@ -1,0 +1,24 @@
+/* Die Bronzehand aus der Nähe, siehe hand.js. */
+.handtisch{position:relative;width:86%;height:88%;display:grid;grid-template-columns:41% 1fr;gap:2.4cqw;padding:2cqw 2.6cqw;color:var(--ivory);background:linear-gradient(135deg,#252036,#0e1022);border:1px solid #dbad73;outline:1px solid #c69b635f;outline-offset:-.57cqw;box-shadow:0 1.4cqw 4cqw #08061099}
+.handtisch .x{position:absolute;right:1cqw;top:1cqw;z-index:3}
+.handfeld{position:relative;align-self:center;aspect-ratio:1;background:radial-gradient(circle at 46% 52%,#7d6f6a66,transparent 66%)}
+.bronze{position:absolute;inset:0;transition:transform .34s ease-out,filter .34s}
+.bronze[data-dreh="0"]{transform:scaleX(-1);filter:brightness(.62)}.bronze[data-dreh="1"]{transform:scaleX(.5);filter:brightness(.84)}
+.bronze i{position:absolute;inset:0;background-repeat:no-repeat}
+.bronze .finger{cursor:pointer;transition:transform .24s ease-out,filter .24s;transform:rotate(var(--dreh)) scaleY(1) rotate(calc(var(--dreh)*-1))}
+.bronze .finger.krumm{transform:rotate(var(--dreh)) scaleY(.5) rotate(calc(var(--dreh)*-1));filter:brightness(.72)}
+.handfeld.nein{animation:handnein .34s}@keyframes handnein{25%{transform:translateX(-.7cqw)}60%{transform:translateX(.5cqw)}}
+.fehltbild{position:absolute;left:0;right:0;bottom:-.4cqw;text-align:center;font:1.15cqw Lato,sans-serif;color:#d9c6ae;opacity:.75}
+.handwerk{display:flex;flex-direction:column;min-height:0}
+.handwerk h2{font:700 2.4cqw/1.2 Lora,Georgia,serif;margin:.4cqw 3cqw .5cqw 0}
+.handwerk .lage{min-height:4.4cqw;margin:0 0 .5cqw;font-size:1.6cqw;line-height:1.35}
+.fingerreihe{display:grid;grid-template-columns:repeat(6,1fr);gap:.7cqw}
+.fingerreihe button{grid-column:span 2}.fingerreihe button:nth-child(4){grid-column:2/span 2}
+.fingerreihe button,.gelenkreihe button{min-height:6cqw;padding:.4cqw;color:var(--ivory);background:#17152b;border:1px solid #a98556;font:1.5cqw/1.2 Lato,sans-serif;cursor:pointer;touch-action:manipulation}
+.fingerreihe b{display:block;font-weight:700}.fingerreihe small{font-size:1.25cqw;color:#d9b884}
+.fingerreihe .krumm{background:#5a3a22;border-color:#fbcc8c}
+.gelenkreihe{display:grid;grid-template-columns:repeat(3,1fr);gap:.7cqw;margin-top:.7cqw}
+.gelenkreihe .active{background:#5a3a22;border-color:#fbcc8c}
+.handwerk .actions{margin-top:auto;display:flex;gap:1cqw;justify-content:flex-end}
+#stage[data-reduced=true] .bronze,#stage[data-reduced=true] .finger{transition:none}#stage[data-reduced=true] .handfeld.nein{animation:none}
+@media(any-pointer:coarse){.fingerreihe button,.gelenkreihe button{min-height:max(6cqw,44px)}}

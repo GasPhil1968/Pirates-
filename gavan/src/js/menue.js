@@ -3,8 +3,8 @@ const opt=(k,label)=>`<button class="orn" id="${k}">${label}</button>`;
 let soundUnlocked=false;
 // Standzeit einer Tafel: in Ruhe zu lesen, auch laut. Wer fertig ist, tippt weiter.
 function clip(sc,evt,loc,word,ms){return {sc,evt,loc,word,ms:Math.max(ms,4800,word.length*75+2000)}}
-function montage(sequence,chapter=0){
- mode='film';cleanUI();if(chapter)sound('chapter');stage.classList.add('film');
+function montage(sequence,chapter=null){
+ mode='film';cleanUI();if(chapter!==null)sound('chapter');stage.classList.add('film');
  return new Promise(resolve=>{
  let pos=-1,delay,done=false,bell;
  const finish=()=>{if(done)return;done=true;clearTimeout(delay);clearTimeout(bell);skipMovie=nextFrame=$('movie').onclick=null;stage.classList.remove('film');el('movie');resolve()};
@@ -18,7 +18,7 @@ function montage(sequence,chapter=0){
  wipe(evt==='camera'?'flash':'change');if(sc==='rail')S.scene('rail');if(evt)sound(evt);
  if(evt==='collapse')bell=setTimeout(()=>sound('splash'),1200);
  if(evt==='knock')bell=setTimeout(()=>sound('knock'),780);
- let sub=chapter&&pos===sequence.length-1?`<div class="intertitle"><div class="eyebrow">Kapitel ${roman[chapter]}</div><h2>${chapterNames[chapter]}</h2><p>${loc}</p><i class="turn">◆</i></div>`:`<div class="subtitle"><div class="eyebrow">${loc}</div>${word}<i class="turn">◆</i></div>`;
+ let sub=seg.titel?`<div class="vorspann"><div class="eyebrow">${loc}</div><h1>Gavans<br><em>letzter Gast</em></h1><i class="turn">◆</i></div>`:chapter!==null&&pos===sequence.length-1?`<div class="intertitle"><div class="eyebrow">${kapitelwort(chapter)}</div><h2>${chapterNames[chapter]}</h2><p>${loc}</p><i class="turn">◆</i></div>`:`<div class="subtitle"><div class="eyebrow">${loc}</div>${word}<i class="turn">◆</i></div>`;
  el('movie',sub+`<div class="timeline" style="--duration:${ms}ms"></div><button id="skip" class="skip">Überspringen &nbsp; ›</button>`);
  if(!soundUnlocked&&!settings.mute){
  $('movie').insertAdjacentHTML('beforeend','<button id="introSound" class="skip">Ton einschalten</button>');
@@ -36,15 +36,15 @@ function montage(sequence,chapter=0){
 }
 async function intro(){
  S.scene('intro');await montage([
- clip('lake','knock','Imotski   ·   22. März 1941','„Am Abend klopfte ein Fremder an Gavans Tür. Der reiche Mann zählte gerade die Laibe in seiner Kammer.“',3900),
- clip('prologue','thunder','Ester Altarac   ·   Fotografin','„Deine Mutter, Jakov, konnte mitten in einer Geschichte aufhören. Genau da, wo es weh tat.“',4300),
- clip('vision','camera','Glasplatte Nr. 2','„Als das Bild in der Schale auftauchte, dachte ich zuerst, ich hätte dich aus Versehen mit nach Hause genommen.“',4600)
+ clip('lake','knock','Imotski   ·   22. März 1941','„Am Abend klopfte ein Fremder an Gavans Tür. Der reiche Mann zählte gerade die Laibe in seiner Kammer.“',3900)
  ]);menu()
 }
-/* Vor Kapitel I steht nur der Titel. Danach führt jedes Mal die Karte weiter, siehe reise.js. */
+/* Vor dem Auftakt und vor Kapitel I steht nur der Titel. Danach führt jedes Mal die Karte
+   weiter, siehe reise.js. */
 async function chapterMovie(n){
  if(n>1)await reise(n);
- S.scene(['','museum','cafe','print','intro','quay','kitchen','ruin'][n]);
+ S.scene(['saal','museum','cafe','print','intro','quay','kitchen','ruin'][n]);
+ if(!n)await montage([clip('saal','projector','Sarajevo  ·  22. März 1941, sechs Uhr abends','',2700)],0);
  if(n===1)await montage([clip('museum','projector','Sarajevo  ·  25. März 1941, sechs Uhr früh','',2700)],1)
 }
 async function still(key,title,text){await montage([clip(key,'camera',title,text,5500)]);place(s.room,s.x,s.dir,true)}
@@ -62,7 +62,7 @@ function menu(){
    }).catch(()=>{label.textContent=''})
  }
  $on('sound',()=>{settings.mute=!settings.mute;prefs();$('sound').innerHTML=icon(settings.mute?'off':'on');sound('click')});
- $on('screen',full);$on('again',intro);$on('new',()=>can?confirmIt('Neue Reise beginnen?','Der automatische Spielstand wird ersetzt. Manuelle Spielstände und freigeschaltete Kapitel bleiben erhalten.',fresh,menu):fresh());$on('resume',()=>loadGame(can));
+ $on('screen',full);$on('again',intro);$on('new',()=>can?confirmIt('Neue Reise beginnen?','Der automatische Spielstand wird ersetzt. Manuelle Spielstände und freigeschaltete Kapitel bleiben erhalten.',()=>fresh(),menu):fresh());$on('resume',()=>loadGame(can));
  $on('chapters',chapters);$on('slots',()=>slots(false,menu));$on('config',()=>config(menu))
 }
 function full(){window.fgToggleFullscreen()}
@@ -70,9 +70,10 @@ function confirmIt(title,desc,done,back){
  tell(title,`<p>${desc}</p><div class="actions">${opt('no','Abbrechen')}${opt('yes','Bestätigen')}</div>`,back);
  $on('yes',()=>{el('panel');done()});$on('no',back)
 }
-async function fresh(){
- cleanUI();s={v:format,ch:1,room:'museum',x:43,dir:1,bag:[],notes:[],asked:{},flags:{}};f=s.flags;
- await startChapter(1);idle()
+/* Ein neues Spiel beginnt im Auftakt. Wer ihn kennt, steigt im Kapitelmenü bei I ein. */
+async function fresh(c=0){
+ cleanUI();s={v:format,ch:c,room:beginnings[c][0],x:43,dir:1,bag:[],notes:[],asked:{},flags:{}};f=s.flags;
+ await startChapter(c);idle()
 }
 function loadGame(data){
  if(!data||data.v!==format||!beginnings[data.ch]||!Object.hasOwn(rooms,data.room)||!data.flags||!Array.isArray(data.notes)||!Array.isArray(data.bag)||data.bag.some(k=>!Object.hasOwn(inventory,k)))return notice('Dieser Stand konnte nicht geöffnet werden.');
@@ -81,9 +82,9 @@ function loadGame(data){
  place(s.room,s.x,s.dir,true);idle();badge()
 }
 function chapters(){
- tell('Kapitel',`<div class="list">${chapterNames.slice(1).map((name,i)=>`<button class="orn" data-ch="${i+1}" ${i&&!read('start'+(i+1))?'disabled':''}>${roman[i+1]} &nbsp; · &nbsp; ${i&&!read('start'+(i+1))?'Noch nicht erreicht':name}</button>`).join('')}</div><p>Die Reise schaltet jedes Kapitel mit deinen bisherigen Entscheidungen frei.</p>`,menu,'Gavans letzter Gast');
+ tell('Kapitel',`<div class="list">${chapterNames.map((name,i)=>{const zu=i>1&&!read('start'+i);return `<button class="orn" data-ch="${i}" ${zu?'disabled':''}>${roman[i]} &nbsp; · &nbsp; ${zu?'Noch nicht erreicht':name}</button>`}).join('')}</div><p>Die Reise schaltet jedes Kapitel mit deinen bisherigen Entscheidungen frei.</p>`,menu,'Gavans letzter Gast');
  all('[data-ch]').forEach(b=>b.onclick=()=>{
- const n=+b.dataset.ch;let run=async()=>{if(n===1)return fresh();let data=read('start'+n);s=copy(data);f=s.flags;await startChapter(n);idle()};
+ const n=+b.dataset.ch;let run=async()=>{if(n<=1)return fresh(n);let data=read('start'+n);s=copy(data);f=s.flags;await startChapter(n);idle()};
  if(read('auto'))confirmIt('Kapitel neu beginnen?','Das ersetzt den automatischen Spielstand.',run,chapters);else run()})
 }
 function slots(saving,back){
@@ -112,7 +113,7 @@ function help(back){
  tell('Unterwegs mit Jakov',`<div class="hilfe"><p>Tippe auf eine Person, um sie anzusprechen, und auf einen Gegenstand, um ihn zu nehmen oder zu benutzen. Drücke lange, um nur hinzusehen. Am Rechner geht dafür auch die rechte Maustaste. Das Auge zeigt alle Ziele. Tippe auf den Boden, um zu gehen.</p><p>Wähle einen Gegenstand in der Tasche und dann sein Ziel. Für eine Kombination die Tasche erneut öffnen. Im Feldbuch stehen Jakovs Beobachtungen. „Denkanstoß“ und „Lösung zeigen“ sind freiwillig.</p><p>Tippen oder Leertaste blättert in Gesprächen und Zwischentafeln. Auf der Reisekarte zieht das erste Tippen die Linie zu Ende, das zweite führt weiter. Die Ziffern wählen Themen und Antworten, Esc beendet ein Gespräch. Was du schon gefragt hast, ist abgedunkelt. Bewegte Bilder, Reaktionen auf Nähe und Taschen-Hinweise lassen sich in den Einstellungen abschalten.</p><p>M öffnet die Orte in Sarajevo, I die Tasche, F das Feldbuch, H die Ziele und Esc die Pause. Mit der Tabulatortaste gehst du durch die Ziele, Enter handelt, A sieht an.</p></div><hr><p>FG Arkada · Gavans letzter Gast<br>Digitale Illustrationen und Umsetzung mit KI-Unterstützung.<br>Die Handlung und die Felstür sind erfunden, ebenso alle Figuren. Der Name Altarac war in Sarajevo häufig. Viele, die ihn trugen, wurden ermordet.</p>`,back,'Gavans letzter Gast')
 }
 function pause(){
- lock();tell('Pause',`<div class="list">${opt('go','Zurück ins Spiel')}${opt('save','Speichern')}${opt('load','Laden')}${opt('cfg','Einstellungen')}${opt('learn','Steuerung')}${opt('back','Hauptmenü')}</div>`,idle,rooms[s.room][0]+' · Kapitel '+roman[s.ch]+(inSarajevo()?' · '+elapsed():''));
+ lock();tell('Pause',`<div class="list">${opt('go','Zurück ins Spiel')}${opt('save','Speichern')}${opt('load','Laden')}${opt('cfg','Einstellungen')}${opt('learn','Steuerung')}${opt('back','Hauptmenü')}</div>`,idle,rooms[s.room][0]+' · '+kapitelwort(s.ch)+(inSarajevo()?' · '+elapsed():''));
  $on('go',idle);$on('save',()=>slots(true,pause));$on('load',()=>slots(false,pause));$on('cfg',()=>config(pause));$on('learn',()=>help(pause));
  $on('back',()=>{saveGame();menu()})
 }
@@ -125,7 +126,7 @@ document.addEventListener('keydown',e=>{
  if(mode==='dlg'){
  if(advancer&&[' ','enter'].includes(key)){e.preventDefault();advancer()}else if(/^[1-9]$/.test(key))(one(`[data-ans="${+key-1}"]`)||key==='1'&&$('zwischen'))?.click?.();return}
  if(!['room','moveFree'].includes(mode))return;
- if(key==='m'&&inSarajevo())travel();if(key==='i')bag();if(key==='f')journal();if(key==='h')$('eye')?.click();
+ if(key==='m'&&inSarajevo())travel();if(key==='i')$('bag')?.click();if(key==='f')journal();if(key==='h')$('eye')?.click();
  if(key==='a'){const z=active.find(z=>z.knopf===document.activeElement);if(z)press(z,true)}
 });
 function unlock(){S.init();soundUnlocked=true;let b=$('introSound');if(b)b.style.visibility='hidden'}

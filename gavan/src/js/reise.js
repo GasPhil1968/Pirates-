@@ -94,7 +94,7 @@ function reise(n){
   const ende=()=>{if(zu)return;zu=true;uhren.forEach(clearTimeout);skipMovie=nextFrame=$('movie').onclick=null;stage.classList.remove('film','unterwegs');el('movie');$('painting').style.transform='';fertig()};
   const ankunft=()=>{
    if(da||zu)return;da=true;one('.reisekarte').classList.add('da');sound('chapter');
-   one('#movie .kapitel').innerHTML=`<div class="eyebrow">Kapitel ${roman[n]}</div><h2>${chapterNames[n]}</h2><p>${r.ort}</p>`
+   one('#movie .kapitel').innerHTML=`<div class="eyebrow">${kapitelwort(n)}</div><h2>${chapterNames[n]}</h2><p>${r.ort}</p>`
   };
   el('movie',`<div class="kapitel" aria-live="polite"></div><div class="subtitle">${satz}<i class="turn">◆</i></div><div class="timeline" style="--duration:${bis}ms"></div><button id="skip" class="skip">Überspringen &nbsp; ›</button>`);
   $('skip').onclick=e=>{e.stopPropagation();sound('cut');ende()};skipMovie=ende;

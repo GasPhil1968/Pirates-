@@ -8,6 +8,7 @@ Object.assign(inventory,{
  fixedHand:[39,'Hand mit Öse','Der Anker verdeckt das Loch in der Bronze. Jetzt ist die Hand am Gelenk wieder beweglich.']
 });
 async function hillStart(){
+ for(const k of Object.keys(fassungen))erzaehlt(k);
  note('5. April. Vom Hühnerstall ist nichts übrig. Vor dem Schacht steht Dr. Konrad Veit, mein alter Dozent aus Wien. Er trägt noch denselben Anzug.');
  sound('knock');
  await say('v|Herr Soldo. Ist das meine Ausgabe von Mommsen unter Ihrem Arm?','Brot. Die Ausgabe haben Sie mir nie geliehen.','v|Sie hatten meine Ausgabe von Plinius noch zwei Jahre nach dem Examen.','e|Hat es da eben geklopft?','v|Hier klopft es seit gestern Abend, Herr Soldo.','Das war Frau Altaracs Frage.','v|Und eine sehr gute, Herr Soldo.','Und Sie stehen seit gestern hier?','v|Ich stehe hier, weil ich auf Sie warte.');
@@ -29,13 +30,13 @@ function hillQuestion(){
  if(!f.sign)return ['Hört mich noch jemand?','Horche am Spalt unter der Tür.','Unter dem Holz weht kalte Luft hindurch.'];
  if(!f.fed)return ['Wer wartet hinter der Tür?','Reiche die Wegzehrung durch die Fuge.','Gavans Geschichte begann mit einer Bitte um Brot.'];
  if(!got('fixedHand'))return ['Was fehlt am Gelenk?','Kombiniere Doras Mantelknopf und die Bronzehand.','Ein glatter Kopf auf der einen Seite und eine Öse auf der anderen.'];
- return ['Was sah Ester auf ihrer Platte?','Verwende die reparierte Hand am Beschlag der Tür.','Eine Hand auf jeder Seite der Schwelle.'];
+ return ['Was sah Ester auf ihrer Platte?',`Benutze die reparierte Hand am Beschlag der Tür. Über ihr steht ${reliefWort('tuer')}, dort gilt also ${{kata:'Katas Fassung',gross:'Großmutters Fassung',ester:'Esters Notiz'}[relief('tuer')]}. Krümme nur den ${mitFinger[angabe('finger',relief('tuer'))]} und stelle das Gelenk auf „Zu mir“.`,'Drei haben mir erzählt, wer damals geklopft hat und womit. Über der Tür steht, wem man hier glaubt. Und wer jemanden hereinbittet, zeigt zu sich.'];
 }
 function hillCombine(a,b){
  const both=(x,y)=>[a,b].includes(x)&&[a,b].includes(y);
  if(both('button','hand')){
-  drop(a,b);take('fixedHand');sound('fit');
-  return say('Die Öse ragt durch das Loch im Handgelenk. Zum ersten Mal kann ich die Finger einklappen.','d|Sie wissen, dass ich diese Knöpfe in Wien habe anfertigen lassen?','Wenn es klappt, bezahle ich Ihnen einen neuen.','d|Ich notiere das unter der Miete.');
+  drop(a,b);take('fixedHand');weg('gelenk','knopf');sound('fit');
+  return say('Die Öse ragt durch das Loch im Handgelenk. Jetzt hält auch das Gelenk wieder. Zuletzt war das am 22. März so.','d|Sie wissen, dass ich diese Knöpfe in Wien habe anfertigen lassen?','Wenn es klappt, bezahle ich Ihnen einen neuen.','d|Ich notiere das unter der Miete.');
  }
  if(both('photo','hand'))return say('Als hätte der Mann auf dem Foto die Finger um etwas geschlossen. Was immer es ist, seine Hand verdeckt es.');
  if(both('hook','pin'))return say('Das Eisen am Haken hat schon eine ordentliche Scharte. Einmal im Leben ist mir das Werkzeug lieber als der Fund.');
@@ -115,7 +116,7 @@ async function examine(){
    halte(2);await say(...zeilen);sound(['metal','rattle','slide'][weit++]);
    await say('0|'+[,'Hinter ihm setzt Ester den Haken an.','Hinter ihm dreht sich etwas im Stein.','Hinter ihm gibt der Stein etwas her.'][weit]);
    if(weit<3)continue;
-   f.pillar=true;take('pin');take('hook');note('Veit hat mich geprüft, und ich bin durchgefallen. In der Zeit hat Ester den Achsstift aus der Säule geholt. Er hat nur auf mich geachtet.');
+   f.pillar=true;weg('achse','pruefung');take('pin');take('hook');note('Veit hat mich geprüft, und ich bin durchgefallen. In der Zeit hat Ester den Achsstift aus der Säule geholt. Er hat nur auf mich geachtet.');
    place(s.room,s.x,s.dir,true);
    await say('0|Ester steht wieder an ihrem Platz. Ihre Hand ist zu.','v|Sie sind durchgefallen, Herr Soldo.','Zum zweiten Mal?','v|Damals habe ich beide Augen zugedrückt.','e|Er hat mich vier Minuten lang nicht gesehen. Das ist mehr, als ich für eine Belichtung brauche.');
    return ENDE
@@ -136,7 +137,7 @@ async function giveHook(){
 async function showMotor(){
  await say('v|Mit Vergnügen. Das Fräulein kann solange den Hebel halten. Da kann sie nichts falsch machen.','Frau Altarac.','v|Wie bitte?');
  if(f.hookEster){f.hookEster=false;take('hook')}
- f.free=true;sound('motor');place(s.room,s.x,s.dir,true);await wait(settings.fast?500:1500);sound('rattle');
+ f.free=true;weg('achse','motor');sound('motor');place(s.room,s.x,s.dir,true);await wait(settings.fast?500:1500);sound('rattle');
  await say('0|Der Motor hustet und geht aus.','v|Sagen Sie ihr, links ist mehr, Herr Soldo.','e|Links war aus. Ich habe nachgesehen.');
  note('Ester hält den Hebel an Veits Motor. Er läuft, solange sie es nicht will. Vor der Säule steht jetzt niemand mehr.');
  return ENDE
@@ -213,6 +214,11 @@ async function stoneDoor(k){
  if(k==='button')return say('Das Ding verschwindet beinahe in der großen Aussparung. Gerade noch an der Öse erwischt.');
  if(k==='hook')return say('Ganz glatt. Keine Stelle, an der der Haken greift.');
  if(k!=='fixedHand')return say('Ich lege meine Hand hinein. Der Daumen liegt richtig, alle übrigen Finger sind zu lang. Unten piekst mich ein kleiner Dorn ins Gelenk.');
+ /* Fünf Mulden, über der Tür das Relief. Wessen Fassung hier gilt, bestimmt den krummen Finger. */
+ const zeichen=besieh('tuer','Über der Tür am See');
+ const r=await stelleHand({titel:'Die Mulde im Beschlag',text:`Fünf Finger tief im Metall. Darüber ist ${zeichen} eingeschlagen.`,relief:fassungen[relief('tuer')][2],gelenk:0,
+  pruefe:(finger,gelenk)=>haltlos(krumm('tuer'),finger)||(gelenk===2?'':'Die Finger sitzen. Das Gelenk sträubt sich, als stünde ich auf der falschen Seite.')});
+ if(!r)return say('Ich ziehe sie wieder heraus. Unter mir ist sehr viel Luft.');
  await rescue();
 }
 function lake(){
@@ -223,7 +229,7 @@ function lake(){
   return say('Der erste Knoten hätte meinem Vater gefallen. Der zweite ist für mich.');
  },()=>f.anchor?'Das Seil steht stramm.':'Blank gescheuertes Eisen. Einzelne Hanffasern haben sich im Rost verfangen.','line hook');
  hot('gap','Spalt unter der Tür',0,0,0,0,0,'Horchen',doorVoice,'Ein schmaler Spalt zwischen Fels und Holz. Durch den Staub streicht ein Luftzug.','parcel hook');
- hot('lock','Bronzebeschlag',0,0,0,0,0,'Drücken',stoneDoor,'Die Vertiefung hat fünf Finger. Nur am Handgelenk ist die Bronze heller.','hand fixedHand button hook');
+ hot('lock','Bronzebeschlag',0,0,0,0,0,'Drücken',stoneDoor,()=>`Die Vertiefung hat fünf Finger. Darüber ist ${besieh('tuer','Über der Tür am See')} eingeschlagen. Nur am Handgelenk ist die Bronze heller.`,'hand fixedHand button hook');
 }
 async function rescue(){
  drop('fixedHand');sound('lock');wipe('flash');

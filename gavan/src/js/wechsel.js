@@ -1,6 +1,8 @@
 function interactions(){if(inSarajevo())return localRoom();
  switch(s.room){
  
+ case 'saal':return saal();
+ case 'prologue':return amSee();
  case 'truck':return yard();
  case 'inn':return inn();
  case 'quay':return quay();

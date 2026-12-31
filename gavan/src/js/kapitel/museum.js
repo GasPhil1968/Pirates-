@@ -91,6 +91,7 @@ function museum(){
  if(!f.handTaken)hot('token','Bronzehand',0,0,0,0,0,'Nehmen',async()=>{
   take('hand');f.handTaken=true;applyChanges();note('Fund 17. Eine offene Hand, innen blank gerieben. Ester nannte sie damals „die Gastgeberin“.');
   await say('e|Wie viele Rinder hast du inzwischen mit deiner berühmten Viehmarke gebrandmarkt?','Das war eine vorläufige Deutung.','e|Sie steht jetzt auf sechs Ansichtskarten.','Nummer siebzehn. Auf dem Rücken ist noch deine Schrift.','e|Nur auf dem Rücken?');
+  if(f.stift)await say('Am Samstag war im Gelenk noch ein Stift.','e|Und wer hatte sie in der Hand?','Mein alter Dozent. Einen Augenblick lang.','e|Für manche Leute ist das lang genug.');
  },'Vier Jahre später sind die Fingerspitzen immer noch heller als die Handfläche.');
  hot('table','Leuchttisch',0,0,0,0,0,'Benutzen',async k=>{
   if(f.exposed)return say('Fünf Nieten in einer Reihe. Die sechste habe ich geschlagen. Das sieht man selbst auf Glas.');
@@ -114,6 +115,7 @@ function museum(){
    ['david','Wie geht es David?',()=>say('e|Er ist siebzehn. Seit dem Herbst hat er ein Zimmer in Split. Direkt über einem Kino.','Und trotzdem saß er am Samstag auf dem Wagen?','e|Ich habe ihn darum gebeten. Er kennt jeden Schaffner bis hinunter zum Hafen. Die fünf kennen hier niemanden.','Was läuft in dem Kino?','e|Er hört es nur durch den Fußboden. Für eine Karte hat es noch nie gereicht.')],
    s.asked['museum.e.david']&&['schule','Warum wohnt er in Split?',school],
    f.folio&&['haggada','Im Archiv liegt die gedruckte Haggada.',chairs],
+   f.vonWem&&['frage','Am Samstag hat einer gefragt, von wem die Aufnahme ist.',()=>say('e|Und?',...[['Ich habe gesagt, vom Institut.','e|Das Institut hat eine sehr ruhige Hand.'],['Ich habe gesagt, von der Grabung.','e|Die Grabung hat vier Stunden auf das Licht gewartet.'],['Ich habe gesagt, das steht nicht dabei.','e|Das stimmt sogar.']][f.vonWem-1],'Es waren noch zwölf Leute da.','e|Dann wissen es jetzt zwölf Leute falsch.')],
    ['danach','Was ist nach der Grabung passiert?',()=>{bereut('anruf');return say('e|Dein Aufsatz kam in einer schönen blauen Mappe. Meine Bilder darin sahen großartig aus.','Ich wollte dich damals anrufen.','e|Das Telefon hätte ich schlechter abbestellen können als die Zeitschrift.')}],
    ['ich','Warum ausgerechnet ich, Ester?',()=>say('e|Mit einem Bild von dir kann ich schlecht zur Polizei gehen. Und du warst der Einzige, der in dem Sommer die andere Seite der Mauer gesehen hat.','Zweiunddreißig Platten von einem Haufen Steine.','e|Dreiunddreißig. Eine von dir, schlafend.')]
   ])
@@ -151,7 +153,7 @@ function archive(){
  },()=>f.sorted?'Ein grauer Umriss an der Wand. Die Sonne hat das ganze Zimmer bis auf dieses eine Rechteck ausgebleicht.':'Unter dem Rahmen steht ein eiserner Kopf hervor. Quer darüber ein Strich Goldbronze.','record stopPin');
  if(!f.unlocked)hot('cabinet','Plattenschrank',0,0,0,0,0,'Öffnen',async k=>{
   if(k!=='key'){sound('rattle');return say('Verschlossen. Neben dem C hat jemand eine kleine Blüte ins Holz geritzt.','Dieselbe Blüte wie auf Lejlas Ausgabesiegel. Ohne die Restaurierung bekomme ich hier keinen Schlüssel.');}
-  sound('key');drop('key');f.unlocked=true;take('old');
+  sound('key');drop('key');f.unlocked=true;weg('freigabe','siegel');take('old');
   note('Die Platte von 1937 trägt zwei Etiketten übereinander. Auf dem oberen steht mein Name. Am Rand des unteren ein blauer Schnörkel.');
   await say('Vier Jahre in einem dunklen Schrank. Das Bild ist klarer als in meiner Erinnerung.','Mit Bleistift und Tusche beschriftet. Ich hatte auf der ganzen Reise nur einen roten Stift.');
  },'Drei Fächer. Zwei davon gähnen leer, am dritten hängt ein kleines Schloss.','key record disc');
@@ -186,8 +188,14 @@ function garden(){
    f.stone=true;sound('stone');note('Eine offene Hand am Stećak im Garten. Auf der Innenseite ist noch ein zweiter Daumen zu erkennen.');
    return say('Das ist kein sechster Finger. Das ist der Daumen einer zweiten Hand.','Ester hat das damals schon auf acht Schritte gesehen. Ich hatte sogar ein Maßband dabei.');
   }
-  return say(k==='hand'?'Fast dieselbe Geste. Nur am Handgelenk fehlt der Bronze etwas.':'Seit dem Regen sehe ich sogar die kleine Falte am Ballen.');
- },'Die gehobene Hand sieht von vorn wie ein Gruß aus. An der Seite liegen noch zwei flachere Linien.','hand')
+  if(k!=='hand')return say('Seit dem Regen sehe ich sogar die kleine Falte am Ballen.','Unter der großen Hand schauen Ring und kleiner Finger der zweiten hervor. Die beiden sind eingeschlagen.');
+  if(f.steinhand)return say('Fast dieselbe Geste. Nur am Handgelenk fehlt der Bronze etwas.');
+  const r=await stelleHand({titel:'Zwei Hände im Stein',text:'Von der zweiten Hand sieht man zwei eingeschlagene Finger, Ring und kleinen. Der Platz daneben ist frei.',ein:'Anlegen',pruefe:finger=>haltlos([0,0,0,1,1],finger)});
+  if(!r)return say('Vielleicht doch erst ansehen und dann anfassen.');
+  f.steinhand=true;weg('stein','bronze');sound('stone');
+  note('Mit eingeschlagenem Ring- und kleinem Finger passt die Bronze in die Hand am Stećak. Der Stein gibt nicht die Hand. Er nimmt sie.');
+  return say('Sie passt. Als hätte jemand dafür Maß genommen.','Der Stein grüßt gar nicht. Er hält eine Hand fest.')
+ },()=>f.stone?'Eine offene Hand, darin der Daumen einer zweiten. Ring und kleiner Finger sind eingeschlagen.':'Die gehobene Hand sieht von vorn wie ein Gruß aus. An der Seite liegen noch zwei flachere Linien.','hand')
 }
 /* Ester wartet nicht. Sobald die Fundnummer feststeht, geht sie in die Restaurierung und
    sucht in Lejlas Ausgabebüchern ihre eigene Unterschrift. Sie bleibt dort, bis die Platte
@@ -210,7 +218,7 @@ async function ledger(){
  }else await say(f.setter?'e|Band drei liegt noch offen. Der Setzer war nicht hier.':'e|Band drei liegt noch offen.');
  const a=await ask('l','Fürs Buch, Jakov. Wie kommt dein Name auf ihre Mappe?','Ich habe ihren gestrichen und meinen hingeschrieben.',...(f.setter?[]:['Der Setzer muss sich verlesen haben.']),'Ich suche lieber das Siegel.');
  if(a===0){
-  f.toldEarly=f.unlocked=true;bereut('buch');
+  f.toldEarly=f.unlocked=true;weg('freigabe','ester');bereut('buch');
   await say('e|Das weiß ich seit dem fünften Tag.','Warum hast du nie etwas gesagt?','e|Weil ich es von dir hören wollte.','Es ist ein schlechter Zeitpunkt. Ich brauche gerade deine Unterschrift.','e|Vier Jahre lang hast du sie nicht gebraucht. Da kam auch nichts.','l|Wer eingestellt hat, darf herausnehmen. Dafür braucht es kein Siegel. Nur dieselbe Hand.');
   sound('write');await say('Ester schreibt ihren Namen unter ihren Namen. Dann geht sie mit Lejlas Schlüssel hinaus und lässt die Tür offen.');
   wipe();sound('key');take('old');

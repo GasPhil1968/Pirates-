@@ -4,7 +4,8 @@ const stage=$('stage'), lim=(v,l,h)=>Math.max(l,Math.min(v,h)), copy=x=>JSON.par
 const storeName='gavan41-v5-',format=2,temp={};
 let noDisk=false;
 /* Womit jedes Kapitel beginnt: Raum, Standort, Blick, Tasche. */
-const beginnings=[,
+const beginnings=[
+ ['saal',62,-1,[]],
  ['museum',43,1,[]],
  ['cafe',47,1,['hand','photo']],
  ['print',59,-1,['hand','photo','mhLetter']],
@@ -15,7 +16,7 @@ const beginnings=[,
 ];
 /* Was über das Kapitel hinaus zählt, in dem es entschieden wurde. Alles andere
    beginnt mit jedem Kapitel neu. */
-const decisions={apology:1,stone:1,toldEarly:1,setter:1,sorry:1,october:3,pencils:3,warned:3,ySon:4,route:5,cow:6};
+const decisions={stift:0,bleistift:0,vonWem:0,apology:1,stone:1,toldEarly:1,setter:1,sorry:1,october:3,pencils:3,warned:3,ySon:4,route:5,cow:6};
 function carried(flags,ch){return Object.fromEntries(Object.entries(flags||{}).filter(([k])=>decisions[k]<ch))}
 /* Stände aus V1 bis V4. Sie bleiben unverändert liegen und führen an den Anfang des
    Abschnitts, der erreicht war. Bis V4 war Sarajevo ein Kapitel mit drei Teilen. */
@@ -35,11 +36,18 @@ function write(k,v){temp[k]=copy(v);try{localStorage.setItem(storeName+k,JSON.st
 let settings=read('prefs',{mute:false,motion:!matchMedia('(prefers-reduced-motion:reduce)').matches,fast:false});
 const names={j:'Jakov Soldo',e:'Ester Altarac',p:'Ibro Hadžić',v:'Dr. Konrad Veit',u:'Vuk Radović',m:'Mama · Kata Soldo',d:'Dora Winter',n:'Niko Soldo',k:'David Altarac',s:'Selma Blumau',i:'Irma Blumau',w:'Emil Lichtenau',x:'Else Lichtenau',z:'Vermittlung'};
 const roles='pvumdn';
-const chapterNames=['','Der Mann auf dem Glas','Die Stunden am Basar','Der Bogen ohne Namen','Vierhundert Kilo Luft','Unberührte Betten','Das Brot der Fremden','Gavans letzter Gast'];
-const roman=['','I','II','III','IV','V','VI','VII'];
-const inSarajevo=()=>s.ch<=3;
+const chapterNames=['Achtzig Stühle','Der Mann auf dem Glas','Die Stunden am Basar','Der Bogen ohne Namen','Vierhundert Kilo Luft','Unberührte Betten','Das Brot der Fremden','Gavans letzter Gast'];
+const roman=['Auftakt','I','II','III','IV','V','VI','VII'];
+const kapitelwort=n=>n?'Kapitel '+roman[n]:roman[0];
+const inSarajevo=()=>s.ch>=1&&s.ch<=3;
+/* Wen der Spieler gerade führt. Fast immer Jakov, im Raum steht es sonst an achter Stelle. */
+const ich=()=>s&&rooms[s.room]?.[7]||'j';
+/* Stimmen ohne Gesicht haben einen Großbuchstaben als Kürzel, 0 ist niemand. */
+const ohneGesicht=id=>/[0A-Z]/.test(id);
 // locality, detail, minimum & maximum walk x, floor at both ends, relative size of a standing person
 const rooms={
+ saal:['Sarajevo','Landesmuseum · Vortragssaal',13,91,88,89,31.8],
+ prologue:['Crveno jezero','Am Rand des Sees',0,100,0,0,0,'e'],
  museum:['Sarajevo','Landesmuseum · Vortragssaal',13,91,88,89,31.8],
  archive:['Sarajevo','Fotografisches Archiv',12,92,87,86,33],
  truck:['Mostar','Frachthof an der Neretva',24,88,83,85,27.2],

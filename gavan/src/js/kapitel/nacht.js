@@ -58,7 +58,7 @@ function pressCombine(a,b){
  if(both('nWhistle','hand'))return say('Eine Hand, die pfeift. Selbst meine Mutter hat das nur mit zwei Fingern geschafft.')
 }
 async function nightCopy(manual){
- f.carbon=true;drop('satz','mhLetter');take('docket');sound(manual?'metal':'press');
+ f.carbon=true;weg('druck',manual?'hand':'presse');drop('satz','mhLetter');take('docket');sound(manual?'metal':'press');
  await say(manual?'Die Handfläche ist glatt wie ein Löffelrücken. Einmal fest übers Papier gestrichen …':'Die Walze färbt das ganze Blatt violett. Bis auf ein paar weiße Kratzer.','Ein Negativ. „Hauptpost Sarajevo. Einlieferung 46. Winter an Ester Altarac. 22. März.“');
  note('Nummer 46 ging am Samstag an Ester. Die Vertiefungen im Kohlepapier stammen von einem Einlieferungsschein der Hauptpost.');
  if(s.room==='print')await say('t|Den Schein habe ich hier ausgefüllt. Dora hatte mir ein paar Zeilen aus Mostar durchgegeben. Sie wusste, dass ich mit meiner Frau jeden Tag zur Hauptpost gehe.','Ester war am Samstag selbst unterwegs.','t|Dora wollte, dass die Meldung hier auf sie wartet. Bei dem Wort „Split“ hat sie plötzlich geflüstert. Als ob noch jemand im Zimmer wäre.')
@@ -107,7 +107,7 @@ function nightShop(){
 }
 
 async function nightPeel(byEster){
- f.nPeeled=true;drop('tape');take('cleanTape');sound('paper');
+ f.nPeeled=true;weg('wachs',byEster?'ester':'lampe');drop('tape');take('cleanTape');sound('paper');
  if(byEster)await say('e|Das gelbe Zeug kenne ich vom Retuschieren. Ein Einsatz für meine Taschenwärmer.','Deine was?','e|Zwei heiße Kartoffeln. Rahela hat sie mir in Zeitung gewickelt. Die kann ich im Dunkeln wenigstens von einem Objektiv unterscheiden.','Vor ein paar Jahren hättest du sie gegessen.','e|Eine davon ist schon weg.');
  else await say('Das Wachs zieht sich im Schein der Birne zu kleinen Perlen zusammen. Die falsche Zeile schwimmt jetzt obenauf.','t|So nah am Schirm war das letzte Mal meine Krawatte.','Du trägst doch nie eine Krawatte.','t|Eben.');
  await say('„An Ester Altarac, Fotoatelier. Nur Gepäck auf Reise. Wir nicht. Rückschein folgt. Dora.“',byEster?'e|Sie hat jedes Wort bezahlt. Und zwei davon dafür ausgegeben, dass wir uns keine falschen Hoffnungen machen.':'Das „wir“ ist doppelt unterstrichen.');
@@ -221,21 +221,21 @@ function nightPost(){
 }
 
 async function nightWhistle(ester){
- f.nStub=true;drop('nTongs','nWhistle');take('nStub');sound('paper');
+ f.nStub=true;weg('pfeife',ester?'ester':'pinzette');drop('nTongs','nWhistle');take('nStub');sound('paper');
  if(ester)await say('e|David hat in dieser Pfeife immer seine Liebesbriefe geschmuggelt.','Wie lang konnte so ein Brief schon sein?','e|„Heute auch.“ Er hatte wenig Geld und war sehr ausdauernd. Einmal mit der Haarnadel unter den Rand …');
  else await say('Die Pinzette fasst gerade noch den Rand. Eine halbe Umdrehung … und da ist er. Ein hauchdünner Frachtabschnitt.');
  await say('„Sechs Stück Reisegut. Wagen C. Zug 29.“ Und am Rand steht „Soldo“. Nur der Familienname.','Das kann ich so schön lesen, weil ich ihn schon mit fünf auf jeden Stein in unserem Hof geschrieben habe.');
  note('In der Pfeife steckte der Abschnitt für sechs Gepäckstücke. Jemand hat Soldo an den Rand geschrieben. Es steht kein Vorname dabei.')
 }
 async function nightOpen(withEster){
- f.luggage=true;sound('clasp');drop('tagB');take('nWhistle');
+ f.luggage=true;weg('koffer',withEster?'ester':'bronze');sound('clasp');drop('tagB');take('nWhistle');
  if(withEster)await say('Du siehst aus, als hättest du Erfahrung mit diesen Schnappverschlüssen.','e|Einen Winter lang habe ich fast jeden Abend einen solchen Koffer gepackt. Meistens für Leute, die das Haus durch die Küche verließen.','Deine Seite hält?','e|Schon offen.');
  else await say('Der kleine Finger aus Bronze sitzt genau unter der Feder. Jetzt habe ich beide Hände frei.','e|Was würde der Direktor sagen, wenn er das sähe?','„Fund siebzehn. Reisegebrauch. Vermutlich kultisch.“');
  sound('luggage');await say('Sechs Stoffhüllen für Pässe. Alle leer.','e|Die habe ich genäht. Das grüne Garn reicht immer nur für fünf. Die letzte hat David mit rotem Garn genäht.','Und in der roten steckt eine Pfeife.','e|Er hat sie sich zum zehnten Geburtstag gewünscht. In der Straße waren alle froh, als er sie nach ein paar Tagen schon wieder verloren hatte.','Das Mundstück ist verstopft. Im Schlitz steckt etwas Weißes.');
  note('Der zurückgesandte Musterkoffer enthielt sechs leere Passhüllen und Davids Blechpfeife. Er hat die letzte Hülle selbst genäht.')
 }
 async function nightFreight(clerk){
- f.trains=true;sound('found');
+ f.trains=true;weg('plan',clerk?'branko':'aushang');sound('found');
  if(clerk)await say('b|Die Neunundzwanzig. Unser Samstagszug zur Küste. Wagen C hat eine eigene Bremse und einen eigenen Begleiter. Letzte Woche sogar einen eigenen Hund.','Wer in Mostar mit ihm ankam, musste also nicht zwangsläufig ins Personenabteil?','b|Mein Sohn, der Hund ist der Einzige, von dem ich das mit Bestimmtheit weiß.');
  else await say('Im Kleindruck steht „Durchgehender Gepäckwagen zur Küste. Fahrgäste steigen in Mostar um.“ Wagen C.','e|Dann konnte das Gepäck von allein ans Meer.','Ganz so allein nicht. Wer den Wagen aufgegeben hat, konnte in Mostar geblieben sein.');
  await say('e|Hamdija hat sechs Menschen am Hof gesehen. Wir haben den Schein für sechs Taschen. Und auf dem Papier steht dein Name.','Mein Bruder hat den Hof in Mostar übernommen, als Vater starb. Die erste Unterschrift unter dem Vertrag war meine.','e|Jakov, wie viele Verträge hast du seither unterschrieben?','Genug, dass mir auf einmal schlecht wird.');
@@ -309,6 +309,7 @@ function nightStation(){
   if(a)return;
   sound('whistle');
   await say(f.delivered?'b|Zwei Pfannkuchen für unterwegs. Der mit dem Holunder gehört eigentlich meiner Tochter. Sie ist ja der Meinung, ich sei schon zu Hause.':'b|Gute Fahrt. Wenn ihr auf der Rückreise wieder hier schlafen wollt, ist eure Bank vermutlich noch frei.',f.pencils?'e|Auf dem Bahnsteig steht einer mit zwei Bleistiften in der Brusttasche. Er hat mich eben nach der Uhrzeit gefragt. Erkannt hat er mich nicht.':'e|Jakov, deine Fahrkarte. Du hattest sie eben zwischen den Zähnen.');
+  if(f.pencils&&f.bleistift)await say('Einer von den beiden ist neu.','e|Woher weißt du das?','Den alten habe ich.');
   await startChapter(4)
  },'Der Dampf hängt noch im Tal. Gleich hört man die Räder über die erste Weiche schlagen.','passB')
 }

@@ -55,9 +55,9 @@ function splitCombine(a,b){
  if(both('copy','mail'))return say('Dora hat früher jede unbezahlte Rechnung genau so gefaltet. Die schlimmsten hat sie mir persönlich unter der Tür durchgeschoben.');
 }
 
-async function coastLaundry(){
+async function coastLaundry(wo='tasche'){
  if(f.clean)return say('Sechs belegte Betten und sechs saubere Laken. Ein kleines Wunder der dalmatinischen Hotellerie.');
- drop('log','wash');take('yFalse');f.clean=true;
+ drop('log','wash');take('yFalse');f.clean=true;weg('waesche',wo);
  note('Am Sonntag waren laut Meldeschein alle sechs im Jadran. Ihre Wäsche ging mit unversehrten Banderolen zurück. An den Daten kleckst dieselbe Feder.');
  await say('Zwei, vier und fünf. Die gleichen Zimmer. Sechs Betten für eine Nacht, und die Wäsche geht noch verschnürt zurück.','e|David lässt in jedem Bett ein Stück Papier liegen. „Gute Nacht dem Nächsten.“ Einmal hat eine alte Dame zurückgeschrieben.','Du hast doch nie die Antwort weggeschmissen.','e|Sie steckt in seinem Koffer. Wenn der Koffer je wieder auftaucht.');
  if(f.mirror)await say('Und an allen sechs Daten verwischt die Tinte nach rechts.','e|Wie bei jemandem, der mit links schreibt.');
@@ -185,12 +185,12 @@ function inn(){
  if(!got('log')&&!f.clean)hot('log','Gästebuch',34,56,13,13,35,'Lesen',async k=>{
   sound('write');take('log');take('yBlank');
   await say('„Winter, Dora. Mit fünf Begleitern.“ Ankunft am Sonntag, 23. März. Die Zimmer zwei, vier und fünf.','e|Alle sechs haben auf die gleiche Weise Kleckse ins Datum gesetzt. Meine Tante wäre an so einer Klasse verzweifelt.','Dieses Haus ist sogar auf den Kuverts für die Gäste verewigt. Ein goldenes Bett.','e|Und du schreibst die Namen ab, bevor du ein Zimmer bestellst. Der Herr Doktor kommt zur Sache.');
-  if(k==='wash')await coastLaundry();
+  if(k==='wash')await coastLaundry('buch');
  },'Zwischen den Seiten stecken Kuverts mit dem goldenen Bett der Pension.','wash tag tickets');
  if(!got('wash')&&!f.clean)hot('wash','Bon der Wäscherei',80,54,13,16,74,'Nehmen',async k=>{
   take('wash');sound('cloth');
   await say('„Zwei, vier und fünf. Sechs Mal Bettzeug zurück. Banderolen intakt. Sonntag, 23. März.“','e|Das ist die feine Wäscherei hinter dem Markt. Die Chefin lässt ihre Kunden sogar für die rosa Zettel bezahlen.');
-  if(k==='log')await coastLaundry();
+  if(k==='log')await coastLaundry('bon');
  },'Die Banderole der Wäscherei klemmt noch um die gestärkten Laken.','log');
  hot('keys','Schlüsselbrett',0,0,0,0,0,'Anfassen',async k=>{
   if(k==='laken'){

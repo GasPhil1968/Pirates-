@@ -43,7 +43,7 @@ for(const d of dateien){
 const benutzt=k=>new RegExp(`take\\([^)]*'${k}'|'${k}'\\]`).test(alles);
 for(const k of gegenstaende)if(!benutzt(k)&&!new RegExp(`take\\([^)]*\\?[^)]*'${k}'`).test(alles))fehler.push(`Gegenstand ${k} wird nirgends genommen`);
 /* 3. Entscheidungen: Was in einem späteren Kapitel gelesen wird, steht in decisions. */
-const kapitel={museum:1,basar:2,nacht:3,mostar:4,split:5,roskopolje:6,see:7,schluss:7},gesetzt={},gelesen={};
+const kapitel={auftakt:0,museum:1,basar:2,nacht:3,mostar:4,split:5,roskopolje:6,see:7,schluss:7},gesetzt={},gelesen={};
 for(const [n,k] of Object.entries(kapitel))for(const m of quelle[`js/kapitel/${n}.js`].matchAll(/\bf\.([A-Za-z]\w*)(\s*=(?!=))?/g))((m[2]?gesetzt:gelesen)[m[1]]??=new Set()).add(k);
 for(const m of alles.matchAll(/\bf\.(\w+)=f\.(\w+)=/g)){for(const k of gesetzt[m[1]]||[])(gesetzt[m[2]]??=new Set()).add(k)}
 const liste=Object.fromEntries([...(/const decisions=\{([^}]*)\}/.exec(quelle['js/kern.js'])[1]).matchAll(/(\w+):(\d)/g)].map(m=>[m[1],+m[2]]));

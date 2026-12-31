@@ -5,6 +5,7 @@
    ton: Farbe, mit der das Bild multipliziert wird · hell · unscharf · spiegel
    ding: Feld der Gegenstandstafeln, nur für Auflagen */
 const ersatz={
+ saal:{aus:'museum',ton:'#c3b4cf',hell:.82},
  bank:{aus:'station',teil:[150,130,260],ton:'#7f8cc8',hell:.8},
  'bank-ester':{aus:'station',teil:[150,130,260],ton:'#7f8cc8',hell:.8},
  'kitchen-morgen':{aus:'kitchen',ton:'#d3dcf0',hell:1.35},
@@ -32,7 +33,7 @@ function male(e,k){
  st.transform=v?.spiegel?'scaleX(-1)':''
 }
 /* Ein Raum kann mehrere Bilder haben. Katas Küche ist am Morgen des 6. April eine andere. */
-const ansicht=r=>r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
+const ansicht=r=>r==='saal'?saalBild():r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
 /* Tauscht nur das gemalte Bild samt den Kulissen davor. Wer im Raum steht, bleibt. */
 function kulisse(k){
  gemalt=k;male($('painting'),k);belebe(k);

@@ -121,7 +121,7 @@ function vergessen(){bestaetigt='';vergiss()}
 const finger=lang=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="18" cy="13" r="${lang?10:5}"/>${lang?'<circle class="lauf" cx="18" cy="13" r="10" pathLength="1"/>':''}<path d="M15 40c-4-4-7-9-8-13 1-2 4-2 6 1l2 3V14a3 3 0 0 1 6 0v11l9 2c3 1 4 3 4 6l-2 7"/></svg>`;
 function erklaere(){
  clearTimeout(lehreUhr);el('lehre');
- if(settings.gelernt||selected||s.room==='threshold')return;
+ if(settings.gelernt||selected||!ground)return;
  const maus=!matchMedia('(any-pointer:coarse)').matches;
  el('lehre',`<span>${finger(false)}<b>${maus?'Klicken':'Tippen'}</b>ansprechen, nehmen, benutzen</span><span>${finger(true)}<b>${maus?'Halten oder rechte Taste':'Lange drücken'}</b>ansehen</span>`);
  lehreUhr=setTimeout(gelernt,griff.lehre)

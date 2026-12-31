@@ -37,10 +37,10 @@ function homeCombine(a,b){
   drop(a,b);take('parcel');sound('cloth');
   return say('Zwei Ecken über Kreuz, die anderen beiden verknotet. Auf dem Schulweg konnte ich das mit geschlossenen Augen.','m|Und auf dem Heimweg mit vollem Mund.').then(chamber)
  }
- if(both('hook','parcel')&&!got('ledger')){drop('parcel','hook');take('loaf');take('padded');sound('cloth');return say('Der Laib kann einen Augenblick ohne Decke auskommen.');}
+ if(both('hook','parcel')&&!got('ledger')){drop('parcel','hook');take('loaf');take('padded');weg('haken','brot');sound('cloth');return say('Der Laib kann einen Augenblick ohne Decke auskommen.');}
  if(both('linen','hook')){
   if(got('ledger'))return say('Der Griff ist wieder kalt. Meine Haut übrigens auch.');
-  drop(a,b);take('padded');sound('cloth');return say('Die rote Naht kommt nach außen. Der letzte schwarze Streifen in diesem Tuch hat mir eine Woche Stubenarrest eingebracht.');
+  drop(a,b);take('padded');weg('haken','tuch');sound('cloth');return say('Die rote Naht kommt nach außen. Der letzte schwarze Streifen in diesem Tuch hat mir eine Woche Stubenarrest eingebracht.');
  }
  if(both('sketch','plan'))return mapDiscovery(false);
  return hillCombine(a,b)
@@ -68,7 +68,7 @@ async function chamber(){
 }
 async function mapDiscovery(ester){
  if(f.mapped)return say('Die kleine Wand ist tatsächlich ein Hühnerstall. Wir haben einmal acht Tage daran gegraben.');
- f.mapped=true;drop('sketch','plan');
+ f.mapped=true;weg('karte',ester?'ester':'tasche');drop('sketch','plan');
  await say(ester?'e|Das Negativ kenne ich. Beim Entwickeln ist der linke Rand abgesprungen.':'Wenn ich die Skizze bis an den Bildrand schiebe, geht der Fries auf dem Foto weiter.','Die Kralle ist eine Wetterfahne. Unser römischer Wachtturm …','e|… war der Hühnerstall.','m|Euer Professor hat jeden Morgen drei Eier von dort gegessen. Worüber hat er eigentlich sein Buch geschrieben?','Über die römische Versorgungslinie.');
  note('Das Versteck liegt unter dem alten Hühnerstall oberhalb des Roten Sees. Bei der Grabung haben wir das Gebäude für einen Wachtturm gehalten.');
  if(f.stone)await say('Am Schacht war dieselbe Hand wie auf dem Stein im Garten.','e|Diesmal sehe ich mir zuerst die andere Seite an.');
@@ -82,7 +82,9 @@ async function tale(){
  if(a===1)await say('e|Ich habe David die Geschichte erzählt. Er wollte wissen, ob die Hühner schwimmen konnten.','m|Der Junge hat wenigstens zugehört.');
  if(a===2)await say('m|Ein Mädchen, das den ganzen Tag vor dem Ofen stand. Von dem Mädchen weiß keiner mehr, wie es hieß.');
  await say('m|Eine Kruste. Die Gavanica legte sie auf die Schuhspitze und trat sie dem Bettler vor die Füße. Und der Bettler war Christus.',
-  'e|Bei uns sagt man am Anfang, wer hungrig ist, soll hereinkommen. Dann erst kommt die Geschichte.','m|Bei uns kommt erst die Geschichte und dann der Hunger.','m|Der Knecht hat sich mit ihm hingesetzt und sein eigenes Brot geteilt. Als die Höfe im Wasser versanken, kam der Knecht davon.','Und zurück blieben die beiden Seen.','m|Und der Hühnerstall. Das hat mir damals kein einziger von euren feinen Herren geglaubt.');
+  `m|${oft[angabe('klopf','kata')]} hat er geklopft. Mit dem ${mitFinger[angabe('finger','kata')]}, so, ganz krumm vor Kälte.`,
+  'e|Bei uns sagt man am Anfang, wer hungrig ist, soll hereinkommen. Dann erst kommt die Geschichte.','m|Bei uns kommt erst die Geschichte und dann der Hunger.','m|Der Knecht hat sich mit ihm hingesetzt und sein eigenes Brot geteilt. Als die Höfe im Wasser versanken, kam der Knecht davon.',{winter:'m|Zuerst ging der Winterhof unter. Der Sommerhof hat noch zugesehen.',sommer:'m|Zuerst ging der Sommerhof unter. Im Winterhof haben sie noch die Läden zugemacht.',beide:'m|Beide Höfe auf einmal. Einen Schlag, und fort waren sie.'}[angabe('hof','kata')],'Und zurück blieben die beiden Seen.','m|Und der Hühnerstall. Das hat mir damals kein einziger von euren feinen Herren geglaubt.');
+ erzaehlt('kata');
  await say('e|„Was bei Gavan stehen blieb.“ Jakov, das war kein Gruß. Das ist eine Adresse.',
   'm|Dora kam in der Nacht zum Sonntag, mit fünf anderen. Jure hatte sie auf der Straße aufgelesen, zwischen seinen Milchkannen.',
   'm|David hat mir geholfen, den Herd auszukehren. Seitdem riechen meine Dörräpfel nach seiner Haarpomade.',
@@ -148,6 +150,7 @@ function kitchen(){
   if(k==='photo')return legend();
   if(k==='parcel')return say('e|Ich würde auf dem Weg das ganze Brot aufessen.','Ich wusste, dass ich dir einmal etwas voraushaben würde.');
   return talk('e','kitchen.e','In dieser Küche traue ich mich kaum, die Stimme zu heben.',()=>[
+   f.tale&&['sage','Du hast die Geschichte einmal aufgeschrieben.',esterSage],
    ['oft','Du bist hier öfter gewesen, als ich dachte.',()=>say('e|Jeden Sommer nach der Grabung. Deine Mutter hat mich auf dem Rückweg hier übernachten lassen.','Und ich habe mich gewundert, woher sie alles wusste.','e|Sie wusste schon alles. Ich kam zum Schlafen.')],
    ['dora','Warum hat Dora dir vertraut?',()=>say('e|Weil ich ihr Geld schuldete. Klingt komisch, aber wenn du das letzte Bett für jemanden bezahlst, musst du glauben, dass aus ihm noch was wird.')],
    ['hunger'+Number(!!f.hShared),'Hast du eigentlich Hunger?',()=>say(f.hShared?'e|Längst nicht mehr so schlimm. Der Kümmel hat mir gefehlt.':'e|Als ich zuletzt hier war, hat mich deine Mutter nicht vom Tisch gelassen, bevor ich die erste Scheibe gegessen hatte.')]
@@ -183,14 +186,28 @@ function kitchen(){
   if(!got('parcel'))return say('Ohne Brot brauche ich dort gar nicht erst anzuklopfen. Der Zwieback reicht bis Samstag.');
   await chamber();
   if(!f.legend)await legend();
+  if(!sage().da.includes('ester'))await esterSage();
   await say('m|Geht nur bei Nacht. Auf der Straße fragt euch jeder Gendarm, für wen so viel Brot ist.','Drei Höfe stehen leer. Einer für jeden Tag.','m|Dann seid ihr am Samstag früh dort.',
    'm|Ester, wenn ihr euch an der Weggabelung streitet, er hat immer unrecht.','Meistens.','m|Und Jakove? Wenn du deinen Bruder siehst, ich habe ihm einen Platz freigelassen.','Ich weiß.');
   await startChapter(7)
  },'Hinter dieser Tür geht es bergauf. Das ist hier hinter jeder Tür so.').sicher=f.tale&&f.mapped&&got('ledger')&&got('parcel')&&'cloth';
 }
+/* Esters Fassung stammt von einem Hirten am See. Sie steht hinten in ihrem Belichtungsbuch. */
+async function esterSage(){
+ await say('e|Hinten in meinem Belichtungsbuch. Ein Hirte hat sie mir erzählt, während wir auf Licht gewartet haben.','Und wer klopft bei ihm?',
+  `e|Ein Kind. ${oft[angabe('klopf','ester')]}, mit dem ${mitFinger[angabe('finger','ester')]}. Es bekommt nichts.`,'e|„Was soll mir dein Gott, solange ich meinen Gavan habe.“ Das sagt die Frau an der Tür.','Und keiner teilt?',
+  'e|Zwei von siebenundsiebzig Hirten.','Das ist wenig.','e|Er fand, es sei viel.',
+  {winter:'e|Zuerst versinkt der Winterhof. So steht es hier, zweimal unterstrichen.',sommer:'e|Zuerst versinkt der Sommerhof. So steht es hier, zweimal unterstrichen.',beide:'e|Die Höfe versinken zugleich. So steht es hier, zweimal unterstrichen.'}[angabe('hof','ester')],'e|Übrig bleibt ein Hafersack am Balken. Da war der Lohn der beiden drin.');
+ erzaehlt('ester');
+ note('Kata, Großmutter und Esters Hirte erzählen dieselbe Nacht. Sie sind sich in nichts einig außer darin, dass geklopft wurde.')
+}
 async function legend(){
  if(f.legend)return say('m|Die Geschichte vom Knecht erzählte jeder ein bisschen anders. Deine Großmutter hat sogar behauptet, sie hätte seine Schuhe zu Hause.');
  f.legend=true;
- await say('e|Auf diesem Glas ist eine Tür. Und Jakov davor. Drei Tage, bevor er von dieser Tür wusste.','m|Meine Mutter sagte, an so einer Schwelle sieht man vor dem Unglück das Gesicht dessen, der dem nächsten Gast aufmachen kann.','Und wenn er das gar nicht will?','m|Dann war wenigstens einer da, den man fragen konnte.');
+ await say('e|Auf diesem Glas ist eine Tür. Und Jakov davor. Drei Tage, bevor er von dieser Tür wusste.','m|Meine Mutter sagte, an so einer Schwelle sieht man vor dem Unglück das Gesicht dessen, der dem nächsten Gast aufmachen kann.','Und wenn er das gar nicht will?','m|Dann war wenigstens einer da, den man fragen konnte.',
+  'Bei Großmutter war es auch kein Bettler.','m|Eine alte Frau. Und gekriegt hat sie einen Kohlstrunk. Geteilt hat das Mädchen vom Ofen.',
+  `m|${oft[angabe('klopf','gross')]} hat sie geklopft, mit dem ${mitFinger[angabe('finger','gross')]}. Großmutter hat es uns auf dem Tisch vorgemacht, bis Vater aufgestanden ist und nachgesehen hat.`,
+  {winter:'Und der Winterhof ging zuerst unter.',sommer:'Und der Sommerhof ging zuerst unter.',beide:'Und beide Höfe gingen zugleich unter.'}[angabe('hof','gross')],'m|Stehen geblieben ist bei ihr nur die Schwelle.');
+ erzaehlt('gross');
  note('Großmutters Fassung der Gavan-Sage. Ein Gesicht an der Schwelle zeigt, wer einmal über einen Gast entscheiden kann. Die Geschichte sagt nicht, wie er sich entscheidet.');
 }

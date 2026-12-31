@@ -42,13 +42,13 @@ for(const [n,o] of ordner.entries()){
  if(n)pruefe(Object.entries(vorher.speicher).every(([k,v])=>z.speicher[k]===v),'Alle früheren Stände liegen unverändert da');
  pruefe(z.weiter===!demo,demo?'Die Demo bietet keinen fremden Stand an':'Der Stand aus V4 lässt sich fortsetzen');
  if(demo){
-  await sp.treffe('#chapters','Kapitel');pruefe(await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].map((b,i)=>b.disabled===!!i).every(Boolean)),'Im Kapitelmenü ist nur Kapitel I offen');
+  await sp.treffe('#chapters','Kapitel');pruefe(await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].map((b,i)=>b.disabled===i>1).every(Boolean)),'Im Kapitelmenü sind nur der Auftakt und Kapitel I offen');
   await sp.treffe('#panel .x','Schließen');await sp.treffe('#slots','Spielstände');pruefe(await sp.page.evaluate(()=>[...document.querySelectorAll('[data-slot]')].every(b=>b.disabled)),'Alle Plätze sind leer');
   await sp.treffe('#panel .x','Schließen')
  }
  /* Eine Partie beginnen, damit jede Fassung einen eigenen Stand hinterlässt. */
  await sp.treffe('#new','Neues Spiel');if(z.weiter)await sp.treffe('#yes','Bestätigen');
- const lage=await sp.weiter();pruefe(lage.mode==='room'&&lage.room==='museum','Ein neues Spiel beginnt');
+ const lage=await sp.weiter();pruefe(lage.mode==='room'&&['museum','saal'].includes(lage.room),'Ein neues Spiel beginnt');
 }
 fehler.push(...sp.fehler);await sp.ende();await browser.close();server.close();
 for(const t of new Set(sp.fehler))console.log('! '+t);
