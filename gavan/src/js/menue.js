@@ -38,8 +38,8 @@ async function intro(){
 }
 async function chapterMovie(n){
  let route=[
- [],[clip('museum','projector','Sarajevo  ·  25. März 1941','',2700)],
- [clip('rail','train','Unterwegs   ·   Im Tal der Neretva','Ester schläft mit der Kamera auf dem Schoß. Als der Zug bremst, sagt sie im Schlaf einen Namen. David.',5800),clip('truck','','Mostar  ·  27. März 1941','',2750)],
+ [],[clip('museum','projector','Sarajevo  ·  25. März 1941, sechs Uhr früh','',2700)],
+ [clip('rail','train','Unterwegs   ·   Im Tal der Neretva','Hinter Konjic steht der Zug eine ganze Nacht auf dem Nebengleis. Niemand sagt, warum. Ester schläft mit der Kamera auf dem Schoß. Als er wieder anruckt, sagt sie im Schlaf einen Namen. David.',5800),clip('truck','','Mostar  ·  27. März 1941','',2750)],
  [clip('quay','train','Die Küste','Am Kai zählt Ester sechs Koffer. Die Passagiere sind längst von Bord. Keiner kommt zurück, um sie abzuholen.',4250),clip('inn','door','Split  ·  29. März 1941','',2800)],
  [clip('rail','train','Auf dem Weg ins Hinterland','Am Ende der Bahnstrecke warten ein Postbus und vier Stunden Fußweg. Jakov trägt beide Koffer.',4800),clip('kitchen','fire','Roško Polje  ·  1. April 1941','',2800)],
  [clip('ruin','knock','Jenseits des Zavelim  ·  4. April','Die letzte von vier Nächten zu Fuß. Eine Sprengladung erschüttert den Hang. Kurz darauf rollt ein Lastwagen ohne Licht durchs Tal.',4800),clip('ruin','','Imotski  ·  5. April 1941','',3000)]

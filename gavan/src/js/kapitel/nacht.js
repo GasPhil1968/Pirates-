@@ -118,7 +118,7 @@ async function nightPeel(byEster){
 async function nightAnka(h){
  if(!f.anka&&h==='docket'){
   f.anka=true;players();
-  await say('a|Merkwürdig. Zum dritten Mal heute diese Nummer. Sollte ich Ihre Stimme kennen?','So viel Zeit haben wir heute noch gar nicht miteinander verbracht.','a|Einer mit Ihrer Stimme hat vorhin den Empfang einer Nachricht für Frau Altarac bestätigt.','e|Ich bin Ester Altarac. Ich habe heute früh so lange am Fenster gesessen, bis ich unseren Briefträger mit seinem eigenen Bruder verwechselt habe.','a|Ihr Ausweis stimmt. Und hier ist Ihre Empfangsbestätigung.','e|Ich unterschreibe seit zwölf Jahren mit vollem Namen. Der Mensch hier schreibt „Frau Fotograf“.');
+  await say('a|Merkwürdig. Zum dritten Mal heute diese Nummer. Sollte ich Ihre Stimme kennen?','So viel Zeit haben wir heute noch gar nicht miteinander verbracht.','a|Einer mit Ihrer Stimme hat vorhin den Empfang einer Nachricht für Frau Altarac bestätigt.','e|Ich bin Ester Altarac. Ich habe gestern so lange am Fenster gesessen, bis ich unseren Briefträger mit seinem eigenen Bruder verwechselt habe.','a|Ihr Ausweis stimmt. Und hier ist Ihre Empfangsbestätigung.','e|Ich unterschreibe seit zwölf Jahren mit vollem Namen. Der Mensch hier schreibt „Frau Fotograf“.');
   const a=await ask('a','Gehört der Herr zu Ihnen, Frau Altarac?','Ich bin …','Ich warte draußen, wenn dir das lieber ist.');
   f.listened=a!==0;
   if(a===0)await say('e|… sehr schnell mit einer Antwort. Wir arbeiten zusammen.');

@@ -18,7 +18,7 @@ async function opening(){
  if(a===1)await say('e|Ich konnte mich an jeden einzelnen Stein erinnern. An das Gesicht deines Bruders nicht mehr.');
  if(a===2)await say('e|Ich habe den anderen Anfang auf der Treppe ausprobiert. Da bin ich nur bis zu deinem Namen gekommen.');
  await say('e|Dora Winter hätte am Samstag mit fünf anderen an der alten Mauer auf mich warten sollen. Ich hatte Zimmer für sie in Split.','Dora aus der Pension in Wien? Sie hat uns drei Monate Miete vorgestreckt.','e|Die Pension führt seit drei Jahren ein anderer. Man hat ihr eine Woche Zeit gelassen. Zuletzt hat sie deinem Bruder in Mostar die Bücher gemacht.','Davon hat Niko mir nie geschrieben.','e|Es sind fünf jüdische Flüchtlinge, Jakov. Dora ist eine davon. Der Sechste ist David, mein Vetter. Er sollte sie zur Küste bringen.','Und am See?','e|Ein leerer Lastwagen. Ich habe zweimal die Mauer fotografiert. Die erste Aufnahme siehst du da an der Wand.','Die zweite?','e|Auf der stehst du.');
- note('25. März 1941. Dora Winter und fünf weitere Menschen sind am Roten See verschwunden. Laut Ester war ich dort. Ich habe den Samstag hier vor diesen achtzig Stühlen verbracht.');
+ note('25. März 1941, sechs Uhr früh. Vor den Fenstern zur Stadt hängt noch das Gewitter, im Garten ist schon Morgen. Dora Winter und fünf weitere Menschen sind am Roten See verschwunden. Laut Ester war ich dort. Ich habe den Samstag hier vor diesen achtzig Stühlen verbracht.');
 }
 function museumQuestion(){
  if(!f.projector)return ['Was hat Ester am See fotografiert?','Zieh im Vortragssaal den Wechselrahmen aus dem Projektor.','Das Bild auf der Leinwand ist die erste von zwei Aufnahmen.'];
@@ -175,7 +175,7 @@ function workshop(){
    if(a===0)await say('l|Dein Jahrhundertfund. Es hat mich immer gewundert, dass der Herr Doktor so gut fotografiert.','Den Herrn Doktor auch.');
    if(a===1)await say('l|Sie hat hier auf dich gewartet. Vier Tassen Kaffee lang.','Hat sie etwas gesagt?','l|Ab der dritten Tasse ziemlich viel.');
    if(a===2)await say('l|Kalk. Neuerdings übernehmen wir hier auch die Restaurierung der Restauratorin.');
-   await say('l|Ich kann dir heute keine einzige Mappe siegeln. Gestern lag der Siegelstock noch auf dem Brunnenrand.','Und dann kam das Gewitter.','l|Da stand ich hier mit zwei Eimern. Der Direktor nennt das Dach übrigens immer noch „fast dicht“.');
+   await say('l|Ich kann dir heute keine einzige Mappe siegeln. Gestern lag der Siegelstock noch auf dem Brunnenrand.','Und dann kam das Gewitter.','l|Um drei Uhr früh stand ich hier mit zwei Eimern. Der Direktor nennt das Dach übrigens immer noch „fast dicht“.');
    return
   }
   if(k==='record')return say('l|Mein Name, mein Datum. Und hier fehlt die Rosette. Die mit dem kleinen abgebrochenen Blatt.','Der Direktor bemerkt so etwas?','l|Er hat den Schaden damals selbst angerichtet.');
@@ -201,13 +201,13 @@ async function leaveMuseum(){
  'Der Lastwagen gehört Niko. Den Kotflügel kenne ich.','Ich habe Angst, was ich über ihn erfahren werde.','Gib mir noch einen Moment.');
  if(a===2)return say('e|Ich bin hier, Jakov.');
  if(a===1)await say('e|Ich auch.','Es ist Nikos Wagen. In Mostar haben wir ihn zusammen repariert.');
- await say('Es gibt noch eine zweite Sache. Ich habe deinen Namen damals selbst gestrichen. Der Setzer hatte damit nichts zu tun.',f.apology==='ester'?'Die Berichtigung liegt hier. Du entscheidest, ob sie so hinausgeht.':'Ich habe die Berichtigung heute Mittag abgeschickt.','e|Ich habe die Geschichte mit dem Setzer geglaubt. Vier ganze Tage lang.');
+ await say('Es gibt noch eine zweite Sache. Ich habe deinen Namen damals selbst gestrichen. Der Setzer hatte damit nichts zu tun.',f.apology==='ester'?'Die Berichtigung liegt hier. Du entscheidest, ob sie so hinausgeht.':'Die Berichtigung liegt schon im Postkorb. Sie geht mit der ersten Leerung hinaus.','e|Ich habe die Geschichte mit dem Setzer geglaubt. Vier ganze Tage lang.');
  if(f.apology==='ester')await say('e|Da fehlt noch etwas.','Sag es.','e|Mein Honorar. Ich schicke denen eine Rechnung. Vier Jahre Zinsen.');
  else await say('e|Und wer hat jetzt wieder für mich unterschrieben?','Nur ich. Für mich. Deinen Teil musst du selbst schreiben.','e|Das werde ich.');
  if(f.stone)await say('Auf dem Stein im Garten liegt ein zweiter Daumen an der Hand. Genau wie auf deiner Zeichnung.','e|Du hast damals meinen Daumen für einen Messfehler gehalten.','Es war kein besonders guter Sommer für meine Messungen.');
- await say('e|Nach der Rückfahrt lag die Kassette eine Nacht bei Rahela. Am nächsten Tag war der Knoten anders.','Jemand könnte das Glas ausgetauscht haben.','e|Rahela sagt, heute früh sei etwas von David zurückgekommen. Sie wollte es mir am Telefon nicht beschreiben.','Und wenn das Gesicht doch mir gehört?','e|Dann hätte ich zu der Hand noch eine Frage.');
+ await say('e|Nach der Rückfahrt lag die Kassette eine Nacht bei Rahela. Am nächsten Tag war der Knoten anders.','Jemand könnte das Glas ausgetauscht haben.','e|Rahela hat eben angerufen. Vor ihrer Tür lag etwas von David. Am Telefon wollte sie es mir nicht beschreiben.','Und wenn das Gesicht doch mir gehört?','e|Dann hätte ich zu der Hand noch eine Frage.');
  f.phase=2;s.bag=['hand','photo'];f.newPhoto=true;note('Der Wagen gehört Niko. Wer ihn gefahren hat, weiß ich nicht. Die Kassette lag in Rahelas Kaffeehaus. Der Knoten war danach ein anderer.');
- await montage([clip('sarajevo','bell','Sarajevo   ·   25. März, nachmittags',f.apology==='ester'?'Ester liest die Berichtigung auf dem Weg über die Miljacka. Am anderen Ufer ist der halbe Rand vollgeschrieben.':'Auf der Brücke probiert Ester drei Anreden für ihren Brief an die Redaktion aus. Keine davon taugt für die Post.',5500),clip('cafe','cup','Baščaršija','Die Stunden am Basar',2900)]);
+ await montage([clip('sarajevo','bell','Sarajevo   ·   25. März, nachmittags','Bis Mittag will der Direktor wissen, wozu ein Museum Berichtigungen braucht. '+(f.apology==='ester'?'Unterwegs am Fluss liest Ester das Blatt. An der vierten Brücke ist der halbe Rand vollgeschrieben.':'Unterwegs am Fluss probiert Ester drei Anreden für ihren eigenen Brief aus. Keine davon taugt für die Post.'),5500),clip('cafe','cup','Baščaršija','Die Stunden am Basar',2900)]);
  place('cafe',...coordinates.cafe);await mahaStart();badge()
 }
 
