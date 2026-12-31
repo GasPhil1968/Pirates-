@@ -1,8 +1,8 @@
 # Gavans letzter Gast V5 · Entwurf für die Phasen 3 bis 6
 
-Phase 1 und 2 sind gebaut und geprüft (siehe [CHANGELOG.md](CHANGELOG.md)). Dieser Entwurf zeigt, was danach kommt: alle neuen Dialoge der Phase 3 im Wortlaut, die Räume und Rätsel der Phasen 4 und 5 als Plan. Eingebaut ist davon noch nichts. Die fehlenden Bilder stehen in [ASSETS_TODO.md](ASSETS_TODO.md).
+Phase 1 und 2 sind gebaut und geprüft (siehe [CHANGELOG.md](CHANGELOG.md)). Dieser Entwurf zeigt, was danach kommt: alle neuen Dialoge der Phase 3 im Wortlaut, die Räume und Rätsel der Phasen 4 und 5 als Plan. Die fehlenden Bilder stehen in [ASSETS_TODO.md](ASSETS_TODO.md).
 
-**Was ich von dir brauche:** Lies die Entscheidungen unten und die Szenen in [Abschnitt 2](#2-phase-3-esters-lage). Wenn alles so bleiben soll, genügt ein „Freigabe“. Sonst reicht die Nummer mit deiner Änderung.
+**Freigegeben am 31. Dezember 2026,** mit allen Vorschlägen aus der Tabelle. Was schon gebaut ist, steht im [CHANGELOG.md](CHANGELOG.md). Wo der Bau vom Entwurf abweicht, steht es in [Abschnitt 9](#9-abweichungen-beim-bauen).
 
 ## Entscheidungen
 
@@ -15,7 +15,7 @@ Phase 1 und 2 sind gebaut und geprüft (siehe [CHANGELOG.md](CHANGELOG.md)). Die
 | 5 | Wer schlägt den Weg „Allein“ vor? | Ester. Sie fährt allein, weil eine Frau mit Kamera weniger auffällt als ein Paar mit einer Frage. | Jakov. Dann ließe er sie wieder stehen, und genau davon handelt Phase 3. |
 | 6 | Wie viele Kapitel? | Acht, dazu Auftakt, Zwischenspiel und Epilog. | Rettung und Höfe als zwei Kapitel, dann neun. |
 | 7 | Heißen die vier Lindner und Marbach? | Ja, wenn in den Opferdatenbanken von DÖW und Yad Vashem niemand mit genau diesen Namen und dieser Geschichte steht. Meine Suche fand niemanden, die Datenbanken selbst konnte ich nicht öffnen. | Andere Namen von dir. |
-| 8 | Wie werden die Quellen geprüft? | Ich konnte nur Auszüge aus der Websuche lesen, nicht die Seiten selbst. Du gibst die Adressen in der Netzwerkeinstellung frei, dann lese ich nach. | Jemand bei euch prüft die Liste in [Abschnitt 7](#7-historische-grundlage). |
+| 8 | Wie werden die Quellen geprüft? | Erledigt. Nach der Netzfreigabe habe ich die wichtigsten Seiten am Original gelesen, siehe [7.1](#71-wie-sicher-ist-das-alles). | Jemand bei euch prüft die Liste in [Abschnitt 7](#7-historische-grundlage). |
 | 9 | Wer liest die vier spaniolischen Sätze? | Eine Fachperson, einmal, vor der Veröffentlichung. Die Sätze stammen aus Sarajevoer Quellen, aber aus zwei Schreibweisen. | Alle Sätze auf Deutsch, mit „auf Spaniolisch“ im Text. |
 
 ## Inhalt
@@ -28,6 +28,7 @@ Phase 1 und 2 sind gebaut und geprüft (siehe [CHANGELOG.md](CHANGELOG.md)). Die
 6. [Stimmenblatt](#6-stimmenblatt)
 7. [Historische Grundlage](#7-historische-grundlage)
 8. [Reihenfolge nach der Freigabe](#8-reihenfolge-nach-der-freigabe)
+9. [Abweichungen beim Bauen](#9-abweichungen-beim-bauen)
 
 ## 1. Kapitelplan
 
@@ -169,11 +170,9 @@ Feldbuch: „‚Wer hungrig ist, komme und esse.‘ So beginnt Esters Geschichte
 
 **Das Radio gegenüber** · Kaffeehaus. Beginnt von selbst, sobald Jakov nach Hamdijas Aussage wieder zu Rahela kommt. Hört jeder. Neuer Ton: ein fernes Radio aus dem Fenster gegenüber, ohne verständliche Worte.
 
-> *Aus dem Fenster gegenüber liest eine Männerstimme. Darunter liegt langsame Blasmusik.*  
-> **Jakov** Wer ist gestorben?  
-> **Rahela** Keiner. Sie haben in Wien unterschrieben.  
-> **Jakov** Wozu dann die Musik?  
-> **Rahela** Er liest den Vertrag vor. Und jemand in Belgrad hat ihm einen Trauermarsch daruntergelegt.  
+> *Aus dem Fenster gegenüber liest eine Männerstimme.*  
+> **Jakov** Warum sagt drüben keiner etwas?  
+> **Rahela** Weil einer vorliest. Sie haben in Wien unterschrieben.  
 > **Rahela** Mach die Tür zu, Jakov.  
 > **Rahela** Ich sage dir das einmal. Ich habe Angst. Nicht vor dem Krieg. Vor dem, was danach im Amt sitzt.  
 > **Jakov** Vielleicht bleibt es bei der Unterschrift.  
@@ -195,10 +194,7 @@ Feldbuch: „Rahelas Fächer sind Adressen für Leute, die keine mehr haben.“
 
 Die Frau aus Wien ist Else Marbach. Wer aufpasst, erkennt sie in Kapitel VII an ihrem Wohnungsschlüssel.
 
-Der Trauermarsch steht bisher nur in einem Suchauszug des serbischen Rundfunks. Bestätigt er sich nicht, fällt die Musik weg, und der Anfang lautet:
-
-> **Jakov** Warum sagt drüben keiner etwas?  
-> **Rahela** Weil einer vorliest. Sie haben in Wien unterschrieben.
+Zeitungen erzählen, Radio Belgrad habe den Vertragstext mit einem Trauermarsch unterlegt. Auf der Seite des serbischen Rundfunks steht davon nichts, und die Artikel schreiben voneinander ab. Deshalb kommt die Musik im Spiel nicht vor.
 
 **Wie viel Zeit bleibt** · Rahela, danach als neue Frage.
 
@@ -545,7 +541,7 @@ Feldbuch: „Selma und Irma Lindner aus Graz. Emil und Else Marbach aus Wien. Do
 
 > **Kata** Jetzt ist er kaputt.  
 > **Vuk** Das ist keine Störung.  
-> *Kata deckt den Tisch. Keiner setzt sich. Kurz nach halb acht läutet das Telefon, und Vuk hebt ab.*  
+> *Kata deckt den Tisch. Keiner setzt sich. Kurz vor acht läutet das Telefon, und Vuk hebt ab.*  
 > **Anka** Sarajevo für Roško Polje. Dienstlich. Das schreibe ich jedenfalls auf.  
 > **Vuk** Für Sie, gnädige Frau.  
 > **Rahela** Ester? Habt ihr ihn?  
@@ -622,7 +618,7 @@ Den Abschiedssatz kennt der Spieler aus Mostar: So verabschiedet sich, wer geht.
 4. „Zimmer sieben blieb bezahlt. Der Schlüssel hing am Brett.“
 5. „Freitag, 11. April 1941. Jakov schreibt den ersten Brief an Fach elf. Ob die Post noch fährt, weiß der Beamte nicht. Er nimmt den Brief trotzdem.“
 6. „Am 12. und 13. April 1941 fielen Bomben auf Sarajevo. Es waren die ersten beiden Tage von Pessach. Am 15. April kamen die deutschen Truppen. In der Stadt lebten rund zehntausend Jüdinnen und Juden. Die meisten wurden ermordet.“
-7. „Split wurde im selben Monat italienisch besetzt. Bis zum Sommer drängten sich dort mehr als dreitausend Flüchtlinge. Die italienischen Befehlshaber weigerten sich, sie auszuliefern. Im September 1943 kamen deutsche Truppen auch nach Split.“
+7. „Split wurde im selben Monat italienisch besetzt. Bis zum Sommer suchten dort rund achttausend Menschen Zuflucht, viele von ihnen jüdisch. Die italienischen Befehlshaber weigerten sich, sie auszuliefern. Im September 1943 kamen deutsche Truppen auch nach Split.“
 8. „Die Haggada von Sarajevo überstand den Krieg. Ihre Rettung wird dem Direktor Jozo Petrović und dem Kustos Derviš Korkut zugeschrieben. Erzählt wird sie in mehreren Fassungen. Von den Figuren dieses Spiels war keine dabei.“
 9. „Jakov schrieb noch viele Briefe an Fach elf. Keiner kam zurück.“
 10. Letztes Bild, ohne Auflösung: die Hülle mit dem Etikett „Glasplatte Nr. 3. Ester Altarac. Aufnahme J. Soldo. Nicht entwickelt.“ Zwei Pfiffe, wie David sie pfeift. Keine Antwort.
@@ -1053,7 +1049,11 @@ Die Satzlänge ist an den heutigen Texten gemessen (Wörter je Satz). Sie bleibt
 
 ### 7.1 Wie sicher ist das alles?
 
-Ich habe auf Deutsch, Englisch, Serbokroatisch und Spanisch gesucht. Die gefundenen Seiten selbst konnte ich hier nicht öffnen, weil das Netz dieser Umgebung nur wenige Adressen zulässt. **Alles Folgende beruht auf Auszügen der Suchmaschine und muss vor dem Einbau am Original geprüft werden** (Entscheidung 8).
+Am 31. Dezember 2026 habe ich die wichtigsten Seiten am Original gelesen.
+
+- **Bestätigt:** Wortlaut der Schulverordnung ([Vreme](https://vreme.com/vreme/konkordat-banovina-antisemitizam-i-trojni-pakt/)), 40 entlassene Schüler und die eigene Klasse der Gemeinde ([Dujmović](https://iis.unsa.ba/wp-content/uploads/2020/01/Prilozi_48-2019_online-final-8.1..pdf)), das Zeugnis von [Josip Papo](https://www.centropa.org/en/biography/josip-papo), die Züge aus Wien ([DÖW](https://www.doew.at/erinnern/fotos-und-dokumente/1938-1945/nachrichten-aus-dem-ghetto/deportationen-aus-wien-februar-maerz-1941), [JTA](https://www.jta.org/1941/02/24/archive/nazis-to-ship-15000-vienna-jews-monthly-to-lublin-budapest-hears)), Pakt und Bomben auf Belgrad ([FRUS](https://history.state.gov/historicaldocuments/frus1941v02/d962)), Aufenthalt nur am zugewiesenen Ort ([Oparnica](https://tokovi.istorije.rs/cir/uploaded/2%202026/01%20Oparnica%2013-52.pdf)), der Fluchtweg über Spielfeld ([Brunner](https://www.historischerverein-stmk.at/wp-content/uploads/Z_Jg91_92_Walter-BRUNNER-Der-Steirer-Josef-Schleich-1902%E2%80%931949.pdf)), der Tresorvermerk von 1937 und die zwei Namen der Rettung ([Bakaršić](https://ajlpublishing.org/index.php/jl/article/download/189/179/177)), alle vier spaniolischen Sätze (7.4), die Sage in der Aufzeichnung von 1936 ([Kutleša](https://imotskisvitnjak.com/legenda-o-gavanu/)), der Einsturz der Westwand 1942.
+- **Berichtigt:** der Trauermarsch entfällt (2.3), die Zahl der Flüchtlinge in Split heißt rund achttausend ([Karakaš Obradov](https://hrcak.srce.hr/file/171643)), der Anruf im Epilog kommt erst kurz vor acht.
+- **Nur im Suchauszug gelesen:** alles Übrige, darunter der Angriff auf Rajlovac um 7.30 Uhr (die Seite des Instituts liefert die Datei nicht mehr) und die Arbeiten der Universität Split (dort sind automatische Zugriffe gesperrt).
 
 - **belegt:** Fachliteratur, Amt, Zeitung von damals oder ein Zeugnis mit Namen sagt es im Auszug ausdrücklich.
 - **wahrscheinlich:** schwächere Quelle oder schlüssige Folgerung.
@@ -1102,11 +1102,11 @@ Außerdem: Eine italienische Zone gab es vor Mitte April 1941 nicht. Der Pakt wu
 | Im Spiel | Quelle | Sicherheit |
 | --- | --- | --- |
 | Pakt am 25. März in Wien, gegen 15.30 Uhr | [FRUS, Dok. 962](https://history.state.gov/historicaldocuments/frus1941v02/d962) | belegt, Uhrzeit wahrscheinlich |
-| Vertragstext mit Trauermarsch im Radio | Auszug bei [RTS](https://www.rts.rs/page/radio/sr/story/24/radio-beograd-2/4307428/27.-mart-1941.-trojni-pakt.html). Eine zweite Quelle habe ich nicht gefunden. | offen, Ersatztext liegt bei |
+| Das Radio verliest den Vertrag am Abend des 25. März. | Der Pakt wurde um 15.30 Uhr unterschrieben und um 17 Uhr im deutschen Rundfunk gemeldet: [FRUS, Dok. 962](https://history.state.gov/historicaldocuments/frus1941v02/d962) | wahrscheinlich |
 | Telefon wird überwacht, Privatgespräche gehen nicht durch. | Zensur seit dem 25. März: [Barrier Miner](https://trove.nla.gov.au/newspaper/article/48391347) | belegt. Die Sperre für Privatgespräche in Mostar ist erfunden. |
 | Putsch am 27. März, Gesang in Mostar | [FRUS, Dok. 963](https://history.state.gov/historicaldocuments/frus1941v02/d963); Mostar nach Erinnerungen: [Neimarović](https://partizansko.info/borci-pricaju-pavle-neimarovic/) | belegt. Worte und Lied sind unbekannt, deshalb hört man nur Stimmen. |
 | Die Armee holt am 3. April im Tal Pferde. | Aktivierung ab 3. April: [Đukić 2022](https://www.vig.mod.gov.rs/pdf_clanci/vig218/07_slobodan_djukic_1736947304.pdf), [Miletić 2018](https://ojs.inz.si/pnz/article/download/281/526?inline=1). Pferde, Wagen und der erste Lastwagen: [Žlebnik 2016](http://dk.fdv.uni-lj.si/magistrska/pdfs/mag_zlebnik-ales.pdf) | belegt für Slowenien, übertragen |
-| Belgrad wird am 6. April gegen halb sieben bombardiert, das Radio verstummt. | [FRUS, Dok. 974](https://history.state.gov/historicaldocuments/frus1941v02/d974), [Geschichte von Radio Beograd](http://www.audioifotoarhiv.com/Promocije/Istorijat-Radio-Beograda.html) | belegt |
+| Belgrad wird am 6. April gegen sieben bombardiert, das Radio verstummt. | [FRUS, Dok. 974](https://history.state.gov/historicaldocuments/frus1941v02/d974), [Geschichte von Radio Beograd](http://www.audioifotoarhiv.com/Promocije/Istorijat-Radio-Beograda.html) | belegt |
 | „In Rajlovac gekracht“ | Angriff auf den Flugplatz gegen 7.30 Uhr: [Vrana 2020](https://iis.unsa.ba/wp-content/uploads/HT19-%C4%8Clanak-Sead.pdf) | belegt |
 | Bus Mostar bis Split, Dampfer Metković bis Split | [Fahrplan 1938](https://radioimotski.hr/kako-se-nekad-putovalo-iz-imotskog-vozni-red-iz-1938-i-price-o-imotskim-autobusima/), [Pavić 2023](https://repozitorij.ffst.unist.hr/object/ffst:4312) | belegt, Uhrzeiten 1941 unbekannt |
 | Pessach beginnt am Abend des 11. April. | berechnet | belegt |
@@ -1118,7 +1118,7 @@ Außerdem: Eine italienische Zone gab es vor Mitte April 1941 nicht. Der Pakt wu
 | Bomben auf Sarajevo am 12. und 13. April | [Vrana 2020](https://iis.unsa.ba/wp-content/uploads/HT19-%C4%8Clanak-Sead.pdf), [Stav](https://stav.ba/vijest/nacisticko-bombardiranje-12-i-13-aprila-1941-godine-jedan-od-najtezih-zlocina-u-historiji-sarajeva/8875) | belegt |
 | Deutsche Truppen am 15. April | [Greble 2011](https://doi.org/10.7591/cornell/9780801449215.001.0001) | belegt |
 | Rund zehntausend jüdische Einwohner, die meisten ermordet | Zahlen zwischen 9.000 und 12.000: [Greble](https://doi.org/10.7591/cornell/9780801449215.001.0001), [Kralj 2025](https://simon.vwi.ac.at/index.php/simon/article/view/325) | belegt |
-| Split: über dreitausend Flüchtlinge, nicht ausgeliefert, ab September 1943 deutsch besetzt | [Karakaš Obradov 2013](https://hrcak.srce.hr/file/171643), [Carpi](https://www.yadvashem.org/articles/academic/rescue-of-jews-in-italian-croatia.html), [Grünfelder](https://facultas.at/list/9783205789109) | belegt |
+| Split: rund achttausend Flüchtlinge, nicht ausgeliefert, ab September 1943 deutsch besetzt | [Karakaš Obradov 2013](https://hrcak.srce.hr/file/171643), [Carpi](https://www.yadvashem.org/articles/academic/rescue-of-jews-in-italian-croatia.html), [Grünfelder](https://facultas.at/list/9783205789109) | belegt |
 | Rettung der Haggada durch Petrović und Korkut, mehrere Fassungen | [Bakaršić 1995](https://ajlpublishing.org/index.php/jl/article/download/189/179/177), [Jüdische Gemeinde Sarajevo](https://jzbih.ba/gdje-se-nalazila-hagada-u-toku-ii-svjetskog-rata/) | belegt, dass es so überliefert ist. Der Ablauf ist offen. |
 
 **Haggada und Museum**
@@ -1136,8 +1136,8 @@ Außerdem: Eine italienische Zone gab es vor Mitte April 1941 nicht. Der Pakt wu
 | --- | --- | --- |
 | Kruste auf der Schuhspitze, zwei von siebenundsiebzig Hirten, Hafersack am Balken, Hühnerstall, Sommer- und Winterhof | Aufzeichnung von Silvestar Kutleša, 15. November 1936: [Abdruck](https://imotskisvitnjak.com/legenda-o-gavanu/) | belegt |
 | Kohlkopf statt Brot | Kutleša, dazu Klobuk: [Sunara und Dragić 2019](https://hrcak.srce.hr/240464) | belegt |
-| „Was soll mir dein Gott, solange ich meinen Gavan habe“ | volkstümlich: [Nacherzählung](https://blaga.hr/potraga-za-mitskim-gavanovim-dvorima-zasto-se-predaja-o-potopljenoj-palaci-oholog-bogatasa-pojavljuje-na-toliko-razlicitih-stvarnih-mjesta/17300/) | wahrscheinlich |
-| Der Knecht teilt sein Brot. | [Dissertation Sunara 2018](https://repozitorij.ffst.unist.hr/islandora/object/ffst:1517) | wahrscheinlich |
+| „Was soll mir dein Gott, solange ich meinen Gavan habe“ | steht wörtlich in der Aufzeichnung von 1936: [Kutleša](https://imotskisvitnjak.com/legenda-o-gavanu/) | belegt |
+| Der gerechte Knecht kommt davon. | [Kutleša](https://imotskisvitnjak.com/legenda-o-gavanu/), zweite Fassung bei [Sunara und Dragić 2019](https://hrcak.srce.hr/240464) | belegt. Dass er sein Brot teilt, ist Katas Zutat. |
 | Pass Vranbaba und die hartherzige Hirtin | [Zelenika 2024](https://repozitorij.ffst.unist.hr/object/ffst:4584/FILE0/download) | belegt |
 | Der Weg vom Dorf zum See, zu Fuß | rund 18 bis 22 Kilometer | eigene Schätzung. Vier Nächte brauchen sie, weil sie nur im Dunkeln gehen, Umwege machen und Straßen meiden. |
 | Hohe Westwand am Roten See | Sie stürzte erst beim Erdbeben vom 29. Dezember 1942 ein: [Übersicht](https://hr.wikipedia.org/wiki/Crveno_jezero) | belegt, wichtig für neue Bilder |
@@ -1156,6 +1156,7 @@ Papo schreibt o und e, Kamhi u und i. Eine Fachperson sollte die Schreibung angl
 ### 7.5 Was erfunden ist
 
 - Alle Figuren. Den Namen Altarac trugen in Sarajevo viele Familien. Eine sephardische Fotografin in Sarajevo um 1940 habe ich nicht belegt gefunden, nur eine jüdische Fotografin in Dubrovnik ([Elvira Kohn](https://www.centropa.org/en/biography/elvira-kohn)).
+- Auch der Name Rahela Levi steht schon in V4. Eine Dichterin dieses Namens aus Travnik hat gelebt, sie schrieb „El huego de Travnik“ ([Kamhi 2016](https://jzbih.ba/wp-content/uploads/2025/05/JGlas_sept-okt_2016_O-JEZIKU-SEFARDSKIH-JEVREJA_2-11-16.pdf)). Mit der Wirtin im Spiel hat sie nichts zu tun.
 - Bronzehand, Stećak mit Hand in Roško Polje, die Höfe, die Winde. Die Steine bei Roško Polje sind nach dem archäologischen Lexikon unverziert.
 - Dr. Veit als Geologe im Auftrag der Abwehr. Belegt ist nur, dass deutsche Firmen dem Nachrichtendienst dienten ([jugoslawische Aktenreihe](https://znaci.org/00003/511.pdf)).
 - Nikos Spedition, die Waage für Lastwagen, der Mann mit Kontor in Zadar.
@@ -1177,3 +1178,11 @@ Papo schreibt o und e, Kamhi u und i. Eine Fachperson sollte die Schreibung angl
 4. **Phase 6:** Stimmen, Hilfe, Spielanleitung, Mitwirkende, Version V5, ZIP.
 
 Nach jeder Phase laufen alle Prüfungen, es gibt einen Eintrag in `CHANGELOG.md` und eine Markierung in Git. Fehlende Bilder halten nichts auf: Sobald eine Datei in `src/assets/` liegt, ersetzt sie den Platzhalter.
+
+## 9. Abweichungen beim Bauen
+
+| Stelle | Im Entwurf | Gebaut | Grund |
+| --- | --- | --- | --- |
+| 2.3 Das Radio gegenüber | Trauermarsch unter dem Vertragstext | nur die Stimme | nicht belegt, siehe 7.1 |
+| 2.9 Schlusstafel 7 | „mehr als dreitausend Flüchtlinge“ | „rund achttausend Menschen“ | Zahl nach der Quelle berichtigt |
+| 2.9 Anruf aus Sarajevo | kurz nach halb acht | kurz vor acht | Der Angriff auf Rajlovac war um 7.30 Uhr. |
