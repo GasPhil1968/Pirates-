@@ -6,7 +6,7 @@ Object.assign(inventory,{
  yHook:[13,'Wiegehaken','Einer von Ibros Reservehaken. Seine Spitze ist stumpf, das Auge am Schaft fast kreisrund.'],
  yRope:[15,'Rest einer Leine','Ein Stück dünne Hanfleine. Sie riecht nach der Neretva und einem ziemlich toten Fisch.'],
  yFishing:[15,'Haken an Leine','Ein Mastwurf, zwei halbe Schläge. Dafür bekam ich mit zwölf die Erlaubnis, allein ans Ufer zu gehen.'],
- tickets:[10,'Sechs Fahrkarten','Nach Split, alle sechs ohne Loch. Ein ordentlicher Packen steifer Pappe.']
+ tickets:[10,'Sechs Fahrkarten','Autobus nach Split, alle sechs ohne Loch. Ein ordentlicher Packen steifer Pappe.']
 });
 
 async function mostarStart(){
@@ -16,7 +16,7 @@ async function mostarStart(){
  note('27. März, Mostar. In Belgrad hat das Militär die Regierung gestürzt. Hier am Fluss schließt Niko den Hof. Ibro hat noch den Schlüssel.');
  if(f.warned)await say('p|Wenn ein gewisser Herr aus Paris kommt, soll ich mich taub stellen.','Wie viel zahlt mein Bruder dafür?','p|Wie bitte?','e|Ich dachte, er erwartet uns beim Tabakladen.','Mein Bruder lässt sich ungern überraschen.','e|Das habt ihr gemeinsam.');
  else await say('p|Dein Bruder hat einen Boten am Bahnhof stehen. Der sucht seit zwei Stunden einen großen Herrn in einem französischen Anzug.','e|Da hat sich der Umweg durch die Gärten ja gelohnt.','Der Anzug ist aus Travnik.','p|Dann hatte der Mann sowieso keine Aussicht auf Erfolg.');
- await say('p|Die Armee hat gerade sämtliche Wagen beschlagnahmt. An der Brücke wartet ein Deutscher, der behauptet, die Wagen gehören ihm.','Und Niko?','p|Lässt mich nachsehen, ob wir genug Benzin für beide haben.','Ester hat am Samstag einen unserer Wagen am Roten See gesehen. Wir vermissen sechs Menschen.','p|Seit einundzwanzig Jahren bin ich hier der Mann für die Pakete. Bis Feierabend wäre ich das gern noch.');
+ await say('p|Seit heute früh heißt es, die Armee holt sich alle Wagen. An der Brücke wartet ein Deutscher, der behauptet, sie gehören ihm.','Und Niko?','p|Lässt mich nachsehen, ob wir genug Benzin für beide haben.','Ester hat am Samstag einen unserer Wagen am Roten See gesehen. Wir vermissen sechs Menschen.','p|Seit einundzwanzig Jahren bin ich hier der Mann für die Pakete. Bis Feierabend wäre ich das gern noch.');
 }
 
 function mostarQuestion(){
@@ -63,7 +63,9 @@ async function coastIbro(k){
   if(a===1)await say('p|Er saß zu Hause über seinen Vokabeln. Niko hat eine ganze Lage Blankoscheine von ihm unterschreiben lassen. Einer für jeden Tag seiner Lehre.','Wie lange geht die noch?','p|Gestern hätte ich gesagt, noch zwei Jahre.');
   if(a===2)await say('p|Dora hat mich bezahlt. Und ehe ich den Lohn in die Tasche stecken konnte, hatte sie mir schon die diesjährige Steuer abgezogen.','e|Dann hat sie dich gern. Bei mir rechnet sie bis ins nächste Jahr.');
   await say('p|Dora hat mir die sechs Karten vor der Abfahrt zugesteckt. Wer einen Laster anhält, sucht zuerst in den Taschen. Unter meinem Frühstück sucht keiner.',
-   'Und da liegen sie seit Samstag.',
+   'e|Wozu Fahrkarten, wenn sie bei dir hinten sitzen?',
+   'p|Für die Gendarmen. Der Autobus nach Split bleibt jede zweite Woche liegen. Da sammelt man eben Fahrgäste ein.',
+   'Und da liegen die Karten seit Samstag.',
    'p|Am Sonntag hing schon das Blei dran. Mit Seads Namen. Und mir schauen sie auf die Finger, sobald ich bloß die Plane abwische.');
   await say('Niko schreibt mit eigener Hand „leer“. Und dann lässt er den Wagen unterwegs anhalten?',
    'p|Weil er es selbst geglaubt hat. Der Siebzehner fährt jeden Samstag leer nach Imotski und voll zurück. Mit Kisten, nach denen ich nicht frage. Den Schein dafür lässt er keinen anderen unterschreiben.',

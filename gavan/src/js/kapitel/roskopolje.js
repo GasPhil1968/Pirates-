@@ -78,12 +78,12 @@ async function tale(){
   'Da oben war kein Stall.',
   'm|Wenn du meinst.');
  await say('Und wovon leben sie dort?',
-  'm|Von meinem Brot. Jure hat es alle zwei Tage mitgenommen, mit der Milch. Seit Donnerstag hat die Armee den Wagen. Und Jure gleich dazu.',
+  'm|Von meinem Brot. Jure hat es alle zwei Tage mitgenommen, mit der Milch. Am Donnerstag hat ihn die Armee geholt. Der Wagen steht in Mostar.',
   'e|Das sind fünf Tage.',
   'm|Zwieback haben sie noch. Am Samstag ist auch der zu Ende.',
   'e|Ist David verletzt?','m|Der Fuß ist dick. Lügen kann er noch ganz ausgezeichnet.');
  await say('Auf der Innenseite von Doras Brief ist eine Bleistiftskizze.','m|Dein Bruder hat mich auch schon gefragt, ob sie mir etwas dagelassen hat. Sogar den Apfelduft hat er bemerkt.','Was hast du ihm gesagt?','m|Dass ich im April gewöhnlich Äpfel dörre. Und er hat mir geglaubt.');
- note('Das Brot für die sechs fuhr mit Jures Milchwagen über den Berg, bis die Armee den Wagen holte. Der Zwieback reicht bis Samstag. Und Niko sucht etwas, das Dora hierließ.');
+ note('Das Brot für die sechs fuhr mit Jures Milchwagen über den Berg, bis die Armee Jure holte. Der Zwieback reicht bis Samstag. Und Niko sucht etwas, das Dora hierließ.');
  note('Dora war mit den anderen eine Nacht bei Mama. Dann gingen sie zurück an den See, in einen Hühnerstall. Ich habe dort vier Wochen gegraben und keinen gesehen. Im Brief hat Dora den halben Hof skizziert.');
  if(got('ledger'))await say('Er ist wegen des Fahrtenbuchs gekommen.','m|Das wollte ich lieber von dir hören.');
 }
