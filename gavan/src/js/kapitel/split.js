@@ -9,7 +9,7 @@ Object.assign(inventory,{
  yFilled:[8,'Dickes Kuvert','Das Kuvert sieht gut gefüllt aus. Auf der glatten Vorderseite fehlt jede Spur von Tinte.'],
  yNamed:[27,'Doras Name','Das Namensschild klebt sauber auf dem Hauskuvert. Der Umschlag ist so dünn, dass er in der Zugluft raschelt.'],
  yDecoy:[8,'Doppelgänger','Doras Name, das goldene Bett und sechs Fahrkarten. Aus zwei Schritten Entfernung sehe ich selbst keinen Unterschied.'],
- mail:[11,'Doras Brief','„Ester, wenn der Kleine wieder da ist, sag ihm, seine Mutter weiß noch, was bei Gavan stehen blieb.“'],
+ mail:[11,'Doras Brief','„Ester, wenn es am Samstag nichts wird, frag den Kleinen. Seine Mutter weiß noch, was bei Gavan stehen blieb.“'],
  copy:[12,'Durchschlag','Zwei Zahlungseingänge für jeden Laster. Veits Kürzel in Blau, dahinter der Stempel eines Kontors in Zadar.']
 });
 
@@ -174,7 +174,7 @@ function inn(){
   if(k!=='yDecoy')return say('Die Mütze des Mannes am Eingang spiegelt sich im Glas. Er starrt auf die grüne Schrift. Das Kuvert wölbt sich vor lauter Papier.');
   drop(k,'yFalse');sound('slide');take('mail');take('copy');applyChanges();
   note('Doras Brief war schon vor ihrer Abreise unterwegs. In der Beilage stehen doppelte Zahlungen für dieselben Kennzeichen. Im Brief ist von Mutter und von Gavan die Rede.');
-  await say('Einen Moment lang sieht er zwei Briefe … und jetzt wieder einen.','e|Der Mann sitzt noch. Die Mütze ist auf die andere Seite gerutscht.','Poststempel Mostar, 21. März. Dora hat den Brief schon am Tag vor der Fahrt abgeschickt, an sich selbst in der Pension.','e|„Ester, wenn der Kleine wieder da ist, sag ihm, seine Mutter weiß noch, was bei Gavan stehen blieb.“','Und direkt dahinter ein Durchschlag aus Nikos Fahrtenbuch. Veit und die Leute in Zadar bezahlen für dieselben Wagen.','e|Was ist das für ein Geräusch?','Ein Löffel auf einer Untertasse. Der Hauptmann hat sich eben angeschlichen.');
+  await say('Einen Moment lang sieht er zwei Briefe … und jetzt wieder einen.','e|Der Mann sitzt noch. Die Mütze ist auf die andere Seite gerutscht.','Poststempel Mostar, 21. März. Dora hat den Brief schon am Tag vor der Fahrt abgeschickt, an sich selbst in der Pension.','e|„Ester, wenn es am Samstag nichts wird, frag den Kleinen. Seine Mutter weiß noch, was bei Gavan stehen blieb.“','Und direkt dahinter ein Durchschlag aus Nikos Fahrtenbuch. Veit und die Leute in Zadar bezahlen für dieselben Wagen.','e|Was ist das für ein Geräusch?','Ein Löffel auf einer Untertasse. Der Hauptmann hat sich eben angeschlichen.');
   await say('u|Für eine Seite daraus würde der Bote seinen Namen riskieren.','Und der Durchschlag?','u|Wer das Blatt mitnimmt, entscheidet sich am Tisch. Ich werde jetzt an der Riva ein bisschen die Aussicht genießen.','e|Das Blatt hat mehr Feinde als wir.','Es reist auch billiger.');
  },'Ein pralles Kuvert mit goldenem Bett und grünem Namenszug im vierten Fach.','yDecoy yBlank yFilled yNamed tag tickets');
  npc('e',async k=>{

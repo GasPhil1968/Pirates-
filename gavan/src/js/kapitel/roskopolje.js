@@ -11,12 +11,12 @@ Object.assign(inventory,{
 });
 async function homeStart(){
  s.bag=['hand','photo','mail'];
- note('1. April. In der Stube von Roško Polje ist für zwei gedeckt. Auf der Bank liegen sechs nasse Mäntel. Der kleinste hat einen leeren Ärmel.');
+ note('1. April. In der Stube von Roško Polje ist für zwei gedeckt. Auf der Bank liegen sechs frisch gewaschene Decken. Das Haus hat vier Betten.');
  await say('m|Da ist die Fußmatte.','Auch dir einen schönen guten Abend.','m|Von den Schuhen sehe ich wenigstens, wo sie gewesen sind. Du schreibst ja nie.','e|Meine sind noch sauber, Frau Soldo.','m|Ester! Du hast uns den Kleinen zurückgebracht.','Der Kleine hat inzwischen promoviert.','m|Dann geht das mit den Schuhen ja schon allein.');
  await say('Wir sind wegen Dora hier.','m|Dora hat sich immer ordentlich die Füße abgetreten.','Und David?','m|Ich habe den ganzen Tag am Herd gestanden. Ich will jetzt eine Weile sitzen.');
 }
 function homeQuestion(){
- const guest='Warum schweigt Mama über ihre Gäste?',road='Wo ist Dora untergekommen?',book='Was vertraute Dora meiner Mutter an?';
+ const guest='Warum schweigt Mama über ihre Gäste?',road='Wo stand bei Gavan ein Hühnerstall?',book='Was vertraute Dora meiner Mutter an?';
  if(!f.hLetter)return [guest,'Zeig Kata Doras Brief aus der Pension.','In Split hat mich jemand bei meinem alten Spitznamen genannt.'];
  if(!f.hShared&&!got('slice'))return [guest,'Nimm die erste Scheibe vom Laib auf dem Küchentisch.','Bei einem Gast gelten für meine Mutter andere Regeln als für ihre Söhne.'];
  if(!f.hShared)return [guest,'Reiche Ester die Brotkante aus der Tasche.','Es ist unhöflich, selbst zu essen, solange der Gast noch nichts bekommen hat.'];
@@ -28,7 +28,7 @@ function homeQuestion(){
  if(!got('ledger')&&!got('linen')&&!got('padded'))return [book,'Nimm das gestreifte Tuch am vorderen Ende des Tischs.','Die Wärme läuft am ganzen Eisen entlang.'];
  if(!got('ledger')&&!got('padded'))return [book,'Kombiniere das Küchentuch mit dem Ofenhaken.','Womit holt Kata heiße Bleche heraus?'];
  if(!got('ledger'))return [book,'Benutze den in Leinen gewickelten Haken mit dem Ofen.','Das Fach sitzt unterhalb der Flammen.'];
- if(!got('parcel'))return ['Was kommt mit auf den Zavelim?',got('loaf')?'Kombiniere den Laib mit dem Küchentuch in der Tasche.':'Nimm das restliche Brot vom Tisch und wickle es in das Küchentuch.','Die Menschen im Versteck haben seit zwei Tagen nichts Warmes gehabt.'];
+ if(!got('parcel'))return ['Was kommt mit auf den Zavelim?',got('loaf')?'Kombiniere den Laib mit dem Küchentuch in der Tasche.':'Nimm das restliche Brot vom Tisch und wickle es in das Küchentuch.','Seit Donnerstag bringt niemand mehr Brot über den Berg.'];
  return ['Wie lange bleibt uns noch?','Verlasse das Wirtshaus durch die Tür.','Vor dem Morgen können wir ein gutes Stück des Weges zurücklegen.'];
 }
 function homeCombine(a,b){
@@ -65,9 +65,26 @@ async function tale(){
  if(a===1)await say('e|Ich habe David die Geschichte erzählt. Er wollte wissen, ob die Hühner schwimmen konnten.','m|Der Junge hat wenigstens zugehört.');
  if(a===2)await say('m|Ein Mädchen, das den ganzen Tag vor dem Ofen stand. Von dem Mädchen weiß keiner mehr, wie es hieß.');
  await say('m|Eine Kruste. Die Gavanica legte sie auf die Schuhspitze und trat sie dem Bettler vor die Füße. Und der Bettler war Christus.','m|Der Knecht hat sich mit ihm hingesetzt und sein eigenes Brot geteilt. Als die Höfe im Wasser versanken, kam der Knecht davon.','Und zurück blieben die beiden Seen.','m|Und der Hühnerstall. Das hat mir damals kein einziger von euren feinen Herren geglaubt.');
- await say('m|Dora kam mit fünf anderen in der Nacht. David hat mir geholfen, den Herd auszukehren. Seitdem riechen meine Dörräpfel nach seiner Haarpomade.','Wo sind sie jetzt?','m|Unter dem Stall. Am Hang. Ich bringe ihnen Brot, sobald es dunkel ist.','e|Ist David verletzt?','m|Der Fuß ist dick. Lügen kann er noch ganz ausgezeichnet.');
+ await say('e|„Was bei Gavan stehen blieb.“ Jakov, das war kein Gruß. Das ist eine Adresse.',
+  'm|Dora kam in der Nacht zum Sonntag, mit fünf anderen. Jure hatte sie auf der Straße aufgelesen, zwischen seinen Milchkannen.',
+  'm|David hat mir geholfen, den Herd auszukehren. Seitdem riechen meine Dörräpfel nach seiner Haarpomade.',
+  'Warum sind sie nicht geblieben?',
+  'm|Weil Niko auch mein Sohn ist. Wenn der jemanden sucht, fängt er bei meinem Herd an. Dora wollte keine zweite Nacht.',
+  'Also zurück an den See. Dorthin, wo seine Männer standen.',
+  'm|Die haben am Samstag jeden Stein umgedreht. Zweimal sucht da keiner, hat Dora gesagt. Und der Stall wäre mit Ester so abgemacht.',
+  'e|Abgemacht steht in dem Brief. Und der Brief hat in Split auf uns gewartet.',
+  'Welcher Stall, Mama?',
+  'm|Ich habe nicht gefragt. Was ich nicht weiß, kann Niko mir nicht ansehen. Aber ihr habt da oben vier Wochen lang jeden Stein gezählt.',
+  'Da oben war kein Stall.',
+  'm|Wenn du meinst.');
+ await say('Und wovon leben sie dort?',
+  'm|Von meinem Brot. Jure hat es alle zwei Tage mitgenommen, mit der Milch. Seit Donnerstag hat die Armee den Wagen. Und Jure gleich dazu.',
+  'e|Das sind fünf Tage.',
+  'm|Zwieback haben sie noch. Am Samstag ist auch der zu Ende.',
+  'e|Ist David verletzt?','m|Der Fuß ist dick. Lügen kann er noch ganz ausgezeichnet.');
  await say('Auf der Innenseite von Doras Brief ist eine Bleistiftskizze.','m|Dein Bruder hat mich auch schon gefragt, ob sie mir etwas dagelassen hat. Sogar den Apfelduft hat er bemerkt.','Was hast du ihm gesagt?','m|Dass ich im April gewöhnlich Äpfel dörre. Und er hat mir geglaubt.');
- note('Kata versorgt die sechs im Versteck. Dora hat im Brief den halben Hof skizziert. Niko ist auf der Suche nach etwas, das sie hierließ.');
+ note('Das Brot für die sechs fuhr mit Jures Milchwagen über den Berg, bis die Armee den Wagen holte. Der Zwieback reicht bis Samstag. Und Niko sucht etwas, das Dora hierließ.');
+ note('Dora war mit den anderen eine Nacht bei Mama. Dann gingen sie zurück an den See, in einen Hühnerstall. Ich habe dort vier Wochen gegraben und keinen gesehen. Im Brief hat Dora den halben Hof skizziert.');
  if(got('ledger'))await say('Er ist wegen des Fahrtenbuchs gekommen.','m|Das wollte ich lieber von dir hören.');
 }
 async function shareBread(){
@@ -144,11 +161,12 @@ function kitchen(){
  },'Der Griff sieht aus wie ein zusammengerollter Schlangenkopf.','linen');
  hot('stove','Dörrfach am Herd',0,0,0,0,0,'Öffnen',openStove,'Die untere Klappe ist schief. Zwischen den Apfelringen ist etwas Dunkelrotes eingeklemmt.','hook padded linen parcel');
  hot('leave','Weg über den Zavelim',0,0,0,0,0,'Aufbrechen',async()=>{
-  if(!f.tale||!f.mapped)return say('Zwei Pässe, drei verlassene Höfe und nach Einbruch der Dunkelheit kein einziges Licht. Ich bin hier gut genug zu Hause, um mich zu verirren.');
+  if(!f.tale||!f.mapped)return say('Zwei Pässe, drei verlassene Höfe und nach Einbruch der Dunkelheit kein einziges Licht. Ich müsste wenigstens wissen, wohin.');
   if(!got('ledger'))return say('Niko sucht die Abrechnung. Wenn er sie zuerst findet, haben wir zwei hübsche Geschichten und keinen Beweis.');
-  if(!got('parcel'))return say('Zwei Tagesmärsche. Und dort oben sind sechs Menschen, die seit Tagen von Mutters Küche leben.');
+  if(!got('parcel'))return say('Ohne Brot brauche ich dort gar nicht erst anzuklopfen. Der Zwieback reicht bis Samstag.');
   if(!f.legend)await legend();
-  await say('m|Ester, wenn ihr euch an der Weggabelung streitet, er hat immer unrecht.','Meistens.','m|Und Jakove? Wenn du deinen Bruder siehst, ich habe ihm einen Platz freigelassen.','Ich weiß.');
+  await say('m|Geht nur bei Nacht. Auf der Straße fragt euch jeder Gendarm, für wen so viel Brot ist.','Drei Höfe stehen leer. Einer für jeden Tag.','m|Dann seid ihr am Samstag früh dort.',
+   'm|Ester, wenn ihr euch an der Weggabelung streitet, er hat immer unrecht.','Meistens.','m|Und Jakove? Wenn du deinen Bruder siehst, ich habe ihm einen Platz freigelassen.','Ich weiß.');
   await startChapter(5)
  });
 }
