@@ -28,8 +28,8 @@ function splitQuestion(){
   return [guest,'Kombiniere die Meldeabschrift mit dem Wäschebon.','Die Wirtin und die Wäscherin haben denselben Sonntag sehr verschieden erlebt.'];
  }
  if(!f.yBell)return [spy,'Betätige die kleine goldene Glocke neben dem Gästebuch.','Selbst bei verlassener Rezeption hört irgendjemand den Ruf der Kundschaft.'];
- if(!f.mirror)return [spy,'Beobachte den Gang im großen Spiegel in der Pension.','Ein Mann kann sich hinter einer Ecke verstecken. Sein Spiegelbild manchmal nicht.'];
- if(!f.offer)return [spy,'Zeige Vuk an der Riva die beiden Listen oder sprich ihn auf die falschen Gäste an.','Die Uhr kenne ich aus Sarajevo. Die sechs Namen kennt er von hier.'];
+ if(!f.mirror)return [spy,'Warte in der Pension vor dem großen Spiegel ab, wer sich im Gang bewegt.','Ein Mann kann sich hinter einer Ecke verstecken. Sein Spiegelbild manchmal nicht.'];
+ if(!f.offer)return ['Was will der Hauptmann mit sechs falschen Gästen?','Zeige Vuk an der Riva die beiden Listen oder sprich ihn auf die falschen Gäste an.','Die Uhr kenne ich aus Sarajevo. Die sechs Namen kennt er von hier.'];
  if(!got('mail')){
   if(!got('tag')&&!got('yNamed')&&!got('yDecoy'))return [cover,'Nimm das Namensschild an den Koffern draußen an der Riva.','Reisende schreiben ihren Namen auf vieles, das zusammen mit ihnen ankommen soll.'];
   if(!got('yDecoy'))return [cover,got('yNamed')?'Kombiniere das beschriftete Kuvert mit den Fahrkarten.':got('yFilled')?'Bringe das Namensschild am dicken Kuvert an.':'Kombiniere das Hauskuvert in der Tasche mit dem Namensschild und den sechs Fahrkarten.','Aus der Ferne erkennt man die grüne Schrift und die Dicke des Briefes. Den Inhalt sieht niemand.'];
@@ -63,7 +63,7 @@ async function coastLaundry(){
 }
 
 async function coastVisitor(){
- if(!f.yBell)return say('Vom Empfang aus sieht man den Gang durch den Spiegel. Ein Stück weiter hinten hängt eine Gardine. Gelegentlich atmet sie.');
+ if(!f.yBell)return say('Vom Empfang aus sieht man den Gang durch den Spiegel. Ein Stück weiter hinten hängt eine Gardine. Gelegentlich atmet sie.','Solange hier vorn alles still ist, kommt dahinter niemand hervor.');
  if(f.mirror)return say('Der Hauptmann hat seinen Platz wieder verlassen. Eine halb gerauchte Drina liegt auf dem Fenstersims.');
  f.mirror=true;reflect();sound('shutter');await wait(300);
  note('Der Mann von der Riva hört die Empfangsglocke bis in den Gang. Im Spiegel sah ich das gesprungene Uhrglas rechts, den Federhalter links. Hauptmann Vuk Radović.');

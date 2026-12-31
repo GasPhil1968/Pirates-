@@ -22,7 +22,7 @@ async function nextPress(){
  badge()
 }
 function pressObjective(){
- const folio='Was steckt hinter dem zweiten Bogen?',wire='Was ist aus Doras Nachricht geworden?',caseB='Was kam aus Mostar zurück?',last='Wohin sind die sechs verschwunden?';
+ const folio='Was steckt hinter dem zweiten Bogen?',wire='Was ist aus Doras Nachricht geworden?',slip='Wo ist der Rückschein geblieben?',caseB='Was kam aus Mostar zurück?',last='Wohin sind die sechs verschwunden?';
  if(!f.nTrust)return [folio,'Zeige Vito in der Druckerei Hamdijas Abschrift aus der Tasche.','Die drei Zeilen aus dem Kaffeehaus sind mehr als eine Adresse.'];
  if(!f.carbon){
   if(!got('foil')&&!got('satz'))return [folio,'Hol am Bogen unter Vitos Lampe ein Blatt Kohlepapier.','Dora zählte auch das Papier mit, auf dem eigentlich niemand liest.'];
@@ -31,17 +31,17 @@ function pressObjective(){
   return [folio,'Benutze den Doppelbogen an der Druckerpresse. Alternativ kombiniere ihn mit der Bronzehand.','Ein gleichmäßiger Druck macht Leerstellen sichtbar.']
  }
  if(!f.anka)return [wire,'Zeig der Beamtin in der Hauptpost den Negativabzug.','Ein Name allein ist bei der Post selten eindeutig.'];
- if(!f.tape)return [wire,'Untersuche in der Hauptpost die Rolle am Telegrafen.','Eine Zustellung kann verschwinden und beim Absender trotzdem Spuren hinterlassen.'];
+ if(!f.tape)return [wire,'Fass in der Hauptpost den Streifen am Telegrafen an.','Eine Zustellung kann verschwinden und beim Absender trotzdem Spuren hinterlassen.'];
  if(!f.nPeeled)return [wire,'Benutze das Telegramm an der heißen Schreibtischlampe der Druckerei. Oder zeig es Ester in der Post.','Die gelben Stellen erinnern an die Reste einer heruntergebrannten Kerze.'];
- if(!f.nProof)return [wire,'Zeig Anka die Originalmeldung aus der Tasche.','Die alte Adresse widerspricht dem Nachtrag. Wer hat dafür unterschrieben?'];
- if(!f.wires)return [wire,'Lass dich am Telefon der Hauptpost mit der Gepäckabfertigung verbinden.','Der Nachtdienst der Bahn kennt zurückgesandte Ware.'];
- if(!f.green)return [caseB,'Hol aus dem Postfach der Hauptpost den grünen Umschlag ab.','Es gibt in dieser Geschichte noch eine andere Sendung an Ester.'];
+ if(!f.nProof)return [slip,'Zeig Anka die Originalmeldung aus der Tasche.','Die alte Adresse widerspricht dem Nachtrag. Wer hat dafür unterschrieben?'];
+ if(!f.wires)return [slip,'Lass dich am Telefon der Hauptpost mit der Gepäckabfertigung verbinden.','Der Nachtdienst der Bahn kennt zurückgesandte Ware.'];
+ if(!f.green)return [slip,'Öffne in der Hauptpost die Postfächer und nimm den grünen Umschlag.','Es gibt in dieser Geschichte noch eine andere Sendung an Ester.'];
  if(!f.branko)return [caseB,'Gib Branko am Bahnhof den grünen Umschlag.','Die Post hat für die Bahn etwas beglaubigt.'];
  if(!f.nTrunk)return [caseB,'Benutze den halben Anhänger am Gepäck auf dem Bahnsteig.','Wenn die Tinte verläuft, bleibt noch die Form des Papiers.'];
  if(!f.luggage)return [caseB,'Setze die Bronzehand am Gepäck ein oder zeig Ester den halben Anhänger.','Zwei weit entfernte Verschlüsse an einem einzigen Koffer. Wie viele Hände sind gerade zur Stelle?'];
- if(!f.nStub)return [caseB,'Zeig Ester die stumme Pfeife. Alternativ holst du am Setzkasten die Pinzette und kombinierst sie mit der Pfeife.','Jemand hat die Luftsäule in der Pfeife ungewöhnlich sorgfältig verstopft.'];
+ if(!f.nStub)return ['Was hat David in der Pfeife versteckt?','Zeig Ester die stumme Pfeife. Alternativ holst du am Setzkasten die Pinzette und kombinierst sie mit der Pfeife.','Jemand hat die Luftsäule in der Pfeife ungewöhnlich sorgfältig verstopft.'];
  if(!f.trains)return [last,'Halte den Frachtabschnitt an den Fahrplan oder zeig ihn Branko.','Ein Wagen kann auch dann den Zug wechseln, wenn seine Besitzer sitzen bleiben.'];
- if(!f.verified)return [last,'Sprich mit Ester am Bahnhof über Niko.','Was ihr von hier aus unternehmt, betrifft euch beide.'];
+ if(!f.verified)return ['Wie viel weiß mein Bruder?','Sprich mit Ester am Bahnhof über Niko.','Was ihr von hier aus unternehmt, betrifft euch beide.'];
  return ['Was erwartet uns in Mostar?','Wähle die Lokomotive am Bahnhof zum Einsteigen.','Die Nacht ist vorbei.']
 }
 function pressCombine(a,b){
@@ -52,7 +52,7 @@ function pressCombine(a,b){
  }
  if(both('satz','hand'))return nightCopy(true);
  if(both('nWhistle','nTongs'))return nightWhistle(false);
- if(both('nTongs','tape'))return say('Das Papier fasert, das Wachs hält. Ich höre lieber auf, bevor ich zwei Hälften eines Telegramms besitze.');
+ if(both('nTongs','tape'))return say('Das Papier fasert, das Wachs hält. Kalt gibt es nicht nach. Ich höre lieber auf, bevor ich zwei Hälften eines Telegramms besitze.');
  if(both('photo','foil'))return say('Ihr Foto habe ich schon einmal versaut. Damals mit Druckerschwärze.');
  if(both('mhLetter','foil'))return say('Hamdija hat sogar die Ränder vollgeschrieben. Die Rückseite ist eine Rechnung über elf Kaffeelöffel.');
  if(both('hand','foil'))return say('Ein violetter Handabdruck. Ich könnte ihn der Kriminalpolizei zum Namenstag schenken.');
@@ -92,7 +92,7 @@ function nightShop(){
  const empty=f.carbon||got('foil')||got('satz');
  hot('foil',empty?'Lampe am Pult':'Violetter Bogen',59,52,13,9,66,empty?'Anfassen':'Nehmen',async h=>{
   if(h==='tape')return nightPeel(false);
-  if(!f.nTrust){await say('t|Die Sache ist für eine bestimmte Person hinterlegt.','Hast du neuerdings ein Postamt?','t|Dein Bruder hat mich einmal dafür bezahlt, dass ich schweige. Ich schulde ihm noch sieben Minuten.');return}
+  if(!f.nTrust){await say('t|Die Sache ist für eine bestimmte Person hinterlegt.','Hast du neuerdings ein Postamt?','t|Dein Bruder hat mich einmal dafür bezahlt, dass ich schweige. Ich schulde ihm noch sieben Minuten.','t|Zeig mir, dass Dora dich schickt. Dann zähle ich sie nicht nach.');return}
   if(f.carbon||got('foil')||got('satz'))return say('Eine Glühbirne mit hundert Watt. Der Lack an ihrem Schirm ist schon weich.');
   take('foil');await say('Manche Buchstaben sind nur noch durchsichtige Furchen. Vom Blatt selbst bleibt mir das Violett am Daumen.')
  },()=>empty?'Ein Tropfen Wachs an der Tischkante schmilzt in der Hitze der Birne.':'An einer Ecke ist der Bogen umgeschlagen. Dora markierte so die Wochenenden in ihrem Kalender.','tape');
@@ -104,7 +104,7 @@ function nightShop(){
  },'Ein Stapel einseitig bedruckter Bogen, eine Pinzette und ein ganzes Fach voll Fragezeichen.');
  hot('pull','Presse',17,52,28,40,31,'Bedienen',async h=>{
   if(h==='satz')return nightCopy(false);
-  if(h==='foil')return say('Die Walze ist mit Filz bezogen. Vito würde mir den Fleck in Rechnung stellen.');
+  if(h==='foil')return say('Die Walze ist mit Filz bezogen. Vito würde mir den Fleck in Rechnung stellen.','Ein leerer Bogen dazwischen, und die Farbe hätte ein besseres Ziel.');
   if(h==='hand')return say('Einmal hin und zurück. Die erste Briefmarke aus Imotski. Ich glaube, ich lasse es.');
   sound('press');return say('Der Filz streift gleichmäßig über das Bett. Am Ende hat der Mann mit den Blumen einen violetten Daumen hinterlassen.')
  },'Kein Satz eingespannt. Die Walze macht beim Zurücklaufen das Geräusch von Vaters altem Knie.','satz foil hand imprint')
@@ -189,7 +189,7 @@ function nightPost(){
  },'Im Verzeichnis sind die Anschlüsse des Bahnhofs mit roten Bleistiftstrichen übersät.','docket tape cleanTape green');
  if(!f.green)hot('mailbag','Postfächer',94.5,43,9,28,86,'Öffnen',async()=>{
   if(!f.nProof)return say('Jeder Brief hier hat seine eigene kleine Uniform.');
-  if(!f.wires)return say('Das grüne Kuvert trägt einen amtlichen Sperrvermerk. Anka hat ihren Namen dreimal quer darübergeschrieben.');
+  if(!f.wires)return say('Das grüne Kuvert trägt einen amtlichen Sperrvermerk. Anka hat ihren Namen dreimal quer darübergeschrieben.','a|Aufheben kann ihn nur die Stelle, die den Brief aufgegeben hat. Um diese Zeit geht dort höchstens noch das Telefon.');
   f.green=true;drop('docket','cleanTape');take('green');sound('stamp');
   await say('e|Vier Unterschriften auf einem Brief. Wenn ich eine berühmte Frau werde, verkaufe ich den für ein Vermögen.','a|Dann ziehen Sie bitte die Portoerhöhung für nächstes Jahr ab. Es wäre schade, wenn Sie deswegen Ihren Beruf aufgeben.','Wie lange haben wir bis fünf?','e|Eine halbe Nacht auf einer harten Bank. Du hast den besseren Mantel.','Wir können tauschen.','e|Ich hatte an Teilen gedacht.');
   note('Der Rückschein gilt für einen Musterkoffer aus Mostar. Die Gepäckstelle öffnet erst am Morgen.')
@@ -267,9 +267,9 @@ function nightStation(){
  npc('e',nightEsterStation,'Sie hat den Kameragurt um das Handgelenk geschlungen. Das tut sie nur bei Aufnahmen, die gefährlich werden könnten.','photo hand green tagB nWhistle nStub passB');
  hot('luggage',f.nTrunk?'Roter Koffer':'Reisegepäck',15,66,18,19,25,'Öffnen',async h=>{
   if(f.luggage)return say('Sechs Streifen verblichener Samt. Der Rest des Koffers sieht aus, als hätte noch nie etwas darin gelegen.');
-  if(!f.branko)return say('Die roten Siegel sind unversehrt. Das wäre auch eine schöne Inschrift auf meinem Grabstein, wenn ich hier vor Zeugen einen Koffer aufbreche.');
+  if(!f.branko)return say('Die roten Siegel sind unversehrt. Das wäre auch eine schöne Inschrift auf meinem Grabstein, wenn ich hier vor Zeugen einen Koffer aufbreche.','b|Hier rührt keiner etwas an, ehe ich einen Schein gesehen habe.');
   if(!f.nTrunk){
-   if(h!=='tagB')return say('Die Nummern sind im Regen verlaufen. Einem der Anhänger fehlt ein gutes Stück.');
+   if(h!=='tagB')return say('Die Nummern sind im Regen verlaufen. Einem der Anhänger fehlt ein gutes Stück. Die andere Hälfte müsste genau in den Riss passen.');
    f.nTrunk=true;sound('fit');await say('Zwei abgerissene Küstenlinien. Keine Bucht zu viel. Der da oben ist unser Koffer.');
   }else if(h==='hand')return nightOpen(false);
   sound('rattle');return say('Zwei Federverschlüsse, weit auseinander. Sobald ich zum zweiten greife, schnappt der erste wieder zu.','Zum ersten Mal in meinem Leben hätte ich gern die Armspannweite meiner Tante Zora.')

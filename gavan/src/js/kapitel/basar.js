@@ -49,7 +49,7 @@ window.mahaStart=async function(){
 async function tray(k){
  if(k==='mhSlip')return steam();
  if(k==='mhBlot')return mirror('tray');
- if(k==='mhStub')return say('Das Papier wellt sich schon im Dampf. Der Glanz bleibt.');
+ if(k==='mhStub')return say('Das Papier wellt sich schon im Dampf. Der Glanz bleibt.','An Fett perlt das Wasser ab. Staub würde daran hängen bleiben.');
  if(!f.mhLid){
   f.mhLid=true;sound('cup');take('mhStub');
   await say('Zwei Kerben. Und der Bon klebt unter der Untertasse.',
@@ -475,14 +475,14 @@ window.mahaObjective=function(){
   if(!got('mhWire'))return [image,'Nimm bei Hamdija aus der offenen Schublade einen Haken. Kombiniere ihn mit der Bronzehand oder dem Hammer vom Amboss.','Zwei Leute haben vier Hände. Der Kamera würde eine fünfte gefallen.'];
   return [image,'Kombiniere in der Tasche den Haken mit der Bronzehand oder mit Hamdijas Hammer. Benutze das Gewicht an der Balgenkamera.','Ein Haken in der Öse allein wäre zu leicht.'];
  }
- if(!f.mhLid)return [bird,'Wende im Kaffeehaus das Tablett mit der Džezva und den kleinen Tassen.','Rahelas Amsel hat den Schnabel dicht am Kupfer.'];
+ if(!f.mhLid)return [bird,'Fass im Kaffeehaus das Tablett mit der Džezva und den kleinen Tassen an.','Rahelas Amsel hat den Schnabel dicht am Kupfer.'];
  if(!f.mhTab&&!got('mhDust'))return [bird,'Blättere im Lieferbuch im Kaffeehaus. Das Tütchen Mokka darin ist auch für etwas anderes gut.','Fettspuren sieht man oft erst, wenn etwas daran haftet.'];
  if(!f.mhTab)return [bird,'Kombiniere in Jakovs Tasche das Tütchen Mokka und den fettigen Bon.','Ein staubfeines Pulver bleibt am Fett kleben.'];
- if(!f.mhWitness)return [bird,'Zeige Hamdija in der Kupferschmiede den Bon mit der Tulpe. Im Lieferbuch kannst du vorher das Zeichen zuordnen.',f.mhMark?'Was sagt der Besitzer des Zeichens zur Rückseite?':'Rahela führt Buch darüber, wer bei ihr anschreiben lässt.'];
- if(!f.mhWet)return [letter,'Sieh im Kaffeehaus in die Brieffächer. Rahela kennt den Umschlag.','In Rahelas Haus kommen auch Briefe ohne Marken an.'];
+ if(!f.mhWitness)return f.mhMark?['Was weiß Hamdija über David?','Zeige Hamdija in der Kupferschmiede den Bon mit der Tulpe.','Was sagt der Besitzer des Zeichens zur Rückseite?']:[bird,'Zeige Hamdija in der Kupferschmiede den Bon mit der Tulpe. Im Lieferbuch kannst du vorher das Zeichen zuordnen.','Rahela führt Buch darüber, wer bei ihr anschreiben lässt.'];
+ if(!f.mhWet)return [letter,'Greif im Kaffeehaus in die Brieffächer oder sprich Rahela auf den Brief an.','In Rahelas Haus kommen auch Briefe ohne Marken an.'];
  if(!f.mhOpen)return [letter,'Halte im Kaffeehaus den Brief für Ester über die dampfende Džezva auf dem Tablett.','Nasse Tinte verläuft. Aber für den Leim reicht vielleicht schon feuchte Luft.'];
  if(!f.mhMessage)return [letter,'Benutze das Löschblatt mit dem Tablett im Kaffeehaus, mit Hamdijas blanken Kupfertellern oder mit Ester im Atelier.','Wo sieht Jakov sein Gesicht verkehrt herum?'];
- return ['Wen hat Dora in ihr Vertrauen gezogen?','Sprich im Atelier mit Ester über Doras Nachricht oder zeige ihr die Zeilen direkt.','Auf dem Zettel ist eine Empfängerin genannt.'];
+ return ['Was hat Dora bei Fenjer hinterlassen?','Sprich im Atelier mit Ester über Doras Nachricht oder zeige ihr die Zeilen direkt.','Auf dem Zettel ist eine Empfängerin genannt.'];
 };
 })();
 

@@ -21,13 +21,17 @@ async function opening(){
  note('25. März 1941, sechs Uhr früh. Vor den Fenstern zur Stadt hängt noch das Gewitter, im Garten ist schon Morgen. Dora Winter und fünf weitere Menschen sind am Roten See verschwunden. Laut Ester war ich dort. Ich habe den Samstag hier vor diesen achtzig Stühlen verbracht.');
 }
 function museumQuestion(){
- if(!f.projector)return ['Was hat Ester am See fotografiert?','Zieh im Vortragssaal den Wechselrahmen aus dem Projektor.','Das Bild auf der Leinwand ist die erste von zwei Aufnahmen.'];
+ if(!f.projector)return ['Was hat Ester am See fotografiert?','Bediene im Vortragssaal den Diaprojektor. Im hinteren Schacht steckt noch ein Rahmen.','Das Bild auf der Leinwand ist die erste von zwei Aufnahmen.'];
  if(!f.handTaken)return ['Was haben wir damals am See gefunden?','Nimm die Bronzehand vom roten Filz im Vortragssaal.','Das einzige Fundstück, das ich in jeden meiner Vorträge mitnehme.'];
  if(!f.file)return ['Unter welcher Nummer steht die Grabung im Archiv?','Öffne im Fotoarchiv die Fundkartei. Jakov kennt jetzt die Fundnummer.','Unsere Glasplatten laufen unter der Nummer des Fundes.'];
- if(!f.disc&&!f.sorted&&!f.lejla)return ['Was ist aus der Freigabe für Fund 17 geworden?','Sprich in der Restaurierung mit Lejla oder zeige ihr die Fundmappe.','Eine Restauratorin achtet auf unscheinbare Dinge. Auch auf solche, die fehlen.'];
- if(!f.disc&&!got('stopPin')&&!f.flow)return ['Was ist aus dem Siegelstock geworden?','Nimm den Eisenstift an der gerahmten Aufnahme im Fotoarchiv.','An einem Bilderrahmen steckt ein Stück Metall, das auffallend wenig mit Fotografie zu tun hat.'];
- if(!f.flow&&!f.disc)return ['Was ist unter der Wasseroberfläche?','Benutze den Eisenstift am Handrad im Botanischen Garten.','Hinter der Speiche sitzt ein leeres Loch. Die Feder ist stärker als mein Arm.'];
- if(!f.disc)return ['Was hat das Gewitter zurückgelassen?','Untersuche das Gitter unter dem Brunnen im Garten.','Im nassen Laub ist ein heller Reflex geblieben.'];
+ if(!f.disc){
+  if(f.flow)return ['Was hat das Gewitter zurückgelassen?','Greif im Garten in das Gitter unter dem Brunnen.','Im nassen Laub ist ein heller Reflex geblieben.'];
+  if(got('stopPin'))return [f.wet?'Wie komme ich an das Messing im Gitter?':'Wozu braucht der Gärtner einen Eisenstift?','Benutze den Eisenstift am Handrad im Botanischen Garten.','Hinter der Speiche sitzt ein leeres Loch. Die Feder ist stärker als mein Arm.'];
+  if(f.triedWheel)return ['Womit halte ich das Handrad fest?','Fass im Fotoarchiv die gerahmte Aufnahme an. Dahinter steckt der Eisenstift.','Am Laufzettel in der Fundkartei hat der Hausmeister unterschrieben. Der hängt Bilder auf.'];
+  if(f.wet)return ['Wie komme ich an das Messing im Gitter?','Dreh am Handrad im Garten. Den fehlenden Stift findest du hinter der gerahmten Aufnahme im Fotoarchiv.','Solange das Wasser läuft, greife ich daneben.'];
+  if(!f.lejla)return ['Was ist aus der Freigabe für Fund 17 geworden?','Sprich in der Restaurierung mit Lejla oder zeige ihr die Fundmappe.','Eine Restauratorin achtet auf unscheinbare Dinge. Auch auf solche, die fehlen.'];
+  return ['Was ist aus dem Siegelstock geworden?','Greif im Botanischen Garten in das Gitter unter dem Brunnen.','Gestern lag er noch auf dem Brunnenrand. Dann kam das Wasser.']
+ }
  if(!f.seal&&!got('mold'))return ['Was war in das Messing geschnitten?','Nimm am Formtisch in der Restaurierung ein Stück Bienenwachs.','An Lejlas Material bleibt sogar ein Fingerabdruck haften.'];
  if(!f.seal)return ['Wem gehörte das Zeichen?','Kombiniere Messingbruch und Bienenwachs in der Tasche.','Ein Siegel liest sich auf seinem Abdruck leichter als auf dem Metall.'];
  if(!got('key')&&!f.unlocked)return ['Welche Aufnahme ist für uns freigegeben?','Zeige Lejla in der Restaurierung das Wachssiegel oder die damit besiegelte Mappe.','Die Registratur überlässt die Ausgabe der Schlüssel der Restaurierung.'];
@@ -111,7 +115,7 @@ function archive(){
   if(f.corrected)return say('Unten stehen jetzt zwei Namen. Sieht aus, als wäre es immer so gedacht gewesen.');
   if(f.layers&&k==='proof')return correctCard();
   if(!f.handTaken)return say('Geordnet nach Fundnummern. Ich habe das System selbst vorgeschlagen. Das werde ich hier für mich behalten.');
-  if(f.file)return say(f.layers?'Auf der Karte steht unter „Verantwortlich“ mein Name. Zum ersten Mal auf dieser Seite stimmt er.':'Auf der Karte ist Platz für das Ausgabesiegel. Im Papier ist ein Abdruck wie von einer Blüte.');
+  if(f.file)return say(...(f.layers?['Auf der Karte steht unter „Verantwortlich“ mein Name. Zum ersten Mal auf dieser Seite stimmt er.','Eine Berichtigung gehört genau hierher. Mit der Druckfahne daneben, sonst glaubt sie mir keiner.']:['Auf der Karte ist Platz für das Ausgabesiegel. Im Papier ist ein Abdruck wie von einer Blüte.']));
   f.file=true;take('record');sound('drawer');
   note('Aufnahme zu Fund 17. „Ausgabe durch die Restaurierung.“ In der Mappe kleben ein paar gelbe Krümel. Im Kasten lag außerdem ein Laufzettel. Dem Gartenbau fehlt der Stift vom Handrad.');
   await say('August siebenunddreißig. Drei Zelte, vierundzwanzig Dosen Sardinen und ein Fotografenhonorar von null Dinar.','„Ausgabe durch die Restaurierung.“ Der Direktor hat Papier immer mehr vertraut als den Leuten, die es ausfüllen.',
@@ -127,7 +131,7 @@ function archive(){
   return say('Die Aufnahme stand letztes Jahr auf dem Kopf im Jahresbericht. Das war die einzige Korrektur, die ich damals eingereicht habe.');
  },()=>f.sorted?'Ein grauer Umriss an der Wand. Die Sonne hat das ganze Zimmer bis auf dieses eine Rechteck ausgebleicht.':'Unter dem Rahmen steht ein eiserner Kopf hervor. Quer darüber ein Strich Goldbronze.','record stopPin');
  if(!f.unlocked)hot('cabinet','Plattenschrank',0,0,0,0,0,'Öffnen',async k=>{
-  if(k!=='key'){sound('rattle');return say('Verschlossen. Neben dem C hat jemand eine kleine Blüte ins Holz geritzt.');}
+  if(k!=='key'){sound('rattle');return say('Verschlossen. Neben dem C hat jemand eine kleine Blüte ins Holz geritzt.','Dieselbe Blüte wie auf Lejlas Ausgabesiegel. Ohne die Restaurierung bekomme ich hier keinen Schlüssel.');}
   sound('key');drop('key');f.unlocked=true;take('old');
   note('Die Platte von 1937 trägt zwei Etiketten übereinander. Auf dem oberen steht mein Name. Am Rand des unteren ein blauer Schnörkel.');
   await say('Vier Jahre in einem dunklen Schrank. Das Bild ist klarer als in meiner Erinnerung.','Mit Bleistift und Tusche beschriftet. Ich hatte auf der ganzen Reise nur einen roten Stift.');
@@ -143,7 +147,10 @@ function garden(){
   await say('Passt genau. Dieselbe Goldbronze unter dem Rost.','Ich schulde dem Gärtner eine Entschuldigung. Und dem Direktor einen Nagel.');
  },'Eisen unter frischer Goldbronze. Im Anstrich beschreibt der Kopf einer Speiche einen kurzen Bogen bis zu einem leeren Loch.','stopPin hand');
  if(!f.disc)hot('grate','Brunnengitter',0,0,0,0,0,'Hineingreifen',async k=>{
-  if(!f.flow){f.wet=true;sound('water');return say('Mit jedem Schwall kommt das Messing bis an die Stäbe heran. Beim nächsten ist es schon wieder weg.','Die rechte Manschette ist jetzt so sauber wie die linke. Fast.')}
+  if(!f.flow){
+   f.wet=true;sound('water');note('Im Gitter unter dem Brunnen blinkt Messing. Solange das Wasser läuft, greife ich daneben.');
+   return say('Mit jedem Schwall kommt das Messing bis an die Stäbe heran. Beim nächsten ist es schon wieder weg.','Solange das Wasser läuft, greife ich daneben. Abstellen lässt es sich wohl nur am Handrad.','Die rechte Manschette ist jetzt so sauber wie die linke. Fast.')
+  }
   f.disc=true;f.flow=false;take('disc');sound('grate');applyChanges();
   note('Drei Bruchstücke aus Messing. Die Linien sind vertieft und spiegelverkehrt. Der Rand einer Rosette ist noch zu erkennen.');
   await say('Im Schlamm liegen drei Teile von ein und demselben Stück. Die Rückseite ist glatt. Vorne hat einer in Spiegelschrift gearbeitet.','Den Stift hänge ich an die Kette am Rad. Der Mann muss ja morgen wieder gießen.');

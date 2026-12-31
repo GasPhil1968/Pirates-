@@ -26,7 +26,7 @@ function mostarQuestion(){
  if(!f.weighed)return [cargo,'Halte den Frachtbrief an die brennende Lampe oder zeige ihn Ester.','Manche Schrift besteht aus winzigen Schatten.'];
  if(!f.yTrust)return [son,'Zeige Ibro den Doppelbeleg. Entscheide, wie Jakov mit dem Namen des Lehrlings umgeht.','Auf dem Wiegeschein steht der Name eines Sechzehnjährigen. Ibro kennt ihn.'];
  if(got('tickets'))return ['Warum ist niemand zugestiegen?','Zeige Ibro die sechs Fahrkarten.','Einer auf dem Hof kennt die Fahrgäste inzwischen beim Namen.'];
- if(!f.ySlit)return [load,'Untersuche die Plane des Wagens.','Das Siegel ist heil. Der Stoff hat weniger Glück gehabt.'];
+ if(!f.ySlit)return [load,'Heb die Plane des Wagens an.','Das Siegel ist heil. Der Stoff hat weniger Glück gehabt.'];
  if(!got('yFishing')&&!got('yHook'))return [load,'Nimm den Reservehaken an der Paketwaage.','An einem Sack Getreide hat immer etwas Halt gefunden.'];
  if(!got('yFishing')&&!got('yRope'))return [load,'Nimm den Leinenrest am Poller im Vordergrund.','Die Männer am Fluss werfen kaum je einen Rest Tauwerk fort.'];
  if(!got('yFishing'))return [load,'Kombiniere Wiegehaken und Leinenrest in der Tasche.','Ein Fischer käme an die Schlaufe heran.'];
@@ -106,7 +106,7 @@ async function coastIbro(k){
 function yard(){
  hot('fender','Heller Kotflügel',74,68,11,12,65,'Abtasten',async k=>{
   if(f.fender)return say('Papas Hammer hatte eine Kerbe in der Bahn. Hier hat er sich gleich sechsmal verewigt.');
-  if(k!=='photo'&&!f.yPhoto)return say('Sämtliche Wagen im Hof tragen solche Flicken. Die Firma ist sehr stolz auf ihre einheitliche Erscheinung.','e|Die Nummernschilder fehlen.');
+  if(k!=='photo'&&!f.yPhoto)return say('Sämtliche Wagen im Hof tragen solche Flicken. Die Firma ist sehr stolz auf ihre einheitliche Erscheinung.','e|Und die Nummernschilder fehlen. Auf meinem Abzug sieht man wenigstens jede Niete.');
   f.fender=true;note('Unter der letzten Niete am Wagen vom See sitzt die schiefe Kerbe von Vaters Hammer. Hier auf dem Hof steht derselbe Lastwagen. Innen im Blech steht die 17.');
   await say('Der Flicken stimmt bis auf die schiefe Kerbe unter der letzten Niete. Innen ist die Siebzehn ins Blech geschlagen.','p|Dein Bruder ist damals einen ganzen Tag lang ohne Haube herumgefahren. „Schau, was mir der Kleine gemacht hat.“','Er hat mich nie auch nur in die Nähe der Werkstatt gelassen.','p|Er hat die Werkstatt gern. Dich hat er lieber gehabt.');
  },'Im hellen Blech sieht man jede Delle. Die Nummer am Kühler fehlt.','photo');
@@ -118,7 +118,7 @@ function yard(){
   if(k==='bill')return coastLight(false);
   if(k==='weight')return say('Der zweite Schriftzug hebt sich selbst im schwachen Licht vom Papier ab.');
   if(k==='photo')return say('Das Licht macht meinen Anzug braun. Für die Ermittlung eine kleine, für die Mode eine große Katastrophe.');
-  return say('Die Kratzer im Tisch werfen im flachen Schein der Laterne Schatten wie Eisenbahnschienen.');
+  return say('Halte ich sie tiefer, werfen die Kratzer im Tisch Schatten wie Eisenbahnschienen. Auf Papier müsste das auch gehen.');
  },'Die Flamme flackert über dem Waagtisch.','bill weight photo');
  if(!got('yHook')&&!got('yFishing')&&!got('tickets'))
  hot('scale','Paketwaage',10,58,17,22,25,'Anfassen',async k=>{

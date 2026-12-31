@@ -21,7 +21,7 @@ function homeQuestion(){
  if(!f.hShared&&!got('slice'))return [guest,'Nimm die erste Scheibe vom Laib auf dem Küchentisch.','Bei einem Gast gelten für meine Mutter andere Regeln als für ihre Söhne.'];
  if(!f.hShared)return [guest,'Reiche Ester die Brotkante aus der Tasche.','Es ist unhöflich, selbst zu essen, solange der Gast noch nichts bekommen hat.'];
  if(!f.tale)return [guest,'Sprich mit Kata über die Nacht, in der Gavans Hof versank.','Sie hat zugehört, als wir das Brot geteilt haben.'];
- if(!got('sketch')&&!f.mapped)return [road,'Dreh das Familienbild an der Wand um.','Bei uns hat Vater für jedes Bild auch die Rückseite des Rahmens bezahlt.'];
+ if(!got('sketch')&&!f.mapped)return [road,'Fass das Familienbild an der Wand an. Hinter dem Passepartout steckt ein zweites.','Bei uns hat Vater für jedes Bild auch die Rückseite des Rahmens bezahlt.'];
  if(!f.mapped)return [road,'Kombiniere das Kontaktbild mit der Skizze im Brief oder zeige Ester das Kontaktbild.','Der Rand der alten Aufnahme hört mitten im Gebäude auf.'];
  if(!got('hook')&&!got('padded'))return [book,'Nimm den langen Ofenhaken am Kamin.','Das Fach unter den Äpfeln hat eine tiefe Öse.'];
  if(!got('ledger')&&got('parcel'))return [book,'Kombiniere die Wegzehrung mit dem Ofenhaken.','Was hält die Wärme im Brot?'];

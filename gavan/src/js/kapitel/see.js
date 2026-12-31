@@ -14,14 +14,14 @@ async function hillStart(){
 function hillQuestion(){
  if(s.room==='threshold')return ['Wem öffne ich die Tür?',null,'Hier gibt es keine richtige Antwort. Beide Entscheidungen haben Folgen.'];
  if(s.room==='ruin'){
-  if(!f.dora)return ['Wer ist noch unter der Mauer?','Klopfe am verschütteten Eingang.','Die Antwort kann nur aus dem Inneren kommen.'];
+  if(!f.dora)return ['Wer ist noch unter der Mauer?','Horche am verschütteten Eingang.','Die Antwort kann nur aus dem Inneren kommen.'];
   if(f.rig)return ['Wer bleibt oben?','Sprich mit Ester über den Abstieg.','Einer muss für die Menschen unten erreichbar sein.'];
-  if(!f.deal)return ['Was ist Veit sein guter Name wert?','Sprich mit Veit. Du kannst sein Angebot ohne Nachteil für die Rettung ablehnen.','Seine Maschine läuft schon seit einer Stunde. Er wartet auf etwas.'];
-  if(!got('pin'))return ['Was hat die alte Winde aufgehalten?','Benutze Katas Ofenhaken an der Steinsäule.','Im Loch der Säule liegt etwas mit einem eisernen Kopf.'];
-  return ['Kann die alte Winde sechs Menschen tragen?','Setze den Achsstift an der Seilwinde ein.','Die Sperrklinke schwingt frei und die Achse fehlt.'];
+  if(got('pin'))return ['Kann die alte Winde sechs Menschen tragen?','Setze den Achsstift an der Seilwinde ein.','Die Sperrklinke schwingt frei und die Achse fehlt.'];
+  if(!f.deal&&!f.triedWinch)return ['Was ist Veit sein guter Name wert?','Sprich mit Veit. Du kannst sein Angebot ohne Nachteil für die Rettung ablehnen.','Seine Maschine läuft schon seit einer Stunde. Er wartet auf etwas.'];
+  return ['Was hat die alte Winde aufgehalten?','Benutze Katas Ofenhaken an der Steinsäule.',f.triedWinch?'Wer den Stift herausgezogen hat, wollte ihn nicht weit tragen.':'Im Loch der Säule liegt etwas mit einem eisernen Kopf.'];
  }
  if(!f.anchor)return ['Was hält mich über dem Abgrund?','Benutze das Sicherungsseil am Eisenring am Rand des Sees.','An diesem Ring haben die Bergleute ihr Gewicht der Wand anvertraut.'];
- if(!f.sign)return ['Hört mich noch jemand?','Rufe an der Türfuge nach Dora.','Unter dem Holz weht kalte Luft hindurch.'];
+ if(!f.sign)return ['Hört mich noch jemand?','Horche am Spalt unter der Tür.','Unter dem Holz weht kalte Luft hindurch.'];
  if(!f.fed)return ['Wer wartet hinter der Tür?','Reiche die Wegzehrung durch die Fuge.','Gavans Geschichte begann mit einer Bitte um Brot.'];
  if(!got('fixedHand'))return ['Was fehlt am Gelenk?','Kombiniere Doras Mantelknopf und die Bronzehand.','Ein glatter Kopf auf der einen Seite und eine Öse auf der anderen.'];
  return ['Was sah Ester auf ihrer Platte?','Verwende die reparierte Hand am Beschlag der Tür.','Eine Hand auf jeder Seite der Schwelle.'];
@@ -37,6 +37,7 @@ function hillCombine(a,b){
  if(both('parcel','hand'))return say('Die Kruste sieht noch genau aus wie zu Hause. Meine Finger hinterlassen kleine dunkle Spuren darin.');
 }
 async function signalDora(){
+ if(!f.dora)await say('Da. Dreimal kurz, direkt unter mir. Ich klopfe zurück.');
  sound('knock');
  if(f.dora)return say('d|Grüßen Sie Ester von ihrem Vetter. Er sagt, wenn ihm einer auf den gesunden Fuß tritt, spürt er den anderen kaum noch.','e|Sag ihm, ich tue ihm mit dem größten Vergnügen den Gefallen.');
  f.dora=true;
@@ -75,7 +76,7 @@ async function answerVeit(deal){
 }
 async function oldWinch(k){
  if(f.rig)return say('Der Korb hängt still. Bei jedem Windstoß reibt die Aufhängung am Rand.');
- if(k!=='pin'){sound('rattle');return say('Eine halbe Umdrehung. Sobald Gewicht daran hängt, schlägt mir die Kurbel entgegen. Die Sperrklinke wackelt lose in der Gabel.');}
+ if(k!=='pin'){f.triedWinch=true;sound('rattle');return say('Eine halbe Umdrehung. Sobald Gewicht daran hängt, schlägt mir die Kurbel entgegen. Die Sperrklinke wackelt lose in der Gabel.','Zwei leere Löcher, und das Fett am Rand ist frisch. Den Stift hat erst gestern jemand herausgezogen. Weit kann er nicht sein.');}
  if(!f.dora)return say('Ein Klopfen, dicht unter meinen Sohlen. Wenn ich jetzt Gewicht auf den Schacht gebe, kommt vielleicht noch ein Stück Mauer herunter.');
  drop('pin');sound('fit');
  await say('Der Stift rastet ein. Zum ersten Mal seit vier Jahren hat wieder jemand diese Kurbel in der Hand.','v|Ich nehme an, Sie brauchen mich jetzt nicht mehr.','Sie haben immerhin die beiden Männer mitgebracht.','v|Sie sind entlassen. Beide.','e|Die beiden möchten wissen, ob wir sie brauchen.');
@@ -97,7 +98,7 @@ function ruin(){
  hot('hole','Verschütteter Eingang',0,0,0,0,0,'Horchen',signalDora,'Im Staub sind die Abdrücke von zwei Knien. Darunter ein Stück abgebrannte Zündschnur.');
  hot('pillar','Säule am Schacht',0,0,0,0,0,'Abtasten',async k=>{
   if(f.pillar||f.rig)return say('Aus der Bohrung rieselt noch feiner Staub. Den hatte Veit bis unter die Fingernägel.');
-  if(k!=='hook')return say('Tief im Loch steckt ein runder Eisenkopf. Ich komme gerade mit der Fingerkuppe daran. Die ist jetzt voller Schmierfett.');
+  if(k!=='hook')return say('Tief im Loch steckt ein runder Eisenkopf. Ich komme gerade mit der Fingerkuppe daran. Die ist jetzt voller Schmierfett.','Mit etwas Langem, Flachem käme ich dahinter.');
   f.pillar=true;take('pin');sound('metal');await say('Ein Dreh mit dem Haken und das Ding kullert mir direkt in die Hand. Ein Achsstift.','e|Wie alt?','Gestern hat ihn noch jemand geschmiert.');
  },'In einer alten Bohrung blinkt Metall. Eine schmale Rille läuft von dort den Stein hinunter.','hook');
  hot('winch',f.traded?'Motorwinde':'Alte Seilwinde',0,0,0,0,0,'Drehen',oldWinch,()=>f.rig?'Die Zähne greifen sauber ineinander.':'Zwei leere Löcher an der Gabel. Fett am Rand, frisch und schwarz.','pin hook');
@@ -105,7 +106,7 @@ function ruin(){
  npc('e',descend,'Sie hat die Kamera abgelegt. Das Halstuch trägt sie um das Handgelenk.','photo ledger');
 }
 async function doorVoice(k){
- if(!f.anchor)return say('Unter meinem Absatz löst sich der Kies. Ich höre ihn noch springen, als ich schon wieder mit dem Rücken an der Wand stehe.');
+ if(!f.anchor)return say('Unter meinem Absatz löst sich der Kies. Ich höre ihn noch springen, als ich schon wieder mit dem Rücken an der Wand stehe.','Ohne Seil gehe ich hier keinen Schritt weiter.');
  if(!f.sign){
   f.sign=true;sound('knock');
   await say('Frau Winter?','d|Sie klingen ja noch heiserer als bei Ihrer ersten Prüfung.','Das ist die Tür.','d|Damals haben Sie gesagt, es wären die Mandeln.','Was macht David?','d|Er hat gerade zum dritten Mal gefragt, ob ich es auch rieche. Kümmel. Er hält es für ein schlechtes Zeichen, wenn man schon anfängt, von Brot zu träumen.');
@@ -124,7 +125,7 @@ async function doorVoice(k){
  return say('Ich höre sie da drinnen verhandeln, ob ein eingebildeter Laib für sechs reicht.');
 }
 async function stoneDoor(k){
- if(!f.anchor)return say('Vor der Tür wird der Sims schmaler als mein Schuh. In der Tiefe spiegelt sich ein sehr kleiner Mann mit einer sehr großen Angst.');
+ if(!f.anchor)return say('Vor der Tür wird der Sims schmaler als mein Schuh. In der Tiefe spiegelt sich ein sehr kleiner Mann mit einer sehr großen Angst.','Zuerst muss ich irgendwo festgebunden sein.');
  if(k==='hand'){sound('rattle');return say('Die Finger passen in jede einzelne Mulde. Beim Drehen rutscht der Dorn durch das leere Loch am Gelenk.');}
  if(k==='button')return say('Das Ding verschwindet beinahe in der großen Aussparung. Gerade noch an der Öse erwischt.');
  if(k==='hook')return say('Ganz glatt. Keine Stelle, an der der Haken greift.');
