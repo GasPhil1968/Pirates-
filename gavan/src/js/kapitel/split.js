@@ -133,13 +133,13 @@ async function coastEster(k){
 }
 function quay(){
  hot('inn','Pension Jadran',18,54,13,39,20,'Gehen',()=>go('inn',16,1));
- hot('post','Briefkasten',30,70,8,21,35,'Einwerfen',async k=>{
+ hot('post','Briefkasten',30,70,8,21,35,'Benutzen',async k=>{
   if(k==='copy')return coastCopy('post');
   if(k==='mail')return say('Dora hat lange genug auf diesen Brief gewartet.');
   if(k==='yDecoy'||k==='yFilled'||k==='yNamed')return say('Das Hotel ist genau hinter mir. Selbst die Post in Split wird darauf bestehen, den Brief zu Fuß zuzustellen.');
   return say(f.route==='post'?'Der Brief an Ibro steckt fest zwischen zwei Urlaubskarten.':'„Abendzug nach Mostar. Letzte Leerung um acht.“ Der Schlitz wird von der salzigen Luft schon grün.');
  },'Die Abendpost nach Mostar geht noch heute ab.','copy mail yDecoy yFilled yNamed');
- if(!got('tag')&&!got('yNamed')&&!got('yDecoy')&&!got('mail'))hot('tag','Gepäck am Kai',87,77,16,16,78,'Nachsehen',async()=>{
+ if(!got('tag')&&!got('yNamed')&&!got('yDecoy')&&!got('mail'))hot('tag','Gepäck am Kai',87,77,16,16,78,'Anfassen',async()=>{
   sound('luggage');take('tag');note('Ein Koffer aus Zadar trägt Doras Namen auf einem abziehbaren Schildchen. Die grüne Vier schreibt sie seit den Wiener Zeiten genauso.');
   await say('„Zara.“ Ein Koffer aus Zadar mit einem Namensschild für Zimmer vier im Jadran.','e|Die grüne Vier ist von Dora. Die hat sie sogar in die Innenseiten ihrer Schuhe geschrieben.','Und auf dem Koffer schreibt sie ihren Namen?','e|Sie schreibt ihn auf alles, was sie dem Reisebüro in die Hand drückt. Die kleinen Etiketten kleben sogar auf nassem Leder.','Dieses hier hat gerade den Besitzer gewechselt.');
  },'Der Zettel am Griff hat zwei Lagen. Die obere löst sich im Wind.','tickets photo');
@@ -154,7 +154,7 @@ function inn(){
   await say('„Winter, Dora. Mit fünf Begleitern.“ Ankunft am Sonntag, 23. März. Die Zimmer zwei, vier und fünf.','e|Alle sechs haben auf die gleiche Weise Kleckse ins Datum gesetzt. Meine Tante wäre an so einer Klasse verzweifelt.','Dieses Haus ist sogar auf den Kuverts für die Gäste verewigt. Ein goldenes Bett.','e|Und du schreibst die Namen ab, bevor du ein Zimmer bestellst. Der Herr Doktor kommt zur Sache.');
   if(k==='wash')await coastLaundry();
  },'Zwischen den Seiten stecken Kuverts mit dem goldenen Bett der Pension.','wash tag tickets');
- if(!got('wash')&&!f.clean)hot('wash','Bon der Wäscherei',80,54,13,16,74,'Mitnehmen',async k=>{
+ if(!got('wash')&&!f.clean)hot('wash','Bon der Wäscherei',80,54,13,16,74,'Nehmen',async k=>{
   take('wash');sound('cloth');
   await say('„Zwei, vier und fünf. Sechs Mal Bettzeug zurück. Banderolen intakt. Sonntag, 23. März.“','e|Das ist die feine Wäscherei hinter dem Markt. Die Chefin lässt ihre Kunden sogar für die rosa Zettel bezahlen.');
   if(k==='log')await coastLaundry();
@@ -165,8 +165,8 @@ function inn(){
   if(f.yBell)return say('Das Kratzen der Feder im Gang hört wieder auf.','e|Unser Gast dahinten hat sehr gute Ohren.');
   f.yBell=true;await say('Ich glaube, wir haben Gäste.','e|Hinter der Gardine hat sich jemand einen Stuhl herangezogen. Von der Tür aus sieht man gerade noch ein Bein davon.');
  },'Am Fuß der Glocke ist ein winziger Hinweis eingraviert. „Nachts dreimal. Tagsüber genügt einmal.“');
- hot('mirror','Wandspiegel',59,41,14,32,55,'Beobachten',()=>coastVisitor(),'Im Spiegel geht der Gang ein gutes Stück weiter, als es von hier aus den Anschein hat.');
- if(!got('mail'))hot('mail','Brieffächer',94.5,44,8.5,17,89,'Nachsehen',async k=>{
+ hot('mirror','Wandspiegel',59,41,14,32,55,'Abwarten',()=>coastVisitor(),'Im Spiegel geht der Gang ein gutes Stück weiter, als es von hier aus den Anschein hat.');
+ if(!got('mail'))hot('mail','Brieffächer',94.5,44,8.5,17,89,'Hineingreifen',async k=>{
   if(!f.offer){
    if(f.mirror)return say('Vuk hat die Fächer im Blick. Ein einziger Griff und ich verrate ihm, wer zu Dora gehört.');
    return say('Ein Kuvert der Pension. Es wölbt sich nach außen. Auf dem Schild steht in grüner Tinte Dora Winter.','e|Als du die Hand ausgestreckt hast, hat sich im Gang jemand geräuspert.');

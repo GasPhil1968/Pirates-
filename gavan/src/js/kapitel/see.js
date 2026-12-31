@@ -94,13 +94,13 @@ async function descend(k){
  place('lake',29,1);note('Das Halstuch um meine Hand. Jetzt sehe ich aus wie der Mann auf Esters Foto. Über mir ist der Korb schon wieder unterwegs.');badge();
 }
 function ruin(){
- hot('hole','Verschütteter Eingang',0,0,0,0,0,'Klopfen',signalDora,'Im Staub sind die Abdrücke von zwei Knien. Darunter ein Stück abgebrannte Zündschnur.');
+ hot('hole','Verschütteter Eingang',0,0,0,0,0,'Horchen',signalDora,'Im Staub sind die Abdrücke von zwei Knien. Darunter ein Stück abgebrannte Zündschnur.');
  hot('pillar','Säule am Schacht',0,0,0,0,0,'Abtasten',async k=>{
   if(f.pillar||f.rig)return say('Aus der Bohrung rieselt noch feiner Staub. Den hatte Veit bis unter die Fingernägel.');
   if(k!=='hook')return say('Tief im Loch steckt ein runder Eisenkopf. Ich komme gerade mit der Fingerkuppe daran. Die ist jetzt voller Schmierfett.');
   f.pillar=true;take('pin');sound('metal');await say('Ein Dreh mit dem Haken und das Ding kullert mir direkt in die Hand. Ein Achsstift.','e|Wie alt?','Gestern hat ihn noch jemand geschmiert.');
  },'In einer alten Bohrung blinkt Metall. Eine schmale Rille läuft von dort den Stein hinunter.','hook');
- hot('winch',f.traded?'Motorwinde':'Alte Seilwinde',0,0,0,0,0,'Kurbeln',oldWinch,()=>f.rig?'Die Zähne greifen sauber ineinander.':'Zwei leere Löcher an der Gabel. Fett am Rand, frisch und schwarz.','pin hook');
+ hot('winch',f.traded?'Motorwinde':'Alte Seilwinde',0,0,0,0,0,'Drehen',oldWinch,()=>f.rig?'Die Zähne greifen sauber ineinander.':'Zwei leere Löcher an der Gabel. Fett am Rand, frisch und schwarz.','pin hook');
  if(!f.rig)npc('v',bargain,'Zwei Bleistifte, gleich lang, im Knopfloch das Parteiabzeichen. In Wien steckte dort immer eine Nelke.','ledger photo');
  npc('e',descend,'Sie hat die Kamera abgelegt. Das Halstuch trägt sie um das Handgelenk.','photo ledger');
 }
@@ -132,13 +132,13 @@ async function stoneDoor(k){
  await rescue();
 }
 function lake(){
- hot('anchor','Eisenring',0,0,0,0,0,'Prüfen',async k=>{
+ hot('anchor','Eisenring',0,0,0,0,0,'Anfassen',async k=>{
   if(f.anchor)return say('Die Schlinge trägt. In meinem Rücken höre ich den Ring leise singen.');
   if(k!=='line')return say('Bis zum Anschlag im Fels. In die Mauer hat jemand „Jure, 98 Kilo“ geritzt. Darunter, in derselben Schrift, „Zurück, 97“.','Jure. Mamas Milchmann hat also hier gearbeitet. Daher kannte er den Weg unter den Stall.');
   f.anchor=true;drop(k);sound('rope');note('Der Ring im Fels trägt mein Gewicht. Die andere Seite des Seils ist um meine Hüfte geschlungen.');
   return say('Der erste Knoten hätte meinem Vater gefallen. Der zweite ist für mich.');
  },()=>f.anchor?'Das Seil steht stramm.':'Blank gescheuertes Eisen. Einzelne Hanffasern haben sich im Rost verfangen.','line hook');
- hot('gap','Spalt unter der Tür',0,0,0,0,0,'Rufen',doorVoice,'Ein schmaler Spalt zwischen Fels und Holz. Durch den Staub streicht ein Luftzug.','parcel hook');
+ hot('gap','Spalt unter der Tür',0,0,0,0,0,'Horchen',doorVoice,'Ein schmaler Spalt zwischen Fels und Holz. Durch den Staub streicht ein Luftzug.','parcel hook');
  hot('lock','Bronzebeschlag',0,0,0,0,0,'Drücken',stoneDoor,'Die Vertiefung hat fünf Finger. Nur am Handgelenk ist die Bronze heller.','hand fixedHand button hook');
 }
 async function rescue(){

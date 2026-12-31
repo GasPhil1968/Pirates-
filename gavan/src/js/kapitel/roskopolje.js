@@ -135,7 +135,7 @@ function kitchen(){
    ['hunger'+Number(!!f.hShared),'Hast du eigentlich Hunger?',()=>say(f.hShared?'e|Längst nicht mehr so schlimm. Der Kümmel hat mir gefehlt.':'e|Als ich zuletzt hier war, hat mich deine Mutter nicht vom Tisch gelassen, bevor ich die erste Scheibe gegessen hatte.')]
   ])
  },'Sie hat den schmalen Stuhl am Ofen gewählt. Der zieht als Einziger im Haus nicht.','slice sketch mail photo parcel plan');
- hot('bread','Bauernbrot',0,0,0,0,0,!f.bread?'Anschneiden':'Einpacken',async k=>{
+ hot('bread','Bauernbrot',0,0,0,0,0,'Nehmen',async k=>{
   if(!f.bread){
    f.bread=true;take('slice');sound('bread');return say('Eine Kante mit dem ganzen Kümmel drauf.','m|Vater nannte das immer das Gaststück.','Nur wenn Gäste da waren. Sonst hat er es selbst gegessen.');
   }
@@ -145,11 +145,11 @@ function kitchen(){
   if(!got('loaf')){take('loaf');await say('Sechs Kerben im Boden des Laibs. Früher waren es zwei.');}
   if(k==='linen')return homeCombine('loaf','linen');
  },'Unter dem Blech liegt eine einzelne Kruste. Viel Kümmel, wenig Salz.','linen');
- if(!got('linen')&&!got('parcel')&&!got('padded'))hot('linen','Gestreiftes Leinentuch',pcX(234),pcY(243),pcX(68),pcY(52),[244,357],'Aufheben',async k=>{
+ if(!got('linen')&&!got('parcel')&&!got('padded'))hot('linen','Gestreiftes Leinentuch',pcX(234),pcY(243),pcX(68),pcY(52),[244,357],'Nehmen',async k=>{
   take('linen');sound('cloth');await say('Mein Hemd für die Erstkommunion.','m|Die Ärmel. Der Rest war schon vorher ein Lappen.');
   if(k==='loaf'||k==='hook')return homeCombine(k,'linen');
  },'Das Tuch reicht über die Tischkante. In der Naht stecken noch zwei winzige Initialen.','loaf hook');
- hot('picture','Familienbild',0,0,0,0,0,'Umdrehen',async k=>{
+ hot('picture','Familienbild',0,0,0,0,0,'Anfassen',async k=>{
   if(f.mapped||got('sketch'))return say('Vater sah sehr ernst in die Kamera. Der Fotograf hatte ihm gerade gesagt, das Bild würde ihn überleben.');
   take('sketch');await say('Ein zweites Bild im Rahmen. Unser Grabungsfoto. Der Rand ist abgerissen.','e|Das sollte er auch sein. Deine Mutter wollte das Foto für den kleineren Rahmen.','Sie hat den größeren gekauft?','e|Das ist der kleinere.');
   if(k==='plan')return mapDiscovery(false)

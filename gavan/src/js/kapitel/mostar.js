@@ -104,29 +104,29 @@ async function coastIbro(k){
 }
 
 function yard(){
- hot('fender','Heller Kotflügel',74,68,11,12,65,'Prüfen',async k=>{
+ hot('fender','Heller Kotflügel',74,68,11,12,65,'Abtasten',async k=>{
   if(f.fender)return say('Papas Hammer hatte eine Kerbe in der Bahn. Hier hat er sich gleich sechsmal verewigt.');
   if(k!=='photo'&&!f.yPhoto)return say('Sämtliche Wagen im Hof tragen solche Flicken. Die Firma ist sehr stolz auf ihre einheitliche Erscheinung.','e|Die Nummernschilder fehlen.');
   f.fender=true;note('Unter der letzten Niete am Wagen vom See sitzt die schiefe Kerbe von Vaters Hammer. Hier auf dem Hof steht derselbe Lastwagen. Innen im Blech steht die 17.');
   await say('Der Flicken stimmt bis auf die schiefe Kerbe unter der letzten Niete. Innen ist die Siebzehn ins Blech geschlagen.','p|Dein Bruder ist damals einen ganzen Tag lang ohne Haube herumgefahren. „Schau, was mir der Kleine gemacht hat.“','Er hat mich nie auch nur in die Nähe der Werkstatt gelassen.','p|Er hat die Werkstatt gern. Dich hat er lieber gehabt.');
  },'Im hellen Blech sieht man jede Delle. Die Nummer am Kühler fehlt.','photo');
- hot('bill','Frachtblock',13,79,14,11,24,f.weighed||got('bill')?'Lesen':'Blatt lösen',async()=>{
+ hot('bill','Frachtblock',13,79,14,11,24,f.weighed||got('bill')?'Blättern':'Nehmen',async()=>{
   if(f.weighed||got('bill'))return say('Auf der nächsten Seite steht „ein Ballen Baumwolle“. Manchmal gibt es hier auch einen ganz gewöhnlichen Dienstag.');
   take('bill');sound('paper');await say('„Wagen 17. Leerfahrt nach Imotski. 2.860 Kilo.“ Niko hat am Samstag selbst unterschrieben.','e|Der Chef persönlich? Für einen leeren Wagen?','Er unterschreibt sonst nur, was Geld bringt.','e|Und quer durch seinen Namen läuft ein Schnitt.','Nur eine Rille. Da ist jemand mit einer sehr harten Feder drübergefahren.');
  },'Die obere Seite wellt sich unter der Unterschrift.');
- hot('yLamp','Stalllaterne',pcX(85),pcY(169),pcX(66),pcY(85),[227,360],'Abschirmen',async k=>{
+ hot('yLamp','Stalllaterne',pcX(85),pcY(169),pcX(66),pcY(85),[227,360],'Anfassen',async k=>{
   if(k==='bill')return coastLight(false);
   if(k==='weight')return say('Der zweite Schriftzug hebt sich selbst im schwachen Licht vom Papier ab.');
   if(k==='photo')return say('Das Licht macht meinen Anzug braun. Für die Ermittlung eine kleine, für die Mode eine große Katastrophe.');
   return say('Die Kratzer im Tisch werfen im flachen Schein der Laterne Schatten wie Eisenbahnschienen.');
  },'Die Flamme flackert über dem Waagtisch.','bill weight photo');
  if(!got('yHook')&&!got('yFishing')&&!got('tickets'))
- hot('scale','Paketwaage',10,58,17,22,25,'Haken lösen',async k=>{
+ hot('scale','Paketwaage',10,58,17,22,25,'Anfassen',async k=>{
   if(k==='hand')return say('p|Ein Pfund und ein bisschen.','Der erste Mensch seit fünfhundert Jahren, der die Hand eines Gastes gewogen hat.','p|Und wie war ich?');
   take('yHook');sound('chain');await say('Am Fuß der Waage hängt ein zweiter Haken.','p|Der hat jahrelang den Postbeutel gehalten. Jetzt darf nur noch der Herr Direktor an die Post.','Und wohin mit dem Herrn Direktor?','p|Der ist für die Waage zu schwer.');
  },'Am Fuß liegt ein zweiter Haken, blank bis auf einen Faden Sackleinen.','hand');
  if(!got('yRope')&&!got('yFishing')&&!got('tickets'))
- hot('yBollard','Poller mit Leine',pcX(863),pcY(457),pcX(127),pcY(77),[776,432],'Losmachen',async()=>{
+ hot('yBollard','Poller mit Leine',pcX(863),pcY(457),pcX(127),pcY(77),[776,432],'Anfassen',async()=>{
   sound('rope');take('yRope');await say('Ein ganzer Meter Restleine. Der Kahn bleibt, wo er ist.','e|In deiner Familie erwähnt man das vorsichtshalber?','Niko hat hier einmal ein Boot losgemacht. Vater hat es in Čapljina abgeholt. Mit einem sehr strengen Herrn von der Polizei.');
  },'Ein loses Ende ist zwischen die schweren Windungen gestopft.');
  hot('tarp','Versiegelte Plane',91,53,15,28,82,'Anheben',async k=>{

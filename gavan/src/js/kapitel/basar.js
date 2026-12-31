@@ -433,19 +433,19 @@ async function oldPhoto(){
 
 window.mahaRoom=function(room){
  if(room==='cafe'){
-  hot('mhTray','Tablett und Džezva',26.7,46.1,13.8,15,36,'Wenden',tray,'Eine Amsel neben der dampfenden Kanne. Die Unterseite des Tabletts ist auf Hochglanz poliert.','mhSlip mhBlot mhStub');
+  hot('mhTray','Tablett und Džezva',26.7,46.1,13.8,15,36,'Anfassen',tray,'Eine Amsel neben der dampfenden Kanne. Die Unterseite des Tabletts ist auf Hochglanz poliert.','mhSlip mhBlot mhStub');
   hot('mhBook','Lieferbuch',90.3,50.6,16.5,11.7,65,'Blättern',book,()=>got('mhDust')||f.mhTab?'Anstelle der Kundennamen kleine Zeichnungen.':'Zwischen den Seiten steckt ein Tütchen. Es riecht stärker als die Mühle daneben.','mhStub mhOrder');
-  hot('mhPost','Brieffächer',92.1,25,11,26,63,'Nachsehen',post,'Keine Briefmarken. Alles hier ist von Hand zu Hand gegangen.');
+  hot('mhPost','Brieffächer',92.1,25,11,26,63,'Hineingreifen',post,'Keine Briefmarken. Alles hier ist von Hand zu Hand gegangen.');
   npc('r',rahela,'Rahela hat eine Art, abzuräumen, bei der ein Gespräch von selbst zu Ende geht.','mhStub mhOrder mhSlip mhBlot mhLetter photo');
  }else if(room==='bazaar'){
-  hot('mhBench','Amboss und Werkzeug',15.3,52.6,14.6,15,29,f.mhHammer||f.mhBellows?'Prüfen':'Ausleihen',bench,'Auf dem Holzblock liegt ein kleiner Hammer. In der polierten Kupferplatte erkenne ich die Ladentür.','mhBlot hand mhGrip');
-  hot('mhPlates','Kupferteller',82.4,27.8,29,45,61,'Betrachten',plates,'Die Tulpe mit dem kurzen linken Blatt kehrt auf der Rückseite als Schlagstempel wieder.','mhOrder mhStub mhBlot hand mhGrip');
-  hot('mhDrawers','Offene Schublade',82.6,61.3,9.5,11,76,'Nachsehen',drawer,'Ein paar kleine Haken mit Lederschlaufen. Ganz unten ein Stück Papier mit lauter großen K.');
+  hot('mhBench','Amboss und Werkzeug',15.3,52.6,14.6,15,29,'Anfassen',bench,'Auf dem Holzblock liegt ein kleiner Hammer. In der polierten Kupferplatte erkenne ich die Ladentür.','mhBlot hand mhGrip');
+  hot('mhPlates','Kupferteller',82.4,27.8,29,45,61,'Anfassen',plates,'Die Tulpe mit dem kurzen linken Blatt kehrt auf der Rückseite als Schlagstempel wieder.','mhOrder mhStub mhBlot hand mhGrip');
+  hot('mhDrawers','Offene Schublade',82.6,61.3,9.5,11,76,'Hineingreifen',drawer,'Ein paar kleine Haken mit Lederschlaufen. Ganz unten ein Stück Papier mit lauter großen K.');
   npc('h',hamdija,'In einer Hand hält er das Werkzeug. Mit der freien Hand macht er die Bewegung noch einmal, ohne hinzusehen.','mhOrder mhStub mhStrip mhWire mhBlot mhLetter mhHammer hand mhGrip photo');
  }else if(room==='studio'){
-  hot('mhCamera','Balgenkamera',27,41,13,22,36,'Ausprobieren',camera,'Ein Lampengehäuse unter dem Tuch. Der Hebel mit dem kleinen Ring steht schräg nach oben.','photo mhGrip mhRig mhWire hand mhHammer');
-  hot('mhBath','Entwicklerschalen',84,48,17,14,70,'Untersuchen',bath,'Entwickler, Fixierbad und klares Wasser. Die Fingerabdrücke am Rand sind von Ester.','mhSlip mhBlot mhSleeve photo mhProof');
-  hot('mhLine','Fotoleine',86.6,30,20.5,15,67,'Betrachten',line,'Zwei der Aufnahmen sind mit roter Tinte als Beispiele für nachträgliche Änderungen gekennzeichnet.','photo mhProof mhBlot');
+  hot('mhCamera','Balgenkamera',27,41,13,22,36,'Benutzen',camera,'Ein Lampengehäuse unter dem Tuch. Der Hebel mit dem kleinen Ring steht schräg nach oben.','photo mhGrip mhRig mhWire hand mhHammer');
+  hot('mhBath','Entwicklerschalen',84,48,17,14,70,'Benutzen',bath,'Entwickler, Fixierbad und klares Wasser. Die Fingerabdrücke am Rand sind von Ester.','mhSlip mhBlot mhSleeve photo mhProof');
+  hot('mhLine','Fotoleine',86.6,30,20.5,15,67,'Anfassen',line,'Zwei der Aufnahmen sind mit roter Tinte als Beispiele für nachträgliche Änderungen gekennzeichnet.','photo mhProof mhBlot');
   npc('e',ester,'Sie hat einen Fleck vom Entwickler an der Nase. Früher durfte ich ihn wegwischen.','mhProof mhSleeve mhLetter photo mhSlip mhBlot mhRig mhGrip mhWire mhHammer hand mhStrip');
  }else return false;
  return true;

@@ -57,21 +57,21 @@ function museumCombine(a,b){
  if(both('hand','record'))return say('Meine Maße stimmen. Das ist immerhin mehr, als ich von der Bildunterschrift sagen kann.');
 }
 function museum(){
- if(!f.projector)hot('projector','Diaprojektor',0,0,0,0,0,'Rahmen ziehen',async()=>{
+ if(!f.projector)hot('projector','Diaprojektor',0,0,0,0,0,'Bedienen',async()=>{
   sound('projector');f.projector=true;take('glass');wipe('flash');applyChanges();
   await say('Die rechte Hand ist weiß. Als hätte man einen Streifen Leinen darumgewickelt.','e|Ich habe mir auf dem Weg hierher eingeredet, ich hätte einen Fehler gemacht.','Du hast doch nie einen Fehler gemacht.','e|Einen ziemlich großen. Im Sommer siebenunddreißig.');
   note('Auf der zweiten Platte steht ein Mann mit verbundener Hand. An der gleichen Stelle lag 1937 unser Grabungsschnitt.');
  },'Der Projektor hat zwei Schächte. Im hinteren steht ein Rahmen schief.');
- hot('screen','Die Felswand',0,0,0,0,0,'Betrachten',async()=>{
+ hot('screen','Die Felswand',0,0,0,0,0,'Nähertreten',async()=>{
   if(!f.projector)return say('Die Mauer von Imotski. Links davon haben wir vier Wochen in der Sonne gehockt. Und eine Nacht im Regen.');
   await still('vision','22. März 1941','Glasplatte Nr. 2   ·   Ester Altarac');
   if(!f.sawScreen){f.sawScreen=true;await say('Das weiße Stück Stoff am Ärmel, die Tasche mit der verkehrten Schnalle. Sogar der schiefe Kragen stimmt.','e|Den Kragen habe ich als Erstes erkannt.')}
  },'Esters Bilder sind immer ein wenig heller als die Erinnerung.','glass pair');
- if(!f.handTaken)hot('token','Bronzehand',0,0,0,0,0,'Einstecken',async()=>{
+ if(!f.handTaken)hot('token','Bronzehand',0,0,0,0,0,'Nehmen',async()=>{
   take('hand');f.handTaken=true;applyChanges();note('Fund 17. Eine offene Hand, innen blank gerieben. Ester nannte sie damals „die Gastgeberin“.');
   await say('e|Wie viele Rinder hast du inzwischen mit deiner berühmten Viehmarke gebrandmarkt?','Das war eine vorläufige Deutung.','e|Sie steht jetzt auf sechs Ansichtskarten.','Nummer siebzehn. Auf dem Rücken ist noch deine Schrift.','e|Nur auf dem Rücken?');
  },'Vier Jahre später sind die Fingerspitzen immer noch heller als die Handfläche.');
- hot('table','Leuchttisch',0,0,0,0,0,'Untersuchen',async k=>{
+ hot('table','Leuchttisch',0,0,0,0,0,'Benutzen',async k=>{
   if(f.exposed)return say('Fünf Nieten in einer Reihe. Die sechste habe ich geschlagen. Das sieht man selbst auf Glas.');
   if(k!=='pair'){
    if(k==='glass'||k==='old')return say('Eine Hälfte der Führung bleibt leer. Die Lupe hängt genau über der Naht.');
@@ -107,7 +107,7 @@ async function correctCard(){
 }
 function archive(){
  hot('exit','In den Vortragssaal',0,0,0,0,0,'Gehen',()=>go('museum',16,1));
- hot('file','Fundkartei',0,0,0,0,0,f.layers&&!f.corrected?'Eintrag prüfen':'Nachschlagen',async k=>{
+ hot('file','Fundkartei',0,0,0,0,0,'Nachschlagen',async k=>{
   if(f.corrected)return say('Unten stehen jetzt zwei Namen. Sieht aus, als wäre es immer so gedacht gewesen.');
   if(f.layers&&k==='proof')return correctCard();
   if(!f.handTaken)return say('Geordnet nach Fundnummern. Ich habe das System selbst vorgeschlagen. Das werde ich hier für mich behalten.');
@@ -117,7 +117,7 @@ function archive(){
   await say('August siebenunddreißig. Drei Zelte, vierundzwanzig Dosen Sardinen und ein Fotografenhonorar von null Dinar.','„Ausgabe durch die Restaurierung.“ Der Direktor hat Papier immer mehr vertraut als den Leuten, die es ausfüllen.',
    'Dazwischen steckt ein Laufzettel. „Am Handrad fehlt der Stift. Gartenbau.“ Und in anderer Schrift darunter: „Nägel sind auch aus. Der Hausmeister.“');
  },'Im Buchrücken steckt ein alter Zettel. „Ausgabe C · Sichtvermerk L. Babić.“','hand proof record signed stampC old pair');
- hot('pin','Gerahmte Aufnahme',0,0,0,0,0,!f.sorted?'Rahmen richten':'Betrachten',async k=>{
+ hot('pin','Gerahmte Aufnahme',0,0,0,0,0,'Anfassen',async k=>{
   if(!f.sorted){
    f.sorted=true;take('stopPin');sound('metal');
    note('Hinter dem Rahmen steckte ein Eisenstift mit einem Rest Goldbronze. Am Kopf steht „Gartenbau“.');
@@ -142,13 +142,13 @@ function garden(){
   note('Die Feder ist arretiert. Das Laub am Brunnenrand hat sich gesenkt. Etwas im Gitter fängt das Licht.');
   await say('Passt genau. Dieselbe Goldbronze unter dem Rost.','Ich schulde dem Gärtner eine Entschuldigung. Und dem Direktor einen Nagel.');
  },'Eisen unter frischer Goldbronze. Im Anstrich beschreibt der Kopf einer Speiche einen kurzen Bogen bis zu einem leeren Loch.','stopPin hand');
- if(!f.disc)hot('grate','Brunnengitter',0,0,0,0,0,'Durchsuchen',async k=>{
+ if(!f.disc)hot('grate','Brunnengitter',0,0,0,0,0,'Hineingreifen',async k=>{
   if(!f.flow){f.wet=true;sound('water');return say('Mit jedem Schwall kommt das Messing bis an die Stäbe heran. Beim nächsten ist es schon wieder weg.','Die rechte Manschette ist jetzt so sauber wie die linke. Fast.')}
   f.disc=true;f.flow=false;take('disc');sound('grate');applyChanges();
   note('Drei Bruchstücke aus Messing. Die Linien sind vertieft und spiegelverkehrt. Der Rand einer Rosette ist noch zu erkennen.');
   await say('Im Schlamm liegen drei Teile von ein und demselben Stück. Die Rückseite ist glatt. Vorne hat einer in Spiegelschrift gearbeitet.','Den Stift hänge ich an die Kette am Rad. Der Mann muss ja morgen wieder gießen.');
  },'Zwischen den Blättern glänzt etwas Goldenes. Um die Rinne hat sich ein Rand aus feinem gelbem Staub abgesetzt.','stopPin hand mold');
- hot('stecak','Relief am Stećak',0,0,0,0,0,'Betrachten',async k=>{
+ hot('stecak','Relief am Stećak',0,0,0,0,0,'Abtasten',async k=>{
   if(!f.stone){
    f.stone=true;sound('stone');note('Eine offene Hand am Stećak im Garten. Auf der Innenseite ist noch ein zweiter Daumen zu erkennen.');
    return say('Das ist kein sechster Finger. Das ist der Daumen einer zweiten Hand.','Ester hat das damals schon auf acht Schritte gesehen. Ich hatte sogar ein Maßband dabei.');
@@ -184,7 +184,7 @@ function workshop(){
    ['haar','Du hast da etwas im Haar.',()=>say('l|Kalk. Neuerdings übernehmen wir hier auch die Restaurierung der Restauratorin.','Dazu ein Glas Regenwasser, bitte.','l|Mit oder ohne Putz?','Ohne, ich muss nachher noch lächeln.')]
   ])
  },'Am Ärmel klebt ein Stückchen Blattgold. Das ist vermutlich ihre letzte Gehaltserhöhung.','disc record mold signed stampC old proof key');
- if(!got('mold')&&!f.seal)hot('bench','Formtisch',0,0,0,0,0,'Probe nehmen',async k=>{
+ if(!got('mold')&&!f.seal)hot('bench','Formtisch',0,0,0,0,0,'Anfassen',async k=>{
   take('mold');sound('cloth');await say('Unter der Gipsform liegt ein Rest Bienenwachs. Sogar der Abdruck von Lejlas Ehering ist zu erkennen.','l|Das ist eine Unterlegscheibe.','Ich werde nie wieder eine Auskunft über dich erteilen.');
   if(k==='disc')return museumCombine('disc','mold');
  },'Eine hölzerne Gussform, ein Gipspositiv und ein Topf warmes Bienenwachs. Der Henkel hat einen Abdruck im Wachs hinterlassen.','disc hand');

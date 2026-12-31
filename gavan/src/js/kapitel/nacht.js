@@ -90,19 +90,19 @@ async function nightPrinter(h){
 function nightShop(){
  npc('t',nightPrinter,'Er riecht nach Flieder. Der schwarze Rand unter seinen Nägeln hat die Seife überlebt.','mhLetter photo foil satz docket tape cleanTape nWhistle');
  const empty=f.carbon||got('foil')||got('satz');
- hot('foil',empty?'Lampe am Pult':'Violetter Bogen',59,52,13,9,66,empty?'Prüfen':'Nehmen',async h=>{
+ hot('foil',empty?'Lampe am Pult':'Violetter Bogen',59,52,13,9,66,empty?'Anfassen':'Nehmen',async h=>{
   if(h==='tape')return nightPeel(false);
   if(!f.nTrust){await say('t|Die Sache ist für eine bestimmte Person hinterlegt.','Hast du neuerdings ein Postamt?','t|Dein Bruder hat mich einmal dafür bezahlt, dass ich schweige. Ich schulde ihm noch sieben Minuten.');return}
   if(f.carbon||got('foil')||got('satz'))return say('Eine Glühbirne mit hundert Watt. Der Lack an ihrem Schirm ist schon weich.');
   take('foil');await say('Manche Buchstaben sind nur noch durchsichtige Furchen. Vom Blatt selbst bleibt mir das Violett am Daumen.')
  },()=>empty?'Ein Tropfen Wachs an der Tischkante schmilzt in der Hitze der Birne.':'An einer Ecke ist der Bogen umgeschlagen. Dora markierte so die Wochenenden in ihrem Kalender.','tape');
- hot('type','Setzkasten',88,49,21,24,76,'Durchsehen',async()=>{
+ hot('type','Setzkasten',88,49,21,24,76,'Durchsuchen',async()=>{
   sound('drawer');
   if(!f.nSheet&&!f.carbon){f.nSheet=true;take('imprint');return say('„Jakov Soldo, Dorktor der Philosophie.“','t|Das R habe ich ausgetauscht. Es hatte einen Sprung.','Und das zweite R?','t|Das fiel mir erst auf, als ich dir die Rechnung schrieb.')}
   if(!got('nTongs')&&!f.nStub){take('nTongs');return say('Die Setzerpinzette hat noch einen Klecks grauer Farbe an der Spitze.','t|Vom Staatsanwalt. Der wollte wissen, ob ich aus seiner Antrittsrede ein Haar entfernen kann.','Aus der Druckform?','t|Von seinem Revers. War viel zu lang für seine Frau.')}
   return say('Zwischen zwei Schimpfwörtern hat Vito sein Vaterunser liegen. Die Schrift ist dieselbe.')
  },'Ein Stapel einseitig bedruckter Bogen, eine Pinzette und ein ganzes Fach voll Fragezeichen.');
- hot('pull','Presse',17,52,28,40,31,'Walze bewegen',async h=>{
+ hot('pull','Presse',17,52,28,40,31,'Bedienen',async h=>{
   if(h==='satz')return nightCopy(false);
   if(h==='foil')return say('Die Walze ist mit Filz bezogen. Vito würde mir den Fleck in Rechnung stellen.');
   if(h==='hand')return say('Einmal hin und zurück. Die erste Briefmarke aus Imotski. Ich glaube, ich lasse es.');
@@ -169,7 +169,7 @@ async function nightEsterPost(h){
 function nightPost(){
  npc('a',nightAnka,'An ihrem Finger ist ein heller Streifen, wo sie vor der Schicht den Ring abgezogen hat.','docket tape cleanTape green');
  if(f.anka)npc('e',nightEsterPost,'Sie hat die Hände in den Manteltaschen. Aus einer riecht es nach Zeitung und heißer Erde.','docket tape cleanTape green');
- if(!f.tape)hot('tape','Telegraf mit Papierrolle',9,50,16,24,21,'Blatt lösen',async()=>{
+ if(!f.tape)hot('tape','Telegraf mit Papierrolle',9,50,16,24,21,'Anfassen',async()=>{
   if(!f.anka)return say('Über der Klammer hängt ein kleines Schild. „Für die Aushändigung haftet die diensthabende Beamtin.“');
   f.tape=true;sound('telegraph');take('tape');
   await say('Die Klammer hat sich durch zwei Schichten Papier gedrückt. Der Nachtrag ist mit gelbem Wachs befestigt.','e|„Geänderte Zustellung. Lager III.“ Und darunter schimmert mein Name durch.','Im Wachs steckt ein einzelnes schwarzes Haar. An der ersten Adresse klebt noch ein Tropfen.');
@@ -187,7 +187,7 @@ function nightPost(){
   await say('e|Ester Altarac. Dora Winter erwartet eine Bestätigung über eine Rücksendung.','b|Sie sind die dritte Person mit dem Namen und die erste, die nach Dora fragt. Einen Moment.','b|Anka? Der grüne Brief ist für die Dame am Apparat. Das nehme ich auf meine Kappe.','a|Auf deiner Kappe schläft jetzt sicher der Kater.','b|Dann auf den Kater. Um fünf bin ich wieder da.');
   note('Branko bestätigte den Rückschein für Ester. Auch bei ihm ist jemand unter ihrem Namen aufgetreten.')
  },'Im Verzeichnis sind die Anschlüsse des Bahnhofs mit roten Bleistiftstrichen übersät.','docket tape cleanTape green');
- if(!f.green)hot('mailbag','Postfächer',94.5,43,9,28,86,'Sendung abholen',async()=>{
+ if(!f.green)hot('mailbag','Postfächer',94.5,43,9,28,86,'Öffnen',async()=>{
   if(!f.nProof)return say('Jeder Brief hier hat seine eigene kleine Uniform.');
   if(!f.wires)return say('Das grüne Kuvert trägt einen amtlichen Sperrvermerk. Anka hat ihren Namen dreimal quer darübergeschrieben.');
   f.green=true;drop('docket','cleanTape');take('green');sound('stamp');
@@ -265,7 +265,7 @@ async function nightEsterStation(h){
 function nightStation(){
  npc('b',nightBranko,'An den Knöpfen seiner Uniform sieht man, wie schwer es ihm fällt, beim Reden die Hände stillzuhalten.','green tagB nWhistle nStub photo');
  npc('e',nightEsterStation,'Sie hat den Kameragurt um das Handgelenk geschlungen. Das tut sie nur bei Aufnahmen, die gefährlich werden könnten.','photo hand green tagB nWhistle nStub passB');
- hot('luggage',f.nTrunk?'Roter Koffer':'Reisegepäck',15,66,18,19,25,f.luggage?'Hineinsehen':f.nTrunk?'Öffnen':'Untersuchen',async h=>{
+ hot('luggage',f.nTrunk?'Roter Koffer':'Reisegepäck',15,66,18,19,25,'Öffnen',async h=>{
   if(f.luggage)return say('Sechs Streifen verblichener Samt. Der Rest des Koffers sieht aus, als hätte noch nie etwas darin gelegen.');
   if(!f.branko)return say('Die roten Siegel sind unversehrt. Das wäre auch eine schöne Inschrift auf meinem Grabstein, wenn ich hier vor Zeugen einen Koffer aufbreche.');
   if(!f.nTrunk){
