@@ -35,7 +35,7 @@ function male(e,k){
 const ansicht=r=>r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
 /* Tauscht nur das gemalte Bild samt den Kulissen davor. Wer im Raum steht, bleibt. */
 function kulisse(k){
- gemalt=k;male($('painting'),k);
+ gemalt=k;male($('painting'),k);belebe(k);
  $('frieze').style.setProperty('--art',$('painting').style.backgroundImage);
  for(const {cut} of scenery)male(cut,k);
  el('fehlt',gibt(k)?'':`Platzhalter · Bild „${k}“ fehlt noch`)

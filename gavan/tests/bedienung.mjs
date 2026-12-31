@@ -4,6 +4,8 @@
 
      node tests/bedienung.mjs [--seite <html>] [--bilder <ordner>]                      */
 import fs from 'node:fs';
+import http from 'node:http';
+import {fileURLToPath} from 'node:url';
 import {chromium,seiteVon,Spieler} from './spieler.mjs';
 
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]};
@@ -14,8 +16,8 @@ const befunde=[];let geprueft=0;
 const gilt=(ok,was)=>{geprueft++;if(!ok)befunde.push(was)};
 
 const browser=await chromium.launch({args:['--mute-audio']});
-async function sitzung(format,{gelernt=true}={}){
- const sp=await Spieler.starte(browser,{url,faktor:1,...formate[format],name:format,speicher:{'gavan41-v5-prefs':JSON.stringify({mute:true,motion:true,fast:true,...(gelernt?{gelernt:true}:{})})}});
+async function sitzung(format,{gelernt=true,adresse=url}={}){
+ const sp=await Spieler.starte(browser,{url:adresse,faktor:1,...formate[format],name:format,speicher:{'gavan41-v5-prefs':JSON.stringify({mute:true,motion:true,fast:true,...(gelernt?{gelernt:true}:{})})}});
  const p=sp.page;
  await p.waitForFunction(()=>mode==='film'||mode==='home');if(await p.evaluate(()=>mode)==='film')await sp.treffe('#skip');await p.waitForFunction(()=>mode==='home');
  return Object.assign(sp,{
@@ -131,13 +133,17 @@ async function flaechen(format){
  if(eng.length)befunde.push(`${format}: Ziele, von denen weniger als ein Drittel frei liegt: ${eng.join(', ')}`);
  befunde.push(...sp.fehler.map(e=>format+': '+e));await sp.ende()
 }
-/* 4. Die Erklärung kommt einmal, hält nichts auf und verschwindet mit dem ersten Halten. */
+/* 4. Die Erklärung kommt einmal, hält nichts auf und verschwindet mit dem ersten Halten.
+   Läuft über einen kleinen Server: Lädt Chromium eine Datei von der Platte gleich nach dem
+   Schreiben neu, ist ihr Speicher manchmal leer, auch bei einer leeren Seite. */
 async function erklaerung(){
- const sp=await sitzung('tablet',{gelernt:false}),p=sp.page,da=()=>p.evaluate(()=>document.getElementById('lehre').textContent);
+ const datei=fileURLToPath(url),server=http.createServer((q,r)=>{if(q.url!=='/'){r.writeHead(204);return r.end()}r.writeHead(200,{'content-type':'text/html; charset=utf-8'});fs.createReadStream(datei).pipe(r)});
+ await new Promise(f=>server.listen(0,'127.0.0.1',f));
+ const sp=await sitzung('tablet',{gelernt:false,adresse:`http://127.0.0.1:${server.address().port}/`}),p=sp.page,da=()=>p.evaluate(()=>document.getElementById('lehre').textContent);
  await sp.raum('cafe');gilt(/Tippen/.test(await da())&&/ansehen/.test(await da()),'Die Erklärung fehlt im ersten Raum');
  if(bilder)await p.screenshot({path:`${bilder}/erklaerung.png`});
  const [x,y]=await sp.frei1('Rahela Levi');await sp.halte(x,y);gilt(!await da(),'Die Erklärung steht noch im Gespräch');await sp.raus();gilt(!await da(),'Die Erklärung kommt nach dem ersten Ansehen wieder');
- await p.reload();await p.waitForFunction(()=>mode==='film'||mode==='home');await sp.raum('cafe').catch(()=>{});gilt(!await da(),'Die Erklärung kommt nach dem Neuladen wieder');await sp.ende()
+ await p.reload();await p.waitForFunction(()=>mode==='film'||mode==='home');await sp.raum('cafe').catch(()=>{});gilt(!await da(),'Die Erklärung kommt nach dem Neuladen wieder');await sp.ende();server.close()
 }
 const t0=Date.now();
 await Promise.all([finger('tablet'),finger('telefon'),rechner(),erklaerung()]);

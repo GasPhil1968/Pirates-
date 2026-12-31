@@ -1,0 +1,49 @@
+/* Bewegung in Räumen (leben.js) und Figuren (mimik.js). Nur Lage, Drehung, Größe und
+   Deckkraft ändern sich, damit das Tablet jede Ebene ohne Neuzeichnen schieben kann. */
+#painting>.lb{position:absolute;background-image:inherit;background-color:inherit;background-blend-mode:inherit;background-repeat:no-repeat;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
+.rand-o{-webkit-mask-image:radial-gradient(var(--rx) var(--ry) at var(--mx) var(--my),#000 62%,transparent);mask-image:radial-gradient(var(--rx) var(--ry) at var(--mx) var(--my),#000 62%,transparent)}
+.rand-e,.rand-h{-webkit-mask-composite:source-in;mask-composite:intersect}
+.rand-e{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.rand-h{-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(#000 92%,transparent);transform-origin:50% 0}
+.lb-ast{animation:lb-ast var(--t) ease-in-out infinite}
+@keyframes lb-ast{0%,100%{transform:none}19%{transform:rotate(var(--a))}37%{transform:rotate(calc(var(--a)*.3))}58%{transform:rotate(calc(var(--a)*-.8))}79%{transform:rotate(calc(var(--a)*.25))}}
+.lb-pendel{animation:lb-pendel calc(var(--t)/2) ease-in-out infinite alternate}
+@keyframes lb-pendel{from{transform:rotate(calc(var(--a)*-1))}to{transform:rotate(var(--a))}}
+.lb-tuch{animation:lb-tuch var(--t) ease-in-out infinite}
+@keyframes lb-tuch{0%,100%{transform:none}30%{transform:skewX(var(--a)) scaleX(1.015)}62%{transform:skewX(calc(var(--a)*-.7)) scaleX(.995)}}
+.lb-schatten{animation:lb-schatten var(--t) ease-in-out infinite}
+@keyframes lb-schatten{0%,100%{transform:none}22%{transform:translate(var(--d),calc(var(--d)*.3)) skewX(.8deg)}45%{transform:translate(calc(var(--d)*.2),0)}70%{transform:translate(calc(var(--d)*-.8),calc(var(--d)*-.2)) skewX(-.6deg)}}
+.lb-zug{opacity:0;animation:lb-zug var(--t) linear infinite}
+@keyframes lb-zug{0%{opacity:0;transform:translate(calc(var(--d)*-1),calc(var(--h,0cqw)*-1))}35%,65%{opacity:1}100%{opacity:0;transform:translate(var(--d),var(--h,0cqw))}}
+.lb-rinnt{opacity:0;animation:lb-rinnt var(--t) linear infinite}
+@keyframes lb-rinnt{0%{opacity:0;transform:translateY(calc(var(--d)*-.5))}40%,60%{opacity:.8}100%{opacity:0;transform:translateY(calc(var(--d)*.5))}}
+.lb-wasser{animation:lb-wasser var(--t) ease-in-out infinite}
+@keyframes lb-wasser{0%,100%{transform:none}25%{transform:translate(var(--d),calc(var(--d)*.25)) scaleY(1.012)}50%{transform:translate(0,calc(var(--d)*.45))}75%{transform:translate(calc(var(--d)*-1),calc(var(--d)*.1)) scaleY(.99)}}
+.lb-boot{transform-origin:50% 90%;animation:lb-boot var(--t) ease-in-out infinite}
+@keyframes lb-boot{0%,100%{transform:rotate(calc(var(--a)*-1))}28%{transform:translateY(calc(var(--d)*-1)) rotate(calc(var(--a)*-.2))}52%{transform:rotate(var(--a))}78%{transform:translateY(var(--d)) rotate(calc(var(--a)*.1))}}
+.lb-licht,.lb-lampe{filter:brightness(var(--k));opacity:0}
+.lb-licht{animation:lb-licht calc(var(--t)/2) ease-in-out infinite alternate}
+@keyframes lb-licht{from{opacity:var(--von)}to{opacity:var(--bis)}}
+.lb-lampe{animation:lb-lampe var(--t) ease-in-out infinite}
+@keyframes lb-lampe{0%,100%{opacity:var(--von)}9%{opacity:var(--bis)}17%{opacity:calc(var(--bis)*.6)}31%{opacity:calc(var(--bis)*.85)}44%{opacity:calc(var(--bis)*.4)}58%{opacity:var(--bis)}69%{opacity:calc(var(--bis)*.55)}84%{opacity:calc(var(--bis)*.8)}}
+#stage[data-reduced=true] .lb,#stage[data-sparsam] .lb{display:none}
+/* Figuren */
+.actor .anim{animation:atem var(--atem,3.8s) ease-in-out var(--seit,0s) infinite,gewicht calc(var(--atem,3.8s)*2.7) ease-in-out var(--seit,0s) infinite;transition:rotate .6s ease-out}
+.actor .kopf{position:absolute;background-repeat:no-repeat;transition:rotate .55s cubic-bezier(.3,.9,.4,1),translate .55s ease-out;animation:kopfweg var(--takt,12s) ease-in-out var(--seit,0s) infinite}
+@keyframes atem{0%,100%{scale:1 1}45%{scale:1.004 .991}}
+@keyframes gewicht{0%,100%{transform:skewX(0deg)}23%,38%{transform:skewX(var(--gewicht))}61%,82%{transform:skewX(calc(var(--gewicht)*-1))}}
+@keyframes kopfweg{0%,17%,31%,52%,74%,100%{transform:none}20%,28%{transform:rotate(calc(var(--kopfweg)*-1))}56%,69%{transform:rotate(var(--kopfweg))}78%{transform:rotate(calc(var(--kopfweg)*-.4))}}
+.actor.moving .anim{rotate:none;transition:none}
+.actor.nah .kopf{rotate:calc(-1.2deg - 2deg*var(--zu,1));translate:calc(.7%*var(--zu,1)) -.25%}
+.actor.nah .anim{rotate:calc(.55deg*var(--zu,1))}
+.actor.merkt .anim{animation:atem var(--atem,3.8s) ease-in-out var(--seit,0s) infinite,gewicht calc(var(--atem,3.8s)*2.7) ease-in-out var(--seit,0s) infinite,aufatmen 1.15s ease-out 1}
+@keyframes aufatmen{0%,100%{scale:1 1}30%{scale:1.006 1.016}62%{scale:1.005 .993}}
+.actor.spricht .kopf{animation:nicken var(--rede,1s) ease-in-out var(--silben,2)}
+@keyframes nicken{0%,100%{transform:none}22%{transform:rotate(var(--nicken))}41%{transform:rotate(calc(var(--nicken)*-.35))}63%{transform:rotate(calc(var(--nicken)*.7))}82%{transform:rotate(calc(var(--nicken)*-.5))}}
+/* Porträts */
+.face u{position:absolute;display:block;text-decoration:none;background-image:inherit;background-repeat:no-repeat}
+.face .lid{opacity:0;-webkit-mask-image:radial-gradient(closest-side,#000 78%,transparent);mask-image:radial-gradient(closest-side,#000 78%,transparent);animation:blinzeln var(--takt) linear var(--seit) infinite}
+@keyframes blinzeln{0%,93%{opacity:0}94.2%,96.6%{opacity:1}97.8%,100%{opacity:0}}
+.face .schlund{background-image:none!important;background-color:#24121a}
+.face .kiefer{-webkit-mask-image:radial-gradient(ellipse 58% 100% at 50% 0,#000 72%,transparent);mask-image:radial-gradient(ellipse 58% 100% at 50% 0,#000 72%,transparent);animation:kiefer .92s ease-in-out .12s var(--silben,0)}
+@keyframes kiefer{0%,38%,71%,100%{transform:none}13%{transform:translateY(8%)}25%{transform:translateY(2.5%)}53%{transform:translateY(5.5%)}84%{transform:translateY(7%)}}

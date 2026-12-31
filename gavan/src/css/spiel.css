@@ -27,7 +27,7 @@ button:focus-visible{outline:2px solid #fff4aa}button:disabled{opacity:.52;curso
 @keyframes shift{0%,100%{transform:translateY(0)}55%{transform:translateY(-.17cqw)}}
 .actor{position:absolute;width:0;pointer-events:none;transform-origin:bottom center}
 .actor:after{content:'';position:absolute;width:5.7cqw;height:1.04cqw;bottom:-.36cqw;left:-2.85cqw;background:radial-gradient(closest-side,#0c0715a1,transparent);z-index:-1}
-.actor .anim{position:absolute;bottom:0;left:0;height:100%;transform-origin:bottom center;animation:breath 3.8s ease-in-out infinite}
+.actor .anim{position:absolute;bottom:0;left:0;height:100%;transform-origin:bottom center}
 .actor .cel{position:absolute;background-repeat:no-repeat;bottom:0;height:100%;transform-origin:bottom center}
 .actor.moving .anim{animation:none}
 .actor.moving:after{width:7.7cqw;left:-3.85cqw}
