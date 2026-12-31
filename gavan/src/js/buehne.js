@@ -82,67 +82,39 @@ function applyChanges(){
 }
 function hot(id,title,x,y,w,h,near,verb,fn,look='',item=''){
  const conf=ground?.plan.hot[id];if(conf){x=pcX(conf[0]);y=pcY(conf[1]);w=pcX(conf[2]);h=pcY(conf[3])}
- active.push({id,title,x,y,w,h,near:ground?.plan.mark[id]??near,verb,fn,look,item})
+ const z={id,title,x,y,w,h,near:ground?.plan.mark[id]??near,verb,fn,look,item};active.push(z);return z
 }
 function npc(id,fn,look='',item=''){
  const a=roomActors[id],x=parseFloat(a.style.left),y=100-parseFloat(a.style.bottom),h=a._size*(a._depth||1);
- hot(id,names[id],x,y-h*.51,h*.22,h,null,'Ansprechen',fn,look,item)
+ return hot(id,names[id],x,y-h*.51,h*.24,h,null,'Ansprechen',fn,look,item)
 }
 function hideTips(){el('hover');el('badge');el('msg')}
-function tooltip(t,x,y){let p=$('hover');p.textContent=t;const w=p.offsetWidth/stage.clientWidth*50+1;Object.assign(p.style,{left:lim(x,w,100-w)+'%',top:Math.max(10,y)+'%'})}
+
 function toolbars(){
  el('hud',`<div class="dock"><button id="bag" aria-label="Tasche" class="sq ${s.newBag?'new':''}">${itemPic(0)}</button><button id="journal" aria-label="Feldbuch" class="sq ${s.newNote?'new':''}">${itemPic(1)}</button>${inSarajevo()?travelButton():''}</div><div class="quick"><button id="eye" aria-label="Hotspots" class="sq ${markers?'on':''}">${icon('eye')}</button><button id="pause" aria-label="Pause" class="sq">${icon('menu')}</button></div>`);
  if($('town'))$('town').onclick=travel;$('bag').onclick=bag;$('journal').onclick=()=>journal();$('pause').onclick=pause;
  $('eye').onclick=()=>{markers=!markers;$('zones').classList.toggle('show',markers);$('eye').classList.toggle('on',markers);sound('click')};
  if(selected){
   el('tools',`<button id="held" class="inspect">${itemPic(inventory[selected][0])}${inventory[selected][1]} &nbsp; ×</button>`);
-  $('held').onclick=()=>{sound('put');selected='';el('tools')}
+  $('held').onclick=()=>{sound('put');selected='';el('tools')};el('lehre')
  }
 }
 function idle(){closeConversation();
  if(mode==='end'||mode==='home')return;
  mode='room';owner='';selected='';active=[];panelClose=null;advancer=null;el('tools');el('hover');el('panel');el('speaking');el('zones');el('movie');applyChanges();interactions();
  $('zones').className=markers?'show':'';
- for(let z of active){
-  let b=document.createElement('button');b.className='hot';b.dataset.hot=z.id;b.setAttribute('aria-label',z.title);b.style.cssText=`left:${z.x}%;top:${z.y}%;width:${z.w}%;height:${z.h}%`;
-  b.onpointerenter=e=>{if(mode==='room'&&e.pointerType!=='touch')tooltip(selected?inventory[selected][1]+' + '+z.title:z.title,z.x,z.y-z.h/2-2)};
-  b.onpointerleave=()=>el('hover');b.onclick=e=>{e.stopPropagation();press(z,false)};b.oncontextmenu=e=>{e.preventDefault();e.stopPropagation();press(z,true)};
-  $('zones').appendChild(b)
- }
- toolbars();saveGame()
+ for(const z of active)$('zones').appendChild(zielknopf(z));
+ toolbars();saveGame();erklaere()
 }
-function press(z,alt){
- if(mode==='moveFree'){walkSerial++;roomActors.j.classList.remove('moving');pose(roomActors.j);mode='room'}
- if(mode!=='room'&&mode!=='fan')return;
- hideTips();if(!selected&&z.look&&!alt){mode='fan';el('tools',`<div class="fan"><span class="fanName">${z.title}</span><button id="look"><b>◇</b>Ansehen</button><button id="act"><b>✦</b>${z.verb}</button></div>`);placeFan(z);$('act').onclick=()=>act(z);$('look').onclick=()=>act(z,true);sound('click')}
- else act(z,alt&&!!z.look)
-}
-/* Das Verbmenü steht neben dem Ziel. Es probiert Plätze rundherum und nimmt den,
-   der keinen Kopf, keine Schaltfläche und möglichst wenig vom Ziel verdeckt. */
-function placeFan(z){
- const fan=one('#tools .fan'),W=stage.clientWidth,H=stage.clientHeight,w=fan.offsetWidth,h=fan.offsetHeight,edge=W*.012;
- const box=[(z.x-z.w/2)*W/100,(z.y-z.h/2)*H/100,z.w*W/100,z.h*H/100],[X,Y,B,T]=box;
- const heads=Object.values(roomActors).map(a=>{
-  const tall=a._size*(a._depth||1)*H/100,x=parseFloat(a.style.left)*W/100,top=H-parseFloat(a.style.bottom)*H/100-tall;
-  return [x-tall*.15,top-tall*.03,tall*.3,tall*.27]
- });
- const frame=stage.getBoundingClientRect(),keys=all('#hud .sq').map(b=>{const r=b.getBoundingClientRect();return [r.left-frame.left,r.top-frame.top,r.width,r.height]});
- const shared=(a,b)=>Math.max(0,Math.min(a[0]+a[2],b[0]+b[2])-Math.max(a[0],b[0]))*Math.max(0,Math.min(a[1]+a[3],b[1]+b[3])-Math.max(a[1],b[1]));
- let best=null;
- for(const x of [X+B+edge,X-w-edge,X+B/2-w/2,X,X+B-w])for(const y of [Y+T*.18-h/2,Y+T/2-h/2,Y+T-h,Y-h-edge,Y+T+edge]){
-  const u=lim(x,edge,W-w-edge),v=lim(y,edge,H-h-edge),r=[u,v,w,h];
-  const cost=(heads.reduce((n,a)=>n+shared(r,a),0)*9+keys.reduce((n,a)=>n+shared(r,a),0)*5+shared(r,box))/(w*h)+Math.hypot(u+w/2-X-B/2,v+h/2-Y-T/2)/W*.6;
-  if(!best||cost<best[0]-1e-6)best=[cost,u,v]
- }
- fan.style.left=(best[1]+w/2)/W*100+'%';fan.style.top=(best[2]+h/2)/H*100+'%'
-}
-function lock(){if(mode==='moveFree'){roomActors.j?.classList.remove('moving');pose(roomActors.j)}mode='busy';walkSerial++;hideTips();el('hud');el('tools');el('panel');el('zones');panelClose=null}
+function lock(){if(mode==='moveFree'){roomActors.j?.classList.remove('moving');pose(roomActors.j)}mode='busy';walkSerial++;loslassen();vergessen();hideTips();clearTimeout(lehreUhr);for(const id of ['hud','tools','panel','zones','lehre'])el(id);panelClose=null}
+/* Handlung am Ziel, siehe press() in bedienung.js. Zum Ansehen bleibt Jakov stehen. */
 async function act(z,look=false){
  let hand=selected;selected='';lock();
  try{
- if(z.near!==null&&!await walkTo(z.near,z.x))return idle();
+ if(look){sound('cloth');if(roomActors.j&&Math.abs(z.x-s.x)>2){s.dir=z.x<s.x?-1:1;s.heading=s.dir<0?'W':'E';face(roomActors.j,s.dir);pose(roomActors.j)}}
+ else if(z.near!==null&&!await walkTo(z.near,z.x))return idle();
  mode='busy';
- if(look)await say(typeof z.look==='function'?z.look():z.look);
+ if(look){await say(typeof z.look==='function'?z.look():z.look);if(z.verb==='Ansprechen')merkePerson(z.id)}
  else if(hand&&!z.item.split(' ').includes(hand)){sound('reject');await say(refusal(hand,z))}
  else{
  if(z.near!==null&&z.verb!=='Ansprechen'&&z.verb!=='Gehen'){
@@ -153,8 +125,8 @@ async function act(z,look=false){
  }catch(err){console.error(err);idle();notice('Die Aktion wurde unterbrochen. Versuche es noch einmal.')}
 }
 $('zones').onclick=async e=>{
- if(mode==='fan'){mode='room';el('tools');return}
  if(!['room','moveFree'].includes(mode))return;
+ vergessen();
  if(selected){sound('put');selected='';el('tools');return}
  if(s.room==='threshold')return;
  hideTips();
@@ -167,16 +139,15 @@ function tell(title,content,close=idle,label=''){
 }
 function bag(){
  lock();mode='panel';s.newBag=false;const dismiss=()=>{sound('bagClose');idle()};panelClose=dismiss;sound('bag');
- el('panel',`<div class="deck"><div class="bag"><button class="x" aria-label="Schließen">×</button><div class="eyebrow">Jakovs Tasche</div><div class="rack">${s.bag.map(k=>`<button data-prop="${k}" class="${selected===k?'active':''}">${itemPic(inventory[k][0])}${inventory[k][1]}</button>`).join('')}</div><div class="hint">${selected?inventory[selected][2]:s.bag.length?'Gegenstand wählen  ·  Zum Kombinieren die Tasche noch einmal öffnen.':'Noch leer. Fundstücke und Werkzeuge kommen hier hinein.'}</div></div></div>`);
+ el('panel',`<div class="deck"><div class="bag"><button class="x" aria-label="Schließen">×</button><div class="eyebrow">Jakovs Tasche</div><div class="rack">${s.bag.map(k=>`<button data-prop="${k}" class="${selected===k?'active':''}">${itemPic(inventory[k][0])}${inventory[k][1]}</button>`).join('')}</div><div class="hint">${selected?inventory[selected][2]:s.bag.length?'Antippen: wählen  ·  Lange drücken: ansehen  ·  Zum Kombinieren die Tasche noch einmal öffnen.':'Noch leer. Fundstücke und Werkzeuge kommen hier hinein.'}</div></div></div>`);
  one('.deck').onclick=e=>{if(e.target===e.currentTarget)dismiss()};one('.bag .x').onclick=dismiss;
  all('[data-prop]').forEach(b=>{
  const describe=()=>{one('.bag .hint').textContent=inventory[b.dataset.prop][2]};
  b.onpointerenter=e=>{if(e.pointerType==='mouse')describe()};b.onfocus=describe;
- b.oncontextmenu=e=>{e.preventDefault();describe()};
- b.onclick=()=>{let k=b.dataset.prop;
+ haltbar(b,{lang:describe,tipp:()=>{let k=b.dataset.prop;
  if(selected&&k!==selected){let a=selected;selected='';lock();sound('combine');combine(a,k).then(idle).catch(e=>{console.error(e);idle()});return}
  let pick=selected===k?'':k;idle();selected=pick;el('tools');toolbars();sound(selected?'select':'put')
- }})
+ }})})
 }
 function journal(page=s.notes.length-1){
  const turn=!!one('.diary');lock();mode='panel';panelClose=idle;s.newNote=false;const info=objective(),entry=s.notes[page];sound(turn?'page':'book');

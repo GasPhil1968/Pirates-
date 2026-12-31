@@ -72,7 +72,7 @@ function itemPic(i){
  if(Array.isArray(i)){const k='ding-'+i[0];if(gibt(k))return `<span class="prop" style="background-image:url('${art(k)}');background-size:100% 100%"></span>`;ton=i[2]?`;filter:${i[2]}`:'';i=i[1]}
  const file=i>=32?'props':i>=16?'caseitems':'items';i%=16;return `<span class="prop" style="background-image:url('${art(file)}');background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%${ton}"></span>`}
 function icon(name){const d={eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',menu:'M5 6H19M5 12H19M5 18H19',off:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',on:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6M19 6q6 6 0 12',full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15'};return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d[name]}"/></svg>`}
-function cleanUI(){closeConversation();$('home').inert=false;for(const id of ['panel','speaking','badge','hud','tools','zones','hover','home','movie','msg'])el(id);clearTimeout(autoHide);panelClose=null;selected='';advancer=null;markers=false;walkSerial++}
+function cleanUI(){closeConversation();$('home').inert=false;for(const id of ['panel','speaking','badge','hud','tools','zones','hover','home','movie','msg','lehre'])el(id);clearTimeout(autoHide);panelClose=null;selected='';advancer=null;markers=false;walkSerial++}
 function scenePic(id){ground=null;scenery=[];kulisse(id);atmosphere(id);el('changes');el('people');roomActors={}}
 function saveGame(k='auto'){if(!s)return;s.stamp=Date.now();write(k,s)}
 function got(k){return s.bag.includes(k)}

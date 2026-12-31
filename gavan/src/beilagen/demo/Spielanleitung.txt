@@ -35,12 +35,18 @@ Tippe oder klicke auf den Boden, um Jakov durch den Raum zu bewegen. Er
 läuft um Möbel und Personen herum. Bei einer Aktion geht er selbstständig
 bis zum passenden Punkt. „Lauftempo“ in den Einstellungen beschleunigt ihn.
 
-Das Auge oben rechts markiert Personen, Fundstücke und Ausgänge.
-Wähle Ansehen oder die jeweils passende Handlung. Am Rechner dient
-die rechte Maustaste als Abkürzung zum Ansehen.
+Tippe auf eine Person, um sie anzusprechen. Tippe auf einen Gegenstand,
+um ihn zu nehmen, zu lesen oder zu benutzen. Jakov tut, was an dieser
+Stelle naheliegt. Halte den Finger auf einer Person oder einem Ding,
+bis sich der Ring geschlossen hat. Dann sieht er nur hin. Am Rechner
+geht dafür auch die rechte Maustaste. Wer Personen genau ansieht,
+bekommt einen Eintrag im Feldbuch.
 
-Öffne die Tasche und wähle einen Gegenstand. Klicke anschließend
-auf eine Person oder einen Gegenstand in der Szene. Zum Kombinieren
+Das Auge oben rechts markiert Personen, Fundstücke und Ausgänge.
+
+Öffne die Tasche und wähle einen Gegenstand. Tippe anschließend auf
+eine Person oder einen Gegenstand in der Szene. Langes Drücken
+beschreibt das Stück, ohne es zu wählen. Zum Kombinieren
 öffnest du die Tasche erneut und wählst das zweite Stück. Ein Klick
 auf den ausgewählten Gegenstand am unteren Rand hebt die Auswahl auf.
 
@@ -58,7 +64,10 @@ TASTEN
 M                 Orte in Sarajevo
 I                 Tasche
 F                 Feldbuch
-H                 Hotspots ein- und ausblenden
+H                 Ziele ein- und ausblenden
+Tabulator         Von Ziel zu Ziel
+Enter             Am gewählten Ziel handeln
+A                 Das gewählte Ziel ansehen
 Leertaste/Enter   Nächste Dialogzeile oder Zwischentafel
 1 bis 9           Thema oder Antwort wählen
 Esc               Fenster schließen, Gespräch beenden, Film überspringen

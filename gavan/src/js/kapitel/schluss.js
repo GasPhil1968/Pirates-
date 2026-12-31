@@ -40,7 +40,7 @@ async function ending(save){
 function morning(){
  if(f.epi>1){
   hot('tuer','Offene Tür',0,0,0,0,0,'Schließen',async()=>{await say('m|Lass sie offen, Jakove.');await finale()},'Auf dem Hof zwei Reifenspuren. Es ist längst hell.');
-  npc('m',()=>say('0|Sie sieht an mir vorbei zur Tür.'));return
+  npc('m',()=>say('0|Sie sieht an mir vorbei zur Tür.'),'Sie hat die Hände in der Schürze. Der Tisch ist noch gedeckt.');return
  }
  npc('e',()=>talk('e','epilog.e','',()=>[
   ['kammer','Bleib hier bei meiner Mutter.',()=>say('e|Dann lügt deine Mutter jeden Tag. Und jeder, der hier Milch holt. Wenn sich einer verspricht, holen sie deine Mutter mit.','m|Das ist mein Haus.','e|Ja.')],
@@ -48,11 +48,11 @@ function morning(){
   ['brauchst','Was brauchst du?',farewell]
  ],{gehen:'Ich weiß nicht, was ich sagen soll.'}),'Sie sieht keinen an. Eine Hand liegt neben der Hülle, nicht darauf.');
  hot('huelle','Graue Passhülle',0,0,0,0,0,'Anfassen',()=>say('Ich lasse sie liegen. Sie gehört ihr.'),'Grauer Stoff, grünes Garn. Die siebte von sechs.');
- npc('u',()=>say('u|Zehn Minuten, Herr Soldo. Danach fahre ich, ohne nachzusehen, wer hinten sitzt.'));
- npc('d',()=>say('d|Bezahlt bis Ende April. Mehr kann ich ihr nicht anbieten.'));
- npc('m',()=>say('m|Frisch bezogen. Ich habe die gute Decke genommen.'));
- npc('k',()=>say('k|Er war unter der Bank. Ich habe ihn jetzt an.'));
- if(f.gerettet)npc('n',()=>say('n|Ich kann rutschen.'))
+ npc('u',()=>say('u|Zehn Minuten, Herr Soldo. Danach fahre ich, ohne nachzusehen, wer hinten sitzt.'),'Den Mantel hat er schon an. Die Uhr mit dem Sprung geht noch.');
+ npc('d',()=>say('d|Bezahlt bis Ende April. Mehr kann ich ihr nicht anbieten.'),'Sie sitzt so gerade wie hinter ihrem Pult. Unter den Fingernägeln hat sie noch Erde.');
+ npc('m',()=>say('m|Frisch bezogen. Ich habe die gute Decke genommen.'),'Sie hat für alle gedeckt. Auch für die, die nicht bleiben.');
+ npc('k',()=>say('k|Er war unter der Bank. Ich habe ihn jetzt an.'),'Der Knöchel ist blau. Den Schuh hat er trotzdem zugebunden.');
+ if(f.gerettet)npc('n',()=>say('n|Ich kann rutschen.'),'Auf dem Handrücken hat er noch Kalk vom Felsen.')
 }
 async function farewell(){
  await say('e|Jemanden, der die sechs nach Split bringt. Der ihre Namen richtig schreibt. Und der am Hafen wartet, auch wenn keiner kommt.','Und du?','e|Ich fahre nach Hause. Am Freitag stehen da neun Stühle, und meine Mutter glaubt, das reicht.','Kommt sie mit?','e|Das weiß ich nicht.','Ich möchte, dass du mitkommst.','e|Ich weiß. Das war nicht die Frage.');

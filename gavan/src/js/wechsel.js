@@ -8,8 +8,8 @@ function interactions(){if(inSarajevo())return localRoom();
  case 'ruin':return ruin();
  case 'lake':return lake();
  case 'threshold':
- hot('save','Nikos Hand',22,51,26,38,null,'Hand ergreifen',()=>ending(true),'Er hat noch die kleine Narbe, wo ich ihn mit dem Taschenmesser erwischt habe. Er hat behauptet, er wäre es selbst gewesen.');
- hot('bolt','Der Riegel',84,39,26,36,null,'Tür verriegeln',()=>ending(false),'Ein Stück Eisen. Es wiegt jetzt mehr als die ganze Tür.');break;
+ hot('save','Nikos Hand',22,51,26,38,null,'Hand ergreifen',()=>ending(true),'Er hat noch die kleine Narbe, wo ich ihn mit dem Taschenmesser erwischt habe. Er hat behauptet, er wäre es selbst gewesen.').sicher='cloth';
+ hot('bolt','Der Riegel',84,39,26,36,null,'Tür verriegeln',()=>ending(false),'Ein Stück Eisen. Es wiegt jetzt mehr als die ganze Tür.').sicher='rattle';break;
  }}
 /* Was auf dem Weg in einen Raum und beim Betreten von selbst geschieht, je Kapitel. */
 const unterwegs={3:r=>nightBench(r)},ankunft={1:()=>museumArrival(),2:()=>mahaArrival()};

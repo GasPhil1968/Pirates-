@@ -104,7 +104,7 @@ function museum(){
   note('Das helle Stück Blech hat sechs Nieten. Die letzte sitzt schief. Ich war dabei, als Niko den Kotflügel repariert hat.');
   await say('Als wir die letzte Niete einschlugen, hielt Niko den Dorn. Ich hatte den Hammer.','e|Sein kleiner Finger?','Seitdem kann er beim Trinken unheimlich vornehm aussehen.','e|Jakov. Wessen Wagen ist das?');
  },'Zwei Führungen, eine Gelenklupe. Im Glas spiegelt sich ein sehr müder Mann.','pair glass old');
- hot('archive','Ins Fotoarchiv',0,0,0,0,0,'Gehen',()=>go('archive',87,-1));
+ hot('archive','Ins Fotoarchiv',0,0,0,0,0,'Gehen',()=>go('archive',87,-1),'Die Tür zum Fotoarchiv. Dahinter riecht es nach Staub und Fixierbad.');
  if(roomActors.e)npc('e',async k=>{
   if(f.exposed)return leaveMuseum();
   if(k==='proof')return say('e|Weißt du noch, was du gesagt hast? Der Setzer sei schuld.','Ich weiß.','e|Der Mann hat sich bei mir entschuldigt, Jakov.');
@@ -129,7 +129,7 @@ async function correctCard(){
  await say('„Fotografie und Erstdeutung der Bronzehand durch Ester Altarac. Die Änderung der Druckfahne erfolgte ohne ihre Zustimmung.“','Es ist erstaunlich, wie leserlich ich schreiben kann, wenn es mir peinlich ist.')
 }
 function archive(){
- hot('exit','In den Vortragssaal',0,0,0,0,0,'Gehen',()=>go('museum',16,1));
+ hot('exit','In den Vortragssaal',0,0,0,0,0,'Gehen',()=>go('museum',16,1),'Drüben fällt der Regen auf das Glasdach. Von hier klingt es wie Applaus.');
  hot('file','Fundkartei',0,0,0,0,0,'Nachschlagen',async k=>{
   if(f.corrected)return say('Unten stehen jetzt zwei Namen. Sieht aus, als wäre es immer so gedacht gewesen.');
   if(f.layers&&k==='proof')return correctCard();

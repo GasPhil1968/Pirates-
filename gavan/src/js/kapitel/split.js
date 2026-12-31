@@ -165,7 +165,7 @@ async function coastEster(k){
  ])
 }
 function quay(){
- hot('inn','Pension Jadran',18,54,13,39,20,'Gehen',()=>go('inn',16,1));
+ hot('inn','Pension Jadran',18,54,13,39,20,'Gehen',()=>go('inn',16,1),'Ein Schild mit einem goldenen Bett. Die Farbe ist frischer als die Fassade.');
  hot('post','Briefkasten',30,70,8,21,35,'Benutzen',async k=>{
   if(k==='copy')return coastCopy('post');
   if(k==='mail')return say('Dora hat lange genug auf diesen Brief gewartet.');
@@ -181,7 +181,7 @@ function quay(){
 }
 
 function inn(){
- hot('exit','Zur Riva',11,52,12,38,16,'Gehen',()=>go('quay',22,1));
+ hot('exit','Zur Riva',11,52,12,38,16,'Gehen',()=>go('quay',22,1),'Draußen riecht es nach Salz und Teer. Hier drinnen nur nach Wäschestärke.');
  if(!got('log')&&!f.clean)hot('log','Gästebuch',34,56,13,13,35,'Lesen',async k=>{
   sound('write');take('log');take('yBlank');
   await say('„Winter, Dora. Mit fünf Begleitern.“ Ankunft am Sonntag, 23. März. Die Zimmer zwei, vier und fünf.','e|Alle sechs haben auf die gleiche Weise Kleckse ins Datum gesetzt. Meine Tante wäre an so einer Klasse verzweifelt.','Dieses Haus ist sogar auf den Kuverts für die Gäste verewigt. Ein goldenes Bett.','e|Und du schreibst die Namen ab, bevor du ein Zimmer bestellst. Der Herr Doktor kommt zur Sache.');

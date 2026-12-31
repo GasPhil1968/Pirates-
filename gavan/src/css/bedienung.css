@@ -1,0 +1,24 @@
+/* Bedienung: Ziele, Schild, Ring um den Finger, Erklärung beim ersten Mal (js/bedienung.js). */
+#zones .hot{min-width:max(5cqw,46px);min-height:max(5cqw,46px);touch-action:none;cursor:pointer}
+#zones .hot:after{content:'';position:absolute;inset:-6%;border-radius:45%;opacity:0;transition:opacity .16s;background:radial-gradient(closest-side,#ffe9b84d,#ffdc9a2b 55%,transparent)}
+#zones .hot.gemeint:after{opacity:1}
+#people .actor{transition:filter .16s}
+#people .actor.gemeint{filter:brightness(1.17) saturate(1.06)}
+#stage #hover{display:flex;align-items:baseline;gap:.7cqw;transform:none;padding:.4cqw .95cqw;font-size:max(1.7cqw,13px);animation:appear .12s}
+#hover small{font:700 .7em/1.2 Lato,Arial,sans-serif;letter-spacing:.05em;color:#f5bf7d}
+#ring{position:absolute;z-index:96;pointer-events:none}
+#ring svg{position:absolute;width:max(8.4cqw,84px);aspect-ratio:1;transform:translate(-50%,-50%) rotate(-90deg);overflow:visible}
+#ring circle{fill:none;stroke:#120d1f99;stroke-width:9}
+#ring .lauf{stroke:#ffd38c;stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:ringlauf var(--rest) linear forwards}
+#ring .voll .lauf{stroke-dashoffset:0;animation:none}
+#ring .voll{animation:ringvoll .3s ease-out forwards}
+@keyframes ringlauf{to{stroke-dashoffset:0}}
+@keyframes ringvoll{to{transform:translate(-50%,-50%) rotate(-90deg) scale(1.28);opacity:0}}
+#lehre{position:absolute;z-index:22;left:50%;bottom:calc(var(--wy) + var(--bottom));transform:translateX(-50%);display:flex;gap:2.2cqw;padding:.55cqw 1.5cqw;white-space:nowrap;pointer-events:none;background:#111123ee;border:1px solid var(--line);color:#f1dfc4;font:max(1.42cqw,12px)/1.2 Lato,Arial,sans-serif;animation:reveal .5s}
+#lehre span{display:flex;align-items:center;gap:.55cqw}
+#lehre b{color:var(--gold)}
+#lehre svg{height:max(3.5cqw,28px);aspect-ratio:1;fill:none;stroke:#ffdca6;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#lehre circle{stroke:#ffdca666}
+#lehre .lauf{stroke:#ffc36f;stroke-width:3.4;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:18px 13px;animation:lehrlauf 2.4s linear infinite}
+@keyframes lehrlauf{55%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.bag .rack button{touch-action:pan-y}

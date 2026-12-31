@@ -74,8 +74,7 @@ document.addEventListener('click',e=>{
  if(target.matches('.x:not(.bag .x),#back,#no,#go'))sound('back');
  
  if(target.matches('#next,#prev'))return;
- if(target.matches('#look'))sound('cloth');
- if(target.matches('[data-hot=bolt]'))sound('rattle');
+
  if(target.matches('#homeAgain,#returnDoor'))sound('page')
 },true);
 document.addEventListener('pointerdown',()=>{lastAction=Date.now()},{passive:true});

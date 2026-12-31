@@ -112,7 +112,7 @@ function config(back){
  $on('full',full);$on('help',()=>help(()=>config(back)))
 }
 function help(back){
- tell('Unterwegs mit Jakov',`<p>Tippe vorne oder hinten auf den Boden. Jakov umgeht Menschen und Möbel. Das Auge zeigt alle Ziele. Tippe auf Personen und Fundstücke, um sie anzusprechen oder zu untersuchen.</p><p>Wähle einen Gegenstand in der Tasche und dann sein Ziel. Für eine Kombination die Tasche erneut öffnen. Im Feldbuch stehen Jakovs Beobachtungen. „Denkanstoß“ und „Lösung zeigen“ sind freiwillig.</p><p>Tippen oder Leertaste blättert in Gesprächen und Zwischentafeln. Die Ziffern wählen Themen und Antworten, Esc beendet ein Gespräch. Was du schon gefragt hast, ist abgedunkelt.</p><p>M öffnet die Orte in Sarajevo, I die Tasche, F das Feldbuch, H die Ziele und Esc die Pause.</p><hr><p>FG Arkada · Gavans letzter Gast<br>Digitale Illustrationen und Umsetzung mit KI-Unterstützung.</p><p>Die Handlung und die Felstür sind erfunden, ebenso alle Figuren. Der Name Altarac war in Sarajevo häufig. Viele, die ihn trugen, wurden ermordet.</p>`,back,'Gavans letzter Gast')
+ tell('Unterwegs mit Jakov',`<p>Tippe auf eine Person, um sie anzusprechen, und auf einen Gegenstand, um ihn zu nehmen oder zu benutzen. Drücke lange, um nur hinzusehen. Am Rechner geht dafür auch die rechte Maustaste. Das Auge zeigt alle Ziele. Tippe auf den Boden, um zu gehen.</p><p>Wähle einen Gegenstand in der Tasche und dann sein Ziel. Für eine Kombination die Tasche erneut öffnen. Im Feldbuch stehen Jakovs Beobachtungen. „Denkanstoß“ und „Lösung zeigen“ sind freiwillig.</p><p>Tippen oder Leertaste blättert in Gesprächen und Zwischentafeln. Die Ziffern wählen Themen und Antworten, Esc beendet ein Gespräch. Was du schon gefragt hast, ist abgedunkelt.</p><p>M öffnet die Orte in Sarajevo, I die Tasche, F das Feldbuch, H die Ziele und Esc die Pause. Mit der Tabulatortaste gehst du durch die Ziele, Enter handelt, A sieht an.</p><hr><p>FG Arkada · Gavans letzter Gast<br>Digitale Illustrationen und Umsetzung mit KI-Unterstützung.</p><p>Die Handlung und die Felstür sind erfunden, ebenso alle Figuren. Der Name Altarac war in Sarajevo häufig. Viele, die ihn trugen, wurden ermordet.</p>`,back,'Gavans letzter Gast')
 }
 function pause(){
  lock();tell('Pause',`<div class="list">${opt('go','Zurück ins Spiel')}${opt('save','Speichern')}${opt('load','Laden')}${opt('cfg','Einstellungen')}${opt('learn','Steuerung')}${opt('back','Hauptmenü')}</div>`,idle,rooms[s.room][0]+' · Kapitel '+roman[s.ch]+(inSarajevo()?' · '+elapsed():''));
@@ -123,16 +123,17 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
  const key=e.key.toLowerCase();
  if(key==='escape'){
- if(mode==='film')skipMovie?.();else if(mode==='dlg')one('.topics .leave')?.click();else if(panelClose)panelClose();else if(mode==='fan'||selected)idle();else if(['room','moveFree'].includes(mode))pause();return}
+ if(mode==='film')skipMovie?.();else if(mode==='dlg')one('.topics .leave')?.click();else if(panelClose)panelClose();else if(selected)idle();else if(['room','moveFree'].includes(mode))pause();return}
  if(mode==='film'){if([' ','enter','arrowright'].includes(key)){e.preventDefault();nextFrame?.()}return}
  if(mode==='dlg'){
  if(advancer&&[' ','enter'].includes(key)){e.preventDefault();advancer()}else if(/^[1-9]$/.test(key))(one(`[data-ans="${+key-1}"]`)||key==='1'&&$('zwischen'))?.click?.();return}
  if(!['room','moveFree'].includes(mode))return;
- if(key==='m'&&inSarajevo())travel();if(key==='i')bag();if(key==='f')journal();if(key==='h')$('eye')?.click()
+ if(key==='m'&&inSarajevo())travel();if(key==='i')bag();if(key==='f')journal();if(key==='h')$('eye')?.click();
+ if(key==='a'){const z=active.find(z=>z.knopf===document.activeElement);if(z)press(z,true)}
 });
 function unlock(){S.init();soundUnlocked=true;let b=$('introSound');if(b)b.style.visibility='hidden'}
-document.addEventListener('pointerdown',unlock,{passive:true});
-document.addEventListener('keydown',unlock,{passive:true});
+// Auf dem Tablet gibt erst das Loslassen den Ton frei, nicht schon das Berühren.
+for(const n of ['pointerdown','pointerup','keydown'])document.addEventListener(n,unlock,{passive:true});
 document.addEventListener('visibilitychange',()=>S.mute(document.hidden||settings.mute));
 document.addEventListener('contextmenu',e=>e.preventDefault());
 prefs();intro();

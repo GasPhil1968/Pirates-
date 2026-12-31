@@ -186,7 +186,7 @@ function kitchen(){
   await say('m|Geht nur bei Nacht. Auf der Straße fragt euch jeder Gendarm, für wen so viel Brot ist.','Drei Höfe stehen leer. Einer für jeden Tag.','m|Dann seid ihr am Samstag früh dort.',
    'm|Ester, wenn ihr euch an der Weggabelung streitet, er hat immer unrecht.','Meistens.','m|Und Jakove? Wenn du deinen Bruder siehst, ich habe ihm einen Platz freigelassen.','Ich weiß.');
   await startChapter(7)
- });
+ },'Hinter dieser Tür geht es bergauf. Das ist hier hinter jeder Tür so.').sicher=f.tale&&f.mapped&&got('ledger')&&got('parcel')&&'cloth';
 }
 async function legend(){
  if(f.legend)return say('m|Die Geschichte vom Knecht erzählte jeder ein bisschen anders. Deine Großmutter hat sogar behauptet, sie hätte seine Schuhe zu Hause.');

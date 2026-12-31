@@ -1,4 +1,4 @@
-/* Spielt über die Oberfläche: Ziele antippen, Verben wählen, Gespräche blättern,
+/* Spielt über die Oberfläche: Ziele antippen oder gedrückt halten, Gespräche blättern,
    Tasche und Orte benutzen. Gelesen wird der Zustand, geändert wird er nie. */
 import {createRequire} from 'node:module';
 import path from 'node:path';
@@ -23,8 +23,8 @@ const zeitraffer=k=>{
 
 export class Spieler{
  /* einwerfen: drückt „Etwas sagen“, sooft es im Bild steht. Auch als Funktion, die jedes Mal neu entscheidet. */
- constructor(page,{touch=false,laut=false,name='',einwerfen=false}={}){
-  Object.assign(this,{page,touch,laut,name,einwerfen,einwuerfe:0,fehler:[],verdeckt:new Map(),schritte:0,zeilen:0,feldbuch:new Map(),protokoll:[],tafeln:[]});
+ constructor(page,{touch=false,faktor=1,laut=false,name='',einwerfen=false}={}){
+  Object.assign(this,{page,touch,faktor,laut,name,einwerfen,einwuerfe:0,fehler:[],verdeckt:new Map(),schritte:0,zeilen:0,feldbuch:new Map(),protokoll:[],tafeln:[]});
   page.on('pageerror',e=>this.fehler.push('Seite: '+e.message));
   page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/AudioContext was not allowed|autoplay/i.test(m.text()))this.fehler.push('Konsole: '+m.text())});
   page.on('requestfailed',r=>{if(!r.url().startsWith('blob:'))this.fehler.push('Ladefehler: '+r.url().slice(0,120))});
@@ -34,13 +34,23 @@ export class Spieler{
   if(speicher)await context.addInitScript(d=>{for(const [k,v] of Object.entries(d))if(localStorage.getItem(k)===null)localStorage.setItem(k,v)},speicher);
   if(faktor!==1)await context.addInitScript(zeitraffer,faktor);
   const page=await context.newPage();page.setDefaultTimeout(20000);
-  const sp=new Spieler(page,{touch,...rest});sp.context=context;
+  const sp=new Spieler(page,{touch,faktor,...rest});sp.context=context;
   await page.goto(url,{waitUntil:'load',timeout:60000});
   return sp
  }
  merke(t){this.protokoll.push(t);if(this.laut)console.log('   ',this.name,t)}
  stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
- async tippe(x,y){if(this.touch)await this.page.touchscreen.tap(x,y);else await this.page.mouse.click(x,y)}
+ /* Im Zeitraffer wäre schon ein gewöhnliches Tippen ein langes Drücken. Darum wartet das Spiel beim Tippen länger. */
+ async geduld(ms){if(this.faktor>1)await this.page.evaluate(ms=>{griff.lang=ms},ms)}
+ async tippe(x,y){await this.geduld(430*this.faktor*4);if(this.touch)await this.page.touchscreen.tap(x,y);else await this.page.mouse.click(x,y)}
+ /* Drückt an einer Stelle, bis fertig() gilt, und lässt dann los. */
+ async halte(x,y,fertig=()=>this.page.waitForFunction(()=>!['room','moveFree'].includes(mode))){
+  await this.geduld(430);
+  if(!this.touch){await this.page.mouse.move(x,y);await this.page.mouse.down();await fertig();return this.page.mouse.up()}
+  this.cdp??=await this.context.newCDPSession(this.page);
+  await this.cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x,y}]});
+  await fertig();await this.cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+ }
  /* Sucht im Element eine Stelle, die wirklich getroffen wird. Gibt es keine, ist das Ziel für Spieler unerreichbar. */
  async treffe(wahl,name=wahl){const p=await this.frei(wahl,name);await this.tippe(p[0],p[1])}
  async frei(wahl,name=wahl){
@@ -107,8 +117,13 @@ export class Spieler{
  async ziel(name,{mit=null,ansehen=false,ant=[]}={}){
   this.schritte++;this.merke(`${mit?mit+' + ':''}${name}${ansehen?' (ansehen)':''}`);
   if(mit)await this.waehle(mit);
-  await this.treffe(`#zones .hot[aria-label="${name}"]`,name);
-  if(await this.page.evaluate(()=>mode)==='fan')await this.treffe(ansehen?'#look':'#act');
+  const p=await this.frei(`#zones .hot[aria-label="${name}"]`,name);
+  if(ansehen)await this.halte(p[0],p[1]);
+  else{
+   await this.tippe(p[0],p[1]);
+   // Was sich nicht zurücknehmen lässt, will ein zweites Mal angetippt sein.
+   if(await this.page.evaluate(()=>mode==='room'&&!!bestaetigt))await this.tippe(p[0],p[1])
+  }
   const z=await this.weiter(ant);
   if(/unterbrochen/.test(z.meldung))this.fehler.push(`Aktion unterbrochen: ${name}`);
   return z

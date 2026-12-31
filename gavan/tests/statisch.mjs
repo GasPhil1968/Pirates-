@@ -62,6 +62,9 @@ for(const m of block('js/ersatz.js','stimmen').matchAll(/(\w):'(\w+)'/g))if(new 
 for(const m of alles.matchAll(/:\[\['([\w-]{2,})',\d+[,\]]/g))if(!bilder.has('ding-'+m[1]))fehlt.add('ding-'+m[1]);
 const auftrag=fs.readFileSync(path.join(src,'../ASSETS_TODO.md'),'utf8');for(const k of fehlt)if(!auftrag.includes('`'+k+'`'))fehler.push(`Bild ${k} fehlt und hat keinen Auftrag in ASSETS_TODO.md`);
 
+// Bewegung und Effekte kommen ohne Canvas und ohne fremde Bibliotheken aus.
+for(const f of fs.readdirSync(src,{recursive:true}).filter(f=>/\.(js|css|html)$/.test(f)&&!f.endsWith('bilder.js')))if(/<canvas|createElement\('canvas'\)|getContext\(|OffscreenCanvas|<script[^>]+src=/.test(fs.readFileSync(path.join(src,f),'utf8')))fehler.push(`Canvas oder fremdes Skript in ${f}`);
+
 for(const t of new Set(fehler))console.log('! '+t);
 console.log(fehler.length?`${new Set(fehler).size} Befunde`:`Quellen in Ordnung: ${dateien.length} Dateien, ${gegenstaende.size} Gegenstände, ${bilder.size} Bilder, ${Object.keys(liste).length} Entscheidungen`);
 if(fehlt.size)console.log(`Noch zu malen (${fehlt.size}): ${[...fehlt].sort().join(', ')}`);

@@ -51,10 +51,12 @@ async function lauf(browser,ch,saat){
  await sp.ende();
  return {ch,saat,wo,zahl,schritte:sp.schritte,fehler:sp.fehler,verdeckt:Object.fromEntries(sp.verdeckt),sekunden:Math.round((Date.now()-t0)/1000)}
 }
-const browser=await chromium.launch({args:['--mute-audio']});
 const offen=saaten.flatMap(s=>kapitel.map(k=>[k,s])),berichte=[],t0=Date.now();
-await Promise.all(Array.from({length:Math.min(4,offen.length)},async()=>{while(offen.length)berichte.push(await lauf(browser,...offen.shift()))}));
-await browser.close();
+await Promise.all(Array.from({length:Math.min(+(arg('--fenster')||4),offen.length)},async()=>{
+ // Bilder spielen hier keine Rolle, ohne sie geht es schneller. Jedes Fenster ist ein eigener Browser.
+ const browser=await chromium.launch({args:['--mute-audio','--blink-settings=imagesEnabled=false']});
+ while(offen.length)berichte.push(await lauf(browser,...offen.shift()));await browser.close()
+}));
 for(const k of kapitel){
  const b=berichte.filter(b=>b.ch===k),f=b.flatMap(b=>b.fehler.map(e=>`Saat ${b.saat}: ${e}`)),summe=n=>b.reduce((a,b)=>a+b[n],0);
  console.log(`${f.length?'FEHLER':'ok    '} Kapitel ${k} (${b[0].wo}): ${b.length} Läufe, ${summe('zahl')} wahllose Züge, ${summe('schritte')} Schritte`);
