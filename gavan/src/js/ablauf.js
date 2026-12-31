@@ -40,7 +40,7 @@ function refusal(held,z){
  })[z.id]||'Dafür ist jetzt ein denkbar schlechter Zeitpunkt.';
  const fragile=['glass','old','pair','photo','mhProof'];
  if(fragile.includes(held))return 'Ein Kratzer im falschen Augenblick, und ich bin wieder der einzige Zeuge.';
- if(held==='hand')return ['Bronze gegen Eisen. Am Ende haftet wieder der Unterzeichner.','Noch so eine Schramme und die Restaurierung beantragt meine Einlieferung.','Die Finger haben acht Jahrhunderte überstanden. Und jetzt kommen sie an mich.'][z.id.length%3];
+ if(held==='hand')return ['Bronze gegen Eisen. Am Ende haftet wieder der Unterzeichner.','Noch so eine Schramme und die Restaurierung beantragt meine Einlieferung.','Die Finger haben fünf Jahrhunderte überstanden. Und jetzt kommen sie an mich.'][z.id.length%3];
  if(held==='ledger')return 'Auf dem Einband klebt noch Apfelmus. Das wäre schon die zweite Spur, die ich verwischen würde.';
  if(held==='parcel')return 'Bei dem Gedanken höre ich drei Generationen Soldo gleichzeitig schimpfen.';
  return ['Ein Versuch. Kein besonders denkwürdiger.','Das wäre ein interessanter Eintrag für die Schadensmeldung.','Das lasse ich lieber, bevor jemand fragt, was ich da tue.','Meine erste Idee war besser. Ich wünschte, ich wüsste sie noch.','Kein Halt. Das rutscht mir sofort wieder aus der Hand.'][(held.length*2+z.id.charCodeAt(0))%5]

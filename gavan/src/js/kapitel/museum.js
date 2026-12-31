@@ -135,7 +135,7 @@ function garden(){
  hot('water',f.flow?'Festgestelltes Handrad':'Grünes Handrad',0,0,0,0,0,'Drehen',async k=>{
   if(f.disc)return say('Das Wasser läuft wieder. Bis der Gärtner kommt, bin ich über alle Berge.');
   if(f.flow)return say('Das Rad hält. Der Pegel ist schon fast bis auf den Boden gesunken.');
-  if(k!=='stopPin'){sound('lever');f.triedWheel=true;return say(k==='hand'?'Die Finger sind zu dick für die Bohrung. Ich habe eben vierhundert Jahre Patina aufs Spiel gesetzt.':'Nach einer halben Umdrehung liegen zwei Bohrungen genau übereinander. Sobald ich loslasse …','… springt das Rad zurück.','Der Gärtner hat einen ausgesprochen kräftigen Händedruck. Jetzt weiß ich auch, warum.')}
+  if(k!=='stopPin'){sound('lever');f.triedWheel=true;return say(k==='hand'?'Die Finger sind zu dick für die Bohrung. Ich habe eben fünfhundert Jahre Patina aufs Spiel gesetzt.':'Nach einer halben Umdrehung liegen zwei Bohrungen genau übereinander. Sobald ich loslasse …','… springt das Rad zurück.','Der Gärtner hat einen ausgesprochen kräftigen Händedruck. Jetzt weiß ich auch, warum.')}
   f.flow=true;drop('stopPin');sound('water');applyChanges();
   note('Die Feder ist arretiert. Das Laub am Brunnenrand hat sich gesenkt. Etwas im Gitter fängt das Licht.');
   await say('Passt genau. Dasselbe Grün unter dem Rost.','Ich schulde dem Gärtner eine Entschuldigung. Und dem Direktor einen Nagel.');

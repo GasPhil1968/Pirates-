@@ -3,7 +3,7 @@ async function ending(save){
  if(save){
   await say('Niko. Hier.','n|Wenn du die loslässt, fällst du mit.','Dora?','d|Ihr Jackett ist bei mir. Ob Sie drinbleiben, liegt ganz bei Ihrem Schneider.','Das ist einer aus Travnik.');sound('rope');
  }else{
-  await say('Den Riegel hat ein Schmied vor acht Jahrhunderten mit kleinen Blättern verziert.','n|Kleiner …');sound('lock');await wait(670);await say('Ich habe jedes einzelne davon unter der Hand gespürt.');
+  await say('Den Riegel hat ein Schmied vor fünf Jahrhunderten mit kleinen Blättern verziert.','n|Kleiner …');sound('lock');await wait(670);await say('Ich habe jedes einzelne davon unter der Hand gespürt.');
  }
  await montage([clip('ruin','rope','Die letzte Fahrt',save?'Dora steigt als Sechste aus. Der Korb fährt noch einmal. Oben zählt Ester zwei Männer und einen Ärmel, der nur noch am Futter hängt.':'Dora steigt als Sechste aus. Jakov kommt allein nach. Die Männer lassen den Korb noch zweimal hinunter.',4800),clip('kitchen','door','Roško Polje   ·   Vor Tagesanbruch','In Radovićs Wagen dauert der Weg drei Stunden. Er hat den Tisch in Katas Gaststube beschlagnahmt. Für den Kaffee hat er den vollen Preis bezahlt.',4100)]);
  place('kitchen',46,1);dress('d',532,375,.94,-1);if(save)dress('n',767,353,1.02,-1);
