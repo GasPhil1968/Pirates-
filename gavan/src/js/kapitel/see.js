@@ -1,12 +1,15 @@
 /* Roter See. Der Schacht, die Tür, die Schwelle. */
 'use strict';
 Object.assign(inventory,{
+ veitstift:[42,'Gelenkstift','Goldbronze, kaum länger als ein Fingerglied. An einem Ende ist er warm, und das liegt nicht an mir.'],
  pin:[42,'Achsstift','Roter Staub in der Kerbe. Am Rand glänzt Fett.'],
  huelle:[['huelle',17,'grayscale(1) brightness(1.25)'],'Graue Passhülle','Grauer Stoff, grünes Garn. Die siebte von sechs.'],
  platte:[['platte',4,'brightness(.22)'],'Glasplatte Nr. 3','Vom Bild ist noch nichts zu sehen. Drauf ist sie trotzdem.'],
  button:[38,'Mantelknopf','Ein Anker, darunter die Buchstaben D und W. Auf der Rückseite eine hohe, sehr feste Öse.'],
  fixedHand:[39,'Hand mit Öse','Der Anker verdeckt das Loch in der Bronze. Jetzt ist die Hand am Gelenk wieder beweglich.']
 });
+/* Mit Veits Stift sieht die Hand aus wie am ersten Tag, ohne Knopf. */
+{const mitKnopf=inventory.fixedHand,mitStift=[3,'Hand mit Stift','Der alte Stift sitzt wieder im Gelenk. Man muss wissen, dass er weg war.'];inventory.fixedHand=[];for(const i of [0,1,2])Object.defineProperty(inventory.fixedHand,i,{enumerable:true,get:()=>(f?.stiftdrin?mitStift:mitKnopf)[i]})}
 async function hillStart(){
  for(const k of Object.keys(fassungen))erzaehlt(k);
  note('5. April. Vom Hühnerstall ist nichts übrig. Vor dem Schacht steht Dr. Konrad Veit, mein alter Dozent aus Wien. Er trägt noch denselben Anzug.');
@@ -21,7 +24,7 @@ function hillQuestion(){
   if(!f.dora)return ['Wer ist noch unter der Mauer?','Horche am verschütteten Eingang.','Die Antwort kann nur aus dem Inneren kommen.'];
   if(f.rig)return ['Wer bleibt oben?','Sprich mit Ester über den Abstieg.','Einer muss für die Menschen unten erreichbar sein.'];
   if(got('pin'))return ['Kann die alte Winde sechs Menschen tragen?','Setze den Achsstift an der Seilwinde ein.','Die Sperrklinke schwingt frei und die Achse fehlt.'];
-  if(!f.deal&&!f.triedWinch)return ['Was ist Veit sein guter Name wert?','Sprich mit Veit. Du kannst sein Angebot ohne Nachteil für die Rettung ablehnen.','Seine Maschine läuft schon seit einer Stunde. Er wartet auf etwas.'];
+  if(!f.deal&&!f.triedWinch)return ['Was ist Veit sein guter Name wert?','Sprich mit Veit. Du kannst sein Angebot ohne Nachteil für die Rettung ablehnen. Wenn du handelst, bitte um nichts und habe es nie eilig: Er braucht das Buch dringender als du den Motor.','Seine Maschine läuft schon seit einer Stunde. Er wartet auf etwas.'];
   if(f.free)return ['Was hat die alte Winde aufgehalten?','Benutze Katas Ofenhaken an der Steinsäule.','Veit hat nur noch Augen für seinen Motor.'];
   if(!f.pillarNo)return ['Was hat die alte Winde aufgehalten?','Taste die Steinsäule am Schacht ab.',f.triedWinch?'Wer den Stift herausgezogen hat, wollte ihn nicht weit tragen.':'Im Loch der Säule liegt etwas mit einem eisernen Kopf.'];
   return ['Wie lange redet Veit, wenn man ihn lässt?',f.hookEster?'Frage Veit nach seinen Fragen und antworte falsch: neunundzwanzig, Hühnerstall, zuhören. Oder lass ihn den Motor vorführen.':'Gib Ester Katas Ofenhaken. Antworte Veit dann falsch: neunundzwanzig, Hühnerstall, zuhören. Oder lass ihn den Motor vorführen.','Er hört sich am liebsten reden, wenn ein anderer sich irrt.'];
@@ -29,7 +32,7 @@ function hillQuestion(){
  if(!f.anchor)return ['Was hält mich über dem Abgrund?','Benutze das Sicherungsseil am Eisenring am Rand des Sees.','An diesem Ring haben die Bergleute ihr Gewicht der Wand anvertraut.'];
  if(!f.sign)return ['Hört mich noch jemand?','Horche am Spalt unter der Tür.','Unter dem Holz weht kalte Luft hindurch.'];
  if(!f.fed)return ['Wer wartet hinter der Tür?','Reiche die Wegzehrung durch die Fuge.','Gavans Geschichte begann mit einer Bitte um Brot.'];
- if(!got('fixedHand'))return ['Was fehlt am Gelenk?','Kombiniere Doras Mantelknopf und die Bronzehand.','Ein glatter Kopf auf der einen Seite und eine Öse auf der anderen.'];
+ if(!got('fixedHand'))return ['Was fehlt am Gelenk?',got('veitstift')?'Kombiniere den Gelenkstift aus Veits Westentasche mit der Bronzehand. Doras Mantelknopf passt auch.':'Kombiniere Doras Mantelknopf und die Bronzehand.','Ein glatter Kopf auf der einen Seite und eine Öse auf der anderen.'];
  return ['Was sah Ester auf ihrer Platte?',`Benutze die reparierte Hand am Beschlag der Tür. Über ihr steht ${reliefWort('tuer')}, dort gilt also ${{kata:'Katas Fassung',gross:'Großmutters Fassung',ester:'Esters Notiz'}[relief('tuer')]}. Krümme nur den ${mitFinger[angabe('finger',relief('tuer'))]} und stelle das Gelenk auf „Zu mir“.`,'Drei haben mir erzählt, wer damals geklopft hat und womit. Über der Tür steht, wem man hier glaubt. Und wer jemanden hereinbittet, zeigt zu sich.'];
 }
 function hillCombine(a,b){
@@ -38,6 +41,12 @@ function hillCombine(a,b){
   drop(a,b);take('fixedHand');weg('gelenk','knopf');sound('fit');
   return say('Die Öse ragt durch das Loch im Handgelenk. Jetzt hält auch das Gelenk wieder. Zuletzt war das am 22. März so.','d|Sie wissen, dass ich diese Knöpfe in Wien habe anfertigen lassen?','Wenn es klappt, bezahle ich Ihnen einen neuen.','d|Ich notiere das unter der Miete.');
  }
+ if(both('veitstift','hand')){
+  drop(a,b);f.stiftdrin=true;take('fixedHand');weg('gelenk','stift');sound('fit');
+  return say('Der alte Stift geht hinein, als wäre er nie weg gewesen. Das Gelenk hält wieder. Zuletzt war das am 22. März so.','Zwei Wochen in einer Wiener Westentasche. Er hat ihn nicht einmal geputzt.');
+ }
+ if(both('button','veitstift'))return say('Beide passen in dasselbe Loch. Einer genügt.');
+ if(both('button','fixedHand')&&f.stiftdrin)return say('Das Gelenk hält schon. Den Knopf bekommt Dora zurück.');
  if(both('photo','hand'))return say('Als hätte der Mann auf dem Foto die Finger um etwas geschlossen. Was immer es ist, seine Hand verdeckt es.');
  if(both('hook','pin'))return say('Das Eisen am Haken hat schon eine ordentliche Scharte. Einmal im Leben ist mir das Werkzeug lieber als der Fund.');
  if(both('parcel','hand'))return say('Die Kruste sieht noch genau aus wie zu Hause. Meine Finger hinterlassen kleine dunkle Spuren darin.');
@@ -68,14 +77,64 @@ async function bargain(k){
   f.hookEster&&!f.pillar&&!f.free&&['fragen','Haben Sie noch Fragen an mich?',examine],
   f.pillarNo&&!f.pillar&&!f.free&&['motor','Zeigen Sie mir, wie Ihr Motor läuft.',showMotor],
   !f.deal&&['nein','Wenn Sie es lesen wollen, besuche ich Sie im Gefängnis.',()=>answerVeit(false)],
-  ['handel','Das Buch für den Aufzug. Abgemacht.',()=>answerVeit(true)],
+  ['handel',f.anlauf?.preis?'Noch einmal zum Preis.':'Das Buch für den Aufzug. Reden wir über den Preis.',()=>answerVeit(true)],
   ['niko','Warum haben Sie Niko überhaupt eingestellt?',()=>say('v|Er hat mich in Wien aufgesucht. Glauben Sie, er fragte nach dem Lohn?','Er hat nach mir gefragt.','v|Ob Sie gut genug wären. Ich sagte, für ein Stipendium würde es knapp. Im nächsten Monat hat er mir die erste Rechnung geschickt.','Und ich habe ihm vier Jahre lang Postkarten vom Stephansdom geschrieben.')]
  ],f.deal?{gehen:'Das Buch bleibt bei mir.',abschied:['v|Dann haben wir einander wenigstens in diesem Punkt genau verstanden.']}:{gehen:'Das muss ich mir überlegen.'})
 }
+/* Was das Buch wert ist. Veit braucht es dringender als Jakov den Motor. Wer bittet
+   oder sich beeilt, zahlt drauf. In jeder Runde geht er einmal zum Wagen und kommt
+   zurück, danach ist dieses Stück verloren. Den Motor gibt es immer. */
+const posten=[
+ ['motor',
+  ['Das Buch, Herr Soldo, und Sie haben meinen Motor für eine halbe Stunde, was mir unter den Umständen großzügig erscheint.',
+   ['Bitte. Da unten sind sechs Menschen.',0,'v|Dann sollten wir beide nicht trödeln. Sagen wir zwanzig Minuten.'],
+   ['Eine Stunde.',0,'v|Vierzig Minuten. Sehen Sie, jetzt handeln wir.'],
+   ['Bis alle oben sind. Berlin wartet sicher so lange auf Ihren Bericht.',1,'v|Sie haben eine unangenehme Art, an meine Termine zu denken. Gut, bis alle oben sind.']],
+  ['Ich habe nur nach der Uhr gesehen. Wo waren wir, Herr Soldo?',
+   ['Bei Ihrem Motor. Er läuft, bis der Letzte oben ist. Ich habe es nicht eilig, einen Bericht zu schreiben.',1,'v|Also gut, bis der Letzte oben ist. Aber nennen Sie es nicht eilig.'],
+   ['Bei zwanzig Minuten. Einverstanden.',0,'v|Eine Stunde, Herr Soldo. Ich bin ja kein Unmensch.'],
+   ['Wie lange Sie wollen. Nur bitte gleich.',0,'v|Eine Stunde, und Sie erinnern sich später, dass ich nicht gefeilscht habe.']]],
+ ['stift',
+  ['Damit wären wir uns einig. Oder fehlt Ihnen noch etwas?',
+   ['Der Stift aus der Säule.',0,'v|Der bleibt, wo er ist. Wer zwei Winden hat, braucht mich nicht mehr.'],
+   ['Sie ziehen überall den Stift heraus, Herr Doktor.',1,'v|Man sieht dann, was von allein hält.','Den aus Sarajevo hätte ich gern wieder.','0|Er greift in die Westentasche, ohne hinzusehen.','v|Ich wollte ihn vermessen.','e|Und?','0|Er antwortet ihr nicht. Den Stift legt er in meine Hand.'],
+   ['Nein. Nehmen Sie das Buch.',0,'v|So schnell haben Sie in Wien nie unterschrieben.']],
+  ['Sie sehen mir auf die Weste, Herr Soldo.',
+   ['Zwei Bleistifte. Wie früher.',0,'v|Ordnung ist das Einzige, was man behalten kann.'],
+   ['Da fehlt ein Knopf.',0,'v|Mir fehlt nie etwas. Mir wird höchstens etwas geschuldet.'],
+   ['In der Tasche steckt ein Stift aus Goldbronze. Der gehört in meine Hand.',1,'0|Er sieht nach, als müsste er sich selbst überraschen.','v|Tatsächlich. Wie so etwas mitgeht.','e|Man muss es nur ziehen.','0|Er hat sie gehört. Er gibt den Stift trotzdem mir.']]],
+ ['leute',
+  ['Meine beiden Leute nehme ich selbstverständlich mit.',
+   ['Lassen Sie sie hier. Bitte.',0,'v|Gebeten haben Sie früher nur um Aufschub.'],
+   ['Wozu? Zeugen machen sich in keinem Bericht gut.',1,'v|Dieses Argument haben Sie bei mir gelernt.','Es war das einzige.'],
+   ['Ich bezahle sie.',0,'v|Womit? Sie sind mir noch den Hoernes schuldig.']],
+  ['Meine Leute laden gerade ein. In zwei Minuten sind wir fort.',
+   ['Einen. Nur einen.',0,'v|Halbe Sachen, Herr Soldo, haben Ihnen schon die Dissertation verlängert.'],
+   ['Wir schaffen es auch allein.',0,'v|Das wird man sehen. Ich nicht mehr.'],
+   ['Und wenn man die beiden in Berlin fragt, was hier gesprengt wurde?',1,'v|Man wird sie nicht fragen.','Weil sie hierbleiben.','0|Er macht den Mund auf und wieder zu. Dann winkt er die beiden vom Wagen weg.']]]
+];
+async function preis(){
+ f.anlauf=f.anlauf||{};const p=f.anlauf.preis??={};
+ for(const [k,...fassungen] of posten){
+  for(let n=p[k]===undefined?0:2;n<2;n++){
+   const [frage,...antworten]=fassungen[n],[,gut,...zeilen]=antworten[await ask('v',frage,...antworten.map(a=>a[0]))];
+   await say(...zeilen);
+   if(gut){p[k]=1;break}
+   if(n){p[k]=0;break}
+   await say('0|Er geht zum Wagen, legt die Hand auf die Tür und kommt zurück.')
+  }
+ }
+ f.stiftzurueck=!!p.stift;f.arbeiter=!!p.leute;
+ const alles=['den Motor',p.stift&&'den Stift',p.leute&&'die beiden Männer'].filter(Boolean),liste=alles.length>1?alles.slice(0,-1).join(', ')+' und '+alles.at(-1):alles[0];
+ return !await ask('v',`Also ${liste}. Und ich bekomme das Buch.`,'Abgemacht.','Das Buch bleibt vorerst bei mir.')
+}
 async function answerVeit(deal){
  if(deal){
+  if(!await preis())return ENDE;
   await say('v|Gibt es davon eine Abschrift, Herr Soldo?','Von mir nicht.','v|Das genügt mir.');
-  f.seite=true;drop('ledger');if(got('pin'))drop('pin');readyRig(true);
+  f.seite=true;drop('ledger');if(got('pin'))drop('pin');if(f.stiftzurueck)take('veitstift');readyRig(true);
+  if(f.arbeiter)await say('0|Die beiden Arbeiter bleiben am Schacht stehen. Der Jüngere nimmt die Mütze ab.','e|Sie fragen, wo sie anfassen sollen.');
+  else await say('0|Die beiden Arbeiter steigen hinten in den Wagen. Der Jüngere sieht noch einmal zum Schacht.');
   await say('Er blättert bis zum Eintrag vom dritten November. Den erkennt er sogar im Gehen.','e|Für den Preis hätte er uns bis nach Wien fahren können.','Er hat es in die Innentasche gesteckt. Direkt über der Stelle, wo man ein Gewissen vermuten würde.');
   return ENDE
  }
@@ -147,7 +206,7 @@ async function oldWinch(k){
  if(k!=='pin'){f.triedWinch=true;sound('rattle');return say('Eine halbe Umdrehung. Sobald Gewicht daran hängt, schlägt mir die Kurbel entgegen. Die Sperrklinke wackelt lose in der Gabel.','Zwei leere Löcher, und das Fett am Rand ist frisch. Den Stift hat erst gestern jemand herausgezogen. Weit kann er nicht sein.');}
  if(!f.dora)return say('Ein Klopfen, dicht unter meinen Sohlen. Wenn ich jetzt Gewicht auf den Schacht gebe, kommt vielleicht noch ein Stück Mauer herunter.');
  drop('pin');sound('fit');
- await say('Der Stift rastet ein. Zum ersten Mal seit vier Jahren hat wieder jemand diese Kurbel in der Hand.','v|Ich nehme an, Sie brauchen mich jetzt nicht mehr.','Sie haben immerhin die beiden Männer mitgebracht.','v|Sie sind entlassen. Beide.','e|Die beiden möchten wissen, ob wir sie brauchen.');
+ await say('Der Stift rastet ein. Zum ersten Mal seit vier Jahren hat wieder jemand diese Kurbel in der Hand.','Sie ziehen überall den Stift heraus, Herr Doktor.','v|Man sieht dann, was von allein hält.','Das hier hält.','v|Ich nehme an, Sie brauchen mich jetzt nicht mehr.','Sie haben immerhin die beiden Männer mitgebracht.','v|Sie sind entlassen. Beide.','e|Die beiden möchten wissen, ob wir sie brauchen.');
  if(!f.heard){
   await say('Die Ustaša hat für jeden Ihrer Wagen noch einmal bezahlt. Wie erklären Sie das Berlin?','v|Glauben Sie mir, wenn Sie für die Abwehr arbeiteten, hätten Sie inzwischen auch gelernt, Berichte zu schreiben.');
   note('Niko hat der Ustaša die Lastwagen versprochen, die Veit für die deutsche Abwehr bezahlt hat.');

@@ -10,6 +10,25 @@ const hat=(z,...k)=>k.some(x=>z.bag.includes(x));
 /* Der erste Punkt der Liste, der noch offen ist: [Kennung, Frage davor oder null, Schritt]. */
 const offeneFrage=(z,liste)=>liste.find(([k,vor])=>!z.gefragt[k]&&(!vor||z.gefragt[vor]))?.[2];
 
+/* Gespräche, die man verlieren kann: je Runde die richtige Antwort und eine falsche, für beide Fassungen.
+   w.patzer={kaffee:[1,0]} heißt: beim ersten Anlauf in Runde 1 danebengreifen, beim zweiten in Runde 0 (oder der, die noch offen ist). */
+const reden={
+ kaffee:[[[/heiß/,/zu viel Zucker/],[/Hamdijas/,/hier liegt Post/]],[[/niemanden/,/^Eine/],[/Auf Ester/,/Sechs/]],[[/Kaffee gut/,/^Zucker/],[/nicht für ihn/,/geht ihn nichts/]]],
+ zeitung:[[[/so eine Seite/,/vorgestellt/],[/Hilfe/,/Nachrichtendienst/]],[[/hat er es eben/,/etwas wollte/],[/Ihr Wort/,/versprechen/]],[[/liegen ließe/,/vergisst/],[/Manteltasche/,/Quittung/]]]
+};
+function rede(z,w,k){
+ const {r=0,n=0}=z.f.anlauf?.[k]||{},patzer=w.patzer?.[k]?.[n],bis=patzer===undefined?null:Math.max(r,patzer),aus=[];
+ for(let i=r;i<reden[k].length;i++){if(i===bis){aus.push(reden[k][i][1][n%2]);break}aus.push(reden[k][i][0][n%2])}
+ return aus
+}
+/* Der Handel mit Veit: sofort richtig, erst im zweiten Anlauf oder gar nicht. */
+const handel={
+ gut:[/Berlin wartet/,/überall den Stift/,/Zeugen/],
+ zweiter:[/Eine Stunde/,/Letzte oben/,/Nein\. Nehmen/,/Goldbronze/,/Ich bezahle/,/Und wenn man/],
+ schlecht:[/sechs Menschen/,/zwanzig Minuten/,/aus der Säule/,/Wie früher/,/Lassen Sie sie/,/Nur einen/]
+};
+const preis=(z,w)=>z.f.anlauf?.preis?[/Noch einmal zum Preis/,/Abgemacht/]:[/über den Preis/,...handel[w.preis||'gut'],w.preis==='zweiter'?/vorerst/:/Abgemacht/];
+
 /* w.hand: 'strahl' oder 'lejla' · w.saal: Antworten auf die Fragen des Abends · w.stift, w.bleistift: hinsehen, aufheben */
 function auftakt(z,w){
  const f=z.f,fragen=w.saal||[0,0,0,0,0];
@@ -77,7 +96,7 @@ function basar(z,w){
    return {raum:'bazaar',ziel:'Hamdija Kovač',mit:'mhOrder',ant:[w.zeuge??0]}
   }
   if(w.fragen&&!z.gefragt['cafe.r.zeit'])return {raum:'cafe',ziel:'Rahela Levi',ant:f.mhRadio||z.room!=='cafe'?[/Wie viel Zeit/]:[]};
-  if(!f.mhWet)return w.post==='rahela'?{raum:'cafe',ziel:'Rahela Levi',ant:[/hinterlassen/]}:{raum:'cafe',ziel:'Brieffächer'};
+  if(!f.mhWet)return w.post==='rahela'?{raum:'cafe',ziel:'Rahela Levi',ant:f.mhRadio||z.room!=='cafe'?[/Augenblick setzen/,...rede(z,w,'kaffee')]:[]}:{raum:'cafe',ziel:'Brieffächer',ant:rede(z,w,'kaffee')};
   if(!f.mhOpen)return {raum:'cafe',ziel:'Tablett und Džezva',mit:'mhSlip'};
   if(!f.mhMessage)return {tablett:{raum:'cafe',ziel:'Tablett und Džezva',mit:'mhBlot'},teller:{raum:'bazaar',ziel:'Kupferteller',mit:'mhBlot'},amboss:{raum:'bazaar',ziel:'Amboss und Werkzeug',mit:'mhBlot'},ester:{raum:'studio',ziel:'Ester Altarac',mit:'mhBlot'}}[w.spiegel||'tablett'];
  };
@@ -186,7 +205,7 @@ function split(z,w){
   return {raum:'inn',ziel:'Brieffächer',mit:'yDecoy'}
  }
  if(w.fragen&&!w.sieben&&hat(z,'quittung')){w.sieben=1;return {raum:'inn',ziel:'Schlüsselbrett',mit:'quittung'}}
- if(!f.route)return w.durchschlag==='vuk'?{raum:'quay',ziel:'Vuk Radović',mit:'copy',ant:[0]}:{raum:'quay',ziel:'Briefkasten',mit:'copy',ant:[0]};
+ if(!f.route)return w.durchschlag==='vuk'?{raum:'quay',ziel:'Vuk Radović',mit:'copy',ant:[0,...rede(z,w,'zeitung')]}:{raum:'quay',ziel:'Briefkasten',mit:'copy',ant:[0]};
  if(!f.pass){
   if(!f.light)return {raum:'quay',ziel:'Ester Altarac'};
   if(w.fragen){
@@ -251,7 +270,7 @@ function see(z,w){
  if(z.room==='ruin'){
   if(!f.dora)return {raum:'ruin',ziel:'Verschütteter Eingang'};
   if(!f.rig){
-   if(w.veit==='handel'&&!f.deal)return {raum:'ruin',ziel:'Dr. Konrad Veit',ant:[/Abgemacht/]};
+   if(w.veit==='handel'&&!f.deal)return {raum:'ruin',ziel:'Dr. Konrad Veit',ant:preis(z,w)};
    if(w.veit==='nein'&&!f.deal)return {raum:'ruin',ziel:'Dr. Konrad Veit',ant:[/Gefängnis/]};
    if(!hat(z,'pin'))return saeule(z,w);
    return {raum:'ruin',ziel:'Alte Seilwinde',mit:'pin'}
@@ -262,7 +281,7 @@ function see(z,w){
   if(!f.anchor)return {raum:'lake',ziel:'Eisenring',mit:'line'};
   if(!f.sign&&!w.brotZuerst)return {raum:'lake',ziel:'Spalt unter der Tür'};
   if(!f.fed)return {raum:'lake',ziel:'Spalt unter der Tür',mit:'parcel'};
-  if(!hat(z,'fixedHand'))return {kombi:['button','hand']};
+  if(!hat(z,'fixedHand'))return {kombi:hat(z,'veitstift')&&w.gelenk!=='knopf'?['veitstift','hand']:['button','hand']};
   return {raum:'lake',ziel:'Bronzebeschlag',mit:'fixedHand',ant:[...(w.falscheHand&&!w.falsch?(w.falsch=1,[{hand:[1,1,1,1,1],gelenk:1,falsch:true}]):[{hand:z.tuer,gelenk:2}])]}
  }
  return {raum:'threshold',ziel:w.ende==='riegel'?'Der Riegel':'Nikos Hand',schluss:true}

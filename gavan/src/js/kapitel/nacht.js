@@ -76,7 +76,7 @@ async function nightPrinter(h){
  return talk('t','print.t','Ich kann beim Reden weiterarbeiten. Du auch?',()=>[
   ['mann','Was hatte der Mann für ein Gesicht?',()=>{
    f.pencils=true;note('Ein Kunde mit österreichischem Akzent kaufte sämtliche Formulare. Die beiden Bleistifte erinnern mich an Veit. Eine Vermutung.');
-   return say('t|Ich sehe die Leute immer nur bis zur Brusttasche. Zwei frisch gespitzte Stifte. Roter Staub unter den Nägeln. Deutsch, aus der Gegend von Graz.','In Wien hat ein Dozent bei jeder Vorlesung zwei Stifte gespitzt. Konrad Veit.','t|Meiner hieß Herr Doktor. Genau wie du und die halbe Stadt.')
+   return say('t|Ich sehe die Leute immer nur bis zur Brusttasche. Zwei frisch gespitzte Stifte. Roter Staub unter den Nägeln. Deutsch, aus der Gegend von Graz.','Das macht nur einer. Konrad Veit hat vor jeder Vorlesung zwei Stifte gespitzt. Heute Nachmittag stand er noch in der Kazandžiluk.','t|Meiner hieß Herr Doktor. Genau wie du und die halbe Stadt.')
   }],
   ['buch','Was schuldete dir Niko für mein Buch?',()=>say('t|Für deine Arbeit? Drei Monatslöhne. Die zweite Auflage ging auf mich.','Es gab eine zweite?','t|Auf dem ersten Titelblatt war ein R zu viel. Deine Mutter hat seinerzeit darauf bestanden, dass sie das erste Exemplar behält.','Sie hat es ihrem Bruder in Livno gezeigt. Der ist Lehrer.','t|Dann weiß ich jetzt, warum er seine Weihnachtskarten in Split drucken lässt.')],
   f.nTrust?['risiko','Warum hast du das Risiko auf dich genommen?',()=>say('t|Dora hat meiner Frau 1935 auf dem Weg zur Entbindung den Wagen bezahlt. Vor dem Krankenhaus hat sie den Fahrer noch um vier Dinar heruntergehandelt.','Wie viel schuldest du ihr heute?','t|Zwei Töchter. Die vier Dinar habe ich ihr zurückgegeben.')]
@@ -202,7 +202,7 @@ function nightPost(){
  hot('wires','Diensttelefon',81,47,14,24,71,'Telefonieren',async h=>{
   if(!f.nProof)return say('Auf einer kleinen Tafel stehen die Anschlüsse der Bahn. Im Hörer spricht ein Mädchen mit seiner Großmutter über den Preis von Hühnern.');
   if(f.wires)return say('b|Die Gepäckstelle. Wenn das wieder der Mann mit den Hühnern ist, die zählen als Reisende.','Es ist schon gut, Herr Perić.','b|Und das habe ich ihm auch gesagt.');
-  sound('bell');
+  Musik.still();sound('bell');
   const a=await ask('b','Gepäckstelle. Die Auskunft hat geschlossen, der Gepäckmeister überlegt es sich noch.','Es geht um einen Brief, den Sie aufgegeben haben.','Meine Bekannte hat ihre Unterschrift verloren.','Sie sprechen mit der Auskunft. Ich bin auch noch da.');
   if(!a)await say('b|Dann ist er bereits zweimal so weit gekommen wie ich.');
   if(a===1)await say('b|Ist das die junge Frau, die neuerdings mit „Frau Fotograf“ unterschreibt?','Sie haben davon gehört?','b|Der Mann mit ihrer Vollmacht hat seinen Hut hier vergessen.');

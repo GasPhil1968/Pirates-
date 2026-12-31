@@ -162,7 +162,8 @@ function archive(){
   if(f.folio)return say('Die Familie sitzt noch am Tisch. Das Löschblatt lasse ich stecken.');
   f.folio=true;
   await say('„Die Haggadah von Sarajevo“. Ein Band Text, ein Band Tafeln.','Das Original liegt im Tresor der Direktion. Gesehen habe ich es ein einziges Mal, über die Schulter des Direktors.',
-   'Auf einer Tafel sitzt eine Familie am gedeckten Tisch. Dazwischen steckt ein Löschblatt. „Decke Direktion. Tresor trocken. 4 Uhr.“ Lejlas Schrift.')
+   'Auf einer Tafel sitzt eine Familie am gedeckten Tisch. Dazwischen steckt ein Löschblatt. „Decke Direktion. Tresor trocken. 4 Uhr.“ Lejlas Schrift.',
+   'Vorn klemmt noch ein Leihzettel. „Zur Ansicht: Dr. K. Veit, Wien, 21. und 22. März.“','Am Samstag saß er in meinem Vortrag. Den Tag davor hat er also hier gesessen.')
  },'Wien 1898. Sie liegen hier vorn, weil sie in kein Regal passen.')
 }
 function garden(){

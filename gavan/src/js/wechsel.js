@@ -14,6 +14,6 @@ function interactions(){if(inSarajevo())return localRoom();
  hot('bolt','Der Riegel',84,39,26,36,null,'Tür verriegeln',()=>ending(false),'Ein Stück Eisen. Es wiegt jetzt mehr als die ganze Tür.').sicher='rattle';break;
  }}
 /* Was auf dem Weg in einen Raum und beim Betreten von selbst geschieht, je Kapitel. */
-const unterwegs={3:r=>nightBench(r)},ankunft={1:()=>museumArrival(),2:()=>mahaArrival()};
+const unterwegs={3:r=>nightBench(r)},ankunft={1:()=>museumArrival(),2:()=>mahaArrival(),5:()=>splitArrival()};
 async function go(r,x,d){await unterwegs[s.ch]?.(r);sound('door');place(r,x,d);badge();await ankunft[s.ch]?.()}
 

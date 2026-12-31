@@ -31,21 +31,21 @@ const reisen=[
   pulver:'tablett',zeichen:'teller',zeuge:1,post:'rahela',spiegel:'teller',korn:'ester',gestaendnis:1,karteK:1,gewicht:'hammer',hammerZurueck:true,bildZuerst:true,porträts:true,anrede:0,zeilen:true,
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:1,holunder:true,koffer:'ester',pfeife:'pinzette',plan:'branko',anruf:1,
   leitung:'dienst',wand:'vuk',licht:'ester',sead:1,fahrt:1,angelZuerst:true,waesche:'bon',angebot:1,kuvert:'name',durchschlag:'vuk',
-  gavan:1,kuh:true,karte:'ester',haken:'wegzehrung',veit:'handel',brotZuerst:true},
+  gavan:1,kuh:true,karte:'ester',haken:'wegzehrung',veit:'handel',preis:'zweiter',patzer:{kaffee:[1,1],zeitung:[0,2]},brotZuerst:true},
  {name:'Post, Handel mit Veit',touch:false,bank:2,
   hand:'strahl',saal:[2,2,2,2,0],
   freigabe:'siegel',siegel:'thema',ausrede:true,berichtigung:0,abschied:0,lejla:3,
   pulver:'buch',zeichen:'',zeuge:2,post:'faecher',spiegel:'amboss',korn:'tasche',gestaendnis:2,karteK:2,gewicht:'hammer',gewichtBei:'ester',porträts:true,anrede:1,
   druck:'presse',wer:0,wachs:'lampe',telefon:2,koffer:'thema',pfeife:'ester',plan:'aushang',anruf:2,
   leitung:'fracht',wand:'vuk',licht:'laterne',sead:2,fahrt:2,waesche:'buch',angebot:2,kuvert:'voll',durchschlag:'post',
-  gavan:2,karte:'bild',haken:'griff',packen:'tuch',veit:'handel'},
+  gavan:2,karte:'bild',haken:'griff',packen:'tuch',veit:'handel',preis:'schlecht',patzer:{kaffee:[2]}},
  {name:'Vuk, ohne Handel',touch:true,ruhig:true,fragen:true,bank:2,
   hand:'lejla',saal:[0,1,2,2,1],stift:true,
   freigabe:'ester',berichtigung:0,abschied:0,relief:true,
   pulver:'tablett',zeichen:'buch',zeuge:0,post:'rahela',spiegel:'ester',korn:'leine',gestaendnis:0,karteK:0,gewicht:'hand',gewichtBei:'ester',bildZuerst:true,porträts:true,anrede:2,
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:0,holunder:true,koffer:'hand',pfeife:'pinzette',plan:'branko',anruf:1,
   leitung:'dienst',wand:'laken',licht:'ester',sead:0,fahrt:0,waesche:'tasche',angebot:0,kuvert:'name',durchschlag:'vuk',
-  gavan:0,kuh:true,karte:'tasche',haken:'tuch',veit:'ohne',pruefung:'hebel'}
+  gavan:0,kuh:true,karte:'tasche',haken:'tuch',veit:'ohne',pruefung:'hebel',patzer:{zeitung:[1]}}
 ];
 const enden=new Set();
 

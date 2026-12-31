@@ -99,6 +99,7 @@ async function witness(){
  }
  await say('Auf der anderen Seite steht „Alle sechs“.',
   'h|Langsam, Herr Doktor. Vorhin wollte ein Herr mit einem schönen Hut meine Lieferungen sehen. Genau das Stück Papier hat ihm gefehlt.',
+  ...(f.gasse?['Der mit den zwei Bleistiften?','h|Der hatte keinen Hut.','Dann sind es zwei.','h|Heute schon. Zähl morgen noch einmal.']:[]),
   'Ich habe es bei Rahela unter einer Tasse gefunden. Zwei Schnitte am Vogel.',
   'h|Die zwei Kerben hat der Junge mir auf die Hand gemalt. Sicher ist sicher, hat er gesagt.');
  const a=await ask('h','Für wen schreibst du das auf?',
@@ -124,6 +125,7 @@ async function witness(){
 async function post(k){
  if(f.mhWet)return say('Die anderen Briefe gehen mich so wenig an wie meine im Allgemeinen die Post.');
  if(!f.mhWitness)return say('r|Die Fächer sind für Leute, die zu Hause keine Post bekommen dürfen. Die Namen auf den Briefen bleiben hier.');
+ if(!await platzNehmen(k==='rahela'))return ENDE;
  sound('paper');
  await say('Der blaue Brief von Hamdija. Er ist für Ester.',
   'r|Der mit dem Vogel?',
@@ -137,9 +139,61 @@ async function post(k){
  await say('r|Fach elf ist frei. Sag das Ester.','Für wen?','r|Das weiß sie.');
  note('Hamdijas blauer Brief ist an den Rändern so fest verklebt, dass das Papier beim Öffnen reißt.')
 }
+/* Rahelas Prüfung. Hinter Jakov hört einer zu. Sie will wissen, ob er Namen sagt.
+   Richtig ist jede Antwort, aus der ein Fremder nichts erfährt. */
+const kaffee=[
+ [['Was suchst du, Herr Doktor?',
+   ['Hamdijas blauen Brief. Er ist für Ester.',0,'r|Das sind zwei Namen für einen Brief.'],
+   ['Nichts. Ist der Kaffee noch heiß?',1,'r|Er war es. Setz dich.'],
+   ['Etwas, das dir ein Vogel gebracht hat.',0,'r|Vögel bringen mir nichts. Sie machen nur Dreck.']],
+  ['Schon wieder durstig?',
+   ['Man hat mir gesagt, hier liegt Post.',0,'r|Man. Den kenne ich. Er hat noch nie bezahlt.'],
+   ['Ich komme gerade vom Kupferschmied.',0,'r|Und jetzt weiß jeder hier drin, wohin er als Nächstes geht.'],
+   ['Sehr. Mit zu viel Zucker, bitte.',1,'r|Zucker gibt es gegen Bargeld.']]],
+ [['Auf wen wartest du?',
+   ['Auf niemanden. Ich trinke.',1,'r|Das ist heute der erste Satz, den ich dir glaube.'],
+   ['Auf Ester.',0,'r|Dann wartet jetzt noch einer auf sie.'],
+   ['Das kann ich hier nicht sagen.',0,'r|Dann hast du es gerade gesagt.']],
+  ['Eine Tasse oder zwei?',
+   ['Zwei. Sie kommt gleich durch die Küche.',0,'r|Jetzt weiß man auch, durch welche Tür.'],
+   ['Sechs.',0,'r|Die Zahl sagst du nicht noch einmal. Nicht hier.'],
+   ['Eine. Ich bezahle sie auch.',1,'r|Schreib mir das auf. Sonst glaubt es keiner.']]],
+ [['Vorhin hat einer nach einem blauen Umschlag gefragt. Was sage ich dem?',
+   ['Dass er nicht für ihn ist.',0,'r|Dann gibt es ihn also.'],
+   ['Dass ich ihn schon habe.',0,'r|Dann geht er dir nach statt mir.'],
+   ['Dass der Kaffee gut ist.',1,'r|Das sage ich ihm seit Sonntag. Er bestellt trotzdem Tee.']],
+  ['Ein Gast möchte wissen, was ich da hinten in die Fächer lege. Was meinst du?',
+   ['Zucker. Damit ihn keiner anschreibt.',1,'r|Zucker. Das merke ich mir.'],
+   ['Briefe für Leute, die keine mehr bekommen dürfen.',0,'r|So schön hat es noch keiner verraten.'],
+   ['Das geht ihn nichts an.',0,'r|Ab da geht es ihn etwas an.']]]
+];
+async function platzNehmen(gebeten){
+ if(!f.anlauf?.kaffee)await say(gebeten?'r|Da ist noch Platz. Der Stuhl wackelt.':'0|Rahelas Hand liegt auf Fach elf, bevor meine dort ist.','0|Hinter mir raschelt eine Zeitung. Umgeblättert wird sie nicht.');
+ if(await ueberzeuge('kaffee','r',kaffee)){
+  sound('door');await say('0|Hinter mir faltet einer seine Zeitung zusammen und zahlt. Die Tür geht. Dann ist es still.','r|Er hat den Tee stehen lassen.');return true
+ }
+ sound('shutter');await say('0|Sie dreht das Schild an der Tür um. Geschlossen.','r|Komm wieder, wenn du Durst hast.');
+ place('bazaar',42,1);badge();
+ if(anlaeufe('kaffee')===1){await say('h|Sie hat das Schild umgedreht.','Mitten im Satz.','h|Sie fragt nicht, was du weißt. Sie fragt, was du weglässt.');note('Solange jemand zuhört, will Rahela von mir keinen Namen, keine Zahl und keine Frage hören. Nur eine Bestellung.')}
+ else await say('h|Schon wieder?','Ich habe geantwortet.','h|Dann trink. Wer trinkt, sagt nichts.');
+ return false
+}
+/* Veit in der Gasse, beim ersten Besuch. Er steht wirklich da und ist danach weg. */
+async function gasse(){
+ f.gasse=true;wipe();dress('v',548,318,1.02,-1);face(roomActors.j,1);
+ await say('v|Herr Soldo. Zweimal in einer Woche, das ist öfter, als ich Sie in meinem letzten Seminar gesehen habe.','Das lag am Seminar.');
+ const a=await ask('v','Und wie geht es Ihrer Assistentin? Der Name ist mir entfallen.','Sie hat einen.','Ich habe keine Assistentin. Ich habe eine Fotografin.','Fragen Sie sie selbst.');
+ await say(['v|Sehen Sie, und genau dafür gibt es Titelblätter, damit man so etwas nachschlagen kann.','v|Eine Unterscheidung, die in Wien niemand macht, seit die Etats gekürzt wurden.','v|Das hieße, dass ich mir ihre Antwort anhören müsste, und dafür fehlt mir heute die Zeit.'][a]);
+ await say('v|Wenn Sie ohnehin ins Institut gehen, legen Sie mir doch meinen Asbóth heraus. „Bosnien und die Herzegowina“, der ganze Band.','Am Samstag war es noch der Hoernes.','v|Den auch.');
+ wipe();roomActors.v?.remove();delete roomActors.v;
+ await say('h|Ein Bekannter?','Mein Lehrer.','h|Er hat sich meine Teller von hinten angesehen. Das machen sonst nur Händler.');
+ note('Dr. Veit ist noch in Sarajevo. Er hat nach Ester gefragt, ohne ihren Namen zu sagen, und will jetzt auch noch seinen Asbóth zurück.');
+ place(s.room,s.x,s.dir,true)
+}
 /* Das Radio gegenüber. Beginnt von selbst, sobald Jakov nach Hamdijas Aussage wieder
    im Kaffeehaus steht. */
 window.mahaArrival=async function(){
+ if(s.room==='bazaar'&&!f.gasse)return gasse();
  if(s.room!=='cafe'||!f.mhWitness||f.mhRadio)return;
  f.mhRadio=true;S.scene('cafe-radio');
  await say('0|Aus dem Fenster gegenüber liest eine Männerstimme.','Warum sagt drüben keiner etwas?','r|Weil einer vorliest. Sie haben in Wien unterschrieben.','r|Mach die Tür zu, Jakov.');
@@ -151,7 +205,7 @@ window.mahaArrival=async function(){
   'r|Wer wegläuft, verliert zuerst die Adresse. Dann kann ihm keiner mehr schreiben. Also haben sie meine.',
   s.asked['cafe.r.post']?'Du hast gesagt, es ist wegen der Stelle.':'Ich dachte, es ist wegen der Stelle.',
   'r|Das sage ich allen. Für zwei stimmt es auch.','r|Wenn einer seinen Brief abholt, weiß ich, dass er noch da ist.','Und wenn keiner kommt?','r|Dann hebe ich ihn auf.');
- S.stop();S.scene('cafe');sound('shutter');
+ S.stop();S.scene('cafe');Musik.still();sound('shutter');
  await say('0|Das Radio bricht mitten im Satz ab. Drüben schließt jemand das Fenster.','r|Mach die Tür wieder auf. Es kommt noch einer wegen Fach neun.');
  note('Rahelas Fächer sind Adressen für Leute, die keine mehr haben.')
 };
@@ -325,7 +379,7 @@ async function rahela(k){
  if(k==='photo')return say('r|Das da ist deine Tasche. Wer hat sie eigentlich so hässlich geflickt?','Ich.','r|Entschuldige. Ich dachte, du hättest dafür bezahlt.');
  if(k==='mhLetter')return say('r|Ich weiß, woher die Nummer kommt. Mein ganzes Brennmaterial für Oktober waren alte Vordrucke aus der Druckerei Fenjer.');
  return talk('r','cafe.r','Machst du mir die Freude und setzt dich für einen Augenblick?',()=>[
-  f.mhWitness&&!f.mhWet&&['brief','Hamdija hat etwas für Ester hinterlassen.',()=>post('rahela')],
+  f.mhWitness&&!f.mhWet&&['brief','Ich würde mich gern noch einen Augenblick setzen.',()=>post('rahela')],
   ['amsel','Wie kam David ausgerechnet auf die Amsel?',blackbird],
   ['koffer',f.mhTrust===2?'Wer saß hier, als du den Koffer neu verschnürt hast?':'Was ist mit Esters Kamerakoffer geschehen?',async()=>{
    if(f.mhTrust!==2)await say('r|Ich habe den Bindfaden vom Griff gelöst und neu zugebunden. Er scheuerte das Leder durch.');
@@ -431,6 +485,7 @@ async function ester(k){
  if(k==='hand')return say('e|Ich hatte einen Moment lang Angst, der Rest des Körpers läge auch noch unter der Erde.','Darum hast du meine Hand gehalten?','e|Das habe ich dich glauben lassen.');
  return talk('e','studio.e','Was hast du auf dem Herzen, Jakov?',()=>[
   f.mhWitness&&['gesehen','Hamdija hat David am Samstag gesehen.',()=>{f.mhTold=true;return say('e|Wo?','Im Hof meines Bruders in Mostar. Er saß neben Dora.','e|Danke. So weiß ich jetzt wenigstens, dass sie ihn gefunden hat.')}],
+  f.mhWitness&&!f.mhWet&&['kaffee','Wie bekommt man bei Rahela einen Brief?',()=>say('e|Gar nicht. Man trinkt.','Und dann?','e|Trinkt man noch einen. Und sagt keinen Namen, der nicht auf der Karte steht.')],
   ['treffpunkt','Hatte David am Samstag einen Treffpunkt mit dir verabredet?',()=>say('e|Am See. Wenn er vor mir dort ist, pfeift er zweimal. Er hat das früher jeden Abend unter meinem Fenster gemacht.',
    'Auch im Winter?',
    'e|Einmal kam er im Schlafanzug aus dem Haus, weil bei mir der Wasserkessel gepfiffen hat.')],
@@ -502,7 +557,7 @@ window.mahaObjective=function(){
  if(!f.mhTab&&!got('mhDust'))return [bird,'Blättere im Lieferbuch im Kaffeehaus. Das Tütchen Mokka darin ist auch für etwas anderes gut.','Fettspuren sieht man oft erst, wenn etwas daran haftet.'];
  if(!f.mhTab)return [bird,'Kombiniere in Jakovs Tasche das Tütchen Mokka und den fettigen Bon.','Ein staubfeines Pulver bleibt am Fett kleben.'];
  if(!f.mhWitness)return f.mhMark?['Was weiß Hamdija über David?','Zeige Hamdija in der Kupferschmiede den Bon mit der Tulpe.','Was sagt der Besitzer des Zeichens zur Rückseite?']:[bird,'Zeige Hamdija in der Kupferschmiede den Bon mit der Tulpe. Im Lieferbuch kannst du vorher das Zeichen zuordnen.','Rahela führt Buch darüber, wer bei ihr anschreiben lässt.'];
- if(!f.mhWet)return [letter,'Greif im Kaffeehaus in die Brieffächer oder sprich Rahela auf den Brief an.','In Rahelas Haus kommen auch Briefe ohne Marken an.'];
+ if(!f.mhWet)return [letter,'Greif im Kaffeehaus in die Brieffächer oder setz dich zu Rahela. Nenne ihr keinen Namen und keine Zahl, frage nach keinem Brief und rede nur über Kaffee und Zucker.',anlaeufe('kaffee')?'Es hört einer zu. Welche Antwort könnte er ruhig mitschreiben?':'In Rahelas Haus kommen auch Briefe ohne Marken an. Aber heute sitzt dort einer, der seine Zeitung nicht umblättert.'];
  if(!f.mhOpen)return [letter,'Halte im Kaffeehaus den Brief für Ester über die dampfende Džezva auf dem Tablett.','Nasse Tinte verläuft. Aber für den Leim reicht vielleicht schon feuchte Luft.'];
  if(!f.mhMessage)return [letter,'Benutze das Löschblatt mit dem Tablett im Kaffeehaus, mit Hamdijas blanken Kupfertellern oder mit Ester im Atelier.','Wo sieht Jakov sein Gesicht verkehrt herum?'];
  return ['Was hat Dora bei Fenjer hinterlassen?','Sprich im Atelier mit Ester über Doras Nachricht oder zeige ihr die Zeilen direkt.','Auf dem Zettel ist eine Empfängerin genannt.'];

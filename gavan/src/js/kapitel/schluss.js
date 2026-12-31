@@ -18,10 +18,11 @@ async function ending(save){
  else await say('u|Der Bote ist uns entwischt. In der Spedition fehlen sogar die Kohlen im Ofen.','e|Ibro hat vorhin angerufen. Seine Frau musste ein Stück Kofferfutter ausbessern.','u|Wie lange hatte er das Gespräch bestellt?','e|Drei Minuten. Den Rest hat er über seinen Sohn gesprochen.');
  if(f.traded)await say('Das Original habe ich Veit gegeben.','d|Hauptmann, wie viele Seiten haben Sie noch in diesem Heft?','u|Elf.','d|Das reicht für November. Ich fange mit den Kennzeichen an.',...(f.seite?['e|Den Dritten können Sie auslassen. Den habe ich.']:[]));
  else await say('Hier ist Doras Original. Bitte quittieren Sie ihr den Empfang.','d|Mit Datum, Herr Hauptmann. Auch wenn Sie im Augenblick noch nicht wissen, welcher Tag heute ist.');
+ if(f.stiftdrin)await say('Ihr Knopf, Frau Winter. Er wurde nicht gebraucht.','d|Behalten Sie ihn. Dann haben Sie wieder etwas, das Sie mir schulden.');
  wipe();scenePic('kitchen');s.x=45;dress('j',432,372,1,1);dress('e',550,368,.94,-1);
  await say('0|Nebenan schlafen sie noch.',f.apology==='ester'?'e|Deine Berichtigung habe ich noch. Ich habe sie ein wenig gekürzt.':f.apology==='press'?'e|Die Redaktion bekommt morgen noch einen Brief von mir.':'e|Für die nächste Ausgabe der Zeitschrift habe ich schon einen Titel.','Wie viel von mir ist übrig?','e|„Der Mann am Roten See.“','Und wer hat das Bild gemacht?','e|Das steht diesmal direkt darunter.');
  await say('e|Übrigens, damals in dieser Küche hat Dora gefragt, ob du immer so tust, als würdest du schlafen.','Und was hast du geantwortet?','e|„Nur, wenn er bleiben möchte.“');
- f.epi=1;f.gerettet=save;drop('ledger','hook','hand','fixedHand','button');
+ f.epi=1;f.gerettet=save;drop('ledger','hook','hand','fixedHand','button','veitstift');
  place('kitchen',57,1);stell(['k']);S.scene('morgen');
  await say('0|Gegen sieben. Auf der Fensterbank spielt das Radio.');
  sound('ansage');await wait(1240);S.stop();S.scene('morgen-still');

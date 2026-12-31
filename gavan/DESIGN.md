@@ -1127,6 +1127,7 @@ Außerdem: Eine italienische Zone gab es vor Mitte April 1941 nicht. Der Pakt wu
 | --- | --- | --- |
 | Ausgabe Wien 1898, ein Band Text, ein Band Tafeln | [Landesmuseum](https://zemaljskimuzej.ba/en/item/sarajevo-haggadah/), [Katalogeintrag](https://www.kestenbaum.net/auction/lot/auction-01/001-157/) | belegt |
 | Eine Tafel zeigt eine Familie am Tisch. | Die Handschrift enthält das Bild: [Landesmuseum bei Google Arts](https://artsandculture.google.com/asset/the-family-at-the-seder/7wG9qcPK_OzLNg) | belegt für die Handschrift. Ob es im Tafelband von 1898 steht, ist offen. |
+| Veits drei Bücher: Hoernes, Asbóth, Patsch | Moriz Hoernes, Dinarische Wanderungen, Wien 1888 ([Bibliothek der ÖAW](https://oeaw.ac.at/resources/Record/990003047260504498/Versions)) · Johann von Asbóth, Bosnien und die Herzegowina, Wien 1888 ([Bibliothek der ÖAW](https://oeaw.ac.at/resources/Record/993610471404498)) · Carl Patsch, Historische Wanderungen im Karst und an der Adria I: Die Herzegowina einst und jetzt, Wien 1922 ([Deutsche Digitale Bibliothek](https://www.deutsche-digitale-bibliothek.de/item/CZKHOL74OQ7J6FW4F7PALIJQAWS57HMK)) | belegt |
 | Das Original liegt im Tresor der Direktion. | Randvermerk von 1937: [Bakaršić](https://ajlpublishing.org/index.php/jl/article/download/189/179/177) | belegt für 1937, wahrscheinlich für 1941 |
 | Der Direktor bleibt ohne Namen. | Im März 1941 war es Mihovil Mandić, nicht Jozo Petrović. | belegt |
 
@@ -1198,5 +1199,12 @@ Nach jeder Phase laufen alle Prüfungen, es gibt einen Eintrag in `CHANGELOG.md`
 | 2.8 Drei Fragen | drei Runden | Jede falsche Antwort bringt Ester einen Schritt weiter, jede andere kostet einen. Nach drei Fragen fängt Veit von vorn an, solange Jakov will. | So kann nichts verloren gehen. |
 | 2.8 Der zweite Weg | Ester am Motor | Jakov bittet Veit, ihn vorzuführen. Der Motor steht deshalb von Anfang an neben der Winde. | Der Spieler muss den Weg sehen können. |
 | 2.8 Sechs Namen | Lindner und Marbach | Blumau und Lichtenau | siehe [Entscheidung 7](#entscheidungen) |
+| 3.1 Veit in der Gasse | er geht vorbei | Er steht neben Hamdija, spricht und ist danach fort | Gehen kann bisher nur Jakov. |
+| 3.1 Veit auf der Brücke, Pflöcke an den Höfen | Phase 4 | kommen mit den Kapiteln in Phase 5 | Die Orte gibt es vorher nicht. |
+| 3.2 Auftakt | Veits letzte Frage, drei Antworten | wie im Entwurf, dazu verlangt er seinen Hoernes zurück | Damit beginnt die Reihe der Bücher. |
+| 3.3 Sage | Reliefs an vier Stationen | vorerst eines, über der Tür am See | Die übrigen Stationen entstehen in Phase 5. |
+| 3.5 Rahela | Jakov greift ins Fach oder fragt | Beides führt in dasselbe Gespräch, weil ein Fremder zuhört. Wer es verliert, steht wieder in der Gasse. | Der Fehlschlag soll einen Ort haben, keine Meldung. |
+| 3.5 Veit | Runde verloren, neuer Anlauf | Jedes Stück hat zwei Anläufe, danach ist es fort. Den Motor gibt es immer. Vor dem Handschlag kann man noch ablehnen. | Der Preis soll sinken können, die Rettung nicht. |
+| 3.7 Musik | spielt | einmal beim Betreten, dann frühestens nach einer Dreiviertelminute wieder | Eine Schleife würde den Raumklang zudecken. |
 | 3.6 Reisekarte | gemalte Karte, auch im Epilog | Schon vor Phase 4 gebaut, mit angedeuteter Küste bis zum gemalten Bild. Sarajevo hat einen eigenen Stadtplan. | Drei der sieben Kapitel spielen in Sarajevo, auf der Landkarte stünde die Linie still. |
 | 2.9 Drei Angebote | nur Ester spricht | Dora, Kata, Vuk, David und Niko haben je einen Satz | Sie stehen im Raum und lassen sich ansprechen. |

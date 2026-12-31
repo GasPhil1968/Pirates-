@@ -35,7 +35,7 @@ function splitQuestion(){
   if(!got('yDecoy'))return [cover,got('yNamed')?'Kombiniere das beschriftete Kuvert mit den Fahrkarten.':got('yFilled')?'Bringe das Namensschild am dicken Kuvert an.':'Kombiniere das Hauskuvert in der Tasche mit dem Namensschild und den sechs Fahrkarten.','Aus der Ferne erkennt man die grüne Schrift und die Dicke des Briefes. Den Inhalt sieht niemand.'];
   return [cover,'Benutze den Doppelgänger am Postfach der Pension.','Der Flur ist kurz. Ein Griff genügt.'];
  }
- if(!f.route)return [fate,'Gib Vuk den Durchschlag oder stecke ihn an der Riva in den Briefkasten. Jakov bestätigt die Entscheidung vor der Übergabe.','Ein Blatt kann auch dann nützlich sein, wenn es nie wieder jemand zu Gesicht bekommt.'];
+ if(!f.route)return [fate,'Stecke den Durchschlag an der Riva in den Briefkasten, dann bekommt ihn Ibro. Oder zeige ihn Vuk: Antworte ihm immer mit einem Satz, der mit „Wenn jemand“ anfängt, und verlange nichts.',anlaeufe('zeitung')?'Er darf nichts annehmen. Finden darf er etwas.':'Ein Blatt kann auch dann nützlich sein, wenn es nie wieder jemand zu Gesicht bekommt.'];
  if(f.light&&!f.pass)return ['Wo ist hier eine leere Wand?',got('laken')?'Hänge das Laken in der Pension über das Schlüsselbrett. Oder bitte Vuk an der Riva, von der hellen Mauer wegzugehen.':'Nimm in der Pension ein Laken aus dem Wäschekorb und hänge es über das Schlüsselbrett. Oder bitte Vuk an der Riva, von der hellen Mauer wegzugehen.','Auf einem Passbild ist nur das Gesicht. Dahinter darf nichts sein.'];
  return ['Wo ist Dora jetzt?','Sprich draußen an der Riva mit Ester.','„Der Kleine“ ist ein Name, mit dem ich in Split noch nie angesprochen wurde.'];
 }
@@ -84,11 +84,64 @@ async function coastOffer(){
  note('Vuk hat die sechs angemeldet, um Nikos Geldboten anzulocken. Ein Unbekannter beobachtet Doras Fach.');
 }
 
+/* Veits Stimme. Der Apparat der Pension klingelt, sobald Vuk alles erklärt hat. */
+Object.assign(names,{T:'Am Apparat'});
+async function splitArrival(){
+ if(s.room!=='inn'||!f.offer||f.anruf)return;
+ f.anruf=true;Musik.still();sound('telefon');
+ await say('0|Hinter dem Tresen klingelt der Apparat. Außer uns ist niemand da.','e|Geh ran. Du siehst aus wie ein Hotel.','Pension Jadran.','T|Guten Tag. Ich erkundige mich nach einer Reisegesellschaft, die am Sonntag bei Ihnen eingetroffen sein müsste.');
+ const a=await ask('T','Es handelt sich um eine Dame aus Wien mit Begleitung.','Für wie viele Personen?','Unter welchem Namen?','Wir haben mehrere Damen aus Wien.');
+ await say(...[['T|Sechs Betten, soweit ich unterrichtet bin.'],['T|Der Name wird Ihnen nichts nützen, denn sie trägt selten denselben. Es sind sechs Betten.'],['T|Aber gewiss nur eine, die gleich sechs Betten nimmt.']][a],
+  'Sechs. Das steht nur im Gästebuch.','e|Und das liegt hier.','T|Sehen Sie, dann stimmt es ja.','0|Man hört, wie ein Bleistift hingelegt wird. Dann ein zweiter.','T|Und da Sie nun schon selbst am Apparat sind, Herr Soldo: Sie haben noch meinen Patsch. „Die Herzegowina einst und jetzt“, mit dem Exlibris.','0|Es knackt. Dann das Freizeichen.');
+ await say('e|Wer war das?','Er hat sich nicht vorgestellt.','e|Er hat ein Buch zurückverlangt.','Dann hat er sich vorgestellt.');
+ note('Dr. Veit hat in der Pension nach sechs Betten gefragt, bevor ihm jemand die Zahl gesagt hat. Wer immer sie ihm gegeben hat, zählt Leute.')
+}
+/* Vuks Prüfung. Er darf nichts erbitten, nichts versprechen und nichts annehmen.
+   Durch kommt nur, was mit „Wenn jemand“ anfängt. */
+const zeitung=[
+ [['Sie halten da etwas in der Hand, Herr Soldo. Ich sehe es nicht. Was wollten Sie sagen?',
+   ['Ich brauche Ihre Hilfe.',0,'u|Hilfe muss ich beantragen. In dreifacher Ausfertigung.'],
+   ['Das ist eine Seite aus dem Fahrtenbuch meines Bruders.',0,'u|Dann müsste ich fragen, woher Sie sie haben.'],
+   ['Wenn jemand so eine Seite fände, was täte er damit?',1,'u|Er wäre vorsichtig, wem er davon erzählt. Reden Sie ruhig weiter. Ich lese Zeitung.']],
+  ['Guten Tag, Herr Doktor. Kennen wir uns?',
+   ['Seit zehn Minuten. Ich wollte Ihnen etwas geben.',0,'u|Geschenke muss ich melden.'],
+   ['Wenn uns jemand vorgestellt hätte, wüsste ich es noch.',1,'u|Eine vernünftige Antwort. Bleiben wir bei diesem Jemand.'],
+   ['Sie sind Hauptmann Radović vom Nachrichtendienst.',0,'u|Etwas lauter, bitte. Am Ende der Mole hat Sie einer nicht verstanden.']]],
+ [['Angenommen, so etwas käme irgendwo an. Was müsste man dafür tun?',
+   ['Sechs Leute sicher über die Grenze lassen.',0,'u|Das klingt nach einer Bedingung. Bedingungen haben ein Aktenzeichen.'],
+   ['Nichts. Wenn jemand es hat, dann hat er es eben.',1,'u|Nichts ist eine Summe, die ich verantworten kann.'],
+   ['Mir Ihr Wort geben.',0,'u|Mein Wort gehört dem Ministerium. Ich darf es nur benutzen.']],
+  ['Und dieser Jemand will etwas dafür. Das wollen sie alle.',
+   ['Er will, dass Sie es versprechen.',0,'u|Versprechen laufen bei uns unter Geschenke.'],
+   ['Er will, dass Sie seinen Bruder in Ruhe lassen.',0,'u|Jetzt hat der Jemand einen Bruder. Schade.'],
+   ['Wenn jemand etwas wollte, hätte er gefragt.',1,'u|Und er hat nicht gefragt. Das fällt mir auf.']]],
+ [['Und wie käme so ein Blatt zu einem, der es nie angenommen hat?',
+   ['Wenn jemand seine Zeitung liegen ließe, höbe sie einer auf.',1,'u|Am Kai liegt viel herum. Man müsste einmal aufräumen.'],
+   ['Ich stecke es Ihnen in die Manteltasche.',0,'u|Dann hätte ich es angenommen. Und Sie hätten in meine Tasche gegriffen.'],
+   ['Mit der Post. An Ihr Amt.',0,'u|Dort lesen es vier Leute, bevor es bei mir ist. Zwei davon mag ich nicht.']],
+  ['Ich stehe noch bis zum Abenddampfer hier. Und dann?',
+   ['Dann geben Sie mir eine Quittung.',0,'u|Darauf stünde, dass es das Blatt gibt.'],
+   ['Wenn jemand seine Zeitung vergisst, trägt sie ihm keiner nach.',1,'u|In dieser Stadt nicht. Hier liest man sie erst.'],
+   ['Nehmen Sie es jetzt. Ester schaut weg.',0,'u|Frau Altarac schaut nie weg. Das ist ihr Beruf.']]]
+];
+async function liegenLassen(){
+ if(await ueberzeuge('zeitung','u',zeitung)){
+  sound('paper');
+  await say('0|Auf dem Poller liegt eine Zeitung von gestern. Das Blatt passt genau zwischen die Kleinanzeigen.','u|Eine Unordnung ist das hier.','0|Er klemmt sich die Zeitung unter den linken Arm.');return true
+ }
+ await say('u|Das habe ich jetzt gehört. In einer Stunde habe ich es vergessen. So lange dauert es dienstlich.');
+ if(anlaeufe('zeitung')===1){
+  await say('Wie gibt man so einem etwas?','e|Gar nicht. Man vergisst es bei ihm.');
+  note('Vuk darf nichts annehmen, nichts versprechen und um nichts gebeten werden. Er hört erst zu, wenn ein Satz mit „Wenn jemand“ anfängt.')
+ }else await say('0|Der Dampfer tutet. Er sieht auf die gesprungene Uhr und dann zu mir, als wäre ich gerade erst gekommen.');
+ return false
+}
+
 async function coastCopy(route){
  if(!got('copy')||f.route)return;
  let post=route==='post';
  const a=await ask('e',post?'Ibro hat schon einmal für uns gelogen. Willst du ihm auch noch das hier zumuten?':'Wenn Vuks Mann den Boten damit lockt, ist die Kopie womöglich weg. Ist dir der Name so viel wert?',post?'Ich vertraue Ibro. Der Brief geht nach Mostar.':'Ja. Der Hauptmann bekommt die Kopie.','Ich behalte sie vorerst.');
- if(a)return;
+ if(a||!post&&!await liegenLassen())return;
  f.route=route;drop('copy');sound(post?'paper':'cloth');
  note(post?'Die Abschrift geht an Ibro. Vuk bleibt die Spur des Boten, aber kein Beleg für die Begegnung.':'Vuk hat den Durchschlag. Sein Mann wird ihn dem Boten als Kostprobe von Doras Aufzeichnungen zeigen.');
  if(post)await say('An Ibro Hadžić, zu eigenen Händen. Meine letzte Marke.','e|„Gruß an Sead.“ Das hättest du noch unterbringen können.','Steht auf der Rückseite.','e|Wozu hast du es so klein geschrieben?',f.ySon===1?'Sead hat mich mal für meine winzige Handschrift gelobt. Ich glaube, er wollte sich rächen.':f.ySon===2?'Er soll sich anstrengen. Immerhin ist er jetzt der Chef im Haus.':'Ich habe Ibro versprochen, dass der Name seines Jungen nicht weit herumkommt.');

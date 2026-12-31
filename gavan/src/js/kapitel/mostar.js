@@ -25,7 +25,7 @@ async function yardPhone(){
  if(f.mCall)return say('Der Hörer hängt wieder am Haken. Ester hat ihn sehr leise eingehängt.');
  if(!f.mAsk)return say('Ich halte den Hörer in der Hand und weiß nicht, wen ich anrufen soll.','e|Ich schon.');
  if(!f.mPhone){f.mPhone=true;await say('p|Privat verbinden die heute keinen, Jakove. Dienst und Fracht, sonst nichts.')}
- sound('kurbel');await wait(settings.fast?500:1300);
+ Musik.still();sound('kurbel');await wait(settings.fast?500:1300);
  const a=await ask('z','Mostar. Dienst oder Fracht?','Privat. Nach Sarajevo.',f.mBale?'Fracht. Ein Ballen Baumwolle nach Sarajevo.':'Fracht. Nach Sarajevo.','Dienst. Hauptpost Sarajevo, Anka Marić.','Ich rufe später noch einmal an.');
  if(a===3)return sound('auflegen');
  if(a===0){await say('z|Privat ist heute nichts frei.');return sound('auflegen')}

@@ -1,6 +1,6 @@
 # Gavans letzter Gast · Änderungen
 
-Stand: V5 in Arbeit. Die Phasen 1 bis 3 sind fertig und geprüft. Phase 4 bis 6 sind in [DESIGN.md](DESIGN.md) freigegeben und werden jetzt gebaut.
+Stand: V5 in Arbeit. Die Phasen 1 bis 4 sind fertig und geprüft. Phase 5 und 6 sind in [DESIGN.md](DESIGN.md) freigegeben und werden jetzt gebaut.
 
 ## Grundlage
 
@@ -122,6 +122,20 @@ Zwischen Phase 3 und 4 eingeschoben. Neue Dateien statt Umbauten: Jeder Teil lä
 - „Figuren reagieren auf Nähe“, „Reisekarte · Bewegt/Still“ und „Taschen-Hinweise“ gelten einzeln.
 - Schafft ein Gerät zweimal hintereinander keine dreißig Bilder in der Sekunde, bleiben die Gemälde bis zum nächsten Laden still.
 
+## Phase 4 · Die Schicht „Fate of Atlantis“
+
+Stand in Git: Markierung `gavan-v5-phase4`, siehe [Noch offen](#noch-offen)
+
+- **Spielbarer Auftakt „Achtzig Stühle“** (`auftakt.js`): der Vortrag am 22. März. Ein Dia steht auf dem Kopf, die hinteren Reihen sehen die Bronzehand nicht, und nach jeder Antwort klappen Stühle hoch. Der Letzte, der sitzen bleibt, ist Dr. Veit. Danach drückst du am See den Auslöser.
+- **Die Bronzehand lässt sich stellen** (`hand.js`): Nahansicht mit fünf Fingern und Gelenk, große Tippflächen. Sie kommt im Vortrag, am Stećak und an der Tür am See vor und wird jedes Mal schwieriger. Passt sie nicht, sagt sie, woran es liegt.
+- **Die Sage als Leitdokument** (`sage.js`): eigene Seite im Feldbuch mit drei Fassungen, die sich widersprechen. Klopfzahl, krummer Finger und Reihenfolge der Höfe wechseln mit jedem Spielstand. Das Zeichen über der Tür sagt, wessen Fassung dort gilt.
+- **Veit in jedem Kapitel:** ein Leihzettel im Archiv, eine Begegnung in der Gasse, seine Stimme am Telefon der Pension, eine liegen gelassene Kruste bei Kata. Jedes Mal schuldet Jakov ihm ein anderes Buch, und nie sagt er Esters Namen.
+- **Drei Gespräche, die man verlieren kann** (`gespraech.js`): Rahela prüft, ob Jakov vor Fremden Namen nennt. Vuk hört erst zu, wenn ein Satz mit „Wenn jemand“ anfängt. Mit Veit wird um Motor, Gelenkstift und zwei Arbeiter gehandelt. Nach einem Fehlgriff geht es in derselben Runde mit anderen Sätzen weiter. Steckenbleiben kann man nirgends.
+- **Musik** (`musik.js`): Davids Zeichen als kurzes Thema, dazu „Unterwegs“ im Siebenertakt und „See“ mit zwei Stimmen. Alles wird beim Spielen berechnet, ohne Tondateien. Eigener Schalter in den Einstellungen. Bank, Telefonate, Radio, Schwelle und Schlusstafeln bleiben still.
+- **Fundpunkte** (`fund.js`): Das Feldbuch zählt auf einer eigenen Seite 21 andere Wege über alle Spielstände hinweg und sagt, wie viele je Kapitel noch offen sind.
+- **Zweite Lösung am See:** Wer mit Veit richtig handelt, bekommt den Gelenkstift zurück. Dann braucht die Hand Doras Knopf nicht.
+- **Kapitelmenü:** Der Auftakt steht als eigener Eintrag vor Kapitel I.
+
 ## Demo mit Kapitel I
 
 - Als einzelne Datei: `node tools/build.mjs --demo 1`
@@ -135,12 +149,13 @@ Zwischen Phase 3 und 4 eingeschoben. Neue Dateien statt Umbauten: Jeder Teil lä
 
 ## Prüfstand
 
-Gefahren am 31. Dezember 2026 auf den fertigen Auslieferungen. Ganzes Spiel: Fassung `ada9ade85b7e`. Demo: `b3bfaeff8302`. Zuletzt kam nur noch der zweispaltige Hilfetext dazu. Die drei langen Prüfungen (`durchlauf`, `sackgassen`, `demo`) liefen auf dem Stand unmittelbar davor, alle übrigen auf den genannten Fassungen.
+Gefahren am 31. Dezember 2026 auf den fertigen Auslieferungen nach Phase 4. Ganzes Spiel: Fassung `8042c183b4fb`. Demo: `0f5e54e52313`.
 
 | Prüfung | Was sie tut | Ergebnis |
 | --- | --- | --- |
-| `durchlauf.mjs` | Vier Reisen durch alle sieben Kapitel und den Morgen des 6. April, zwei davon mit Touch, auf allen Lösungswegen und zu allen Enden | bestanden, acht verschiedene Schlüsse mit je zehn Tafeln, keine Konsolenfehler |
-| `sackgassen.mjs` | 28 Läufe spielen erst wahllos drauflos und lösen das Kapitel dann aus genau diesem Stand | keine Sackgasse |
+| `durchlauf.mjs` | Vier Reisen durch den Auftakt, alle sieben Kapitel und den Morgen des 6. April, zwei davon mit Touch, auf allen Lösungswegen und zu allen Enden | bestanden, acht verschiedene Schlüsse mit je zehn Tafeln, keine Konsolenfehler |
+| `sackgassen.mjs` | 32 Läufe spielen erst wahllos drauflos und lösen das Kapitel dann aus genau diesem Stand | keine Sackgasse |
+| `musik.mjs` | Rechnet alle drei Stücke, misst Lautstärke und Tonhöhe, prüft den Schalter und die stillen Stellen | bestanden |
 | `altstaende.mjs` | Öffnet echte Spielstände aus V4 | alle 22 Fälle bestanden |
 | `offline.mjs` | Spielt ohne Netz, auch aus der einzelnen `index.html` | bestanden |
 | `demo.mjs` | Spielt die Demo auf beiden Wegen, mit Maus, mit Touch und im Telefonformat | bestanden |
@@ -155,7 +170,7 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 
 ## Noch offen
 
-- Phase 4 bis 6.
+- Phase 5 und 6.
 - Alle 79 Bilder aus [ASSETS_TODO.md](ASSETS_TODO.md).
 - Das Spiel nennt sich bis Phase 6 „V5 in Arbeit“.
 - Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:
@@ -164,5 +179,6 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 git tag gavan-v5-phase1 927cff9
 git tag gavan-v5-phase2 7c87911
 git tag gavan-v5-phase3 8b03bc3
-git push origin gavan-v5-phase1 gavan-v5-phase2 gavan-v5-phase3
+git tag gavan-v5-phase4 PHASE4
+git push origin gavan-v5-phase1 gavan-v5-phase2 gavan-v5-phase3 gavan-v5-phase4
 ```

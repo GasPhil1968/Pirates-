@@ -138,7 +138,7 @@ function kitchen(){
   return talk('m','kitchen.m','Und? Bist du gekommen, um zu bleiben, oder um dich wieder zu verabschieden?',()=>[
    f.tale?['niko','Was hat dir Niko angeboten?',()=>say('m|Ein Haus in der Stadt, mit fließendem Wasser. Ich habe ihn gefragt, wie viel weniger es ohne ihn kostet.','Und?','m|Er hat gelacht. So kurz, dass ich mich heute noch frage, ob er geweint hat.')]
    :['kleiner'+Number(!!f.hLetter),'Dora hat mich den Kleinen genannt.',()=>f.hLetter?say('m|Dora weiß noch, wer an diesem Tisch zuerst zu essen bekommt. Dein Vater hätte es nie gewagt, eine Kruste vor einem Gast anzurühren.')
-    :say('m|So hat sie dich in der Schule schon aufgezogen.','Wir haben uns erst in Wien kennengelernt.','m|Eben. Die halbe Welt ist dir eine Schule. Vor drei Tagen hat einer an der Haustür behauptet, er käme in ihrem Auftrag.','Wie hieß er?','m|Er hat den Namen verwechselt.')],
+    :say('m|So hat sie dich in der Schule schon aufgezogen.','Wir haben uns erst in Wien kennengelernt.','m|Eben. Die halbe Welt ist dir eine Schule. Vor drei Tagen hat einer an der Haustür behauptet, er käme in ihrem Auftrag.','Wie hieß er?','m|Er hat den Namen verwechselt.','Das passiert.','m|Er hat die Kruste liegen lassen.')],
    ['gavan','Was hat Großmutter von Gavan erzählt?',legend],
    ['wien','Warum hast du ihm das Geld für Wien durchgehen lassen?',()=>{f.cow=true;return say('m|Für den ersten Winter habe ich deinen Vater überredet, die Kuh zu verkaufen. Die nächsten vier hat Niko bezahlt.','Du hast gesagt, die Kuh wäre ausgerissen.','m|Und du hast mir aus Wien eine Anzeige für die Zeitung geschickt. Mit einem Bild von der falschen Kuh.')}]
   ])
