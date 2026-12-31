@@ -51,6 +51,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`kitchen-morgen`](#kitchen-morgen--katas-küche-am-6-april) | Hintergrund | 3 | `kitchen-offen` | nötig |
 | [`huelle`](#huelle--letztes-bild) | Hintergrund | 3 |  | nötig |
 | [`karte`](#karte--reisekarte) | Hintergrund | 3 und 4 |  | nötig |
+| [`karte-sarajevo`](#karte-sarajevo--stadtplan) | Hintergrund | 4 |  | schöner mit |
 | [`truck-apparat`](#truck-apparat--wandapparat-im-fuhrhof) | Überlagerung | 3 |  | nötig |
 | [`inn-laken`](#inn-laken--laken-vor-dem-schlüsselbrett) | Überlagerung | 3 |  | nötig |
 | [`saal`](#saal--vortragssaal-am-22-märz) | Hintergrund | 4 | `saal-halb`, `saal-leer` | nötig |
@@ -82,7 +83,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`ding-gelenkstift`](#gegenstände) | Gegenstände | 4 |  | nötig |
 | [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kopftuch` | Gegenstände | 5 |  | schöner mit |
 
-Zusammen sind das 78 Dateien: 23 Hintergründe, 7 Zustände, 8 Überlagerungen, 9 Einzelbilder, 9 Köpfe, 13 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
+Zusammen sind das 79 Dateien: 24 Hintergründe, 7 Zustände, 8 Überlagerungen, 9 Einzelbilder, 9 Köpfe, 13 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 
 ## Vorgaben für alle Bilder
 
@@ -207,7 +208,7 @@ Schlusstafel 10. DESIGN 2.9. Hängt an Entscheidung 1.
 
 ### `karte` · Reisekarte
 
-Phase 3 für Schlusstafel 2, ab Phase 4 zwischen allen Kapiteln. DESIGN 2.9 und 3.6.
+Für Schlusstafel 2 und zwischen den Kapiteln IV bis VII. DESIGN 2.9 und 3.6. Das Spiel vergrößert zwischen den Kapiteln Ausschnitte bis zum 2,7fachen. Am schärfsten muss es deshalb zwischen Split, Roško Polje und dem Roten See sein.
 
 ![Lageskizze Reisekarte](entwurf/skizzen/karte.png)
 
@@ -218,7 +219,18 @@ Phase 3 für Schlusstafel 2, ab Phase 4 zwischen allen Kapiteln. DESIGN 2.9 und 
 - **Blick:** senkrecht von oben. **Licht:** Lampe von links oben, warm.
 - **Palette:** #3a2a20 #8c6a43 #c9a46b #e6cf9f #5e7f86
 - **Zustände:** keine. Die rote Linie und Esters blaue Linie kommen aus dem Code.
-- **Bis dahin:** unscharfes Papier aus der Wandkarte in `archive`, darauf Linie und Ortsnamen.
+- **Bis dahin:** unscharfes Papier aus der Wandkarte in `archive`, darauf Küste, Flüsse und Berge als einfache Striche. Sie verschwinden, sobald das Bild da ist.
+
+### `karte-sarajevo` · Stadtplan
+
+Zwischen Kapitel I und III. Dasselbe Blatt, dieselbe Hand, nur näher.
+
+- **Motiv:** Stadtplan auf demselben Papier wie `karte`. Die Miljacka von rechts nach links, sieben Brücken, ein paar Gassen, Hänge an beiden Rändern. Keine Namen.
+- **Lage:** Der Fluss läuft durch (943,276), (765,266), (698,291), (657,298), (587,306), (520,323), (392,328), (249,380) und (18,412). Bis auf den ersten und den letzten Punkt steht dort überall eine Brücke. Darüber liegt die lange Gasse parallel dazu. Oberhalb und unterhalb steigen die Hänge an.
+- **Orte, die frei bleiben:** Landesmuseum 187,340, Druckerei Fenjer 441,219, Baščaršija 698,229.
+- **Blick, Licht, Palette:** wie `karte`.
+- **Zustände:** keine.
+- **Bis dahin:** dasselbe unscharfe Papier, Fluss, Brücken und Gassen als Striche.
 
 ### `truck-apparat` · Wandapparat im Fuhrhof
 

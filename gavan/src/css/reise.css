@@ -1,0 +1,34 @@
+/* Reisekarte (js/reise.js). Der Grundzustand ist das fertige Bild. Bewegt wird nur, was
+   von einem früheren Zustand herkommt. Ohne Animationen steht die Linie also schon da. */
+.reisekarte{position:absolute;inset:0;width:100%;height:100%}
+#stage.unterwegs #painting,.reisekarte{animation:blattnah 9s ease-out both}
+.reisekarte path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.reisekarte .meer{fill:#5e7f8638}
+.reisekarte .kueste,.reisekarte .insel{stroke:#4a3524c9;stroke-width:2.4}.reisekarte .insel{fill:#e2c79244}
+.reisekarte .fluss{stroke:#4f7480a8;stroke-width:3.4}
+.reisekarte .gasse{stroke:#6d523961;stroke-width:3}
+.reisekarte .bruecke{stroke:#4a3524;stroke-width:4.5}
+.reisekarte .berg{stroke:#5b41298c;stroke-width:2.2}
+.reisekarte .wort{font:italic 21px Lora,Georgia,serif;letter-spacing:.12em;fill:#46636dcc}.reisekarte .hoch{fill:#5b4129}
+.reisekarte .alt{stroke:#7b5132;stroke-width:5;stroke-dasharray:1 11}
+.reisekarte .neu{stroke:#b52a1e;stroke-width:7;stroke-dasharray:1 1.4;animation:linie-neu var(--dauer) var(--ab) cubic-bezier(.45,.05,.4,1) both}
+.reisekarte .spitze{stroke:#e0523d;stroke-width:17;stroke-dasharray:.0001 2;stroke-dashoffset:-1;opacity:0;animation:linie-spitze var(--dauer) var(--ab) cubic-bezier(.45,.05,.4,1) backwards}
+.reisekarte circle{fill:#f6e3b8;stroke:#3a2a20;stroke-width:3}
+.reisekarte .station text{font:700 25px Lora,Georgia,serif;fill:#2d2019;stroke:#ecd8adf2;stroke-width:6;paint-order:stroke;stroke-linejoin:round}.reisekarte .wort{stroke:#ecd8ad99;stroke-width:4;paint-order:stroke}
+.reisekarte .halt text{font-size:21px}.reisekarte .halt circle{r:5px}
+.reisekarte .halt{animation:appear .4s var(--ab) backwards}
+.reisekarte .ziel text{font-size:29px;fill:#8e1f16}.reisekarte .ziel circle{fill:#b52a1e;stroke:#f6e3b8}
+.reisekarte .ankunft{fill:none;stroke:#b52a1e;stroke-width:4;opacity:0;transform-box:fill-box;transform-origin:center}
+.reisekarte.da .ankunft{animation:ankunft 1.1s ease-out 2}
+.reisekarte.da .neu,.reisekarte.da .spitze,.reisekarte.da .halt{animation:none}
+.reisekarte.da .ziel text{animation:appear .5s}
+#stage.unterwegs #set{animation:none}
+#stage.unterwegs #movie .subtitle{padding-top:4.2cqw;font-size:2.05cqw;background:linear-gradient(transparent,#160d12b8 45%,#120b12e8)}
+#movie .kapitel{position:absolute;left:var(--left);top:var(--top);max-width:46cqw;padding:1cqw 2cqw 1.1cqw 1.5cqw;background:#121126ec;border:1px solid var(--line);border-left:.35cqw solid var(--gold);box-shadow:0 .5cqw 1.6cqw #0007;animation:reveal .45s}
+#movie .kapitel:empty{display:none}
+#movie .kapitel h2{margin:.25cqw 0 .35cqw;font:700 3cqw/1.1 Lora,Georgia,serif;color:var(--ivory)}
+#movie .kapitel p{margin:0;font:max(1.5cqw,12px)/1.25 Lato,Arial,sans-serif;color:#ecdcc2}
+@keyframes blattnah{from{scale:1.07}}
+@keyframes linie-neu{from{stroke-dashoffset:1}}
+@keyframes linie-spitze{from{stroke-dashoffset:0;opacity:1}99%{opacity:1}to{stroke-dashoffset:-1;opacity:1}}
+@keyframes ankunft{from{transform:scale(.8);opacity:1}to{transform:scale(4.6);opacity:0}}

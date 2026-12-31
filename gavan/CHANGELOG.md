@@ -105,7 +105,7 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 ## Noch offen
 
 - Phase 4 bis 6.
-- Alle 78 Bilder aus [ASSETS_TODO.md](ASSETS_TODO.md).
+- Alle 79 Bilder aus [ASSETS_TODO.md](ASSETS_TODO.md).
 - Das Spiel nennt sich bis Phase 6 „V5 in Arbeit“.
 - Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:
 

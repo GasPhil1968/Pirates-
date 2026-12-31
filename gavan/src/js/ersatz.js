@@ -13,7 +13,8 @@ const ersatz={
  'truck-apparat':{aus:'post',teil:[728,146,100],ton:'#a08a76'},
  'inn-laken':{ding:36,hell:1.25,oben:true},
  'ruin-motor':{},
- karte:{aus:'archive',teil:[380,119,24],unscharf:.4}
+ karte:{aus:'archive',teil:[380,119,24],unscharf:.4},
+ 'karte-sarajevo':{aus:'archive',teil:[380,119,24],unscharf:.4}
 };
 /* Wer keine eigene Reihe in den alten Bildtafeln hat: kopf-<name> und figur-<name>. */
 const stimmen={k:'david',s:'selma',i:'irma',w:'emil',x:'else',z:'vermittlung'};

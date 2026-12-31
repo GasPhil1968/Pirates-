@@ -41,17 +41,11 @@ async function intro(){
  clip('vision','camera','Glasplatte Nr. 2','„Als das Bild in der Schale auftauchte, dachte ich zuerst, ich hätte dich aus Versehen mit nach Hause genommen.“',4600)
  ]);menu()
 }
+/* Vor Kapitel I steht nur der Titel. Danach führt jedes Mal die Karte weiter, siehe reise.js. */
 async function chapterMovie(n){
- let route=[
- [],[clip('museum','projector','Sarajevo  ·  25. März 1941, sechs Uhr früh','',2700)],
- [clip('sarajevo','bell','Sarajevo   ·   Am Fluss','Bis Mittag will der Direktor wissen, wozu ein Museum Berichtigungen braucht. '+(f.apology==='ester'?'Unterwegs liest Ester das Blatt. An der vierten Brücke ist der halbe Rand vollgeschrieben.':'Unterwegs probiert Ester drei Anreden für ihren eigenen Brief aus. Keine davon taugt für die Post.'),5500),clip('cafe','cup','Baščaršija  ·  25. März 1941, am Nachmittag','',2900)],
- [clip('sarajevo','bell','25. März   ·   Am Fluss','Zwei Studenten teilen sich ein Extrablatt. In Wien hat die Regierung den Dreimächtepakt unterzeichnet. Als der eine das Blatt zerknüllt, liest der andere noch.',6000),clip('print','press','Druckerei Fenjer  ·  25. März 1941, am Abend','',3300)],
- [clip('rail','train','Unterwegs   ·   Im Tal der Neretva','Hinter Konjic steht der Zug eine ganze Nacht auf dem Nebengleis. Niemand sagt, warum. Ester schläft mit der Kamera auf dem Schoß. Als er wieder anruckt, sagt sie im Schlaf einen Namen. David.',5800),clip('truck','','Mostar  ·  27. März 1941','',2750)],
- [clip('quay','train','Die Küste','Am Kai zählt Ester sechs Koffer. Die Passagiere sind längst von Bord. Keiner kommt zurück, um sie abzuholen.',4250),clip('inn','door','Split  ·  29. März 1941','',2800)],
- [clip('rail','train','Auf dem Weg ins Hinterland','Am Ende der Bahnstrecke warten ein Postbus und vier Stunden Fußweg. Jakov trägt beide Koffer.',4800),clip('kitchen','fire','Roško Polje  ·  1. April 1941','',2800)],
- [clip('ruin','knock','Jenseits des Zavelim  ·  4. April','Die letzte von vier Nächten zu Fuß. Eine Sprengladung erschüttert den Hang. Kurz darauf rollt ein Lastwagen ohne Licht durchs Tal.',4800),clip('ruin','','Imotski  ·  5. April 1941','',3000)]
- ];S.scene(['','museum','cafe','print','intro','quay','kitchen','ruin'][n]);
- await montage(route[n],n)
+ if(n>1)await reise(n);
+ S.scene(['','museum','cafe','print','intro','quay','kitchen','ruin'][n]);
+ if(n===1)await montage([clip('museum','projector','Sarajevo  ·  25. März 1941, sechs Uhr früh','',2700)],1)
 }
 async function still(key,title,text){await montage([clip(key,'camera',title,text,5500)]);place(s.room,s.x,s.dir,true)}
 function menu(){
