@@ -27,10 +27,11 @@ for(const [name,stand] of Object.entries(alt)){
   if(!zeile[0].startsWith(`Älterer Stand · ${roemisch[ch]} · `))meldet(`Anzeige des automatischen Stands: ${zeile[0]}`);
   if(!zeile[2].startsWith(`Älterer Stand · ${roemisch[ch]} · `))meldet(`Anzeige auf Platz 2: ${zeile[2]}`);
   if(zeile[1]!=='Leer'||zeile[3]!=='Leer')meldet('Leere Plätze zeigen etwas an: '+zeile);
+  await sp.page.evaluate(()=>{window.meldungen=[];const m=document.getElementById('msg');new MutationObserver(()=>m.textContent&&meldungen.push(m.textContent)).observe(m,{childList:true})});   // Der Hinweis verschwindet nach vier Sekunden
   await sp.treffe(`[data-slot="${name.endsWith('anfang')?'auto':'2'}"]`,'Älterer Stand');
-  const z=await sp.weiter(),lage=await sp.page.evaluate(c=>({beginn:beginnings[c],mit:carried({...s.flags},c),meldung:document.getElementById('msg').textContent,importiert:!!s.imported}),ch);
+  const z=await sp.weiter(),lage=await sp.page.evaluate(c=>({beginn:beginnings[c],mit:carried({...s.flags},c),meldungen,importiert:!!s.imported}),ch);
   if(z.mode!=='room'||z.ch!==ch||z.room!==anfaenge[ch])meldet(`Einstieg in Kapitel ${z.ch}, ${z.room} statt ${ch}, ${anfaenge[ch]}`);
-  if(!/^Älterer Stand/.test(lage.meldung))meldet('Kein Hinweis auf den Einstieg am Anfang des Kapitels');
+  if(!lage.meldungen.some(t=>/^Älterer Stand/.test(t)))meldet('Kein Hinweis auf den Einstieg am Anfang des Kapitels');
   if(lage.importiert)meldet('Der Stand gilt weiter als älterer Stand');
   if(text(z.bag)!==text(lage.beginn[3]))meldet(`Tasche ${z.bag} statt ${lage.beginn[3]}`);
   const soll=await sp.page.evaluate(([f,c])=>carried(f,c),[stand.flags,ch]);

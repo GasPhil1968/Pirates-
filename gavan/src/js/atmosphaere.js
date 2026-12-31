@@ -164,6 +164,12 @@
       for(let j=0;j<6;j++)add('steam',76.43,18.27,1.54,4.6,4.2,{},air,-j*.7);
       motes(6,71.38,29.28,5.23,11.53,'#ffb964');
     }
+    // Der Morgen des 6. April: kein Regen, und der Herd glimmt nur noch.
+    function morgen() {
+      glow(79.88,29,8.2,6.6,'255,120,20,.3',3.4,-.4);
+      glow(74.02,42.8,24,7.2,'255,139,40,.14',3.4,-.8);
+      motes(7,17,30,16,22,'#dfe6f4');
+    }
     function ruin() {
       birds(95.2,7.6,-53.34,4,'#313b5c',1.03,25);
       wind(63.19,34.15,'#e1b54d',4);
@@ -191,7 +197,7 @@
       water(44.2,29.52,1.43,6.76,6,'rgba(247,217,154,.55)',.61);
       water(49,33.23,1.7,3.8,3,'rgba(244,210,140,.43)',.58);
     }
-    const scenes={museum,truck,lake,archive,quay,inn,kitchen,ruin,prologue,threshold,menu:lake};
+    const scenes={museum,truck,lake,archive,quay,inn,kitchen,ruin,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
     if (Object.prototype.hasOwnProperty.call(scenes,id)) scenes[id]();
     layer.replaceChildren(air);
   };

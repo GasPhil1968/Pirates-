@@ -487,6 +487,7 @@ body{height:100vh;height:100dvh;isolation:isolate}
 #stage .topics .asked:before{background:#8d6b48;border-color:#8d6b48}
 #stage .topics .asked:hover,#stage .topics .asked:focus-visible{color:#ffd799}
 #stage .topics .leave{border-top:1px solid #8e61467a;font:1.55cqw Lato,Arial,sans-serif;letter-spacing:.03em;color:#e8c597}
+#stage .topics.viele{grid-template-columns:1fr 1fr;width:90%;max-width:90%}#stage .topics.viele .leave{grid-column:1/-1}
 #stage .topics .leave:before{content:'‹';width:auto;height:auto;rotate:none;border:0;background:none;box-shadow:none;color:var(--gold)}
 /* Zwischentitel: Antippen blättert weiter. */
 #stage.film #movie{pointer-events:auto;cursor:pointer}
@@ -495,7 +496,7 @@ body{height:100vh;height:100dvh;isolation:isolate}
 /* Was zu hören oder zu sehen ist, ohne dass jemand spricht. */
 .speech.regie{font-style:italic;color:#e9d3b4}
 /* „Etwas sagen“ steht nur da, solange jemand anders redet. */
-#zwischen{position:absolute;right:var(--right);bottom:var(--bottom);min-width:17cqw;pointer-events:auto}
+#zwischen{position:absolute;right:var(--right);bottom:calc(var(--bottom) + 2cqw);min-width:17cqw;pointer-events:auto}
 /* Bilder, die noch fehlen, sagen das selbst. */
 #fehlt{position:absolute;z-index:25;pointer-events:none;right:calc(var(--wx) + 1cqw);bottom:calc(var(--wy) + .3cqw);font:700 .98cqw/1.2 Lato,Arial,sans-serif;letter-spacing:.04em;color:#f3d6a5;background:#100f22b8;padding:.15cqw .6cqw}
 .face b{position:absolute;inset:0;display:grid;place-items:center;font:700 1.36cqw/1.2 Lato,Arial,sans-serif;letter-spacing:.05em;color:#d9b98c;background:radial-gradient(circle at 50% 38%,#262440,#100f22 72%)}
@@ -503,4 +504,24 @@ body{height:100vh;height:100dvh;isolation:isolate}
 .actor .schild{position:absolute;bottom:101%;left:0;width:max-content;transform:translateX(-50%) scaleX(var(--sinn,1));font:700 1cqw/1.2 Lato,Arial,sans-serif;color:#f3d6a5;background:#100f22c9;padding:.2cqw .6cqw}
 #changes .auflage{position:absolute;inset:0;background:center/100% 100% no-repeat}
 #changes .feld{position:absolute;border:.14cqw dashed #f3d6a5;background:#100f2299}
-#changes .feld span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;padding:.12cqw .5cqw;background:#100f22c9;color:#f3d6a5;font:700 1cqw/1.2 Lato,Arial,sans-serif}
+#changes .feld i{position:absolute;inset:0}
+#changes .feld span{position:absolute;left:50%;top:100%;transform:translate(-50%,-50%);white-space:nowrap;padding:.12cqw .4cqw;background:#100f22c9;color:#f3d6a5;font:700 .86cqw/1.2 Lato,Arial,sans-serif;text-align:center}
+#changes .feld .oben{top:0}
+#changes .feld.hell{background:#dfe6f2b8}
+/* Schlusstafeln und Reisekarte. */
+#movie .tafel{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;padding:6cqw 14cqw;text-align:center;pointer-events:auto;animation:appear .9s}
+#movie .tafel.dunkel{background:#0b0a12}
+#movie .tafel p{max-width:62cqw;margin:.7cqw 0;font:2.05cqw/1.45 Georgia,serif;color:#f2e4cb;text-wrap:pretty}
+#movie .tafel h2{margin:0 0 1.4cqw;font:700 3.85cqw Lora,Georgia,serif}
+#movie .tafel.links{justify-items:start;text-align:left;padding-inline:6cqw;background:linear-gradient(90deg,#100f20f5,#100e20ee 36%,#130e2299 65%,transparent)}
+#movie .tafel.links p{max-width:50cqw}
+#movie .tafel.unten{align-content:end;padding-bottom:3cqw;background:linear-gradient(transparent 62%,#090716cf 80%,#070819ed)}
+#movie .tafel.etikett{background:radial-gradient(ellipse at 62% 46%,transparent,#07060ecc 74%)}
+#movie .tafel.etikett>p:first-child{padding:1.5cqw 3cqw;border:.1cqw solid #8a7a62;background:#d9c7a4;color:#2b2320;font:1.75cqw/1.5 Georgia,serif;rotate:-1.2deg}
+#movie .tafel .actions,#movie .tafel .endcredit{animation:appear 1.2s}
+#movie .tafel .endcredit{font:700 1.06cqw/1.35 Lato,Arial,sans-serif;letter-spacing:.13em;color:#d4ae85;margin-top:2.6cqw}
+.landkarte{position:absolute;inset:0;width:100%;height:100%}
+.landkarte path{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:linie 1.5s ease-in-out forwards}
+.landkarte circle{fill:#f6e3b8;stroke:#3a2a20;stroke-width:2.5}
+.landkarte text{font:700 19px Lato,Arial,sans-serif;fill:#2d2019;stroke:#f1ddb3;stroke-width:4;paint-order:stroke}
+@keyframes linie{to{stroke-dashoffset:0}}

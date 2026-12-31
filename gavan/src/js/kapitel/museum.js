@@ -16,6 +16,29 @@ async function opening(){
  await say('e|Dora Winter hätte am Samstag mit fünf anderen an der alten Mauer auf mich warten sollen. Ich hatte Zimmer für sie in Split.','Dora aus der Pension in Wien? Sie hat uns drei Monate Miete vorgestreckt.','e|Die Pension führt seit drei Jahren ein anderer. Man hat ihr eine Woche Zeit gelassen. Zuletzt hat sie deinem Bruder in Mostar die Bücher gemacht.','Davon hat Niko mir nie geschrieben.','e|Es sind fünf jüdische Flüchtlinge, Jakov. Dora ist eine davon. Der Sechste ist David, mein Vetter. Er sollte sie zur Küste bringen.','Und am See?','e|Ein leerer Lastwagen. Ich habe zweimal die Mauer fotografiert. Die erste Aufnahme siehst du da an der Wand.','Die zweite?','e|Auf der stehst du.');
  note('25. März 1941, sechs Uhr früh. Vor den Fenstern zur Stadt hängt noch das Gewitter, im Garten ist schon Morgen. Dora Winter und fünf weitere Menschen sind am Roten See verschwunden. Laut Ester war ich dort. Ich habe den Samstag hier vor diesen achtzig Stühlen verbracht.');
 }
+/* Zählt, wie oft Jakov sich für den Aufsatz entschuldigt hat. Jede Stelle gilt je
+   Kapitel einmal. Ester zählt mit, siehe die Nacht auf der Bank. */
+function bereut(stelle){const a=s.asked??={};if(!a['leid.'+stelle]){a['leid.'+stelle]=1;f.sorry=(f.sorry||0)+1}}
+/* Davids Schule. Wer im Saal nicht danach fragt, hört es beim Abschied. */
+async function school(){
+ await say('e|Er war im September neu auf der Technischen Schule. Erste Klasse, Maschinenbau. Das Reißbrett hatte er schon.','Und dann?',
+  'e|Im Oktober kam die Verordnung. Von zweihundert Neuen darf einer jüdisch sein.','Wie viele nimmt die Schule auf?','e|Vierzig.',
+  'e|Wer schon länger drin saß, durfte bleiben. David stand noch in der Tür.','Ich habe davon gelesen.','e|Ja. Es stand in der Zeitung.','Und die Gemeinde?',
+  'e|Hat für die Kleinen eine eigene Klasse aufgemacht. David hat ihnen die Klingel montiert. Dann hat er seinen Koffer gepackt.','Und in Split nehmen sie ihn?',
+  'e|In Split liegt sein Brief seit November auf einem Tisch. Er sagt, das ist besser als hier. Hier haben sie geantwortet.','Was macht er den ganzen Tag?',
+  'e|Er klebt im Kino die Filme zusammen, wenn sie reißen. Und er zeichnet. Ohne Klasse.',
+  'e|Seit er acht war, hat er bei uns gewohnt. Zu Purim war er wieder da. Ich habe gesagt, nimm fünf Leute mit, wenn du sowieso fährst.');
+ note('Von zweihundert Neuen darf einer jüdisch sein. Für David war an der Technischen Schule kein Platz. Ich hatte davon gelesen.')
+}
+/* Sieben Stühle zu Pessach. Ester erzählt es oben oder unten, aber nur einmal. */
+async function chairs(){
+ s.asked['museum.e.haggada']=s.asked['lab.e.haggada']=1;
+ await say('e|Meine Großmutter hat gesagt, das ist wie ein Foto von einem Abendessen.','Kannst du das lesen?',
+  'e|Den Anfang kann jedes Kind. „Wer hungrig ist, komme und esse.“ Meine Großmutter hat dazu die Tür aufgemacht.','Und wer kommt?',
+  'e|Meistens David. Er ist immer hungrig.','Wann ist es dieses Jahr?','e|Freitag in zwei Wochen. Meine Mutter zählt schon die Stühle.','Wie viele?',
+  'e|Sieben. Sie zählt jedes Jahr nach.');
+ note('„Wer hungrig ist, komme und esse.“ So beginnt Esters Geschichte. Unsere beginnt damit, dass einer hungrig war und keiner aufgemacht hat.')
+}
 /* Der Weg zur Platte von 1937. Entweder Jakov besorgt Lejla ihr Siegel, oder er sagt
    Ester, wer ihren Namen gestrichen hat. Dann genügt ihre Unterschrift. */
 function sealQuestion(){
@@ -89,7 +112,9 @@ function museum(){
   if(k==='glass'||k==='pair')return say('e|Du trägst die Tasche auf der falschen Schulter.','Nur wenn ich auf dem Heimweg bin.','e|Ich weiß.');
   return talk('e','museum.e','Du ziehst schon wieder an der Naht deiner Tasche.',()=>[
    ['david','Wie geht es David?',()=>say('e|Er ist siebzehn. Seit dem Herbst hat er ein Zimmer in Split. Direkt über einem Kino.','Und trotzdem saß er am Samstag auf dem Wagen?','e|Ich habe ihn darum gebeten. Er kennt jeden Schaffner bis hinunter zum Hafen. Die fünf kennen hier niemanden.','Was läuft in dem Kino?','e|Er hört es nur durch den Fußboden. Für eine Karte hat es noch nie gereicht.')],
-   ['danach','Was ist nach der Grabung passiert?',()=>say('e|Dein Aufsatz kam in einer schönen blauen Mappe. Meine Bilder darin sahen großartig aus.','Ich wollte dich damals anrufen.','e|Das Telefon hätte ich schlechter abbestellen können als die Zeitschrift.')],
+   s.asked['museum.e.david']&&['schule','Warum wohnt er in Split?',school],
+   f.folio&&['haggada','Im Archiv liegt die gedruckte Haggada.',chairs],
+   ['danach','Was ist nach der Grabung passiert?',()=>{bereut('anruf');return say('e|Dein Aufsatz kam in einer schönen blauen Mappe. Meine Bilder darin sahen großartig aus.','Ich wollte dich damals anrufen.','e|Das Telefon hätte ich schlechter abbestellen können als die Zeitschrift.')}],
    ['ich','Warum ausgerechnet ich, Ester?',()=>say('e|Mit einem Bild von dir kann ich schlecht zur Polizei gehen. Und du warst der Einzige, der in dem Sommer die andere Seite der Mauer gesehen hat.','Zweiunddreißig Platten von einem Haufen Steine.','e|Dreiunddreißig. Eine von dir, schlafend.')]
   ])
  },'Sie hat den rechten Handschuh ausgezogen. So wartet sie auf gutes Licht.','hand glass old pair proof record')
@@ -99,7 +124,7 @@ async function correctCard(){
  if(f.corrected)return say('Zwei Zeilen in meiner Schrift. Für die falsche habe ich länger gebraucht.');
  const x=await ask('j','„Der Unterzeichnete berichtigt seine Angabe vom August 1937.“','Die erste Abschrift gehört Ester.','Ich schicke es gleich an die Redaktion.','Das ist eine dürftige Entschuldigung. Ich warte.');
  if(x===2)return say('Auf dem Briefbogen ist mehr Platz, als mir lieb ist.');
- f.apology=x?'press':'ester';f.corrected=true;sound('write');drop('proof','record');
+ f.apology=x?'press':'ester';f.corrected=true;bereut('karte');sound('write');drop('proof','record');
  note(x?'Ich habe die Berichtigung auf den Weg zur Redaktion gegeben. Hätte ich Ester fragen sollen?':'Die erste Abschrift der Berichtigung ist für Ester. Ihre Unterschrift gehört nur ihr.');
  await say('„Fotografie und Erstdeutung der Bronzehand durch Ester Altarac. Die Änderung der Druckfahne erfolgte ohne ihre Zustimmung.“','Es ist erstaunlich, wie leserlich ich schreiben kann, wenn es mir peinlich ist.')
 }
@@ -129,7 +154,14 @@ function archive(){
   sound('key');drop('key');f.unlocked=true;take('old');
   note('Die Platte von 1937 trägt zwei Etiketten übereinander. Auf dem oberen steht mein Name. Am Rand des unteren ein blauer Schnörkel.');
   await say('Vier Jahre in einem dunklen Schrank. Das Bild ist klarer als in meiner Erinnerung.','Mit Bleistift und Tusche beschriftet. Ich hatte auf der ganzen Reise nur einen roten Stift.');
- },'Drei Fächer. Zwei davon gähnen leer, am dritten hängt ein kleines Schloss.','key record disc')
+ },'Drei Fächer. Zwei davon gähnen leer, am dritten hängt ein kleines Schloss.','key record disc');
+ hot('folio','Zwei Folianten',0,0,0,0,0,'Aufschlagen',async()=>{
+  sound('page');
+  if(f.folio)return say('Die Familie sitzt noch am Tisch. Das Löschblatt lasse ich stecken.');
+  f.folio=true;
+  await say('„Die Haggadah von Sarajevo“. Ein Band Text, ein Band Tafeln.','Das Original liegt im Tresor der Direktion. Gesehen habe ich es ein einziges Mal, über die Schulter des Direktors.',
+   'Auf einer Tafel sitzt eine Familie am gedeckten Tisch. Dazwischen steckt ein Löschblatt. „Decke Direktion. Tresor trocken. 4 Uhr.“ Lejlas Schrift.')
+ },'Wien 1898. Sie liegen hier vorn, weil sie in kein Regal passen.')
 }
 function garden(){
  hot('water',f.flow?'Festgestelltes Handrad':'Handrad am Brunnen',0,0,0,0,0,'Drehen',async k=>{
@@ -178,7 +210,7 @@ async function ledger(){
  }else await say(f.setter?'e|Band drei liegt noch offen. Der Setzer war nicht hier.':'e|Band drei liegt noch offen.');
  const a=await ask('l','Fürs Buch, Jakov. Wie kommt dein Name auf ihre Mappe?','Ich habe ihren gestrichen und meinen hingeschrieben.',...(f.setter?[]:['Der Setzer muss sich verlesen haben.']),'Ich suche lieber das Siegel.');
  if(a===0){
-  f.toldEarly=f.unlocked=true;
+  f.toldEarly=f.unlocked=true;bereut('buch');
   await say('e|Das weiß ich seit dem fünften Tag.','Warum hast du nie etwas gesagt?','e|Weil ich es von dir hören wollte.','Es ist ein schlechter Zeitpunkt. Ich brauche gerade deine Unterschrift.','e|Vier Jahre lang hast du sie nicht gebraucht. Da kam auch nichts.','l|Wer eingestellt hat, darf herausnehmen. Dafür braucht es kein Siegel. Nur dieselbe Hand.');
   sound('write');await say('Ester schreibt ihren Namen unter ihren Namen. Dann geht sie mit Lejlas Schlüssel hinaus und lässt die Tür offen.');
   wipe();sound('key');take('old');
@@ -211,6 +243,7 @@ function workshop(){
   return talk('e','lab.e','Nicht anlehnen. Band vier ist noch nass.',()=>[
    !f.toldEarly&&['fund','Steht dein Name im Buch?',ledger],
    f.toldEarly&&['zettel','Was steht unter meinem Zettel?',()=>say('e|Das weißt du.','Ich will es trotzdem lesen.','e|Dann nimm die Lampe. Von der Seite.')],
+   f.folio&&['haggada','Im Archiv liegt die gedruckte Haggada.',chairs],
    ['baende','Fünf Bände für vier Jahre?',()=>say('e|Drei davon sind Bleistifte. Jeder einzeln ausgegeben.','Und zurückgegeben?','e|Bisher keiner.')],
    ['nacht','Seit wann bist du hier unten?',()=>say('e|Seit Mitternacht. Lejla hat mir ihren Stuhl gegeben und mir gezeigt, wo die Eimer stehen.','Du hättest mich anrufen können.','e|Um drei Uhr früh, nach vier Jahren?','Ich war wach.','e|Ich auch. Das ist noch kein Grund zum Telefonieren.')]
   ])
@@ -226,6 +259,12 @@ function workshop(){
   if(k==='record')return say('l|Mein Name, mein Datum. Und hier fehlt die Rosette. Die mit dem kleinen abgebrochenen Blatt.','Der Direktor bemerkt so etwas?','l|Er hat den Schaden damals selbst angerichtet.');
   return talk('l','lab.l','Du siehst aus, als wolltest du etwas von mir.',()=>[
    got('disc')&&['scherben','Im Brunnen lagen drei Stücke Messing.',castSeal],
+   f.folio&&['tresor','Du hast heute Nacht nach dem Tresor gesehen.',()=>say('l|Die Decke liegt auf dem Schreibtisch. Der Tresor steht daneben und tut, als ginge ihn das nichts an.','Hast du hineingesehen?',
+    'l|Dafür bräuchte ich den Schlüssel. Ich habe die Hand drangelegt. Rundherum, unten auch. Trocken.','Um drei Uhr früh?','l|Um vier. Um drei habe ich noch gedacht, es ist nur das Dach.')],
+   s.asked['lab.l.tresor']&&['adresse','Und wenn jemand danach fragt?',()=>say('l|In Wien haben sie ein dickes Buch darüber gedruckt. Mit Tafeln. Die wissen dort besser als wir, was hier liegt.','Das war achtzehnhundertachtundneunzig.',
+    'l|Bücher laufen nicht ab.','Es liegt im Tresor, Lejla.','l|Ein Tresor ist kein Versteck. Ein Tresor ist eine Adresse.','Und wer entscheidet das?',
+    'l|Nicht die Restaurierung. Ich weiß nur, wo es im Haus trocken ist. Falls mich einer fragt, der etwas entscheidet.',
+    ...(roomActors.e?['e|Meine Großmutter wollte es einmal sehen. Sie hat sich in die Eingangshalle gesetzt und gesagt, sie wartet.','l|Und?','e|Um fünf wurde geschlossen.']:[]))],
    ['imotski','Ich suche die Aufnahmen von Imotski.',()=>say('l|Dein Jahrhundertfund. Es hat mich immer gewundert, dass der Herr Doktor so gut fotografiert.','Den Herrn Doktor auch.',...(roomActors.e?['e|Mich nicht.']:[]))],
    roomActors.e?['band','Wie weit ist Ester?',()=>say('l|Fünfte Tasse Kaffee, dritter Band. Sie hat mir unterwegs zwei Rechenfehler gezeigt.','Schlimme?','l|Einer war vom Direktor. Den lassen wir.')]
     :['ester','Hat Ester dich schon besucht?',()=>say('l|Sie hat hier auf dich gewartet. Vier Tassen Kaffee lang.','Hat sie etwas gesagt?','l|Ab der dritten Tasse ziemlich viel.')],
@@ -257,12 +296,15 @@ async function leaveMuseum(){
  'Der Lastwagen gehört Niko. Den Kotflügel kenne ich.','Ich habe Angst, was ich über ihn erfahren werde.','Gib mir noch einen Moment.');
  if(a===2){f.waited=true;return say('e|Ich bin hier, Jakov.')}
  if(a===1)await say('e|Ich auch.','Es ist Nikos Wagen. In Mostar haben wir ihn zusammen repariert.');
+ bereut('abschied');
  const papier=f.apology==='ester'?'Die Berichtigung liegt hier. Du entscheidest, ob sie so hinausgeht.':'Die Berichtigung liegt schon im Postkorb. Sie geht mit der ersten Leerung hinaus.';
  if(f.toldEarly)await say('Es gibt noch eine zweite Sache.','e|Den Strich hast du unten schon gestanden. Vor einer Zeugin.','Jetzt steht es auch auf Papier.',papier);
  else await say('Es gibt noch eine zweite Sache. Ich habe deinen Namen damals selbst gestrichen. Der Setzer hatte damit nichts zu tun.',papier,...(f.setter?['e|Vorhin war es noch der Setzer.','Vorhin war ich noch zu feige.']:[]),'e|Ich habe die Geschichte mit dem Setzer geglaubt. Vier ganze Tage lang.');
  if(f.apology==='ester')await say('e|Da fehlt noch etwas.','Sag es.','e|Mein Honorar. Ich schicke denen eine Rechnung. Vier Jahre Zinsen.');
  else await say('e|Und wer hat jetzt wieder für mich unterschrieben?','Nur ich. Für mich. Deinen Teil musst du selbst schreiben.','e|Das werde ich.');
  if(f.stone)await say('Auf dem Stein im Garten liegt ein zweiter Daumen an der Hand. Genau wie auf deiner Zeichnung.','e|Du hast damals meinen Daumen für einen Messfehler gehalten.','Es war kein besonders guter Sommer für meine Messungen.');
+ if(!s.asked['museum.e.schule']){s.asked['museum.e.schule']=1;await say('e|Du hast nicht gefragt, warum er in Split wohnt.');await school()}
+ await say('Hast du in Split auch ein Bett für dich bestellt?','e|Ich habe sechs bestellt.','Du wärst die Siebte.','e|Ich wohne hier, Jakov.');
  await say('e|Nach der Rückfahrt lag die Kassette eine Nacht bei Rahela. Am nächsten Tag war der Knoten anders.','Jemand könnte das Glas ausgetauscht haben.','e|Rahela hat eben angerufen. Vor ihrer Tür lag etwas von David. Am Telefon wollte sie es mir nicht beschreiben.','Und wenn das Gesicht doch mir gehört?','e|Dann hätte ich zu der Hand noch eine Frage.');
  note('Der Wagen gehört Niko. Wer ihn gefahren hat, weiß ich nicht. Die Kassette lag in Rahelas Kaffeehaus. Der Knoten war danach ein anderer.');
  await startChapter(2)

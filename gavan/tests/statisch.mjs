@@ -25,6 +25,14 @@ for(const d of dateien.filter(d=>d.includes('kapitel')||/ablauf|wechsel|menue/.t
  if((t.match(/„/g)||[]).length!==(t.match(/“/g)||[]).length)fehler.push(`Anführungszeichen nicht geschlossen in ${zeile(d,i)}: ${t.slice(0,90)}`);
  if(/ {2,}\S/.test(t)&&!/·/.test(t))fehler.push(`Doppeltes Leerzeichen in ${zeile(d,i)}: ${t.slice(0,90)}`)
 }
+/* Wörter, die es im März 1941 nicht gab oder die etwas nennen, das erst nach dem
+   10. April begann (DESIGN.md, Abschnitt 2). Und Zeilen, die nicht in den Sprechkasten
+   passen: Gemessen reichen 225 Zeichen in allen drei Fenstergrößen. */
+const gesperrt=/Judenstern|gelbe[rnms]? (?:Stern|Zeichen|Band|Binde|Fleck)|Rasse(?:n)?gesetz|Rassenverordnung|[Dd]eport|Holocaust|Shoah?|Schoah?|Genozid|Völkermord|Vernichtungslager|Endlösung|Partisan|Unabhängige[rnms]? Staat|\bNDH\b|Ustaša-Staat|Zweite[rnms]? Weltkrieg|\bNazis?\b|Arisier/;
+for(const d of dateien)for(const [t,i] of texte(d)){
+ const w=gesperrt.exec(t);if(w)fehler.push(`Gesperrtes Wort „${w[0]}“ in ${zeile(d,i)}: ${t.slice(0,90)}`);
+ if(/^[a-z0]\|/.test(t)&&t.length>227)fehler.push(`Zu lang für den Sprechkasten (${t.length-2} Zeichen) in ${zeile(d,i)}: ${t.slice(0,90)}`)
+}
 /* 2. Gegenstände: Was genommen, abgelegt, geprüft oder auf ein Ziel gelegt wird, steht im Verzeichnis. */
 const gegenstaende=new Set();
 for(const d of dateien)for(const m of quelle[d].matchAll(/(?:Object\.assign\(inventory,|const inventory=)\{([\s\S]*?)\]\s*\}\)?;/g))for(const k of m[1].matchAll(/^\s*([A-Za-z]\w*):\[/gm))gegenstaende.add(k[1]);
@@ -51,7 +59,7 @@ const block=(d,name)=>new RegExp(`const ${name}=\\{([\\s\\S]*?)\\n?\\};`).exec(q
 for(const d of dateien)for(const m of quelle[d].matchAll(/\b(?:art|clip|still|scenePic|kulisse)\('([\w-]+)'/g)){const k=m[1];if(bilder.has(k))continue;if(vertreten.has(k))fehlt.add(k);else fehler.push(`Kein Bild ${k} (${zeile(d,m.index)})`)}
 for(const d of dateien)for(const m of quelle[d].matchAll(/\bauflage\('([\w-]+)'/g))if(!bilder.has(m[1]))fehlt.add(m[1]);
 for(const m of block('js/ersatz.js','stimmen').matchAll(/(\w):'(\w+)'/g))if(new RegExp(`'${m[1]}\\|`).test(alles)&&m[2]!=='vermittlung'&&!bilder.has('kopf-'+m[2]))fehlt.add('kopf-'+m[2]);
-for(const m of alles.matchAll(/:\[\['([\w-]+)',\d+\]/g))if(!bilder.has('ding-'+m[1]))fehlt.add('ding-'+m[1]);
+for(const m of alles.matchAll(/:\[\['([\w-]{2,})',\d+[,\]]/g))if(!bilder.has('ding-'+m[1]))fehlt.add('ding-'+m[1]);
 const auftrag=fs.readFileSync(path.join(src,'../ASSETS_TODO.md'),'utf8');for(const k of fehlt)if(!auftrag.includes('`'+k+'`'))fehler.push(`Bild ${k} fehlt und hat keinen Auftrag in ASSETS_TODO.md`);
 
 for(const t of new Set(fehler))console.log('! '+t);

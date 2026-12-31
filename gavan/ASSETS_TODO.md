@@ -2,7 +2,7 @@
 
 Hier steht jedes Bild, das für V5 noch fehlt, mit einem Auftrag zum Weitergeben. Neue Hintergründe im Stil des Spiels kann ich nicht malen, und ich täusche sie auch nicht vor. Bis ein Bild da ist, zeigt das Spiel an seiner Stelle einen beschrifteten Platzhalter aus vorhandenem Material. Kein Bild hält die Arbeit auf.
 
-Die Szenen dazu stehen in [DESIGN.md](DESIGN.md). Dort kann sich bis zu deiner Freigabe noch etwas ändern. Fang mit dem Malen also erst danach an.
+Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem Malen kann es also losgehen. `node tests/statisch.mjs` nennt am Ende jedes Bild, das im gebauten Teil noch fehlt.
 
 **So kommt ein Bild ins Spiel**
 
@@ -73,7 +73,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md). Dort kann sich bis zu deiner F
 | [`sommerhof`](#sommerhof--gavans-sommerhof) | Hintergrund | 5 |  | nötig |
 | [`winterhof`](#winterhof--gavans-winterhof) | Hintergrund | 5 | `winterhof-wasser` | nötig |
 | [`schacht`](#schacht--der-korb-am-seil) | Hintergrund | 5 | `korb` | nötig |
-| [`ruin-motor`](#ruin-motor--veits-motorwinde) | Überlagerung | 5 |  | schöner mit |
+| [`ruin-motor`](#ruin-motor--veits-motorwinde) | Überlagerung | 3 |  | nötig |
 | [`kopf-sead`](#phase-5-figuren), `kopf-bote`, `kopf-junge`, `kopf-korporal` | Köpfe | 5 |  | nötig |
 | [`figur-sead`](#phase-5-figuren), `figur-bote`, `figur-vuksmann`, `figur-junge`, `figur-korporal`, `figur-bergleute` | Figuren | 5 |  | nötig |
 | [`figur-selma`](#phase-5-figuren), `figur-irma`, `figur-emil`, `figur-else`, `figur-pferd` | Figuren | 5 |  | nötig |
@@ -151,10 +151,10 @@ Vorlage für die Malweise: `cast` und `townFaces`.
 | Datei | Wer | Aussehen |
 | --- | --- | --- |
 | `kopf-david` | David, 17, Esters Vetter | Schmal, dunkle Locken mit zu viel Pomade nach hinten gekämmt, eine löst sich. Offenes, leicht spöttisches Gesicht, man sieht die Verwandtschaft mit Ester. Hemd ohne Kragen, Strickweste, Blechpfeife an einer Schnur. |
-| `kopf-selma` | Selma Lindner, Mitte fünfzig, aus Graz | Runde Brille, graues Haar unter einem blauen Tuch, grauer Mantel. Sie hört gerade jemandem zu. |
-| `kopf-irma` | Irma Lindner, ihre ältere Schwester | Dieselbe Nase, derselbe graue Mantel, weinrotes Tuch, keine Brille. Der Mund ist kurz vor dem Sprechen. |
-| `kopf-emil` | Emil Marbach, Anfang sechzig, Uhrmacher aus Wien | Rund, weiße Stoppeln, Hut, dunkler Anzug, Kragenknopf ohne Krawatte. Eine Uhrmacherlupe hängt ihm an einer Schnur um den Hals. |
-| `kopf-else` | Else Marbach, sechzig | Weißer Haarknoten, dunkelblaues Kleid mit kleinem Kragen, ein Wohnungsschlüssel an einem Band. Ruhiger Blick. Sie ist es gewohnt, dass er redet. |
+| `kopf-selma` | Selma Blumau, Mitte fünfzig, aus Graz | Runde Brille, graues Haar unter einem blauen Tuch, grauer Mantel. Sie hört gerade jemandem zu. |
+| `kopf-irma` | Irma Blumau, ihre ältere Schwester | Dieselbe Nase, derselbe graue Mantel, weinrotes Tuch, keine Brille. Der Mund ist kurz vor dem Sprechen. |
+| `kopf-emil` | Emil Lichtenau, Anfang sechzig, Uhrmacher aus Wien | Rund, weiße Stoppeln, Hut, dunkler Anzug, Kragenknopf ohne Krawatte. Eine Uhrmacherlupe hängt ihm an einer Schnur um den Hals. |
+| `kopf-else` | Else Lichtenau, sechzig | Weißer Haarknoten, dunkelblaues Kleid mit kleinem Kragen, ein Wohnungsschlüssel an einem Band. Ruhiger Blick. Sie ist es gewohnt, dass er redet. |
 
 **Bis dahin:** dunkle Kachel mit dem Namen. Die Telefonvermittlung in Mostar bekommt nie ein Bild, sie ist nur eine Stimme.
 
@@ -504,7 +504,7 @@ Kapitel VIII, die drei Fahrten. DESIGN 4.7 und 4.9.
 
 ### `ruin-motor` · Veits Motorwinde
 
-Überlagerung für `ruin`, falls Jakov das Buch gegen den Motor tauscht. Heute heißt die alte Winde dann nur anders.
+Überlagerung für `ruin`, zu sehen, solange Veit da ist, und bis zum Schluss, falls Jakov das Buch gegen den Motor tauscht. Den Motor lässt sich Jakov vorführen, damit Ester an die Säule kommt. **Bis dahin:** beschriftetes Feld an derselben Stelle.
 
 - **Motiv:** Benzinmotor auf einem flachen Karren, mit einem Riemen an der alten Winde, daneben ein Kanister und ein langer Hebel.
 - **Lage:** links neben der Winde, x 650 bis 740, y 225 bis 300. **Licht:** wie `ruin`.
@@ -521,8 +521,8 @@ Vorlage für alle: `townSprites` und `npcs`, für die Köpfe `cast`. **Bis dahin
 | `figur-junge`, `kopf-junge` | Der Junge vom zweiten Hof, zehn | Weste vom Vater, bis an die Knie. Kurz geschorenes Haar, Strohhalme am Ärmel. | hält ein Halfter · spricht |
 | `figur-korporal`, `kopf-korporal` | Korporal, um die vierzig | Müde, unrasiert, freundlich. Uniform des jugoslawischen Heeres 1941. Für Farbe und Schnitt habe ich keinen Beleg gefunden, bitte nach einem Foto malen. Abzeichen nur angedeutet. | steht mit Notizbuch · spricht |
 | `figur-bergleute` | Zwei Bergleute, Mitte vierzig und Anfang dreißig | Staubige Jacken, Karbidlampen am Gürtel. Einer hat eine zusammengefaltete Zeitung in der Tasche. | beide stehen · beide kurbeln. Felder hier 640 × 512. |
-| `figur-selma`, `figur-irma` | Die Schwestern Lindner | wie ihre Köpfe, feste Schuhe, jede mit einer Tasche | steht · spricht · sitzt |
-| `figur-emil`, `figur-else` | Das Ehepaar Marbach | wie ihre Köpfe. Er hält eine Taschenuhr, sie den Schlüssel. | steht · spricht · sitzt |
+| `figur-selma`, `figur-irma` | Die Schwestern Blumau | wie ihre Köpfe, feste Schuhe, jede mit einer Tasche | steht · spricht · sitzt |
+| `figur-emil`, `figur-else` | Das Ehepaar Lichtenau | wie ihre Köpfe. Er hält eine Taschenuhr, sie den Schlüssel. | steht · spricht · sitzt |
 | `figur-pferd` | Das Pferd im zweiten Hof | Kleines, kräftiges Bergpferd, dunkelbraun, Winterfell, Halfter | unruhig, Kopf hoch · ruhig, ein Tuch über den Augen. Felder hier 640 × 512. |
 | `figur-1937` | Jakov und Ester, vier Jahre jünger | Er ohne Weste, Strohhut, Spaten. Sie in heller Bluse, das Haar kürzer, dieselbe Kamera. | Jakov steht · Jakov kurbelt · Ester steht · Ester fotografiert |
 

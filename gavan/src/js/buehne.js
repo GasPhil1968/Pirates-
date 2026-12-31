@@ -10,9 +10,9 @@ function speak(id,text,choices=[],other='',list=null,offen=false){
  let delta=parseFloat(roomActors[second].style.left)-s.x;s.heading=delta<0?'W':'E';
  face(roomActors.j,delta);face(roomActors[second],-delta);s.dir=Math.sign(delta)||1;
  }
- for(let [k,a] of Object.entries(roomActors))pose(a,text&&k===id?(k==='j'?2:k==='e'?2:1):0)
+ for(let [k,a] of Object.entries(roomActors))pose(a,text&&k===id?(k==='j'||k==='e'?2:1):a._halt||0)   // _halt: Haltung, die jemand behält, während andere reden
  const voices=text?`<div class="voices">${id==='0'?'':portrait('j',id==='j')}<div class="speech ${id==='0'?'regie ':''}${text.length>165?"verylong":text.length>124?"long":""}" aria-live="polite">${id==='0'?'':`<div class="eyebrow">${names[id]}</div>`}${text}${!choices.length?'<small>◆</small>':''}</div>${second?portrait(second,second===id):''}</div>`:'';
- el('speaking',`<div class="dlg ${second?'':'single'}">${voices}${choices.length?`<div class="choices${list?' topics':''}">`+choices.map((v,i)=>`<button data-ans="${i}"${!list?'':i===choices.length-1?' class="leave"':list[i]?' class="asked" aria-description="schon gefragt"':''}>${v}</button>`).join('')+'</div>':''}${offen?'<button id="zwischen" class="orn">Etwas sagen</button>':''}</div>`);
+ el('speaking',`<div class="dlg ${second?'':'single'}">${voices}${choices.length?`<div class="choices${list?' topics':''}${choices.length>7?' viele':''}">`+choices.map((v,i)=>`<button data-ans="${i}"${!list?'':i===choices.length-1?' class="leave"':list[i]?' class="asked" aria-description="schon gefragt"':''}>${v}</button>`).join('')+'</div>':''}${offen?'<button id="zwischen" class="orn">Etwas sagen</button>':''}</div>`);
  let a=roomActors[id];const my=++stamp;
  setTimeout(()=>{if(my===stamp&&a===roomActors[id])pose(a)},1270);
  return new Promise(resolve=>{
@@ -27,13 +27,15 @@ async function say(...lines){let other=lines.find(t=>t[1]==='|'&&!'j0'.includes(
 }
 /* Zuhören. Eine Zeile [Text, '#Marke'] lässt sich unterbrechen: Dann folgt der Einwurf,
    und es geht erst bei der Marke weiter. Was dazwischen stand, wird nicht nachgeholt.
-   Nach dem ersten Mal ist der Knopf weg. Liefert, ob unterbrochen wurde. */
+   Nach dem ersten Mal ist der Knopf weg. Liefert, ob unterbrochen wurde.
+   Der Einwurf ist eine Liste von Zeilen oder eine Funktion.
+   Eine Funktion zwischen den Zeilen wird ausgeführt, etwa um das Bild zu wechseln. */
 async function zuhoeren(zeilen,einwurf){
  let frei=true,other='e';
  for(let i=0;i<zeilen.length;i++){
-  const [l,marke]=[].concat(zeilen[i]);if(l[0]==='#')continue;
+  const [l,marke]=[].concat(zeilen[i]);if(typeof l==='function'){await l();continue}if(l[0]==='#')continue;
   const id=l[1]==='|'?l[0]:'j';if(!'j0'.includes(id))other=id;
-  if(await speak(id,l[1]==='|'?l.slice(2):l,[],other,null,frei&&!!marke)<0){frei=false;await say(...einwurf);i=zeilen.indexOf(marke)}
+  if(await speak(id,l[1]==='|'?l.slice(2):l,[],other,null,frei&&!!marke)<0){frei=false;await(typeof einwurf==='function'?einwurf():say(...einwurf));i=zeilen.indexOf(marke)}
  }
  return !frei
 }
@@ -62,7 +64,7 @@ function place(room,x,dir=1,restore=false){
   if(!restore||!Number.isFinite(s.y))s.y=pcY(p[1]);
   if(!restore||!['N','S','E','W','NE','NW','SE','SW'].includes(s.heading))s.heading=dir<0?'W':'E'
  }
- s.room=room;s.x=x;s.dir=dir;scenePic(room);applyChanges();players();wipe();S.scene(room);
+ s.room=room;s.x=x;s.dir=dir;scenePic(ansicht(room));applyChanges();players();wipe();S.scene(f.epi&&room==='kitchen'?'morgen-still':room);
  markers=false;selected='';el('badge');owner=''
 }
 function applyChanges(){
@@ -70,6 +72,11 @@ function applyChanges(){
  if(r==='museum'&&f.projector)$('changes').innerHTML=`<div class="darkroom" style="background-image:url('${art('vision')}')"></div>`;
  if(r==='museum'&&f.handTaken)$('changes').insertAdjacentHTML('beforeend','<div class="emptyfelt"></div>');
  if(inSarajevo())townChanges();
+ if(r==='inn'&&f.sheet)$('changes').insertAdjacentHTML('beforeend',auflage('inn-laken','Laken',286,58,128,118));
+ if(r==='kitchen'&&f.epi===1&&!got('huelle'))$('changes').insertAdjacentHTML('beforeend','<div class="traceItem" style="left:24.4%;top:33.6%;width:4.6cqw;--angle:-14deg">'+itemPic(inventory.huelle[0])+'</div>');
+ if(r==='kitchen'&&f.epi>1&&!gibt('kitchen-offen'))$('changes').insertAdjacentHTML('beforeend','<div class="feld hell" style="left:49.8%;top:4.2%;width:9.4%;height:22%"><span>Tür offen<br>Bild fehlt noch</span></div>');
+ if(r==='ruin'&&(!f.rig||f.traded))$('changes').insertAdjacentHTML('beforeend',auflage('ruin-motor','Motorwinde',650,225,90,75));
+ if(r==='truck')$('changes').insertAdjacentHTML('beforeend',auflage('truck-apparat','Wandapparat',114,128,34,50));
  if(r==='court'&&f.flow&&!f.disc)$('changes').insertAdjacentHTML('beforeend','<div class="traceItem" style="left:74%;top:66%;width:4cqw;--angle:-20deg">'+itemPic(18)+'</div>');
  if(r==='threshold')$('changes').innerHTML='<div class="danger"></div>'
 }

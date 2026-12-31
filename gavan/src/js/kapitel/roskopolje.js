@@ -34,7 +34,8 @@ function homeCombine(a,b){
  const both=(x,y)=>[a,b].includes(x)&&[a,b].includes(y);
  if(both('loaf','linen')){
   if(!got('ledger'))return wrapEarly();
-  drop(a,b);take('parcel');sound('cloth');return say('Zwei Ecken über Kreuz, die anderen beiden verknotet. Auf dem Schulweg konnte ich das mit geschlossenen Augen.','m|Und auf dem Heimweg mit vollem Mund.');
+  drop(a,b);take('parcel');sound('cloth');
+  return say('Zwei Ecken über Kreuz, die anderen beiden verknotet. Auf dem Schulweg konnte ich das mit geschlossenen Augen.','m|Und auf dem Heimweg mit vollem Mund.').then(chamber)
  }
  if(both('hook','parcel')&&!got('ledger')){drop('parcel','hook');take('loaf');take('padded');sound('cloth');return say('Der Laib kann einen Augenblick ohne Decke auskommen.');}
  if(both('linen','hook')){
@@ -46,7 +47,24 @@ function homeCombine(a,b){
 }
 async function wrapEarly(){
  drop('loaf','linen');take('parcel');sound('cloth');
- await say('Ein Päckchen wie früher. Ich muss unwillkürlich nachsehen, ob der Knoten fest sitzt.','m|Bei dir war er immer fest. Niko hat alles fallen lassen, damit der Hund auch etwas abkriegt.')
+ await say('Ein Päckchen wie früher. Ich muss unwillkürlich nachsehen, ob der Knoten fest sitzt.','m|Bei dir war er immer fest. Niko hat alles fallen lassen, damit der Hund auch etwas abkriegt.');
+ if(f.tale)await chamber()
+}
+/* Die Kammer. Kata bietet Ester an der Tür an zu bleiben. Jakov hört vom Herd aus zu.
+   Wer sich einmischt, wird nach Holz geschickt und hört nur noch die letzten zwei Worte. */
+async function chamber(){
+ if(f.chamber)return;
+ f.chamber=true;wipe();
+ for(const k of ['m','e'])roomActors[k]?.remove();
+ dress('m',540,296,.88,1);dress('e',604,306,.94,-1);fit(roomActors.j,800,336);face(roomActors.j,-1);
+ const weg='#holz',cut=await zuhoeren([
+  ['m|Oben ist die kleine Kammer. Die geht nach hinten raus.',weg],['e|Für wen?',weg],
+  ['m|Für dich. Ich sage, du bist die Nichte meiner Schwägerin. Die hat neun Geschwister. Das rechnet keiner nach.',weg],['e|Und wenn doch einer fragt?',weg],
+  ['m|Dann lüge ich. Das kann ich beichten.',weg],['e|Sie einmal. Ich jeden Tag.',weg],['m|Sonntags müsstest du mit in die Messe.',weg],['e|Und wo stehe ich da?',weg],['m|Neben mir.',weg],
+  ['e|Ich habe eine Mutter, Frau Soldo.',weg],['m|Die nehme ich auch.',weg],weg,'e|Ich weiß.'
+ ],async()=>{await say('Mama, vielleicht …','m|Das Holz holt sich nicht von allein, Jakove.');sound('door');wipe();await wait(settings.fast?500:1100)});
+ if(!cut){sound('door');roomActors.m.remove();await say('0|Kata geht Holz holen.','Ich habe zugehört.','e|Ich weiß. Du hast die Luft angehalten.')}
+ place(s.room,s.x,s.dir,true)
 }
 async function mapDiscovery(ester){
  if(f.mapped)return say('Die kleine Wand ist tatsächlich ein Hühnerstall. Wir haben einmal acht Tage daran gegraben.');
@@ -63,7 +81,8 @@ async function tale(){
  if(a===0)await say('m|Weil du mit vier Jahren nur hingesehen hast, wenn ich etwas nach dir warf.');
  if(a===1)await say('e|Ich habe David die Geschichte erzählt. Er wollte wissen, ob die Hühner schwimmen konnten.','m|Der Junge hat wenigstens zugehört.');
  if(a===2)await say('m|Ein Mädchen, das den ganzen Tag vor dem Ofen stand. Von dem Mädchen weiß keiner mehr, wie es hieß.');
- await say('m|Eine Kruste. Die Gavanica legte sie auf die Schuhspitze und trat sie dem Bettler vor die Füße. Und der Bettler war Christus.','m|Der Knecht hat sich mit ihm hingesetzt und sein eigenes Brot geteilt. Als die Höfe im Wasser versanken, kam der Knecht davon.','Und zurück blieben die beiden Seen.','m|Und der Hühnerstall. Das hat mir damals kein einziger von euren feinen Herren geglaubt.');
+ await say('m|Eine Kruste. Die Gavanica legte sie auf die Schuhspitze und trat sie dem Bettler vor die Füße. Und der Bettler war Christus.',
+  'e|Bei uns sagt man am Anfang, wer hungrig ist, soll hereinkommen. Dann erst kommt die Geschichte.','m|Bei uns kommt erst die Geschichte und dann der Hunger.','m|Der Knecht hat sich mit ihm hingesetzt und sein eigenes Brot geteilt. Als die Höfe im Wasser versanken, kam der Knecht davon.','Und zurück blieben die beiden Seen.','m|Und der Hühnerstall. Das hat mir damals kein einziger von euren feinen Herren geglaubt.');
  await say('e|„Was bei Gavan stehen blieb.“ Jakov, das war kein Gruß. Das ist eine Adresse.',
   'm|Dora kam in der Nacht zum Sonntag, mit fünf anderen. Jure hatte sie auf der Straße aufgelesen, zwischen seinen Milchkannen.',
   'm|David hat mir geholfen, den Herd auszukehren. Seitdem riechen meine Dörräpfel nach seiner Haarpomade.',
@@ -162,6 +181,7 @@ function kitchen(){
   if(!f.tale||!f.mapped)return say('Zwei Pässe, drei verlassene Höfe und nach Einbruch der Dunkelheit kein einziges Licht. Ich müsste wenigstens wissen, wohin.');
   if(!got('ledger'))return say('Niko sucht die Abrechnung. Wenn er sie zuerst findet, haben wir zwei hübsche Geschichten und keinen Beweis.');
   if(!got('parcel'))return say('Ohne Brot brauche ich dort gar nicht erst anzuklopfen. Der Zwieback reicht bis Samstag.');
+  await chamber();
   if(!f.legend)await legend();
   await say('m|Geht nur bei Nacht. Auf der Straße fragt euch jeder Gendarm, für wen so viel Brot ist.','Drei Höfe stehen leer. Einer für jeden Tag.','m|Dann seid ihr am Samstag früh dort.',
    'm|Ester, wenn ihr euch an der Weggabelung streitet, er hat immer unrecht.','Meistens.','m|Und Jakove? Wenn du deinen Bruder siehst, ich habe ihm einen Platz freigelassen.','Ich weiß.');

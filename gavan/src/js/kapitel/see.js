@@ -2,22 +2,28 @@
 'use strict';
 Object.assign(inventory,{
  pin:[42,'Achsstift','Roter Staub in der Kerbe. Am Rand glänzt Fett.'],
+ huelle:[['huelle',17,'grayscale(1) brightness(1.25)'],'Graue Passhülle','Grauer Stoff, grünes Garn. Die siebte von sechs.'],
+ platte:[['platte',4,'brightness(.22)'],'Glasplatte Nr. 3','Vom Bild ist noch nichts zu sehen. Drauf ist sie trotzdem.'],
  button:[38,'Mantelknopf','Ein Anker, darunter die Buchstaben D und W. Auf der Rückseite eine hohe, sehr feste Öse.'],
  fixedHand:[39,'Hand mit Öse','Der Anker verdeckt das Loch in der Bronze. Jetzt ist die Hand am Gelenk wieder beweglich.']
 });
 async function hillStart(){
  note('5. April. Vom Hühnerstall ist nichts übrig. Vor dem Schacht steht Dr. Konrad Veit, mein alter Dozent aus Wien. Er trägt noch denselben Anzug.');
  sound('knock');
- await say('v|Herr Soldo. Ist das meine Ausgabe von Mommsen unter Ihrem Arm?','Brot. Die Ausgabe haben Sie mir nie geliehen.','v|Sie hatten meine Ausgabe von Plinius noch zwei Jahre nach dem Examen.','e|Da hat es geklopft.','v|Hier klopft es seit gestern Abend.','Und Sie stehen seit gestern hier?','v|Ich stehe hier, weil ich auf Sie warte.');
+ await say('v|Herr Soldo. Ist das meine Ausgabe von Mommsen unter Ihrem Arm?','Brot. Die Ausgabe haben Sie mir nie geliehen.','v|Sie hatten meine Ausgabe von Plinius noch zwei Jahre nach dem Examen.','e|Hat es da eben geklopft?','v|Hier klopft es seit gestern Abend, Herr Soldo.','Das war Frau Altaracs Frage.','v|Und eine sehr gute, Herr Soldo.','Und Sie stehen seit gestern hier?','v|Ich stehe hier, weil ich auf Sie warte.');
 }
 function hillQuestion(){
+ if(f.epi>1)return ['Was bleibt zu tun?','Schließe die Tür zum Hof.','Es zieht.'];
+ if(f.epi)return ['Was kann ich Ester anbieten?','Sprich mit Ester und frage sie, was sie braucht.','In Mostar habe ich sie das schon einmal gefragt.'];
  if(s.room==='threshold')return ['Wem öffne ich die Tür?',null,'Hier gibt es keine richtige Antwort. Beide Entscheidungen haben Folgen.'];
  if(s.room==='ruin'){
   if(!f.dora)return ['Wer ist noch unter der Mauer?','Horche am verschütteten Eingang.','Die Antwort kann nur aus dem Inneren kommen.'];
   if(f.rig)return ['Wer bleibt oben?','Sprich mit Ester über den Abstieg.','Einer muss für die Menschen unten erreichbar sein.'];
   if(got('pin'))return ['Kann die alte Winde sechs Menschen tragen?','Setze den Achsstift an der Seilwinde ein.','Die Sperrklinke schwingt frei und die Achse fehlt.'];
   if(!f.deal&&!f.triedWinch)return ['Was ist Veit sein guter Name wert?','Sprich mit Veit. Du kannst sein Angebot ohne Nachteil für die Rettung ablehnen.','Seine Maschine läuft schon seit einer Stunde. Er wartet auf etwas.'];
-  return ['Was hat die alte Winde aufgehalten?','Benutze Katas Ofenhaken an der Steinsäule.',f.triedWinch?'Wer den Stift herausgezogen hat, wollte ihn nicht weit tragen.':'Im Loch der Säule liegt etwas mit einem eisernen Kopf.'];
+  if(f.free)return ['Was hat die alte Winde aufgehalten?','Benutze Katas Ofenhaken an der Steinsäule.','Veit hat nur noch Augen für seinen Motor.'];
+  if(!f.pillarNo)return ['Was hat die alte Winde aufgehalten?','Taste die Steinsäule am Schacht ab.',f.triedWinch?'Wer den Stift herausgezogen hat, wollte ihn nicht weit tragen.':'Im Loch der Säule liegt etwas mit einem eisernen Kopf.'];
+  return ['Wie lange redet Veit, wenn man ihn lässt?',f.hookEster?'Frage Veit nach seinen Fragen und antworte falsch: neunundzwanzig, Hühnerstall, zuhören. Oder lass ihn den Motor vorführen.':'Gib Ester Katas Ofenhaken. Antworte Veit dann falsch: neunundzwanzig, Hühnerstall, zuhören. Oder lass ihn den Motor vorführen.','Er hört sich am liebsten reden, wenn ein anderer sich irrt.'];
  }
  if(!f.anchor)return ['Was hält mich über dem Abgrund?','Benutze das Sicherungsseil am Eisenring am Rand des Sees.','An diesem Ring haben die Bergleute ihr Gewicht der Wand anvertraut.'];
  if(!f.sign)return ['Hört mich noch jemand?','Horche am Spalt unter der Tür.','Unter dem Holz weht kalte Luft hindurch.'];
@@ -40,16 +46,17 @@ async function signalDora(){
  sound('knock');
  if(f.dora)return say('d|Grüßen Sie Ester von ihrem Vetter. Er sagt, wenn ihm einer auf den gesunden Fuß tritt, spürt er den anderen kaum noch.','e|Sag ihm, ich tue ihm mit dem größten Vergnügen den Gefallen.');
  f.dora=true;
- await say('Hier oben ist Jakov Soldo!','d|Das ist jetzt aber ein weiter Weg, um die Miete vorbeizubringen.','Frau Winter. Wie viele können Sie hören?','d|Fünf schnarchen. Ich führe Buch.','e|David?','d|Macht am meisten Krach. Sein Fuß hat die Farbe einer Pflaume.');
+ await say('Hier oben ist Jakov Soldo!','d|Das ist jetzt aber ein weiter Weg, um die Miete vorbeizubringen.','Frau Winter. Wie viele können Sie hören?','d|Fünf schnarchen. Ich führe Buch.','e|David?','d|Macht am meisten Krach. Sein Fuß hat die Farbe einer Pflaume.','k|Ester? Ich kann das erklären.','e|Später.');
  await say('d|Ich habe Ihren Bruder an der Stimme erkannt. Er schrie, der Eingang sei frei. Dann kam uns die halbe Treppe entgegen.','Und wo sitzen Sie genau?','d|Unter dem Stall. Durch die Türritze sehe ich den See. Es ist eine sehr schöne Aussicht. Ich teile sie mit einem toten Huhn.');
  note('Dora, David, das Ehepaar und die beiden Schwestern leben. Bei der Sprengung war Niko am Eingang. Ihre Tür liegt über dem See.');
 }
 function readyRig(deal){
- f.deal=true;f.traded=deal;f.rig=true;take('line');players();sound(deal?'motor':'winch');
+ f.deal=true;f.traded=deal;f.rig=true;take('line');if(!got('hook'))take('hook');
+ place(s.room,s.x,s.dir,true);sound(deal?'motor':'winch');
  note(deal?'Für den Aufzug bekam Veit Doras Fahrtenbuch. Noch ehe sein Fahrer den Motor anließ, war Veit schon auf dem Weg nach unten ins Tal.':'Die alte Winde hält. Veit zog mit leeren Händen ab. Seine beiden Arbeiter blieben bei Ester.');
 }
 async function bargain(k){
- if(k==='photo')return say('v|Eine Doppelbelichtung, Frau Altarac.','e|An welche von beiden Erinnerungen soll ich mich denn halten?','v|Als Wissenschaftler bevorzuge ich die angenehmere.');
+ if(k==='photo')return say('v|Eine Doppelbelichtung, Herr Soldo.','e|An welche von beiden Erinnerungen soll ich mich denn halten?','v|Als Wissenschaftler, Herr Soldo, bevorzuge ich die angenehmere.');
  if(!f.dora)return say('v|Herr Soldo, im Bericht wird stehen, der Hang sei von selbst abgerutscht. Das ist bei diesem Gestein fast schon eine Gewissheit.','Sie haben Ihre Berichte immer gern vor der Grabung geschrieben.');
  if(!f.heard){
   f.heard=true;
@@ -57,6 +64,8 @@ async function bargain(k){
   note('Veit hat für die deutsche Abwehr Treibstoff und Lastwagen gekauft. Für dieselben Wagen ließ Niko die Ustaša bezahlen. Veit fürchtet den eigenen Bericht nach Berlin.');
  }
  return talk('v',f.deal?'ruin.v2':'ruin.v',f.deal?'Bei meiner Offerte bleibt es.':'Was ist Ihnen eine Stunde Vorsprung wert?',()=>[
+  f.hookEster&&!f.pillar&&!f.free&&['fragen','Haben Sie noch Fragen an mich?',examine],
+  f.pillarNo&&!f.pillar&&!f.free&&['motor','Zeigen Sie mir, wie Ihr Motor läuft.',showMotor],
   !f.deal&&['nein','Wenn Sie es lesen wollen, besuche ich Sie im Gefängnis.',()=>answerVeit(false)],
   ['handel','Das Buch für den Aufzug. Abgemacht.',()=>answerVeit(true)],
   ['niko','Warum haben Sie Niko überhaupt eingestellt?',()=>say('v|Er hat mich in Wien aufgesucht. Glauben Sie, er fragte nach dem Lohn?','Er hat nach mir gefragt.','v|Ob Sie gut genug wären. Ich sagte, für ein Stipendium würde es knapp. Im nächsten Monat hat er mir die erste Rechnung geschickt.','Und ich habe ihm vier Jahre lang Postkarten vom Stephansdom geschrieben.')]
@@ -64,13 +73,72 @@ async function bargain(k){
 }
 async function answerVeit(deal){
  if(deal){
-  drop('ledger');if(got('pin'))drop('pin');readyRig(true);
+  await say('v|Gibt es davon eine Abschrift, Herr Soldo?','Von mir nicht.','v|Das genügt mir.');
+  f.seite=true;drop('ledger');if(got('pin'))drop('pin');readyRig(true);
   await say('Er blättert bis zum Eintrag vom dritten November. Den erkennt er sogar im Gehen.','e|Für den Preis hätte er uns bis nach Wien fahren können.','Er hat es in die Innentasche gesteckt. Direkt über der Stelle, wo man ein Gewissen vermuten würde.');
   return ENDE
  }
  f.deal=true;f.traded=false;
  note('Ich habe Veits Angebot ausgeschlagen. Für den Augenblick wartet er noch am Schacht.');
  await say('v|Der Wunsch, ausgerechnet heute ein ehrlicher Mann zu sein, kommt uns beiden ungelegen.','Einem von uns immerhin zum ersten Mal.');
+ return ENDE
+}
+/* Die Prüfung. In der Säule steckt der Achsstift, und davor steht Veit. Solange er
+   doziert, sieht er Ester nicht. Er doziert nur, wenn die Antwort falsch ist: Jede
+   Belehrung bringt sie einen Schritt weiter, jede andere Antwort kostet einen. */
+const exam=[
+ ['In welchem Jahr erschien meine Arbeit über den römischen Nachschubweg von Salona nach Delminium?',
+  ['Achtunddreißig.',1,'v|Richtig.'],
+  ['Neunundzwanzig.',0,'v|Neunundzwanzig war die erste Fassung. Damals noch ohne die Karten.','v|Die Karten habe ich erst nach meiner zweiten Reise gezeichnet. Ein Kollege in Leipzig nannte sie unentbehrlich.'],
+  ['Fragen Sie Frau Altarac.',1,'v|Wen?']],
+ ['Was lag unter dem Fries, den Sie hier freigelegt haben?',
+  ['Ein Hühnerstall.',0,'v|Hier stand ein Wachtturm, vier Meter im Quadrat. Ich habe ihn vermessen.','Haben Sie Steine gefunden?','v|Ich habe die Stelle gefunden, an der sie gelegen haben müssen.'],
+  ['Dieselbe Säule, die Sie gerade bewachen.',1,'v|Ich bewache nichts, Herr Soldo. Ich stehe.'],
+  ['Ein Wachtturm.',1,'v|Richtig. So steht es bei mir.']],
+ ['Und was macht einen guten Ausgräber aus?',
+  ['Eine gute Fotografin.',1,'v|Fotografieren kann jeder, der einen Finger hat.'],
+  ['Dass er weiß, was er sucht.',1,'v|Richtig.'],
+  ['Dass er zuhört.',0,'v|Zuhören, Herr Soldo, ist etwas für Sekretärinnen. Ein Ausgräber weiß, was er sucht. Sonst findet er, was da ist.','Das wäre furchtbar.','v|Es wäre vor allem nicht druckbar.']]
+];
+async function examine(){
+ const stell=(x,y,dir)=>{roomActors.e?.remove();return dress('e',x,y,.96,dir)},halte=n=>{roomActors.e._halt=n;pose(roomActors.e,n)};
+ await say('v|Drei, Herr Soldo. Sie haben noch nie alle drei beantwortet.');
+ wipe();stell(236,300,1);fit(roomActors.j,512,346);face(roomActors.j,-1);
+ for(let weit=0;;){
+  for(const [frage,...antworten] of exam){
+   const [,sieht,...zeilen]=antworten[await ask('v',frage,...antworten.map(a=>a[0]))];
+   if(sieht){
+    halte(3);await say(...zeilen);face(roomActors.v,-1);
+    await say(weit?'0|Er dreht sich um. Ester lässt den Haken los.':'0|Er dreht sich um. Ester fotografiert die Aussicht.');
+    weit=Math.max(0,weit-1);continue
+   }
+   halte(2);await say(...zeilen);sound(['metal','rattle','slide'][weit++]);
+   await say('0|'+[,'Hinter ihm setzt Ester den Haken an.','Hinter ihm dreht sich etwas im Stein.','Hinter ihm gibt der Stein etwas her.'][weit]);
+   if(weit<3)continue;
+   f.pillar=true;take('pin');take('hook');note('Veit hat mich geprüft, und ich bin durchgefallen. In der Zeit hat Ester den Achsstift aus der Säule geholt. Er hat nur auf mich geachtet.');
+   place(s.room,s.x,s.dir,true);
+   await say('0|Ester steht wieder an ihrem Platz. Ihre Hand ist zu.','v|Sie sind durchgefallen, Herr Soldo.','Zum zweiten Mal?','v|Damals habe ich beide Augen zugedrückt.','e|Er hat mich vier Minuten lang nicht gesehen. Das ist mehr, als ich für eine Belichtung brauche.');
+   return ENDE
+  }
+  if(await ask('v','Beginnen wir noch einmal. Jahreszahlen lagen Ihnen nie.','Ich bin so weit.','Einen Augenblick noch.')){
+   place(s.room,s.x,s.dir,true);
+   await say('Sobald ich recht habe, hört er auf zu reden.','e|Dann irr dich.');return ENDE
+  }
+ }
+}
+async function giveHook(){
+ await say('e|Mich hat er noch nicht einmal angesehen.','Das tut mir leid.','e|Mir nicht. Rede mit ihm. Lang.');
+ drop('hook');f.hookEster=true;sound('metal');
+ await say('e|Den Haken nehme ich. Du nimmst den Dozenten.');
+ return ENDE
+}
+/* Der zweite Weg. Ester hält den Hebel, bis der Motor hustet und Veit hinläuft. */
+async function showMotor(){
+ await say('v|Mit Vergnügen. Das Fräulein kann solange den Hebel halten. Da kann sie nichts falsch machen.','Frau Altarac.','v|Wie bitte?');
+ if(f.hookEster){f.hookEster=false;take('hook')}
+ f.free=true;sound('motor');place(s.room,s.x,s.dir,true);await wait(settings.fast?500:1500);sound('rattle');
+ await say('0|Der Motor hustet und geht aus.','v|Sagen Sie ihr, links ist mehr, Herr Soldo.','e|Links war aus. Ich habe nachgesehen.');
+ note('Ester hält den Hebel an Veits Motor. Er läuft, solange sie es nicht will. Vor der Säule steht jetzt niemand mehr.');
  return ENDE
 }
 async function oldWinch(k){
@@ -86,10 +154,15 @@ async function oldWinch(k){
  readyRig(false);
 }
 async function descend(k){
+ const frei=f.pillarNo&&!f.pillar&&!f.free&&!f.hookEster&&!f.rig;
+ if(k==='hook')return frei?giveHook():say('e|Heb ihn auf. Deine Mutter zählt nach.');
  if(k==='photo')return say('e|Vom Hang aus war das alles viel weiter weg. Im Sucher hast du bequem unter meinen Fingernagel gepasst.','Ich weiß, wo du darauf hinauswillst.','e|Zumindest damals warst du ganz leicht im Zaum zu halten.');
  if(k==='ledger')return say('e|Die Zeile für den dritten November ist zweimal unterstrichen. Am dritten hast du damals deine erste Vorlesung gehalten.','Es waren acht Leute da. Einer musste den Saal abschließen.');
- if(!f.rig)return say(f.dora?'e|David hat mit zwölf den Kirschbaum im Hof angezündet. Als er herunterfiel, hat er laut gelacht. Gerade habe ich ihn wieder lachen hören.':'e|Als ich das letzte Mal hier stand, hörte man bis oben, wenn im Korb einer ein Streichholz anriss. Jetzt hört man jeden Stein einzeln fallen.');
- await say('e|Ich wiege weniger.','Und wer von uns hat den Korb schon einmal wieder heraufgeholt?','e|Das war ein Huhn, Jakov.','Du hast es unversehrt hochgebracht.','e|Das war die Abmachung mit dem Huhn. Die gilt auch für dich.');
+ const zuvor=f.dora?'David hat mit zwölf den Kirschbaum im Hof angezündet. Als er herunterfiel, hat er laut gelacht. Gerade habe ich ihn wieder lachen hören.':'Als ich das letzte Mal hier stand, hörte man bis oben, wenn im Korb einer ein Streichholz anriss. Jetzt hört man jeden Stein einzeln fallen.';
+ if(frei)return talk('e','ruin.e',zuvor,()=>[['saeule','Er lässt mich nicht an die Säule.',giveHook]],{gehen:'Ich komme gleich wieder.'});
+ if(!f.rig)return say(f.hookEster?'e|Frag ihn etwas. Ich brauche nur seinen Rücken.':f.free?'e|Beeil dich. Links ist nicht mehr viel.':'e|'+zuvor);
+ if(f.traded)await say('e|Er hat dich gefragt.','Ja.','e|Eine Seite. Falls mich einer fragt.');
+ await say('e|Ich wiege weniger.','Und wer von uns hat den Korb schon einmal wieder heraufgeholt?','e|Das war ein Huhn, Jakov.','Du hast es unversehrt hochgebracht.','e|Das war die Abmachung mit dem Huhn. Die gilt auch für dich.','Was brauchst du?','e|Dass du das Seil zweimal prüfst.');
  await montage([clip('ruin','climb','Unter dem Schachtrand','Das Seil springt aus der Führung. Jakov greift zu. Als der Korb wieder stillhängt, klebt seine rechte Hand am Hanf.',4700),clip('lake','breath','Am Roten See','Ester wirft ihr Halstuch hinterher. Unten bindet er es genau so um die Hand, wie sie es vor vierzehn Tagen fotografiert hat.',4900)]);
  place('lake',29,1);note('Das Halstuch um meine Hand. Jetzt sehe ich aus wie der Mann auf Esters Foto. Über mir ist der Korb schon wieder unterwegs.');badge();
 }
@@ -97,12 +170,17 @@ function ruin(){
  hot('hole','Verschütteter Eingang',0,0,0,0,0,'Horchen',signalDora,'Im Staub sind die Abdrücke von zwei Knien. Darunter ein Stück abgebrannte Zündschnur.');
  hot('pillar','Säule am Schacht',0,0,0,0,0,'Abtasten',async k=>{
   if(f.pillar||f.rig)return say('Aus der Bohrung rieselt noch feiner Staub. Den hatte Veit bis unter die Fingernägel.');
+  if(!f.free){
+   const zuerst=!f.pillarNo;f.pillarNo=true;
+   return say('v|Die Säule ist baufällig. Ich würde ungern Ihren Nachruf schreiben.',...(zuerst?['Im Loch steckt ein runder Eisenkopf. Er steht genau davor.']:[]))
+  }
   if(k!=='hook')return say('Tief im Loch steckt ein runder Eisenkopf. Ich komme gerade mit der Fingerkuppe daran. Die ist jetzt voller Schmierfett.','Mit etwas Langem, Flachem käme ich dahinter.');
   f.pillar=true;take('pin');sound('metal');await say('Ein Dreh mit dem Haken und das Ding kullert mir direkt in die Hand. Ein Achsstift.','e|Wie alt?','Gestern hat ihn noch jemand geschmiert.');
+  place(s.room,s.x,s.dir,true);
  },'In einer alten Bohrung blinkt Metall. Eine schmale Rille läuft von dort den Stein hinunter.','hook');
  hot('winch',f.traded?'Motorwinde':'Alte Seilwinde',0,0,0,0,0,'Drehen',oldWinch,()=>f.rig?'Die Zähne greifen sauber ineinander.':'Zwei leere Löcher an der Gabel. Fett am Rand, frisch und schwarz.','pin hook');
  if(!f.rig)npc('v',bargain,'Zwei Bleistifte, gleich lang, im Knopfloch das Parteiabzeichen. In Wien steckte dort immer eine Nelke.','ledger photo');
- npc('e',descend,'Sie hat die Kamera abgelegt. Das Halstuch trägt sie um das Handgelenk.','photo ledger');
+ npc('e',descend,()=>'Das Halstuch trägt sie um das Handgelenk. '+(f.rig?'Eine Hand liegt schon an der Winde.':'Veit hat noch kein einziges Mal zu ihr hinübergesehen.'),'photo ledger hook');
 }
 async function doorVoice(k){
  if(!f.anchor)return say('Unter meinem Absatz löst sich der Kies. Ich höre ihn noch springen, als ich schon wieder mit dem Rücken an der Wand stehe.','Ohne Seil gehe ich hier keinen Schritt weiter.');
@@ -117,6 +195,12 @@ async function doorVoice(k){
   await say('Zuerst die Kante. Vorsicht, es krümelt.','d|Das ist meine Hand, Herr Doktor. Au.','Etwas hängt fest.','d|Mein Mantel. Einen Augenblick.');sound('metal');
   await say('Ein Messingknopf. Der ist bis an meine Stiefel gerollt.','d|Den ziehe ich Ihnen von der Kaution ab.','Ich habe nie eine bezahlt.','d|Stimmt. Was meinen Sie, wie oft ich an Sie gedacht habe?');
   note('Als Dora das Brot durch die Fuge zog, sprang ihr ein Knopf vom Ärmel. Ein kleiner Anker, darunter ihre Initialen.');
+  sound('bread');
+  await say('0|Drinnen wird geteilt. Dora ruft auf wie aus einem Kassenbuch.','d|Blumau, Selma.','s|Aus Graz. Die letzten zwei Jahre waren wir aus Wien.','d|Blumau, Irma.','i|Ich bin die andere. Wir haben im Chor gesungen, bis er uns abbestellt hat. Seitdem üben wir unterwegs.',
+   'd|Lichtenau, Emil.','w|Uhrmacher. Zweiter Bezirk. Ihre Armbanduhr geht vier Minuten nach, Herr Doktor. Ich höre das bis hierher.','d|Lichtenau, Else.','x|Mein Mann stellt immer nur sich vor. Ich habe den Schlüssel von unserer Wohnung noch. Ich will nur, dass das jemand weiß.',
+   'k|Wer hungrig ist, komme und esse.','d|Das sagt man erst nächsten Freitag.','k|Ich übe.');
+  note('Selma und Irma Blumau aus Graz. Emil und Else Lichtenau aus Wien. Dora Winter. David. Ich habe die Namen zweimal nachgelesen.');
+  await say('d|Sagen Sie Frau Altarac, in Split ist ein Zimmer bezahlt. Ich bekomme das Geld nicht zurück.','Das müssen Sie ihr selbst sagen.','d|Ich sage es seit Februar.');
   return;
  }
  if(k==='hook')return say('d|Ach, der Schlangenkopf. Ihre Mutter hat mich damit einmal sehr bestimmt auf einen Fleck auf dem Tischtuch hingewiesen.');
@@ -144,7 +228,7 @@ function lake(){
 async function rescue(){
  drop('fixedHand');sound('lock');wipe('flash');
  await say('Das Gelenk gibt nach. Und jetzt macht jemand von der anderen Seite mit.','d|Da sind Sie ja.','Das war die längste Sperrstunde seit Wien.','d|Ach, Gott sei Dank. David hat mir die ganze Zeit Angst gemacht, Sie wären inzwischen erwachsen.');
- await montage([clip('ruin',f.traded?'motor':'winch','Die erste Fahrt','Als David aus dem Korb steigt, bekommt Ester zuerst seinen Schuh in die Arme. Dann ihren Vetter.',4300),clip('lake','rope','Die zweite Fahrt','Die beiden Schwestern singen auf dem Weg nach oben. Der Mann, der noch bei seiner Frau und Dora wartet, summt die zweite Stimme mit.',4500),clip('ruin','rope','Die dritte Fahrt','Das Ehepaar kommt oben an. Hinter den Männern an der Winde taucht Niko auf. Er springt in den leeren Korb.',4100)]);
+ await montage([clip('ruin',f.traded?'motor':'winch','Die erste Fahrt','Als David aus dem Korb steigt, bekommt Ester zuerst seinen Schuh in die Arme. Dann ihren Vetter.',4300),clip('lake','rope','Die zweite Fahrt','Selma und Irma singen auf dem Weg nach oben. Emil, der mit Else und Dora noch wartet, summt die zweite Stimme mit.',4500),clip('ruin','rope','Die dritte Fahrt','Emil und Else kommen oben an. Hinter den Männern an der Winde taucht Niko auf. Er springt in den leeren Korb.',4100)]);
  place('lake',29,1);dress('d',449,337,.95,-1);dress('n',615,302,1.03,-1);
  await say('n|Wenn du wüsstest, wie viel leichter du als Kind zu finden warst.','Wie hast du die sechs gefunden?','n|Jures Milchwagen steht seit Donnerstag bei mir im Hof. Zwischen den Kannen lag Mamas Kümmelbrot.','Du hast die Treppe gesprengt, Niko.','n|Ich habe gesagt, sie sollen warten, bis alle draußen sind.','d|Das haben Sie. Und gleich darauf haben Sie gesagt, dass der Wagen nicht mehr lange warten kann.');
  await say('n|Das rote Buch, Jakove. Wir haben noch Zeit.',f.traded?'Das Buch ist bei Veit. Seit einer Stunde schon.':'Du wirst dich diesmal an die Zahlen erinnern müssen.','n|Weißt du, was ein Semester in Wien kostet?',f.cow?'Eine Kuh. Ich weiß es seit Dienstag.':'Du hast jede Quittung aufgehoben, nicht wahr?');

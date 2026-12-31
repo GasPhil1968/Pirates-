@@ -11,14 +11,58 @@ Object.assign(inventory,{
 
 async function mostarStart(){
  sound('truck');
+ await say('0|Von der Brücke her wird gesungen.');
  note('27. März, Mostar. In Belgrad hat das Militär die Regierung gestürzt. Hier am Fluss schließt Niko den Hof. Ibro hat noch den Schlüssel.');
  if(f.warned)await say('p|Wenn ein gewisser Herr aus Paris kommt, soll ich mich taub stellen.','Wie viel zahlt mein Bruder dafür?','p|Wie bitte?','e|Ich dachte, er erwartet uns beim Tabakladen.','Mein Bruder lässt sich ungern überraschen.','e|Das habt ihr gemeinsam.');
  else await say('p|Dein Bruder hat einen Boten am Bahnhof stehen. Der sucht seit zwei Stunden einen großen Herrn in einem französischen Anzug.','e|Da hat sich der Umweg durch die Gärten ja gelohnt.','Der Anzug ist aus Travnik.','p|Dann hatte der Mann sowieso keine Aussicht auf Erfolg.');
  await say('p|Seit heute früh heißt es, die Armee holt sich alle Wagen. An der Brücke wartet ein Deutscher, der behauptet, sie gehören ihm.','Und Niko?','p|Lässt mich nachsehen, ob wir genug Benzin für beide haben.','Ester hat am Samstag einen unserer Wagen am Roten See gesehen. Wir vermissen sechs Menschen.','p|Seit einundzwanzig Jahren bin ich hier der Mann für die Pakete. Bis Feierabend wäre ich das gern noch.');
 }
 
+/* Drei Minuten mit Sarajevo. Privat verbindet heute niemand. Also braucht es eine Sendung
+   aus dem Frachtblock oder eine Störung in der Leitung, die Anka beobachtet. */
+const needs=()=>{f.mAsk=true;return say('e|Du hast dir das gemerkt.','Ich höre mir die ganze Antwort an.','e|Drei Minuten mit Sarajevo. Und dass du in der Zeit nichts sagst.')};
+async function yardPhone(){
+ if(f.mCall)return say('Der Hörer hängt wieder am Haken. Ester hat ihn sehr leise eingehängt.');
+ if(!f.mAsk)return say('Ich halte den Hörer in der Hand und weiß nicht, wen ich anrufen soll.','e|Ich schon.');
+ if(!f.mPhone){f.mPhone=true;await say('p|Privat verbinden die heute keinen, Jakove. Dienst und Fracht, sonst nichts.')}
+ sound('kurbel');await wait(settings.fast?500:1300);
+ const a=await ask('z','Mostar. Dienst oder Fracht?','Privat. Nach Sarajevo.',f.mBale?'Fracht. Ein Ballen Baumwolle nach Sarajevo.':'Fracht. Nach Sarajevo.','Dienst. Hauptpost Sarajevo, Anka Marić.','Ich rufe später noch einmal an.');
+ if(a===3)return sound('auflegen');
+ if(a===0){await say('z|Privat ist heute nichts frei.');return sound('auflegen')}
+ if(a===1&&!f.mBale){await say('z|Welche Sendung?','Das suche ich noch heraus.','z|Dann melden Sie sich, wenn Sie es wissen.');return sound('auflegen')}
+ if(a===1)await say('z|Was ist damit?','Die Empfängerin muss selbst an den Apparat.','z|Drei Minuten.');
+ else await say('a|Marić. Sie sind kein Dienst, Herr Doktor.','Es ist für Frau Altarac.','a|Dann hat die Leitung nach Mostar jetzt eine Störung. Sie dauert drei Minuten. Ich beobachte sie.');
+ wipe();roomActors.e?.remove();dress('e',208,378,.95,-1);fit(roomActors.j,274,396);face(roomActors.j,-1);
+ f.mCut=await zuhoeren([
+  '0|Ester hält die Hand über die Muschel.','e|Unser Telefon steht im Atelier. Im Haus hat nur die Apotheke eins.',
+  'e|Hier Ester Altarac. Können Sie meine Mutter holen? Zweiter Stock.','p|Eine Minute ist herum.','e|Sie muss zwei Treppen herunter.',
+  ['e|Mama? … Ja, ich esse. … David? Der ist unterwegs. Ja, mit Mantel.','#bus'],'#bus',
+  ['e|Mama, am Samstag fährt hier ein Autobus ans Meer. Ich will, dass du … Nein. Nicht zu Besuch.','#wann'],'#wann',
+  ['e|Ich weiß, wann Pessach ist.','#satz'],'#satz',
+  ['e|… „Trokar kazal, trokar mazal.“ Das hast du selbst immer gesagt. … So hast du es nicht gemeint.','#stuehle'],'#stuehle',
+  'e|Dann stell zwei Stühle mehr hin. … Ich weiß noch nicht, für wen.','p|Drei Minuten.','e|Kedate en buena ora, Mama.','0|Sie hängt den Hörer ein.'
+ ],['Ester, wenn …','e|Nein, Mama. Das war niemand.']);
+ sound('auflegen');f.mCall=true;
+ note('Ihre Mutter verreist nicht vor Pessach. Ester hat ihr nicht gesagt, dass David verschwunden ist.');
+ await say('e|Sie hat aufgelegt, damit es nicht teurer wird.','e|Vor Pessach verreist man nicht. Das war die Auskunft.');
+ await talk('e','truck.e','',afterCall,{gehen:'Nicht weiter fragen.'});
+ if(f.yDriver)return startChapter(5);
+ place(s.room,s.x,s.dir,true)
+}
+const afterCall=()=>[
+ ['satz','Und der Satz dazwischen?',()=>say('e|Wer den Ort wechselt, wechselt das Glück. Dora hat sie einmal gefragt, ob das ein Rat ist.','Und?','e|Sie hat gesagt, es ist eine Warnung.')],
+ s.asked['truck.e.satz']&&['schluss','Und was hast du am Schluss gesagt?',()=>say('e|Bleib in guter Stunde. Das sagt, wer geht.')],
+ s.asked['truck.e.schluss']&&['ganz','War das die ganze Antwort?',async()=>{
+  if(f.mCut)await say('e|Mehr Minuten waren es nicht.');
+  else await say('e|Nein. Ich habe ihr nicht gesagt, dass David weg ist.','e|Für sechs kenne ich die Strecke. Für zwei Frauen aus Sarajevo habe ich sie nie ausgerechnet.');
+  return ENDE
+ }]
+];
+
 function mostarQuestion(){
  const who='Welcher Wagen war am See?',cargo='Was hat Niko überhaupt abgerechnet?',son='Wessen Zukunft hängt an diesen vierhundert Kilo?',load='Was ist in Wagen 17 zurückgeblieben?';
+ if(f.mAsk&&!f.mCall)return ['Wie erreicht Ester ihre Mutter?','Blättere im Frachtblock weiter und melde am Wandapparat den Ballen Baumwolle an. Oder verlange Anka in der Hauptpost.','Dienst und Fracht gehen durch. Nach der Leerfahrt steht im Frachtblock eine ganz gewöhnliche Sendung.'];
+ if(f.yDriver)return ['Was braucht Ester?','Sprich Ester im Hof an und frage sie, was sie braucht.','Auf der Bank in Sarajevo hat sie mir gesagt, welche Frage sie hören will.'];
  if(!f.fender)return [who,'Benutze Esters Foto am hellen Kotflügel des Lastwagens.','Ein schlechtes Stück Handarbeit erkennt der Urheber selbst nach Jahren.'];
  if(!got('bill')&&!f.weighed)return [cargo,'Nimm im Waaghaus den Frachtbrief vom Tisch.','Ibro muss auch für leere Fahrten Buch führen.'];
  if(!f.weighed)return [cargo,'Halte den Frachtbrief an die brennende Lampe oder zeige ihn Ester.','Manche Schrift besteht aus winzigen Schatten.'];
@@ -57,6 +101,7 @@ async function coastLight(viaCamera){
 
 async function coastIbro(k){
  if(k==='tickets'){
+  if(f.yDriver)return say('p|Mehr weiß ich nicht. Und das war schon zu viel.');
   const a=await ask('p','Gefunden ist etwas anderes als gegeben. Das kann ich jetzt sogar deinem Bruder schwören.','Erzähl mir von der Fahrt.','Wie geriet dein Junge da hinein?','Wer hat den Wagen bezahlt?');
   if(a===1)await say('p|Er saß zu Hause über seinen Vokabeln. Niko hat eine ganze Lage Blankoscheine von ihm unterschreiben lassen. Einer für jeden Tag seiner Lehre.','Wie lange geht die noch?','p|Gestern hätte ich gesagt, noch zwei Jahre.');
   if(a===2)await say('p|Dora hat mich bezahlt. Und ehe ich den Lohn in die Tasche stecken konnte, hatte sie mir schon die diesjährige Steuer abgezogen.','e|Dann hat sie dich gern. Bei mir rechnet sie bis ins nächste Jahr.');
@@ -73,7 +118,8 @@ async function coastIbro(k){
    'p|Hinter Široki Brijeg. Er brauchte nur in Imotski anzurufen. Da stehen seine Leute samstags sowieso und warten auf die Kisten.');
   await say('p|Ich saß am Steuer. Dora und die fünf anderen hinten. Kurz vor dem See stand ein Wagen quer. Dora hat die Männer deines Bruders erkannt.','Und die sechs?','p|Alle runter. Da war ein Weg in den Büschen. Ich bin zum See weiter, damit seine Männer mir folgen.','e|Wie lange warst du weg? Als ich ankam, stand dort bloß der Wagen.','p|Eine Viertelstunde. Ich lag hinter der Mauer und hab meiner Frau im Geist schon alles gebeichtet, sogar die Sache mit dem Kegelabend.','Was hatten die Männer gegen Dora?','p|Sie macht ihm seit dem Herbst die Bücher. Dabei hat sie entdeckt, dass für jeden Laster zweimal Geld kommt. Von diesem deutschen Erzankäufer Veit und von einem Büro in Zadar.','e|Seit Samstag fehlt von allen sechs jede Nachricht.','p|Heute früh kam ein Telegramm aus Split. Pension Jadran. Dora und ihre Begleiter hätten dort am Sonntag die Zimmer bezogen.','Ich hätte den Fall für meinen Vortrag in Sarajevo gebrauchen können.','e|Welchen Teil?','Über den Wert einer schriftlichen Quelle, sobald ein zweiter Zeuge auftaucht.');
   f.yDriver=true;
-  await startChapter(5);return
+  if(f.mCall)return startChapter(5);
+  return say('e|Eines noch, bevor wir fahren.','Ja?','e|Auf der Bank habe ich dir gesagt, was du mich fragen sollst.')
  }
  if(k==='weight'){
   if(f.yTrust)return say('p|Den Rest meines Lebens kann ich auch ohne diese Zahlen auswendig.');
@@ -111,9 +157,10 @@ function yard(){
   await say('Der Flicken stimmt bis auf die schiefe Kerbe unter der letzten Niete. Innen ist die Siebzehn ins Blech geschlagen.','p|Dein Bruder ist damals einen ganzen Tag lang ohne Haube herumgefahren. „Schau, was mir der Kleine gemacht hat.“','Er hat mich nie auch nur in die Nähe der Werkstatt gelassen.','p|Er hat die Werkstatt gern. Dich hat er lieber gehabt.');
  },'Im hellen Blech sieht man jede Delle. Die Nummer am Kühler fehlt.','photo');
  hot('bill','Frachtblock',13,79,14,11,24,f.weighed||got('bill')?'Blättern':'Nehmen',async()=>{
-  if(f.weighed||got('bill'))return say('Auf der nächsten Seite steht „ein Ballen Baumwolle“. Manchmal gibt es hier auch einen ganz gewöhnlichen Dienstag.');
+  if(f.weighed||got('bill')){f.mBale=true;return say('Auf der nächsten Seite steht „ein Ballen Baumwolle“. Manchmal gibt es hier auch einen ganz gewöhnlichen Dienstag.')}
   take('bill');sound('paper');await say('„Wagen 17. Leerfahrt nach Imotski. 2.860 Kilo.“ Niko hat am Samstag selbst unterschrieben.','e|Der Chef persönlich? Für einen leeren Wagen?','Er unterschreibt sonst nur, was Geld bringt.','e|Und quer durch seinen Namen läuft ein Schnitt.','Nur eine Rille. Da ist jemand mit einer sehr harten Feder drübergefahren.');
  },'Die obere Seite wellt sich unter der Unterschrift.');
+ hot('apparat','Wandapparat',0,0,0,0,0,'Telefonieren',yardPhone,'Ein Apparat für den ganzen Hof. Der Hörer riecht nach Öl, die Muschel nach Tabak.');
  hot('yLamp','Stalllaterne',pcX(85),pcY(169),pcX(66),pcY(85),[227,360],'Anfassen',async k=>{
   if(k==='bill')return coastLight(false);
   if(k==='weight')return say('Der zweite Schriftzug hebt sich selbst im schwachen Licht vom Papier ab.');
@@ -146,6 +193,9 @@ function yard(){
   if(k==='tickets')return say('e|David sammelt Fahrscheine. Nach jeder Reise schickt er mir einen. Inzwischen kann ich an der Form des Lochs erkennen, welcher Schaffner Dienst hatte.');
   if(k==='weight')return say('e|Man kann sechs Menschen so schwer machen, dass in einem ganzen Land kein Platz mehr für sie ist. Dann schreibt einer „leer“ auf einen Zettel.');
   return talk('e','truck.e','Ganz schön kalt hier, sobald die Sonne hinter den Dächern ist.',()=>[
+   !f.mAsk&&['brauchst','Was brauchst du?',needs],
+   ...(f.mCall?afterCall():[]),
+   ['freude','Freust du dich nicht?',()=>say('e|Doch. Die da drüben riskieren einen Krieg, und ich finde es richtig.','e|Und ich rechne aus, wie weit es von hier bis zum Meer ist.')],
    ['see','Was war am See, bevor du den Wagen gefunden hast?',()=>say('e|Ein Wagen ohne Licht ist an mir vorbeigefahren. Ich habe so viel Staub geschluckt, dass ich erst wieder atmen konnte, als ich am Wasser war.','Hast du jemanden erkannt?','e|Ich habe gehofft, dass David hinten sitzt und mir die Zunge herausstreckt. Es war niemand zu sehen.')],
    ['abend','Erinnerst du dich an unseren letzten Abend hier?',()=>say('e|Du hast mit einem Jungen gewettet, dass du von der Brücke springst.','Ich hatte den Anzug schon ausgezogen.','e|Du hast ihm dann fünf Dinar dafür gegeben, dass er es niemandem erzählt.','Vier.','e|Er wollte mir die Geschichte für drei verkaufen.')],
    ['vertrauen','Wem vertraust du auf diesem Hof?',()=>say('e|Ibro. Er hatte David zum Bajram versprochen, ihm einen Drachen zu bauen.','Hat er sein Wort gehalten?','e|Er hat ein Telegramm nach Wien geschickt. „Fenster auf.“ Zwei Minuten später war das Ding da. Mit dem Postboten.')]

@@ -12,6 +12,7 @@ async function resumeOld(){
 }
 function objective(){return [,museumQuestion,mahaObjective,pressObjective,mostarQuestion,splitQuestion,homeQuestion,hillQuestion][s.ch]()}
 function refusal(held,z){
+ if(f.epi)return 'Nicht jetzt.';
  if(z.verb==='Gehen')return 'Auf Reisen bleibe ich gern in der Nähe meines Gepäcks.';
  if(z.verb==='Ansprechen')return ({
   e:'Ich kenne den Blick. Der nächste Satz kostet mich den Rest meiner Würde.',
@@ -34,6 +35,7 @@ function refusal(held,z){
  return ['Ein Versuch. Kein besonders denkwürdiger.','Das wäre ein interessanter Eintrag für die Schadensmeldung.','Das lasse ich lieber, bevor jemand fragt, was ich da tue.','Meine erste Idee war besser. Ich wünschte, ich wüsste sie noch.','Kein Halt. Das rutscht mir sofort wieder aus der Hand.'][(held.length*2+z.id.charCodeAt(0))%5]
 }
 async function combine(a,b){
+ if(f.epi)return say('Das bleibt, wie es ist.');
  const test=[,museumCombine,mahaCombine,pressCombine,mostarCombine,splitCombine,homeCombine,hillCombine][s.ch];
  const reply=test?.(a,b);if(reply)return reply;
  const keys=[a,b];

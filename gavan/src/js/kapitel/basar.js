@@ -134,8 +134,27 @@ async function post(k){
  if(f.mhTrust===1)await say('r|Heute früh hätte ich dir für diesen einen Satz mein Kaffeehaus gegeben. Nun bin ich froh, dass wir uns erst nachmittags begegnet sind.');
  f.mhWet=true;take('mhSlip');
  await say('Das Papier ist steif wie ein Brett. Die ganze Hülle klebt am Inhalt.','r|Sein erster selbst geklebter Umschlag. Der Mann hat genug Leim für eine Kommode genommen.');
+ await say('r|Fach elf ist frei. Sag das Ester.','Für wen?','r|Das weiß sie.');
  note('Hamdijas blauer Brief ist an den Rändern so fest verklebt, dass das Papier beim Öffnen reißt.')
 }
+/* Das Radio gegenüber. Beginnt von selbst, sobald Jakov nach Hamdijas Aussage wieder
+   im Kaffeehaus steht. */
+window.mahaArrival=async function(){
+ if(s.room!=='cafe'||!f.mhWitness||f.mhRadio)return;
+ f.mhRadio=true;S.scene('cafe-radio');
+ await say('0|Aus dem Fenster gegenüber liest eine Männerstimme.','Warum sagt drüben keiner etwas?','r|Weil einer vorliest. Sie haben in Wien unterschrieben.','r|Mach die Tür zu, Jakov.');
+ sound('door');
+ await say('r|Ich sage dir das einmal. Ich habe Angst. Nicht vor dem Krieg. Vor dem, was danach im Amt sitzt.','Vielleicht bleibt es bei der Unterschrift.',
+  'r|In Wien hat es mit Unterschriften angefangen. Eine Frau von dort hat es mir aufgezählt, hier am Tisch.',
+  'r|Erst der Laden. Dann die Wohnung. Dann ein Schreiben, man soll sich melden, mit einem Koffer.','Und dann?',
+  'r|Im Februar sind Züge nach Polen gefahren, sagt sie. Mit alten Leuten. In Orte, die sie auf keiner Karte gefunden hat.','Und die Fächer?',
+  'r|Wer wegläuft, verliert zuerst die Adresse. Dann kann ihm keiner mehr schreiben. Also haben sie meine.',
+  s.asked['cafe.r.post']?'Du hast gesagt, es ist wegen der Stelle.':'Ich dachte, es ist wegen der Stelle.',
+  'r|Das sage ich allen. Für zwei stimmt es auch.','r|Wenn einer seinen Brief abholt, weiß ich, dass er noch da ist.','Und wenn keiner kommt?','r|Dann hebe ich ihn auf.');
+ S.stop();S.scene('cafe');sound('shutter');
+ await say('0|Das Radio bricht mitten im Satz ab. Drüben schließt jemand das Fenster.','r|Mach die Tür wieder auf. Es kommt noch einer wegen Fach neun.');
+ note('Rahelas Fächer sind Adressen für Leute, die keine mehr haben.')
+};
 async function steam(){
  f.mhOpen=true;drop('mhSlip');take('mhBlot');sound('steam');
  await say('Der Leim gibt nach. Vom Papier löst sich die oberste Schicht. Auf dem Löschblatt steht noch eine ganze Zeile. Verkehrt herum.',
@@ -228,7 +247,7 @@ async function camera(k){
  if(bronze)await say('Das Ding hängt an der Öse. Nun bleibt der Verschluss offen.',
   'e|Ist das unsere Bronze?',
   'Du hattest von Anfang an recht. Sie hat nur darauf gewartet, jemandem zur Hand zu gehen.',
-  'e|Den Satz streichen wir aus dem Bericht.');
+  'e|Den Satz streichen wir aus dem Bericht.'),bereut('deutung');
  else await say('Der Haken sitzt, der Hammer zieht den Hebel nach unten.',
   'e|Der Hammer kommt mir bekannt vor.',
   'Hamdija hat ihn mir geliehen.',
@@ -246,7 +265,7 @@ async function bath(k){
  if(k==='photo'||k==='mhProof')return say('Schon fixiert. Davon wird mein Gesicht höchstens sauberer.');
  if(k!=='mhSleeve'){
   if(f.mhPrint)return say('Im Wasser treibt ein Faden. Ich habe ihn beim letzten Mal für einen Riss im Fels gehalten.');
-  return say('Ester beschriftet jede Schale mit dem Namen einer Tante.','e|Tante Lea, Tante Matilda und Tante Berta.','Warum ausgerechnet Berta?','e|Bei ihr musste ich mir immer die Hände waschen.');
+  return say('Ester beschriftet jede Schale mit dem Namen einer Tante.','e|Tante Lea, Tante Matilda und Tante Rena.','Warum ausgerechnet Rena?','e|Bei ihr musste ich mir immer die Hände waschen.');
  }
  f.mhPrint=true;drop('mhSleeve');sound('develop');
  await say('Zuerst die Tür. Unter dem Beschlag kommt etwas Helles …',
@@ -315,6 +334,8 @@ async function rahela(k){
   ['post','Warum dürfen die Leute hier Post empfangen?',()=>say('r|Wenn bei dir zu Hause jemand erfährt, dass du woanders Arbeit suchst, kostet dich das womöglich deine Stelle.',
    'Und bei dir fällt es nicht auf?',
    'r|Bei mir fällt vor allem auf, wenn einer nicht kommt.')],
+  f.mhRadio&&['zeit','Wie viel Zeit bleibt?',()=>say('r|„Purim, Purim lanu. Pesah a la manu.“ Das hat meine Großmutter gesagt, wenn einer dachte, er hat noch Zeit.','Und was heißt es?',
+   'r|Purim ist da, und Pessach steht schon vor der Tür. Gemeint ist, fang an.')],
   f.mhMessage&&['schreiben','Wann hat Hamdija bei dir schreiben gelernt?',()=>say('r|Letzten Herbst. Er wollte seiner Enkelin schreiben können, ohne dass seine Tochter ihm die Sätze glättet.',
    'Ist das so schlimm?',
    'r|Schon. Ein Mann, der beim Fluchen dreimal Luft holt, unterschreibt auf einmal mit „Hochachtungsvoll“.')]
@@ -374,6 +395,10 @@ async function hamdija(k){
  ])
 }
 async function ester(k){
+ if(f.mhWet&&!f.mhEleven){
+  f.mhEleven=true;
+  await say('Rahela sagt, Fach elf ist frei.','e|Ich habe eine Adresse, Jakov.','Die Frau aus Wien hatte auch eine.','e|Hat Rahela das gesagt oder du?','Rahela.','e|Das dachte ich mir.')
+ }
  if(k==='mhSlip')return say('e|Der Brief ist für mich? Er fühlt sich an wie ein Ziegelstein.','Der Umschlag hält das Papier zusammen.','e|Dann darfst du in meinem Namen den Umschlag ruinieren.');
  if(k==='mhBlot')return mirror('studio');
  if(k==='mhProof')return inspect();

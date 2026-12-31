@@ -14,7 +14,7 @@ Phase 1 und 2 sind gebaut und geprüft (siehe [CHANGELOG.md](CHANGELOG.md)). Die
 | 4 | Darf etwas vor dem 25. März spielen? | Ja, zweimal, beides verlangt der Auftrag: der Auftakt am 22. März und die Rückblende in den Sommer 1937. | Beides nur erzählt. |
 | 5 | Wer schlägt den Weg „Allein“ vor? | Ester. Sie fährt allein, weil eine Frau mit Kamera weniger auffällt als ein Paar mit einer Frage. | Jakov. Dann ließe er sie wieder stehen, und genau davon handelt Phase 3. |
 | 6 | Wie viele Kapitel? | Acht, dazu Auftakt, Zwischenspiel und Epilog. | Rettung und Höfe als zwei Kapitel, dann neun. |
-| 7 | Heißen die vier Lindner und Marbach? | Ja, wenn in den Opferdatenbanken von DÖW und Yad Vashem niemand mit genau diesen Namen und dieser Geschichte steht. Meine Suche fand niemanden, die Datenbanken selbst konnte ich nicht öffnen. | Andere Namen von dir. |
+| 7 | Heißen die vier Lindner und Marbach? | Nein. In den Opferdatenbanken stehen eine Selma Lindner aus Wien und eine Elsa Marbach aus demselben zweiten Bezirk. Die Schwestern heißen jetzt **Blumau**, das Ehepaar **Lichtenau**. Unter diesen vier Namen steht weder beim [DÖW](https://www.doew.at/personensuche) noch bei [Yad Vashem](https://collections.yadvashem.org/en/names) jemand, gesucht am 31. Dezember 2026. | Andere Namen von dir. |
 | 8 | Wie werden die Quellen geprüft? | Erledigt. Nach der Netzfreigabe habe ich die wichtigsten Seiten am Original gelesen, siehe [7.1](#71-wie-sicher-ist-das-alles). | Jemand bei euch prüft die Liste in [Abschnitt 7](#7-historische-grundlage). |
 | 9 | Wer liest die vier spaniolischen Sätze? | Eine Fachperson, einmal, vor der Veröffentlichung. Die Sätze stammen aus Sarajevoer Quellen, aber aus zwei Schreibweisen. | Alle Sätze auf Deutsch, mit „auf Spaniolisch“ im Text. |
 
@@ -192,7 +192,7 @@ Feldbuch: „‚Wer hungrig ist, komme und esse.‘ So beginnt Esters Geschichte
 
 Feldbuch: „Rahelas Fächer sind Adressen für Leute, die keine mehr haben.“
 
-Die Frau aus Wien ist Else Marbach. Wer aufpasst, erkennt sie in Kapitel VII an ihrem Wohnungsschlüssel.
+Die Frau aus Wien ist Else Lichtenau. Wer aufpasst, erkennt sie in Kapitel VII an ihrem Wohnungsschlüssel.
 
 Zeitungen erzählen, Radio Belgrad habe den Vertragstext mit einem Trauermarsch unterlegt. Auf der Seite des serbischen Rundfunks steht davon nichts, und die Artikel schreiben voneinander ab. Deshalb kommt die Musik im Spiel nicht vor.
 
@@ -510,19 +510,19 @@ Antworten, die auf Ester oder die Säule zeigen, zählen wie richtige: Veit scha
 
 **Sechs Stücke Brot** · Am Türspalt, wenn das Brot durchgereicht wird. Dora liest die Namen aus dem Kopf vor wie ein Kassenbuch. Auf Listen standen diese Leute bisher nur, wenn ihnen etwas genommen wurde. Auf dieser bekommen sie etwas.
 
-> **Dora** Lindner, Selma.  
+> **Dora** Blumau, Selma.  
 > **Selma** Aus Graz. Die letzten zwei Jahre waren wir aus Wien.  
-> **Dora** Lindner, Irma.  
+> **Dora** Blumau, Irma.  
 > **Irma** Ich bin die andere. Wir haben im Chor gesungen, bis er uns abbestellt hat. Seitdem üben wir unterwegs.  
-> **Dora** Marbach, Emil.  
+> **Dora** Lichtenau, Emil.  
 > **Emil** Uhrmacher. Zweiter Bezirk. Ihre Armbanduhr geht vier Minuten nach, Herr Doktor. Ich höre das bis hierher.  
-> **Dora** Marbach, Else.  
+> **Dora** Lichtenau, Else.  
 > **Else** Mein Mann stellt immer nur sich vor. Ich habe den Schlüssel von unserer Wohnung noch. Ich will nur, dass das jemand weiß.  
 > **David** Wer hungrig ist, komme und esse.  
 > **Dora** Das sagt man erst nächsten Freitag.  
 > **David** Ich übe.
 
-Feldbuch: „Selma und Irma Lindner aus Graz. Emil und Else Marbach aus Wien. Dora Winter. David. Ich habe die Namen zweimal nachgelesen.“
+Feldbuch: „Selma und Irma Blumau aus Graz. Emil und Else Lichtenau aus Wien. Dora Winter. David. Ich habe die Namen zweimal nachgelesen.“
 
 **Das siebte Bett** · Gleich danach.
 
@@ -1186,3 +1186,16 @@ Nach jeder Phase laufen alle Prüfungen, es gibt einen Eintrag in `CHANGELOG.md`
 | 2.3 Das Radio gegenüber | Trauermarsch unter dem Vertragstext | nur die Stimme | nicht belegt, siehe 7.1 |
 | 2.9 Schlusstafel 7 | „mehr als dreitausend Flüchtlinge“ | „rund achttausend Menschen“ | Zahl nach der Quelle berichtigt |
 | 2.9 Anruf aus Sarajevo | kurz nach halb acht | kurz vor acht | Der Angriff auf Rajlovac war um 7.30 Uhr. |
+| Alle Szenen | Regieanweisungen | Zeilen des Erzählers, kursiv im Sprechkasten | Sonst weiß der Spieler nicht, was gerade geschieht. |
+| 2.2 Die Folianten | stehen „neben der Tür“ | „hier vorn“ | So liegen sie im gemalten Bild. |
+| 2.4 Die Bank | Ester zählt Jakovs Entschuldigungen | Gezählt wird, was er in I bis III wirklich gesagt hat. Üblich sind drei bis fünf, möglich drei bis acht. | Die Zahl soll stimmen. |
+| 2.5 Drei Minuten | nur das Gespräch | dazu Überleitungen: wen Jakov anrufen will, „Welche Sendung?“, was nach dem Auflegen geschieht, und „Eines noch, bevor wir fahren.“, wenn das Telefonat noch fehlt | Der Anruf geht vor oder nach der Leerfahrt. |
+| 2.5 Feldbuch | ein Schritt | zwei: erst „Was braucht Ester?“, dann der Anruf | Das Versprechen von der Bank ist selbst ein Schritt. |
+| 2.6 Das Passbild | Laken aus der Wäschetruhe | aus dem Wäschekorb | Gemalt ist ein Korb auf einer Kommode. |
+| 2.6 Der Platz fürs Bild | drei falsche Plätze | dazu „Das Licht stimmt. Die Schlüssel nicht.“ und „Da steht der Hauptmann. Mit Zeitung.“ | Beide Antworten zeigen auf je eine Lösung. |
+| 2.7 Die Kammer | Jakov kann etwas sagen | „Mama, vielleicht …“, und Kata: „Das Holz holt sich nicht von allein, Jakove.“ | Wer hineinredet, hört den Rest nicht. |
+| 2.8 Ankunft am See | „Da hat es geklopft.“ | „Hat es da eben geklopft?“ | Jakov nennt es Esters Frage. |
+| 2.8 Drei Fragen | drei Runden | Jede falsche Antwort bringt Ester einen Schritt weiter, jede andere kostet einen. Nach drei Fragen fängt Veit von vorn an, solange Jakov will. | So kann nichts verloren gehen. |
+| 2.8 Der zweite Weg | Ester am Motor | Jakov bittet Veit, ihn vorzuführen. Der Motor steht deshalb von Anfang an neben der Winde. | Der Spieler muss den Weg sehen können. |
+| 2.8 Sechs Namen | Lindner und Marbach | Blumau und Lichtenau | siehe [Entscheidung 7](#entscheidungen) |
+| 2.9 Drei Angebote | nur Ester spricht | Dora, Kata, Vuk, David und Niko haben je einen Satz | Sie stehen im Raum und lassen sich ansprechen. |

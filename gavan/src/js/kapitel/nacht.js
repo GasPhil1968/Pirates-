@@ -113,6 +113,34 @@ async function nightPeel(byEster){
  await say('„An Ester Altarac, Fotoatelier. Nur Gepäck auf Reise. Wir nicht. Rückschein folgt. Dora.“',byEster?'e|Sie hat jedes Wort bezahlt. Und zwei davon dafür ausgegeben, dass wir uns keine falschen Hoffnungen machen.':'Das „wir“ ist doppelt unterstrichen.');
  note('Der Nachtrag überdeckt Esters Adresse. Dora schrieb am 22. März „Nur Gepäck auf Reise. Wir nicht.“ Danach kündigte sie einen Rückschein an.')
 }
+/* Die Nacht auf der Bank, zwischen Hauptpost und erstem Zug. Kein Feldbuch, keine
+   Musik. Wer Ester ins Wort fällt, erfährt nicht, wo der Brief der Schule liegt. */
+async function nightBench(raum){
+ if(raum!=='station'||f.october!==undefined)return;
+ scenePic('bank');wipe();S.scene('bank');
+ await say('e|Schläfst du?','Nein.',
+  `e|Du hast seit gestern früh ${['dreimal','viermal','fünfmal','sechsmal','siebenmal','achtmal'][lim(f.sorry||0,3,8)-3]} gesagt, dass es dir leidtut.`,
+  'Ich habe nicht mitgezählt.','e|Ich schon. Es ging jedes Mal um den Aufsatz.',
+  f.apology==='press'?'e|Einmal davon gedruckt.':'e|Einmal davon schriftlich.',...(f.setter?['e|Zweimal war es der Setzer.']:[]),
+  'e|Weißt du, was im Oktober in der Zeitung stand?','Die Verordnungen.');
+ const a=await ask('e','Und was hast du gemacht, als du damit fertig warst?','Ich habe umgeblättert.','Ich habe überlegt, ob ich dir schreibe.','Nichts sagen.');
+ if(a===1)await say('e|Und?','Ich habe überlegt.');
+ if(a===2)await say('e|Ja. Das habe ich auch gehört.');
+ await zuhoeren([
+  ['e|Zwei Wochen später kam David mittags mit seinen Zeichnungen nach Hause.','#telefon'],
+  ['e|Meine Mutter hat den Brief von der Schule zu den Rechnungen gelegt. Damit er irgendwo liegt.','#telefon'],
+  '#telefon',
+  ['e|Ich saß am Telefon und habe gewartet, ob jemand anruft. Nicht du. Irgendwer.','#vorwurf'],'Wer hat angerufen?','e|Rahela.',
+  '#vorwurf',()=>kulisse('bank-ester'),
+  ['e|Du hast vier Jahre lang über deinen Ruf nachgedacht, Jakov. Jeden Tag, das glaube ich dir. Über meine Lage nicht einen.','#nein'],
+  '#nein','Nein.'
+ ],['Ester, ich …','e|Jetzt du?']);
+ sound('rangieren');await wait(settings.fast?1300:3200);
+ await say('Was soll ich tun?','e|Jetzt nichts. Morgen fragst du mich, was ich brauche. Und dann hörst du dir die ganze Antwort an.','Ja.');
+ kulisse('bank');
+ await say('e|Nučada buena.','Gute Nacht.');
+ f.october=a
+}
 async function nightAnka(h){
  if(!f.anka&&h==='docket'){
   f.anka=true;players();
@@ -242,6 +270,7 @@ async function nightEsterStation(h){
   f.nTrunk&&!f.luggage&&['koffer','Dieser Koffer ist für uns beide bestimmt.',async()=>{await nightOpen(true);return ENDE}],
   ['mann','Findest du, er beobachtet uns?',()=>say('e|Jetzt sieht er zu dir.','Ich winke einfach zurück.','e|Er winkt auch.','Vielleicht ist er höflich.','e|Dann ist er bestimmt nicht von der Polizei.')],
   ['schlaf','Hast du überhaupt ein Auge zugetan?',()=>say('e|Zehn Minuten. Dann hat jemand im Schlaf Deutsch gesprochen.','Ich?','e|Du hast die ganze Zeit auf Französisch widersprochen.')],
+  f.luggage&&['huelle','Hast du noch mehr davon genäht?',()=>say('e|Zwei.','Für wen?','e|Eine liegt zu Hause in der Schublade. Meine Mutter hat ihre Nähnadeln hineingesteckt.','Und die andere?','e|Es war noch Stoff übrig.','0|Sie schließt die Kameratasche.')],
   ['mostar','Was glaubst du, was uns in Mostar erwartet?',()=>say('e|Vor zwei Wochen schrieb mir Dora, sie habe einen Wagen. Ich hatte sie nur um einen Platz für eine Nacht gebeten.','Das ist eigentlich typisch für sie.','e|Seit ich Dora kenne, habe ich immer eine Zahnbürste in der Kameratasche.')]
  ]);
  if(f.verified)return say(f.warned?'e|Dein Bruder hat meinen Namen gewusst. Ob er wohl auch weiß, in welchem Abteil wir sitzen?':'e|Als ich vor vier Jahren neben dir im Zug saß, hast du den ganzen Weg geschlafen. Diesmal bin ich dran.');
@@ -252,7 +281,7 @@ async function nightEsterStation(h){
   sound('coin');
   await say('n|Spedition Soldo.','Niko? Ich bin auf dem Weg nach Mostar.','n|Wenn du Geld brauchst, bist du zu spät dran.','Ich brauche zehn Minuten. Wir könnten uns im Hof treffen.','n|Warte beim Tabakladen. Und lass Ester da raus.','Seit wann …','e|War das eben mein Name?','Ja. Ich hatte ihm nur gesagt, dass ich komme.')
  }else await say('Ich habe meinen Bruder noch nie überrascht. Er stand immer an der Tür, bevor ich die Klinke berührt hatte.','e|Damit habe ich bei David erst vor einem Jahr aufgehört.','Weil er erwachsen ist?','e|Weil er mir einmal von außen „Ich bin noch gar nicht da“ zugerufen hat.');
- if(f.apology==='ester')await say('e|Auf deinem Brief fehlten übrigens vier Wörter.','Es tut mir leid.',(f.toldEarly?'e|Ja. Unten bei Lejla haben sie auch schon gefehlt.':'e|Ja.')+' Wenn es das nächste Mal um mich geht, möchte ich schon den ersten Entwurf lesen.','Abgemacht.');
+ if(f.apology==='ester')await say('e|Auf deinem Brief fehlten übrigens vier Wörter.','Ich dachte, die hätte ich oft genug gesagt.','e|Gesagt schon.'+(f.toldEarly?' Einmal sogar vor einer Zeugin.':'')+' Wenn es das nächste Mal um mich geht, möchte ich schon den ersten Entwurf lesen.','Abgemacht.');
  else await say('e|Ich habe ein paar Zeilen für die Redaktion geschrieben. Meine Fassung erscheint unter meinem Namen.','Das wird den Herausgeber freuen.','e|Dann muss ich noch etwas ändern.');
  sound('coin');f.verified=true;take('passB');
  await say('e|Unsere Fahrkarten. Zwei Plätze am Fenster.','Ich sehe aber nur ein Fenster.','e|Es hat zwei Seiten.');
@@ -279,7 +308,7 @@ function nightStation(){
   const a=await ask('e','Da ist der Schaffner. Unser Abteil ist gleich hinter ihm.','Heute nehme ich die Seite mit der Aussicht.','Einen Moment noch.');
   if(a)return;
   sound('whistle');
-  await say(f.delivered?'b|Zwei Pfannkuchen für unterwegs. Der mit dem Holunder gehört eigentlich meiner Tochter. Sie ist ja der Meinung, ich sei schon zu Hause.':'b|Gute Fahrt. Wenn ihr auf der Rückreise wieder hier schlafen wollt, ist eure Bank vermutlich noch frei.',f.pencils?'e|Auf dem Bahnsteig steht einer mit zwei Bleistiften in der Brusttasche. Er hat mich eben nach der Uhrzeit gefragt.':'e|Jakov, deine Fahrkarte. Du hattest sie eben zwischen den Zähnen.');
+  await say(f.delivered?'b|Zwei Pfannkuchen für unterwegs. Der mit dem Holunder gehört eigentlich meiner Tochter. Sie ist ja der Meinung, ich sei schon zu Hause.':'b|Gute Fahrt. Wenn ihr auf der Rückreise wieder hier schlafen wollt, ist eure Bank vermutlich noch frei.',f.pencils?'e|Auf dem Bahnsteig steht einer mit zwei Bleistiften in der Brusttasche. Er hat mich eben nach der Uhrzeit gefragt. Erkannt hat er mich nicht.':'e|Jakov, deine Fahrkarte. Du hattest sie eben zwischen den Zähnen.');
   await startChapter(4)
  },'Der Dampf hängt noch im Tal. Gleich hört man die Räder über die erste Weiche schlagen.','passB')
 }

@@ -2,13 +2,18 @@
    Bildes ein fehlendes vertritt. Sobald src/assets/<name>.webp da ist, gilt die Datei,
    und der Eintrag ruht. Was gemalt werden soll, steht in ASSETS_TODO.md.
    aus: Quelle · teil: [links, oben, Breite] auf der Bühne von 960 × 540
-   ton: Farbe, mit der das Bild multipliziert wird · hell · unscharf · spiegel */
+   ton: Farbe, mit der das Bild multipliziert wird · hell · unscharf · spiegel
+   ding: Feld der Gegenstandstafeln, nur für Auflagen */
 const ersatz={
  bank:{aus:'station',teil:[150,130,260],ton:'#7f8cc8',hell:.8},
  'bank-ester':{aus:'station',teil:[150,130,260],ton:'#7f8cc8',hell:.8},
  'kitchen-morgen':{aus:'kitchen',ton:'#d3dcf0',hell:1.35},
  'kitchen-offen':{aus:'kitchen',ton:'#d3dcf0',hell:1.35},
- huelle:{}
+ huelle:{},
+ 'truck-apparat':{aus:'post',teil:[728,146,100],ton:'#a08a76'},
+ 'inn-laken':{ding:36,hell:1.25,oben:true},
+ 'ruin-motor':{},
+ karte:{aus:'archive',teil:[380,119,24],unscharf:.4}
 };
 /* Wer keine eigene Reihe in den alten Bildtafeln hat: kopf-<name> und figur-<name>. */
 const stimmen={k:'david',s:'selma',i:'irma',w:'emil',x:'else',z:'vermittlung'};
@@ -25,6 +30,8 @@ function male(e,k){
  st.filter=k==='vision'?'sepia(.92) saturate(.53) contrast(1.11)':[v?.hell&&`brightness(${v.hell})`,v?.unscharf&&`blur(${v.unscharf}cqw)`].filter(Boolean).join(' ');
  st.transform=v?.spiegel?'scaleX(-1)':''
 }
+/* Ein Raum kann mehrere Bilder haben. Katas Küche ist am Morgen des 6. April eine andere. */
+const ansicht=r=>r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
 /* Tauscht nur das gemalte Bild samt den Kulissen davor. Wer im Raum steht, bleibt. */
 function kulisse(k){
  gemalt=k;male($('painting'),k);
@@ -33,10 +40,13 @@ function kulisse(k){
  el('fehlt',gibt(k)?'':`Platzhalter · Bild „${k}“ fehlt noch`)
 }
 /* Ein Gegenstand, der in ein vorhandenes Bild gehört: Datei in voller Bühnengröße
-   oder ein beschriftetes Feld an derselben Stelle. */
+   oder ein beschriftetes Feld an derselben Stelle, gefüllt mit etwas Ähnlichem. */
 function auflage(k,wort,x,y,w,h){
- return gibt(k)?`<div class="auflage" style="background-image:url('${art(k)}')"></div>`
-  :`<div class="feld" style="left:${pcX(x)}%;top:${pcY(y)}%;width:${pcX(w)}%;height:${pcY(h)}%"><span>${wort}</span></div>`
+ if(gibt(k))return `<div class="auflage" style="background-image:url('${art(k)}')"></div>`;
+ const v=ersatz[k];let st='';
+ if(v?.teil){const [a,o,b]=v.teil,t=b*h/w;st=`background-image:url('${art(v.aus)}');background-size:${96000/b}% ${54000/t}%;background-position:${a/(960-b)*100}% ${o/(540-t)*100}%;background-color:${v.ton||'#fff'};background-blend-mode:multiply`}
+ if(v?.ding!==undefined){const i=v.ding%16;st=`background-image:url('${art(v.ding>=32?'props':v.ding>=16?'caseitems':'items')}');background-size:400% 400%;background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%`}
+ return `<div class="feld" style="left:${pcX(x)}%;top:${pcY(y)}%;width:${pcX(w)}%;height:${pcY(h)}%"><i style="${st}${v?.hell?`;filter:saturate(.4) brightness(${v.hell})`:''}"></i><span${v?.oben?' class="oben"':''}>${wort}<br>Bild fehlt noch</span></div>`
 }
 function kopf(id,active){
  const k='kopf-'+stimmen[id],i=gibt(k)?`<i style="background-image:url('${art(k)}');background-size:100% 100%"></i>`:`<b>${names[id].split(' ')[0]}</b>`;

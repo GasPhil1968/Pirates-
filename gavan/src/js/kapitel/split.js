@@ -9,13 +9,15 @@ Object.assign(inventory,{
  yFilled:[8,'Dickes Kuvert','Das Kuvert sieht gut gefüllt aus. Auf der glatten Vorderseite fehlt jede Spur von Tinte.'],
  yNamed:[27,'Doras Name','Das Namensschild klebt sauber auf dem Hauskuvert. Der Umschlag ist so dünn, dass er in der Zugluft raschelt.'],
  yDecoy:[8,'Doppelgänger','Doras Name, das goldene Bett und sechs Fahrkarten. Aus zwei Schritten Entfernung sehe ich selbst keinen Unterschied.'],
+ quittung:[9,'Quittung','Zimmer 7, ein Bett. Der Stempel sitzt gerade. Also hat Dora ihn selbst gesetzt.'],
+ laken:[36,'Laken','Pension Jadran, vierfach gefaltet. Man sieht noch jeden Knick.'],
  mail:[11,'Doras Brief','„Ester, wenn es am Samstag nichts wird, frag den Kleinen. Seine Mutter weiß noch, was bei Gavan stehen blieb.“'],
  copy:[12,'Durchschlag','Zwei Zahlungseingänge für jeden Laster. Veits Kürzel in Blau, dahinter der Stempel eines Kontors in Zadar.']
 });
 
 async function splitStart(){
  note('29. März, Split. Laut Telegramm wohnen Dora und die anderen seit Sonntag in der Pension Jadran. Ihre Fahrkarten sind bei mir.');
- await say('e|Der Mann am Kai hat sich in Mostar mit einem Bootsmann unterhalten.','Hauptmann Radović. Ihm verdanke ich eine Grabungsgenehmigung und drei sehr unangenehme Nachmittage.','e|Er hatte gestern noch einen Schnurrbart.','Zum Glück hat seine Uhr immer noch den Sprung im Glas. Männer gibt es in Split ja einige.','e|Auf dem Dampfer dort war David als kleiner Junge. Er hat die ganze Fahrt unter einem Tisch verbracht.','Seekrank?','e|Blinder Passagier. Er wollte seiner Mutter in Dubrovnik zum Namenstag gratulieren.');
+ await say('e|Der Mann am Kai hat sich in Mostar mit einem Bootsmann unterhalten.','Hauptmann Radović. Ihm verdanke ich eine Grabungsgenehmigung und drei sehr unangenehme Nachmittage.','e|Er hatte gestern noch einen Schnurrbart.','Zum Glück hat seine Uhr immer noch den Sprung im Glas. Männer gibt es in Split ja einige.','e|Auf dem Dampfer dort war David als kleiner Junge. Er hat die ganze Fahrt unter einem Tisch verbracht.','Seekrank?','e|Blinder Passagier. Er wollte das Meer sehen. Gesehen hat er vier Stunden lang ein Tischbein.');
 }
 
 function splitQuestion(){
@@ -34,6 +36,7 @@ function splitQuestion(){
   return [cover,'Benutze den Doppelgänger am Postfach der Pension.','Der Flur ist kurz. Ein Griff genügt.'];
  }
  if(!f.route)return [fate,'Gib Vuk den Durchschlag oder stecke ihn an der Riva in den Briefkasten. Jakov bestätigt die Entscheidung vor der Übergabe.','Ein Blatt kann auch dann nützlich sein, wenn es nie wieder jemand zu Gesicht bekommt.'];
+ if(f.light&&!f.pass)return ['Wo ist hier eine leere Wand?',got('laken')?'Hänge das Laken in der Pension über das Schlüsselbrett. Oder bitte Vuk an der Riva, von der hellen Mauer wegzugehen.':'Nimm in der Pension ein Laken aus dem Wäschekorb und hänge es über das Schlüsselbrett. Oder bitte Vuk an der Riva, von der hellen Mauer wegzugehen.','Auf einem Passbild ist nur das Gesicht. Dahinter darf nichts sein.'];
  return ['Wo ist Dora jetzt?','Sprich draußen an der Riva mit Ester.','„Der Kleine“ ist ein Name, mit dem ich in Split noch nie angesprochen wurde.'];
 }
 
@@ -91,7 +94,37 @@ async function coastCopy(route){
  if(post)await say('An Ibro Hadžić, zu eigenen Händen. Meine letzte Marke.','e|„Gruß an Sead.“ Das hättest du noch unterbringen können.','Steht auf der Rückseite.','e|Wozu hast du es so klein geschrieben?',f.ySon===1?'Sead hat mich mal für meine winzige Handschrift gelobt. Ich glaube, er wollte sich rächen.':f.ySon===2?'Er soll sich anstrengen. Immerhin ist er jetzt der Chef im Haus.':'Ich habe Ibro versprochen, dass der Name seines Jungen nicht weit herumkommt.');
  else await say('Ich hätte das Blatt auch Ibro schicken können. Er ist der Einzige in Mostar, dem mein Bruder nicht in den Koffer schaut.','u|Vor zehn Minuten hätte ich Ihnen noch eine Quittung ausgestellt. Inzwischen scheint Ihnen meine Schrift ja geläufig.','Was ist, wenn Ihr Mann morgen nicht wiederkommt?','u|Dann fahre ich selbst. Seinem Jungen habe ich versprochen, dass er an Ostern zu Hause ist.');
 }
+/* Das Passbild. Gesucht ist ein heller Platz, an dem hinter Ester nichts zu sehen ist.
+   Entweder hängt ein Laken über dem Schlüsselbrett, oder Vuk geht von der hellen Mauer weg. */
+async function photoLight(){
+ f.light=true;
+ await say('e|Bevor wir fahren, brauche ich noch zehn Minuten Licht.','Wofür?','e|Erst den Platz. Hell muss er sein, und hinter mir darf nichts zu sehen sein.');
+ place(s.room,s.x,s.dir,true)
+}
+const mirrorNo=()=>{f.passTalk=true;return say('e|Da bist du mit drauf. Dich will keiner in meinem Pass.')},seaNo=()=>say('e|Hinter mir das Meer. Dann denken sie, ich mache Ferien.');
+const photoPlaces=()=>talk('e','quay.platz','Und? Hast du einen Platz?',()=>s.room==='inn'?[
+  ['spiegel','Vor dem Spiegel?',mirrorNo],['bogen','Unter dem Bogen?',seaNo],['tresen','Hinter dem Tresen?',()=>say('e|Das Licht stimmt. Die Schlüssel nicht.')]
+ ]:[['meer','Hier, vor dem Wasser?',seaNo],['mauer','An der hellen Mauer neben dem Briefkasten?',()=>say('e|Da steht der Hauptmann. Mit Zeitung.')]]);
+async function passPhoto(){
+ const drin=s.room==='inn';
+ wipe();for(const k of ['e','u'])roomActors[k]?.remove();
+ if(drin){dress('e',350,230,.94,1);fit(roomActors.j,440,344)}
+ else{dress('u',640,306,1.02,-1);dress('e',203,346,.94,1);fit(roomActors.j,316,372)}
+ face(roomActors.j,-1);
+ await say('e|Halt mal.','Deine Kamera?','e|Du drückst da, wo der Finger hinfällt. Mehr musst du nicht können.',...(f.passTalk?[]:['Was wird das?','e|Ein Passbild.']),
+  'e|Ich mache seit fünf Jahren Bilder von allen anderen.','Soll ich etwas sagen, damit du lachst?','e|Auf Passbildern lacht man nicht. Das ist Vorschrift.');
+ while(await ask('0','Ester sieht in die Linse.','Auslösen.','Noch einen Moment.'))await say('e|Ich halte still. Du auch, bitte.');
+ sound('shutter');wipe('flash');f.pass=true;
+ await say('e|„Nr. 3. E. Altarac. Aufnahme J. Soldo.“','So stand es schon einmal da.','e|Diesmal stimmt es.','Für welchen Pass?','e|Ich habe noch eine Hülle übrig.','Heißt das, du kommst mit?','e|Das heißt, dass ich ein Bild habe.');
+ note('Platte Nr. 3. Zum ersten Mal steht mein Name zu Recht unter einem Bild von ihr.');
+ if(drin)dress('u',590,236,1.02,-1);
+ await say('u|Haben Sie Familie in Sarajevo, gnädige Frau?','e|Eine Mutter.','u|Verreist sie gern?','e|Nein.','u|Schade.','u|Ich würde damit nicht bis Ostern warten. Das habe ich nicht gesagt.');
+ drop('laken');place(s.room,s.x,s.dir,true)
+}
 async function coastVuk(k){
+ if(f.light&&!f.pass)return talk('u','quay.u3',f.route==='post'?'Mein Mann sitzt vor dem dritten Kaffee. Der arme Kerl verträgt nicht einmal Tee.':'Mein Kollege ist schon im Café. Ab jetzt kenne ich Sie nur noch aus der Zeitung.',()=>[
+  ['licht','Herr Hauptmann, Sie stehen im Licht.',async()=>{await say('u|Das höre ich selten.');await passPhoto();return ENDE}]
+ ],{gehen:'Ich wollte nicht stören.'});
  if(f.route)return say(f.route==='post'?'u|Mein Mann sitzt vor dem dritten Kaffee. Der arme Kerl verträgt nicht einmal Tee.':'u|Mein Kollege ist schon im Café. Ab jetzt kenne ich Sie nur noch aus der Zeitung.');
  if(got('mail')){
   if(k==='copy')return coastCopy('vuk');
@@ -113,6 +146,7 @@ async function coastVuk(k){
  ])
 }
 async function coastEster(k){
+ if(f.route&&!f.pass)return f.light?photoPlaces():photoLight();
  if(f.route){
   await say('„Der Kleine.“ Genau so nennt mich Dora seit meinem ersten Semester.','e|Ich erinnere mich an den Abend in Katas Wirtshaus, als sie erfahren hat, dass du älter bist als sie.','Dora meint Roško Polje. Die Geschichte von Gavan hat meine Mutter uns in der Küche erzählt.','e|Du bist an meiner Schulter eingeschlafen. Danach war mein Arm bis zum Frühstück taub.','Ich war wach.','e|Die ganze Zeit?','Ja.','e|Dann weißt du ja auch, was ich ihr geantwortet habe.');
   await say('Wart ihr damals einer Meinung?','e|In dem einen Punkt schon.','Welchem?','e|Dass vier Jahre furchtbar lang sein können.','Ich lasse dem Hauptmann die Adresse vom Wirtshaus da. Diesmal fahre ich mit dir.');
@@ -124,6 +158,7 @@ async function coastEster(k){
  if(k==='yFalse')return say('e|Die Wäscherin hätte sechs Laken mehr berechnen können. Stattdessen ist sie hier die Einzige, die die Wahrheit aufschreibt.');
  if(k==='log'||k==='wash')return say('e|Meine Mutter führt so Buch über unser Haus. Jeder zum Essen, jeder zur Nacht. Für David nimmt sie immer noch eine halbe Portion an.');
  return talk('e','quay.e','Ich würde gern eine Stunde hier sitzen, bis einer von den sechs um die Ecke kommt.',()=>[
+  ['komitee','Wer hat hier auf sie gewartet?',()=>say('e|Ein Hilfskomitee der Gemeinde. Drei Frauen und ein Kassenbuch. Sie schreiben jede Suppe auf.','Und wenn die Kasse leer ist?','e|Dann schreiben sie weiter auf. Nur die Suppe wird dünner.')],
   ['david','Was glaubst du, was David zuerst sagen würde?',()=>say('e|„Ich kann das erklären.“ Das sagt er auch, wenn er gerade hereingekommen ist und noch gar nichts angestellt hat.','Er plant voraus.','e|Ja. Für den Teil danach.')],
   ['dora','Wie lange kennst du Dora?',()=>say('e|Sie hat mir in Wien ihre erste Kamera verkauft. Und mich am nächsten Morgen zum Arbeiten abgeholt.','Sie hat dich eingestellt?','e|Sie hat mich zu einem Mann gebracht, der sonst niemanden bezahlen konnte.','Ich habe dich bezahlt.','e|Im November. Für März.')],
   ['vuk','Was glaubst du, wem Vuk Bericht erstattet?',()=>say('e|Wenn ich jeden Tag mit meinem Leben für einen Namen geradestehen müsste, würde ich ihn gelegentlich ändern.','Meinst du seinen Minister?','e|Seinen eigenen.')]
@@ -157,13 +192,28 @@ function inn(){
   await say('„Zwei, vier und fünf. Sechs Mal Bettzeug zurück. Banderolen intakt. Sonntag, 23. März.“','e|Das ist die feine Wäscherei hinter dem Markt. Die Chefin lässt ihre Kunden sogar für die rosa Zettel bezahlen.');
   if(k==='log')await coastLaundry();
  },'Die Banderole der Wäscherei klemmt noch um die gestärkten Laken.','log');
+ hot('keys','Schlüsselbrett',0,0,0,0,0,'Anfassen',async k=>{
+  if(k==='laken'){
+   f.sheet=true;drop('laken');sound('cloth');applyChanges();
+   await say('Pension Jadran, vierfach gefaltet.','e|Weißer wird es heute nicht.');return passPhoto()
+  }
+  if(f.sheet)return say('Man sieht noch jeden Knick. Und sieben Schlüssel, die sich durchdrücken.');
+  if(f.light&&!f.pass)return say('Hier, hinter dem Tresen?','e|Das Licht stimmt. Die Schlüssel nicht.');
+  if(got('quittung'))return say('Die Sieben hängt noch.','e|Lass sie hängen.');
+  return say('Zwei, vier und fünf hängen da wie alle anderen.')
+ },'Zwölf Haken, zwölf Schlüssel. Entweder schlafen hier alle bei offener Tür, oder es schläft hier keiner.','laken quittung');
+ if(got('wash')||f.clean)hot('basket','Wäschekorb',0,0,0,0,0,'Nehmen',async()=>{
+  if(got('laken'))return say('Eines reicht. Ester ist schmaler als ein Bett.');
+  if(!f.light||f.pass)return say('Ich habe hier kein Zimmer. Also brauche ich auch kein Laken.');
+  take('laken');sound('cloth');return say('Eines leihe ich mir. Die Banderole lasse ich hier.')
+ },'Laken, vierfach gefaltet und noch nie benutzt. Wenigstens die Wäsche hat Ruhe.');
  hot('yBell','Tischglocke',pcX(396),pcY(176),pcX(54),pcY(58),[402,299],'Klingeln',async()=>{
   sound('bell');
   if(f.mirror)return say('e|Wenn ich dein Hausmädchen wäre, hätte ich jetzt Lohn für zwei Wochen gut.','Wieso zwei?','e|Kündigungsgeld.');
   if(f.yBell)return say('Das Kratzen der Feder im Gang hört wieder auf.','e|Unser Gast dahinten hat sehr gute Ohren.');
   f.yBell=true;await say('Ich glaube, wir haben Gäste.','e|Hinter der Gardine hat sich jemand einen Stuhl herangezogen. Von der Tür aus sieht man gerade noch ein Bein davon.');
  },'Am Fuß der Glocke ist ein winziger Hinweis eingraviert. „Nachts dreimal. Tagsüber genügt einmal.“');
- hot('mirror','Wandspiegel',59,41,14,32,55,'Abwarten',()=>coastVisitor(),'Im Spiegel geht der Gang ein gutes Stück weiter, als es von hier aus den Anschein hat.');
+ hot('mirror','Wandspiegel',59,41,14,32,55,'Abwarten',()=>f.light&&!f.pass?mirrorNo():coastVisitor(),'Im Spiegel geht der Gang ein gutes Stück weiter, als es von hier aus den Anschein hat.');
  if(!got('mail'))hot('mail','Brieffächer',94.5,44,8.5,17,89,'Hineingreifen',async k=>{
   if(!f.offer){
    if(f.mirror)return say('Vuk hat die Fächer im Blick. Ein einziger Griff und ich verrate ihm, wer zu Dora gehört.');
@@ -172,13 +222,13 @@ function inn(){
   if(k==='yFilled'||k==='tickets')return say('Doras Name leuchtet so grün, ich könnte ihn vom Hafen aus lesen.');
   if(k==='yNamed'||k==='tag')return say('Das Briefpapier wirft hinter der Klappe einen dicken Schatten. Dagegen ist das hier ein Lufthauch.');
   if(k!=='yDecoy')return say('Die Mütze des Mannes am Eingang spiegelt sich im Glas. Er starrt auf die grüne Schrift. Das Kuvert wölbt sich vor lauter Papier.');
-  drop(k,'yFalse');sound('slide');take('mail');take('copy');applyChanges();
+  drop(k,'yFalse');sound('slide');take('mail');take('copy');take('quittung');applyChanges();
   note('Doras Brief war schon vor ihrer Abreise unterwegs. In der Beilage stehen doppelte Zahlungen für dieselben Kennzeichen. Im Brief ist von Mutter und von Gavan die Rede.');
-  await say('Einen Moment lang sieht er zwei Briefe … und jetzt wieder einen.','e|Der Mann sitzt noch. Die Mütze ist auf die andere Seite gerutscht.','Poststempel Mostar, 21. März. Dora hat den Brief schon am Tag vor der Fahrt abgeschickt, an sich selbst in der Pension.','e|„Ester, wenn es am Samstag nichts wird, frag den Kleinen. Seine Mutter weiß noch, was bei Gavan stehen blieb.“','Und direkt dahinter ein Durchschlag aus Nikos Fahrtenbuch. Veit und die Leute in Zadar bezahlen für dieselben Wagen.','e|Was ist das für ein Geräusch?','Ein Löffel auf einer Untertasse. Der Hauptmann hat sich eben angeschlichen.');
+  await say('Einen Moment lang sieht er zwei Briefe … und jetzt wieder einen.','e|Der Mann sitzt noch. Die Mütze ist auf die andere Seite gerutscht.','Poststempel Mostar, 21. März. Dora hat den Brief schon am Tag vor der Fahrt abgeschickt, an sich selbst in der Pension.','e|„Ester, wenn es am Samstag nichts wird, frag den Kleinen. Seine Mutter weiß noch, was bei Gavan stehen blieb.“','Eine Quittung der Pension liegt auch dabei. „Zimmer 7, ein Bett, bezahlt bis 30. April. D. W.“','e|Ich habe drei Zimmer bestellt. Für sechs Leute.','Dora verrechnet sich nie.','e|Nein.','Und direkt dahinter ein Durchschlag aus Nikos Fahrtenbuch. Veit und die Leute in Zadar bezahlen für dieselben Wagen.','e|Was ist das für ein Geräusch?','Ein Löffel auf einer Untertasse. Der Hauptmann hat sich eben angeschlichen.');
   await say('u|Für eine Seite daraus würde der Bote seinen Namen riskieren.','Und der Durchschlag?','u|Wer das Blatt mitnimmt, entscheidet sich am Tisch. Ich werde jetzt an der Riva ein bisschen die Aussicht genießen.','e|Das Blatt hat mehr Feinde als wir.','Es reist auch billiger.');
  },'Ein pralles Kuvert mit goldenem Bett und grünem Namenszug im vierten Fach.','yDecoy yBlank yFilled yNamed tag tickets');
  npc('e',async k=>{
-  if(f.route)return say('e|Die Wirtin wird staunen, wenn sie von ihrer Nichte zurückkommt. Ein Gast hat die Nacht tatsächlich auf einem Stuhl vor der Tür verbracht.');
+  if(f.route&&(!f.light||f.pass))return say('e|Die Wirtin wird staunen, wenn sie von ihrer Nichte zurückkommt. Ein Gast hat die Nacht tatsächlich auf einem Stuhl vor der Tür verbracht.');
   if(k==='mail')return say('e|„Der Kleine.“ Du kannst jeden Titel der Welt tragen. Im Wirtshaus deiner Mutter bleibt es dabei.');
   return coastEster(k);
  },'Ester bewegt den Kopf immer nur um ein winziges Stück. Die Augen bleiben auf dem Gang.','mail tag log wash yFalse yDecoy copy tickets');

@@ -24,7 +24,7 @@ const zeitraffer=k=>{
 export class Spieler{
  /* einwerfen: drückt „Etwas sagen“, sooft es im Bild steht. Auch als Funktion, die jedes Mal neu entscheidet. */
  constructor(page,{touch=false,laut=false,name='',einwerfen=false}={}){
-  Object.assign(this,{page,touch,laut,name,einwerfen,einwuerfe:0,fehler:[],verdeckt:new Map(),schritte:0,zeilen:0,feldbuch:new Map(),protokoll:[]});
+  Object.assign(this,{page,touch,laut,name,einwerfen,einwuerfe:0,fehler:[],verdeckt:new Map(),schritte:0,zeilen:0,feldbuch:new Map(),protokoll:[],tafeln:[]});
   page.on('pageerror',e=>this.fehler.push('Seite: '+e.message));
   page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/AudioContext was not allowed|autoplay/i.test(m.text()))this.fehler.push('Konsole: '+m.text())});
   page.on('requestfailed',r=>{if(!r.url().startsWith('blob:'))this.fehler.push('Ladefehler: '+r.url().slice(0,120))});
@@ -39,7 +39,7 @@ export class Spieler{
   return sp
  }
  merke(t){this.protokoll.push(t);if(this.laut)console.log('   ',this.name,t)}
- stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],notizen:s?.notes.length||0,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
+ stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
  async tippe(x,y){if(this.touch)await this.page.touchscreen.tap(x,y);else await this.page.mouse.click(x,y)}
  /* Sucht im Element eine Stelle, die wirklich getroffen wird. Gibt es keine, ist das Ziel für Spieler unerreichbar. */
  async treffe(wahl,name=wahl){const p=await this.frei(wahl,name);await this.tippe(p[0],p[1])}
@@ -70,7 +70,7 @@ export class Spieler{
       für einen Augenblick frei. */
    const z=await this.page.evaluate(filme=>new Promise(fertig=>{
     let ruhe=0;const ende=performance.now()+4e5;
-    const lies=()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),themen:!!document.querySelector('.topics'),film:!!document.getElementById('skip'),zwischen:!!document.getElementById('zwischen')});
+    const lies=()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),themen:!!document.querySelector('.topics'),film:!!document.getElementById('skip'),tafel:document.querySelector('#movie .tafel')?.innerText.trim().replace(/\s*\n\s*/g,' / ')||'',zwischen:!!document.getElementById('zwischen')});
     const takt=()=>{
      if(mode==='dlg'&&document.querySelector('.dlg'))return fertig(lies());
      if(mode==='film'&&!filme&&document.getElementById('skip'))return fertig(lies());
@@ -80,6 +80,7 @@ export class Spieler{
     };
     takt()
    }),!!this.filme);
+   if(z.tafel&&z.tafel!==this.tafeln.at(-1))this.tafeln.push(z.tafel);
    if(z.frei)return this.stand();
    if(z.haengt)break;
    if(z.mode==='dlg'){
@@ -87,7 +88,7 @@ export class Spieler{
      let a=!offen?antworten(z.wahl,z.themen):offen.length?offen.shift():z.themen?z.wahl.length-1:0;
      if(a instanceof RegExp){const i=z.wahl.findIndex(t=>a.test(t));if(i<0)throw Error(`Antwort ${a} fehlt in: ${z.wahl.join(' | ')}`);a=i}
      a=Math.min(a,z.wahl.length-1);this.merke('      → '+z.wahl[a]);
-     if(this.touch)await this.treffe(`[data-ans="${a}"]`);else await this.page.keyboard.press(String(a+1));
+     if(this.touch||a>8)await this.treffe(`[data-ans="${a}"]`);else await this.page.keyboard.press(String(a+1));
     }else if(z.zwischen&&(typeof this.einwerfen==='function'?this.einwerfen():this.einwerfen)){
      this.einwuerfe++;this.merke('      → Etwas sagen');
      if(this.touch||this.einwuerfe%2)await this.treffe('#zwischen');else await this.page.keyboard.press('1')
@@ -117,11 +118,11 @@ export class Spieler{
   await this.waehle(a);await this.treffe('#bag','Tasche');await this.treffe(`[data-prop="${b}"]`,'Tasche: '+b);
   return this.weiter(ant)
  }
- async reise(raum){
+ async reise(raum,ant=[]){
   this.merke('Orte: '+raum);
   if(this.touch)await this.treffe('#town','Orte');else await this.page.keyboard.press('m');
   if(await this.page.evaluate(r=>document.querySelector(`[data-to="${r}"]`)?.disabled,raum))throw Error('Ort gesperrt: '+raum);
-  await this.treffe(`[data-to="${raum}"]`,'Ort: '+raum);return this.weiter()
+  await this.treffe(`[data-to="${raum}"]`,'Ort: '+raum);return this.weiter(ant)
  }
  /* Schlägt das Feldbuch auf und liest Frage, Denkanstoß und Lösung. */
  async nachschlagen(){

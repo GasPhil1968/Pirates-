@@ -18,35 +18,35 @@ const url=seiteVon(arg('--seite')),nur=arg('--nur'),ergebnis=path.join(path.dirn
 /* Vier Reisen decken zusammen jeden Lösungsweg und jede Antwort mit Folgen ab.
    An der Schwelle spielt jede Reise beide Enden. */
 const reisen=[
- {name:'Post, ohne Handel',touch:false,
+ {name:'Post, ohne Handel',touch:false,fragen:true,bank:0,
   freigabe:'siegel',siegel:'lejla',berichtigung:0,abschied:0,relief:true,lejla:1,
   pulver:'buch',zeichen:'buch',zeuge:0,post:'faecher',spiegel:'tablett',korn:'leine',gestaendnis:0,karteK:0,gewicht:'hand',kameraProbe:true,
   druck:'presse',wer:0,wachs:'lampe',telefon:0,koffer:'hand',pfeife:'ester',plan:'aushang',anruf:0,
-  licht:'laterne',sead:0,fahrt:0,waesche:'tasche',vorwurf:'listen',angebot:0,kuvert:'voll',durchschlag:'post',
-  gavan:0,karte:'tasche',haken:'tuch',veit:'nein'},
- {name:'Vuk, Handel mit Veit',touch:true,
+  leitung:'fracht',leitungZuerst:true,wand:'laken',licht:'laterne',sead:0,fahrt:0,waesche:'tasche',vorwurf:'listen',angebot:0,kuvert:'voll',durchschlag:'post',
+  gavan:0,karte:'tasche',haken:'tuch',veit:'nein',pruefung:'umweg'},
+ {name:'Vuk, Handel mit Veit',touch:true,einwerfen:true,bank:1,
   freigabe:'ester',ausrede:true,mappe:true,berichtigung:1,abschied:1,
   pulver:'tablett',zeichen:'teller',zeuge:1,post:'rahela',spiegel:'teller',korn:'ester',gestaendnis:1,karteK:1,gewicht:'hammer',hammerZurueck:true,bildZuerst:true,porträts:true,anrede:0,zeilen:true,
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:1,holunder:true,koffer:'ester',pfeife:'pinzette',plan:'branko',anruf:1,
-  licht:'ester',sead:1,fahrt:1,angelZuerst:true,waesche:'bon',angebot:1,kuvert:'name',durchschlag:'vuk',
+  leitung:'dienst',wand:'vuk',licht:'ester',sead:1,fahrt:1,angelZuerst:true,waesche:'bon',angebot:1,kuvert:'name',durchschlag:'vuk',
   gavan:1,kuh:true,karte:'ester',haken:'wegzehrung',veit:'handel',brotZuerst:true},
- {name:'Post, Handel mit Veit',touch:false,
+ {name:'Post, Handel mit Veit',touch:false,bank:2,
   freigabe:'siegel',siegel:'thema',ausrede:true,berichtigung:0,abschied:0,lejla:3,
   pulver:'buch',zeichen:'',zeuge:2,post:'faecher',spiegel:'amboss',korn:'tasche',gestaendnis:2,karteK:2,gewicht:'hammer',gewichtBei:'ester',porträts:true,anrede:1,
   druck:'presse',wer:0,wachs:'lampe',telefon:2,koffer:'thema',pfeife:'ester',plan:'aushang',anruf:2,
-  licht:'laterne',sead:2,fahrt:2,waesche:'buch',angebot:2,kuvert:'voll',durchschlag:'post',
+  leitung:'fracht',wand:'vuk',licht:'laterne',sead:2,fahrt:2,waesche:'buch',angebot:2,kuvert:'voll',durchschlag:'post',
   gavan:2,karte:'bild',haken:'griff',packen:'tuch',veit:'handel'},
- {name:'Vuk, ohne Handel',touch:true,ruhig:true,
+ {name:'Vuk, ohne Handel',touch:true,ruhig:true,fragen:true,bank:2,
   freigabe:'ester',berichtigung:0,abschied:0,relief:true,
   pulver:'tablett',zeichen:'buch',zeuge:0,post:'rahela',spiegel:'ester',korn:'leine',gestaendnis:0,karteK:0,gewicht:'hand',gewichtBei:'ester',bildZuerst:true,porträts:true,anrede:2,
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:0,holunder:true,koffer:'hand',pfeife:'pinzette',plan:'branko',anruf:1,
-  licht:'ester',sead:0,fahrt:0,waesche:'tasche',angebot:0,kuvert:'name',durchschlag:'vuk',
-  gavan:0,kuh:true,karte:'tasche',haken:'tuch',veit:'ohne'}
+  leitung:'dienst',wand:'laken',licht:'ester',sead:0,fahrt:0,waesche:'tasche',angebot:0,kuvert:'name',durchschlag:'vuk',
+  gavan:0,kuh:true,karte:'tasche',haken:'tuch',veit:'ohne',pruefung:'hebel'}
 ];
 const enden=new Set();
 
 async function reise(browser,w,nr){
- const t0=Date.now(),sp=await Spieler.starte(browser,{url,touch:w.touch,ruhig:w.ruhig,laut,name:`[${nr}]`});
+ const t0=Date.now(),sp=await Spieler.starte(browser,{url,touch:w.touch,ruhig:w.ruhig,einwerfen:w.einwerfen,laut,name:`[${nr}]`});
  const stationen=[],bericht={nr,name:w.name,stationen,fehler:sp.fehler,protokoll:sp.protokoll};
  try{
   await sp.weiter();                                             // Vorspann bis zum Hauptmenü
@@ -55,7 +55,12 @@ async function reise(browser,w,nr){
    const wo=abschnitt(z);stationen.push(wo);
    z=await spieleAbschnitt(sp,{...w,ende:'hand'},{feldbuch:nr===1});
   }
-  const titel=()=>sp.page.evaluate(()=>[...document.querySelectorAll('.finish h2,.finish p:not(.endcredit)')].map(e=>e.textContent).join(' | '));
+  /* Zehn Tafeln: neun zum Blättern, zuletzt das Etikett mit den Knöpfen. */
+  const titel=async()=>{
+   await sp.page.waitForSelector('#returnDoor');const t=sp.tafeln.splice(0);
+   if(t.length!==10)sp.fehler.push(`${t.length} Schlusstafeln statt 10: ${t.join(' ¦ ')}`);
+   bericht.tafeln=t;return [t[0],t[2]].join(' ¦ ')
+  };
   bericht.enden=[await titel()];enden.add(bericht.enden[0]);
   await sp.treffe('#returnDoor','Zurück zur Schwelle');z=await sp.weiter();
   if(z.room!=='threshold')throw Error('Rückkehr zur Schwelle führt nach '+z.room);
