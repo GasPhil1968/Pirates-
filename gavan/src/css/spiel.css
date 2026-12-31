@@ -325,7 +325,7 @@ button:focus-visible{outline:2px solid #fff4aa}button:disabled{opacity:.52;curso
 #town{display:flex;flex-direction:column;justify-content:center;gap:.12cqw;align-items:center;color:#ffdc95}
 #town svg{height:3.1cqw;width:3.5cqw}#town span{font:700 1.03cqw Lato,sans-serif;letter-spacing:.08em;text-transform:uppercase}
 .city,.atlas{display:grid;place-items:center;position:absolute;inset:0;background:#0b0c1abd}
-.atlas{display:block;inset:3.5% 7%;background:#151525;border:1px solid #e6b16c;outline:1px solid #ddac6d80;outline-offset:-.54cqw;padding:2cqw 2.3cqw;text-align:center;box-shadow:0 1.1cqw 3cqw #080716a1;animation:reveal .24s}
+.atlas{display:block;place-items:normal;inset:3.5% 7%;background:#151525;border:1px solid #e6b16c;outline:1px solid #ddac6d80;outline-offset:-.54cqw;padding:2cqw 2.3cqw;text-align:center;box-shadow:0 1.1cqw 3cqw #080716a1;animation:reveal .24s}
 .atlas .eyebrow{color:var(--gold);font:700 1.15cqw Lato;letter-spacing:.26em}.atlas h2{font:700 2.48cqw Lora,serif;margin:.3cqw 0 1.1cqw}
 .panorama{height:16cqw;background-size:cover;background-position:center 47%;outline:1px solid #d5ab729a}
 .traces{display:flex;justify-content:center;gap:1.13cqw;margin:1.3cqw 0}
