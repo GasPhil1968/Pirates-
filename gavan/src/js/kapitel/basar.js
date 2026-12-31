@@ -18,8 +18,6 @@ Object.assign(inventory,{
 });
 
 window.mahaStart=async function(){
- if(f.mhStart)return;
- f.mhStart=true;
  sound('pour');
  await say('r|Der Herr Doktor. Mit Zucker oder auf Kredit?',
   'Wie viel Zucker bekomme ich auf Kredit?',
@@ -401,7 +399,7 @@ async function ester(k){
   if(f.mhHammer&&!f.mhReturned){drop('mhHammer');await say('Ich lege Hamdijas Hammer ins Fach für deinen Boten.','e|Er kriegt ihn vor Ladenschluss. Zur Sicherheit zähle ich die Teile.');}
   f.mhDone=true;
   s.bag=s.bag.filter(id=>['hand','photo','mhLetter'].includes(id));
-  await nextPress();return;
+  await startChapter(3);return;
  }
  if(k==='mhLetter')return say('e|Bei Fenjer arbeitet Vito Barišić. Und die Nummer sieht aus wie eine aus den Büchern deines Bruders.','Das dachte ich auch.','e|Ich will meinem Vetter nicht erklären müssen, dass ich mit einem falschen Bild den einzigen Zeugen verjagt habe.');
  if(k==='photo')return camera(k);

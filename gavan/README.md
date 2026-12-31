@@ -34,9 +34,20 @@ ist die Prüfsumme der fertigen Seite und ändert sich mit jedem geänderten Bui
 ```
 node tests/durchlauf.mjs      alle Kapitel, alle Wege, alle Enden, mit Maus und mit Touch
 node tests/sackgassen.mjs     erst wahllos spielen, dann muss jedes Kapitel lösbar sein
+node tests/altstaende.mjs     echte Spielstände aus V4 öffnen und einordnen
 ```
 
-Beide spielen über die Oberfläche und melden Konsolenfehler. Sie brauchen Playwright.
-`tests/wege.mjs` nennt zu jedem Spielstand den nächsten Schritt. Kommt ein neuer
-Schritt ins Spiel, gehört er dort hinein. `tests/altstaende-v4.json` enthält echte
-Spielstände aus V4.
+Alle drei spielen über die Oberfläche und melden Konsolenfehler. Sie brauchen Playwright
+und lesen `dist/index.html`. Während sie laufen, nicht neu bauen, oder mit
+`--seite <html>` eine Kopie prüfen. `sackgassen.mjs --kapitel 1,2` prüft nur einzelne
+Kapitel. `tests/wege.mjs` nennt zu jedem Spielstand den nächsten Schritt. Kommt ein
+neuer Schritt ins Spiel, gehört er dort hinein.
+
+## Kapitel und Spielstände
+
+`beginnings` in `kern.js` legt für jedes Kapitel Raum, Standort und Tasche fest.
+`decisions` nennt die Entscheidungen, die über ihr Kapitel hinaus zählen, und das
+Kapitel, in dem sie fallen. Alles andere beginnt mit jedem Kapitel neu. Wer in einem
+späteren Kapitel auf eine frühere Entscheidung zurückgreift, trägt sie dort ein.
+Spielstände haben das Format 2 und liegen unter `gavan41-v5-`. Stände aus V1 bis V4
+führt `earlier()` an den Anfang des erreichten Kapitels.

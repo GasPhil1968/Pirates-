@@ -10,8 +10,6 @@ Object.assign(inventory,{
 });
 
 async function mostarStart(){
- s.bag=['hand','photo'];
- for(const key of ['weighed','fender','yTrust','yDriver','ySon','ySlit','yPhoto'])delete f[key];
  sound('truck');
  note('27. März, Mostar. In Belgrad hat das Militär die Regierung gestürzt. Hier am Fluss schließt Niko den Hof. Ibro hat noch den Schlüssel.');
  if(f.warned)await say('p|Wenn ein gewisser Herr aus Paris kommt, soll ich mich taub stellen.','Wie viel zahlt mein Bruder dafür?','p|Wie bitte?','e|Ich dachte, er erwartet uns beim Tabakladen.','Mein Bruder lässt sich ungern überraschen.','e|Das habt ihr gemeinsam.');
@@ -75,7 +73,7 @@ async function coastIbro(k){
    'p|Hinter Široki Brijeg. Er brauchte nur in Imotski anzurufen. Da stehen seine Leute samstags sowieso und warten auf die Kisten.');
   await say('p|Ich saß am Steuer. Dora und die fünf anderen hinten. Kurz vor dem See stand ein Wagen quer. Dora hat die Männer deines Bruders erkannt.','Und die sechs?','p|Alle runter. Da war ein Weg in den Büschen. Ich bin zum See weiter, damit seine Männer mir folgen.','e|Wie lange warst du weg? Als ich ankam, stand dort bloß der Wagen.','p|Eine Viertelstunde. Ich lag hinter der Mauer und hab meiner Frau im Geist schon alles gebeichtet, sogar die Sache mit dem Kegelabend.','Was hatten die Männer gegen Dora?','p|Sie macht ihm seit dem Herbst die Bücher. Dabei hat sie entdeckt, dass für jeden Laster zweimal Geld kommt. Von diesem deutschen Erzankäufer Veit und von einem Büro in Zadar.','e|Seit Samstag fehlt von allen sechs jede Nachricht.','p|Heute früh kam ein Telegramm aus Split. Pension Jadran. Dora und ihre Begleiter hätten dort am Sonntag die Zimmer bezogen.','Ich hätte den Fall für meinen Vortrag in Sarajevo gebrauchen können.','e|Welchen Teil?','Über den Wert einer schriftlichen Quelle, sobald ein zweiter Zeuge auftaucht.');
   f.yDriver=true;
-  await startChapter(3);return
+  await startChapter(5);return
  }
  if(k==='weight'){
   if(f.yTrust)return say('p|Den Rest meines Lebens kann ich auch ohne diese Zahlen auswendig.');

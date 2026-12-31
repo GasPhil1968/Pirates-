@@ -14,8 +14,6 @@ Object.assign(inventory,{
 });
 
 async function splitStart(){
- s.bag=['hand','photo','tickets'];
- for(const key of ['clean','mirror','offer','route','yBell'])delete f[key];
  note('29. März, Split. Laut Telegramm wohnen Dora und die anderen seit Sonntag in der Pension Jadran. Ihre Fahrkarten sind bei mir.');
  await say('e|Der Mann am Kai hat sich in Mostar mit einem Bootsmann unterhalten.','Hauptmann Radović. Ihm verdanke ich eine Grabungsgenehmigung und drei sehr unangenehme Nachmittage.','e|Er hatte gestern noch einen Schnurrbart.','Zum Glück hat seine Uhr immer noch den Sprung im Glas. Männer gibt es in Split ja einige.','e|Auf dem Dampfer dort war David als kleiner Junge. Er hat die ganze Fahrt unter einem Tisch verbracht.','Seekrank?','e|Blinder Passagier. Er wollte seiner Mutter in Dubrovnik zum Namenstag gratulieren.');
 }
@@ -118,7 +116,7 @@ async function coastEster(k){
  if(f.route){
   await say('„Der Kleine.“ Genau so nennt mich Dora seit meinem ersten Semester.','e|Ich erinnere mich an den Abend in Katas Wirtshaus, als sie erfahren hat, dass du älter bist als sie.','Dora meint Roško Polje. Die Geschichte von Gavan hat meine Mutter uns in der Küche erzählt.','e|Du bist an meiner Schulter eingeschlafen. Danach war mein Arm bis zum Frühstück taub.','Ich war wach.','e|Die ganze Zeit?','Ja.','e|Dann weißt du ja auch, was ich ihr geantwortet habe.');
   await say('Wart ihr damals einer Meinung?','e|In dem einen Punkt schon.','Welchem?','e|Dass vier Jahre furchtbar lang sein können.','Ich lasse dem Hauptmann die Adresse vom Wirtshaus da. Diesmal fahre ich mit dir.');
-  await startChapter(4);return;
+  await startChapter(6);return;
  }
  if(k==='copy'||k==='mail')return say('e|Dora hat Ibro damals jedes Original persönlich mitgegeben. Der hat die Sachen immer ins Kofferfutter eingenäht.','Wir haben ihn damals ausgelacht.','e|Ich nicht. Ich musste es jedes Mal wieder zunähen.');
  if(k==='yDecoy')return say('e|Die Vier stimmt. Und wenn sich der Mann draußen jetzt noch die Brille abnimmt, glaube ich sogar selbst daran.');

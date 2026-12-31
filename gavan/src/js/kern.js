@@ -1,22 +1,33 @@
 'use strict';
 const $=i=>document.getElementById(i), one=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)], wait=n=>new Promise(r=>setTimeout(r,n)), el=(container,content='')=>$(container).innerHTML=content;
 const stage=$('stage'), lim=(v,l,h)=>Math.max(l,Math.min(v,h)), copy=x=>JSON.parse(JSON.stringify(x));
-const storeName='gavan41-v4-',temp={};
+const storeName='gavan41-v5-',format=2,temp={};
 let noDisk=false;
+/* Womit jedes Kapitel beginnt: Raum, Standort, Blick, Tasche. */
+const beginnings=[,
+ ['museum',43,1,[]],
+ ['cafe',47,1,['hand','photo']],
+ ['print',59,-1,['hand','photo','mhLetter']],
+ ['truck',58,-1,['hand','photo']],
+ ['quay',54,-1,['hand','photo','tickets']],
+ ['kitchen',46,1,['hand','photo','mail']],
+ ['ruin',47,1,['hand','photo','hook','parcel','ledger']]
+];
+/* Was über das Kapitel hinaus zählt, in dem es entschieden wurde. Alles andere
+   beginnt mit jedem Kapitel neu. */
+const decisions={apology:1,stone:1,toldEarly:1,pencils:3,warned:3,ySon:4,route:5,cow:6};
+function carried(flags,ch){return Object.fromEntries(Object.entries(flags||{}).filter(([k])=>decisions[k]<ch))}
+/* Stände aus V1 bis V4. Sie bleiben unverändert liegen und führen an den Anfang des
+   Abschnitts, der erreicht war. Bis V4 war Sarajevo ein Kapitel mit drei Teilen. */
 function earlier(k,d){
- const text=localStorage.getItem('gavan41-v2-'+k)||localStorage.getItem('gavan41-v1-'+k);
+ const start=/^start([1-7])$/.exec(k),from=start?'start'+[,1,2,2,2,3,4,5][start[1]]:k;
+ const text=['v4','v2','v1'].map(v=>localStorage.getItem(`gavan41-${v}-${from}`)).find(Boolean);
  if(!text)return d;
  const a=JSON.parse(text);
  if(k==='prefs'||k.startsWith('end'))return a;
  if(!a||!a.flags||!Array.isArray(a.bag)||!(a.ch>=1&&a.ch<=5))return d;
- let ch=a.ch,phase=ch===1?(a.flags.phase||1):1,flags={phase},room=['','museum','truck','quay','kitchen','ruin'][ch];
- if(phase===2)room='cafe';if(phase===3)room='print';
- for(const key of ['apology','stone','warned','route','letterHome','delivered','honest','legend','brother','namedDora']){
-  if(key in a.flags&&((ch>1||phase>1)&&!['warned','letterHome','delivered','namedDora'].includes(key)||ch>1))flags[key]=a.flags[key]
- }
- if(ch===1&&phase>1){flags.exposed=true;flags.corrected=true}
- if(ch>1)flags.phase=3;
- return {v:1,ch,room,x:43,dir:1,flags,notes:[],bag:ch===1?(phase===1?[]:phase===2?['hand','photo']:['hand','photo','mhLetter']):ch===4?['hand','photo','mail']:ch===5?['hand','ledger','parcel','hook','photo']:['hand','photo'],stamp:a.stamp||Date.now(),imported:true}
+ const ch=start?+start[1]:a.ch===1?lim(a.flags.phase||1,1,3):a.ch+2,[room,x,dir,bag]=beginnings[ch];
+ return {v:format,ch,room,x,dir,flags:carried(a.flags,ch),notes:[],asked:{},bag:[...bag],sarajevoSec:a.sarajevoSec||0,stamp:a.stamp||Date.now(),imported:true}
 }
 function read(k,d=null){try{if(k in temp)return copy(temp[k]);let v=localStorage.getItem(storeName+k);return v?JSON.parse(v):earlier(k,d)}catch{return temp[k]??d}}
 
@@ -24,8 +35,9 @@ function write(k,v){temp[k]=copy(v);try{localStorage.setItem(storeName+k,JSON.st
 let settings=read('prefs',{mute:false,motion:true,fast:false});
 const names={j:'Jakov Soldo',e:'Ester Altarac',p:'Ibro Hadžić',v:'Dr. Konrad Veit',u:'Vuk Radović',m:'Mama · Kata Soldo',d:'Dora Winter',n:'Niko Soldo'};
 const roles='pvumdn';
-const chapterNames=['','Der Mann auf dem Glas','Vierhundert Kilo Luft','Unberührte Betten','Das Brot der Fremden','Gavans letzter Gast'];
-const roman=['','I','II','III','IV','V'];
+const chapterNames=['','Der Mann auf dem Glas','Die Stunden am Basar','Der Bogen ohne Namen','Vierhundert Kilo Luft','Unberührte Betten','Das Brot der Fremden','Gavans letzter Gast'];
+const roman=['','I','II','III','IV','V','VI','VII'];
+const inSarajevo=()=>s.ch<=3;
 // locality, detail, minimum & maximum walk x, floor at both ends, relative size of a standing person
 const rooms={
  museum:['Sarajevo','Landesmuseum · Vortragssaal',13,91,88,89,31.8],

@@ -3,7 +3,7 @@
    gespielten Stand hinaus, und jede Sackgasse fällt auf.
    Ein Schritt ist {raum, ziel, mit, ant} oder {raum, kombi:[a,b], ant}. */
 
-export const abschnitt=z=>z.ch===1?['','museum','basar','nacht'][z.f.phase||1]:['','','mostar','split','polje','see'][z.ch];
+export const abschnitt=z=>['','museum','basar','nacht','mostar','split','polje','see'][z.ch];
 const hat=(z,...k)=>k.some(x=>z.bag.includes(x));
 
 function museum(z,w){
@@ -208,7 +208,7 @@ export const wegweiser={museum,basar,nacht,mostar,split,polje,see};
 /* Wie man innerhalb eines Abschnitts den Raum wechselt. */
 export async function geheNach(sp,z,raum){
  if(!raum||z.room===raum)return z;
- if(z.ch===1)return sp.reise(raum);
+ if(z.ch<=3)return sp.reise(raum);
  if(z.room==='quay'&&raum==='inn')return sp.ziel('Pension Jadran');
  if(z.room==='inn'&&raum==='quay')return sp.ziel('Zur Riva');
  throw Error(`Kein Weg von ${z.room} nach ${raum}`)

@@ -54,7 +54,7 @@ function applyChanges(){
  let r=s.room;el('changes');
  if(r==='museum'&&f.projector)$('changes').innerHTML=`<div class="darkroom" style="background-image:url('${art('vision')}')"></div>`;
  if(r==='museum'&&f.handTaken)$('changes').insertAdjacentHTML('beforeend','<div class="emptyfelt"></div>');
- if(s.ch===1)townChanges();
+ if(inSarajevo())townChanges();
  if(r==='court'&&f.flow&&!f.disc)$('changes').insertAdjacentHTML('beforeend','<div class="traceItem" style="left:74%;top:66%;width:4cqw;--angle:-20deg">'+itemPic(18)+'</div>');
  if(r==='threshold')$('changes').innerHTML='<div class="danger"></div>'
 }
@@ -69,7 +69,7 @@ function npc(id,fn,look='',item=''){
 function hideTips(){el('hover');el('badge');el('msg')}
 function tooltip(t,x,y){let p=$('hover');p.textContent=t;const w=p.offsetWidth/stage.clientWidth*50+1;Object.assign(p.style,{left:lim(x,w,100-w)+'%',top:Math.max(10,y)+'%'})}
 function toolbars(){
- el('hud',`<div class="dock"><button id="bag" aria-label="Tasche" class="sq ${s.newBag?'new':''}">${itemPic(0)}</button><button id="journal" aria-label="Feldbuch" class="sq ${s.newNote?'new':''}">${itemPic(1)}</button>${s.ch===1?travelButton():''}</div><div class="quick"><button id="eye" aria-label="Hotspots" class="sq ${markers?'on':''}">${icon('eye')}</button><button id="pause" aria-label="Pause" class="sq">${icon('menu')}</button></div>`);
+ el('hud',`<div class="dock"><button id="bag" aria-label="Tasche" class="sq ${s.newBag?'new':''}">${itemPic(0)}</button><button id="journal" aria-label="Feldbuch" class="sq ${s.newNote?'new':''}">${itemPic(1)}</button>${inSarajevo()?travelButton():''}</div><div class="quick"><button id="eye" aria-label="Hotspots" class="sq ${markers?'on':''}">${icon('eye')}</button><button id="pause" aria-label="Pause" class="sq">${icon('menu')}</button></div>`);
  if($('town'))$('town').onclick=travel;$('bag').onclick=bag;$('journal').onclick=()=>journal();$('pause').onclick=pause;
  $('eye').onclick=()=>{markers=!markers;$('zones').classList.toggle('show',markers);$('eye').classList.toggle('on',markers);sound('click')};
  if(selected){

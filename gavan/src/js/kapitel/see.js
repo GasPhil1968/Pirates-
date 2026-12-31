@@ -6,7 +6,6 @@ Object.assign(inventory,{
  fixedHand:[39,'Hand mit Öse','Der Anker verdeckt das Loch in der Bronze. Jetzt ist die Hand am Gelenk wieder beweglich.']
 });
 async function hillStart(){
- s.bag=['hand','photo','hook','parcel','ledger'];
  note('5. April. Vom Hühnerstall ist nichts übrig. Vor dem Schacht steht Dr. Konrad Veit, mein alter Dozent aus Wien. Er trägt noch denselben Anzug.');
  sound('knock');
  await say('v|Herr Soldo. Ist das meine Ausgabe von Mommsen unter Ihrem Arm?','Brot. Die Ausgabe haben Sie mir nie geliehen.','v|Sie hatten meine Ausgabe von Plinius noch zwei Jahre nach dem Examen.','e|Da hat es geklopft.','v|Hier klopft es seit gestern Abend.','Und Sie stehen seit gestern hier?','v|Ich stehe hier, weil ich auf Sie warte.');

@@ -1,4 +1,4 @@
-function interactions(){if(s.ch===1)return localRoom();
+function interactions(){if(inSarajevo())return localRoom();
  switch(s.room){
  
  case 'truck':return yard();

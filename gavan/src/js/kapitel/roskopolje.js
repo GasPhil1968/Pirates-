@@ -10,7 +10,6 @@ Object.assign(inventory,{
  plan:[12,'Skizze im Brief','An drei Seiten Linien, am Rand eine gefiederte Kralle. Die dünnen Striche enden mitten auf dem Blatt.']
 });
 async function homeStart(){
- s.bag=['hand','photo','mail'];
  note('1. April. In der Stube von Roško Polje ist für zwei gedeckt. Auf der Bank liegen sechs frisch gewaschene Decken. Das Haus hat vier Betten.');
  await say('m|Da ist die Fußmatte.','Auch dir einen schönen guten Abend.','m|Von den Schuhen sehe ich wenigstens, wo sie gewesen sind. Du schreibst ja nie.','e|Meine sind noch sauber, Frau Soldo.','m|Ester! Du hast uns den Kleinen zurückgebracht.','Der Kleine hat inzwischen promoviert.','m|Dann geht das mit den Schuhen ja schon allein.');
  await say('Wir sind wegen Dora hier.','m|Dora hat sich immer ordentlich die Füße abgetreten.','Und David?','m|Ich habe den ganzen Tag am Herd gestanden. Ich will jetzt eine Weile sitzen.');
@@ -166,7 +165,7 @@ function kitchen(){
   if(!f.legend)await legend();
   await say('m|Geht nur bei Nacht. Auf der Straße fragt euch jeder Gendarm, für wen so viel Brot ist.','Drei Höfe stehen leer. Einer für jeden Tag.','m|Dann seid ihr am Samstag früh dort.',
    'm|Ester, wenn ihr euch an der Weggabelung streitet, er hat immer unrecht.','Meistens.','m|Und Jakove? Wenn du deinen Bruder siehst, ich habe ihm einen Platz freigelassen.','Ich weiß.');
-  await startChapter(5)
+  await startChapter(7)
  });
 }
 async function legend(){

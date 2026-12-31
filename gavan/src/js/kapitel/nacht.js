@@ -13,13 +13,9 @@ Object.assign(inventory,{
  nStub:[9,'Frachtabschnitt','Sechs Stück Reisegut, Wagen C, Zug 29. Unter dem Stempel steht in Bleistift ein einzelnes Wort. „Soldo“.'],
  passB:[30,'Zwei Fahrkarten','Zweite Klasse nach Mostar. Platzkarten für ein Abteil mit einem Fenster.']
 });
-async function nextPress(){
- f.phase=3;s.bag=s.bag.filter(k=>['hand','photo','mhLetter'].includes(k));
+async function nightStart(){
  note('25. März, abends. Auf Hamdijas Abschrift stehen der Name unserer Spedition und die Auftragsnummer 43/B. Ein zweiter Bogen für Ester.');
- await montage([clip('sarajevo','bell','25. März   ·   Am Fluss','Zwei Studenten teilen sich ein Extrablatt. In Wien hat die Regierung den Dreimächtepakt unterzeichnet. Als der eine das Blatt zerknüllt, liest der andere noch.',6000),clip('print','press','Druckerei Fenjer','Im Hof riecht es nach Fliederseife und heißem Blei.',3300)]);
- place('print',...coordinates.print);
- await say('t|Der Herr Doktor. Hat deine Mutter das Buch inzwischen gelesen?','Sie hat es in ein Deckchen eingewickelt und ins gute Zimmer gestellt.','t|Gott sei Dank.','Vito, ich komme wegen einer Arbeit für meinen Bruder. Vierundvierzig … nein. Dreiundvierzig B.','t|Ach. Dafür war heute schon jemand da. Er hat die ganze Auflage gekauft. Sogar das Papier im Abfall.','Dann hat er dich schlecht gekannt.','t|Er hat mich sehr gut gekannt, Jakove. Meiner Frau hat er die Blumen mitgebracht.');
- badge()
+ await say('Im Hof riecht es nach Fliederseife und heißem Blei.','t|Der Herr Doktor. Hat deine Mutter das Buch inzwischen gelesen?','Sie hat es in ein Deckchen eingewickelt und ins gute Zimmer gestellt.','t|Gott sei Dank.','Vito, ich komme wegen einer Arbeit für meinen Bruder. Vierundvierzig … nein. Dreiundvierzig B.','t|Ach. Dafür war heute schon jemand da. Er hat die ganze Auflage gekauft. Sogar das Papier im Abfall.','Dann hat er dich schlecht gekannt.','t|Er hat mich sehr gut gekannt, Jakove. Meiner Frau hat er die Blumen mitgebracht.');
 }
 function pressObjective(){
  const folio='Was steckt hinter dem zweiten Bogen?',wire='Was ist aus Doras Nachricht geworden?',slip='Wo ist der Rückschein geblieben?',caseB='Was kam aus Mostar zurück?',last='Wohin sind die sechs verschwunden?';
@@ -284,7 +280,7 @@ function nightStation(){
   if(a)return;
   sound('whistle');
   await say(f.delivered?'b|Zwei Pfannkuchen für unterwegs. Der mit dem Holunder gehört eigentlich meiner Tochter. Sie ist ja der Meinung, ich sei schon zu Hause.':'b|Gute Fahrt. Wenn ihr auf der Rückreise wieder hier schlafen wollt, ist eure Bank vermutlich noch frei.',f.pencils?'e|Auf dem Bahnsteig steht einer mit zwei Bleistiften in der Brusttasche. Er hat mich eben nach der Uhrzeit gefragt.':'e|Jakov, deine Fahrkarte. Du hattest sie eben zwischen den Zähnen.');
-  await startChapter(2)
+  await startChapter(4)
  },'Der Dampf hängt noch im Tal. Gleich hört man die Räder über die erste Weiche schlagen.','passB')
 }
 function pressRoom(id){

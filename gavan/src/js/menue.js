@@ -45,18 +45,20 @@ async function intro(){
 async function chapterMovie(n){
  let route=[
  [],[clip('museum','projector','Sarajevo  ·  25. März 1941, sechs Uhr früh','',2700)],
+ [clip('sarajevo','bell','Sarajevo   ·   Am Fluss','Bis Mittag will der Direktor wissen, wozu ein Museum Berichtigungen braucht. '+(f.apology==='ester'?'Unterwegs liest Ester das Blatt. An der vierten Brücke ist der halbe Rand vollgeschrieben.':'Unterwegs probiert Ester drei Anreden für ihren eigenen Brief aus. Keine davon taugt für die Post.'),5500),clip('cafe','cup','Baščaršija  ·  25. März 1941, am Nachmittag','',2900)],
+ [clip('sarajevo','bell','25. März   ·   Am Fluss','Zwei Studenten teilen sich ein Extrablatt. In Wien hat die Regierung den Dreimächtepakt unterzeichnet. Als der eine das Blatt zerknüllt, liest der andere noch.',6000),clip('print','press','Druckerei Fenjer  ·  25. März 1941, am Abend','',3300)],
  [clip('rail','train','Unterwegs   ·   Im Tal der Neretva','Hinter Konjic steht der Zug eine ganze Nacht auf dem Nebengleis. Niemand sagt, warum. Ester schläft mit der Kamera auf dem Schoß. Als er wieder anruckt, sagt sie im Schlaf einen Namen. David.',5800),clip('truck','','Mostar  ·  27. März 1941','',2750)],
  [clip('quay','train','Die Küste','Am Kai zählt Ester sechs Koffer. Die Passagiere sind längst von Bord. Keiner kommt zurück, um sie abzuholen.',4250),clip('inn','door','Split  ·  29. März 1941','',2800)],
  [clip('rail','train','Auf dem Weg ins Hinterland','Am Ende der Bahnstrecke warten ein Postbus und vier Stunden Fußweg. Jakov trägt beide Koffer.',4800),clip('kitchen','fire','Roško Polje  ·  1. April 1941','',2800)],
  [clip('ruin','knock','Jenseits des Zavelim  ·  4. April','Die letzte von vier Nächten zu Fuß. Eine Sprengladung erschüttert den Hang. Kurz darauf rollt ein Lastwagen ohne Licht durchs Tal.',4800),clip('ruin','','Imotski  ·  5. April 1941','',3000)]
- ];S.scene(n===1?'museum':n===2?'intro':n===3?'quay':n===4?'kitchen':'ruin');
+ ];S.scene(['','museum','cafe','print','intro','quay','kitchen','ruin'][n]);
  await montage(route[n],n)
 }
 async function still(key,title,text){await montage([clip(key,'camera',title,text,5500)]);place(s.room,s.x,s.dir,true)}
 function menu(){
  mode='home';cleanUI();s=null;f=null;owner='';scenePic('lake');atmosphere('menu');S.scene('menu');
  actor('j',62.8,65,29,1);wipe();const can=read('auto');
- el('home',`<section class="front"><div class="titleBlock"><div class="eyebrow">Ein Abenteuer mit Jakov Soldo</div><h1>Gavans<br><em>letzter Gast</em></h1><div class="thread"></div><nav class="titles">${can?'<button id="resume">Fortsetzen</button>':''}<button id="new">Neues Spiel</button><button id="chapters">Kapitel</button><button id="slots">Spielstände</button><button id="config">Einstellungen</button><button id="again">Intro ansehen</button></nav></div><footer>FG ARKADA &nbsp; · &nbsp; V4 <span id="cacheState"></span></footer>
+ el('home',`<section class="front"><div class="titleBlock"><div class="eyebrow">Ein Abenteuer mit Jakov Soldo</div><h1>Gavans<br><em>letzter Gast</em></h1><div class="thread"></div><nav class="titles">${can?'<button id="resume">Fortsetzen</button>':''}<button id="new">Neues Spiel</button><button id="chapters">Kapitel</button><button id="slots">Spielstände</button><button id="config">Einstellungen</button><button id="again">Intro ansehen</button></nav></div><footer>FG ARKADA &nbsp; · &nbsp; V5 in Arbeit <span id="cacheState"></span></footer>
  <div class="quick"><button id="sound" class="sq" aria-label="Ton umschalten">${icon(settings.mute?'off':'on')}</button><button id="screen" data-fg-toggle class="sq" aria-label="Vollbild">${icon('full')}</button></div></section>`);
  if(location.protocol==='file:')$('cacheState').textContent=' · Lokale Ausgabe';
  else if('serviceWorker' in navigator){
@@ -76,11 +78,11 @@ function confirmIt(title,desc,done,back){
  $on('yes',()=>{el('panel');done()});$on('no',back)
 }
 async function fresh(){
- cleanUI();s={v:1,ch:1,room:'museum',x:43,dir:1,bag:[],notes:[],asked:{},flags:{}};f=s.flags;
+ cleanUI();s={v:format,ch:1,room:'museum',x:43,dir:1,bag:[],notes:[],asked:{},flags:{}};f=s.flags;
  await startChapter(1);idle()
 }
 function loadGame(data){
- if(!data||data.v!==1||!Object.hasOwn(rooms,data.room)||!data.flags||!Array.isArray(data.notes)||!Array.isArray(data.bag)||data.bag.some(k=>!Object.hasOwn(inventory,k)))return notice('Dieser Stand konnte nicht geöffnet werden.');
+ if(!data||data.v!==format||!beginnings[data.ch]||!Object.hasOwn(rooms,data.room)||!data.flags||!Array.isArray(data.notes)||!Array.isArray(data.bag)||data.bag.some(k=>!Object.hasOwn(inventory,k)))return notice('Dieser Stand konnte nicht geöffnet werden.');
  mode='busy';cleanUI();sound('load');s=copy(data);f=s.flags;
  if(s.imported){resumeOld();return}
  place(s.room,s.x,s.dir,true);idle();badge()
@@ -94,7 +96,7 @@ function chapters(){
 function slots(saving,back){
  const ks=saving?['1','2','3']:['auto','1','2','3'];
  tell(saving?'Spiel sichern':'Spiel laden',`<section class="list">${ks.map(k=>{
- let v=read(k);if(!v||v.v!==1||!rooms[v.room])v=null;return `<button data-slot="${k}" ${!v&&!saving?'disabled':''} class="slot orn"><i style="background-image:${v?'url('+art(v.room)+')':'none'}"></i><div><b>${k==='auto'?'Automatisch':'Platz '+k} · ${v?rooms[v.room][0]:'Frei'}</b><small>${v?(v.imported?'Älterer Stand · ':'')+roman[v.ch]+' · '+new Date(v.stamp).toLocaleString('de-DE'):'Leer'}</small></div></button>`}).join('')}</section>`,back);
+ let v=read(k);if(!v||v.v!==format||!rooms[v.room])v=null;return `<button data-slot="${k}" ${!v&&!saving?'disabled':''} class="slot orn"><i style="background-image:${v?'url('+art(v.room)+')':'none'}"></i><div><b>${k==='auto'?'Automatisch':'Platz '+k} · ${v?rooms[v.room][0]:'Frei'}</b><small>${v?(v.imported?'Älterer Stand · ':'')+roman[v.ch]+' · '+new Date(v.stamp).toLocaleString('de-DE'):'Leer'}</small></div></button>`}).join('')}</section>`,back);
  all('[data-slot]').forEach(b=>b.onclick=()=>{
  let k=b.dataset.slot,old=read(k);
  function run(){if(!saving)return loadGame(old);saveGame(k);back();sound('save');notice(noDisk?'Diese Sitzung erlaubt nur temporäres Speichern.':'Auf Platz '+k+' gespeichert.')}
@@ -110,10 +112,10 @@ function config(back){
  $on('full',full);$on('help',()=>help(()=>config(back)))
 }
 function help(back){
- tell('Unterwegs mit Jakov',`<p>Tippe vorne oder hinten auf den Boden. Jakov umgeht Menschen und Möbel. Das Auge zeigt alle Ziele. Tippe auf Personen und Fundstücke, um sie anzusprechen oder zu untersuchen.</p><p>Wähle einen Gegenstand in der Tasche und dann sein Ziel. Für eine Kombination die Tasche erneut öffnen. Im Feldbuch stehen Jakovs Beobachtungen. „Denkanstoß“ und „Lösung zeigen“ sind freiwillig.</p><p>Tippen oder Leertaste blättert im Gespräch. Die Tasten 1 bis 3 wählen Antworten. M öffnet die Orte in Sarajevo, I die Tasche, F das Feldbuch, H die Ziele und Esc die Pause.</p><hr><p>FG Arkada · Gavans letzter Gast<br>Digitale Illustrationen und Umsetzung mit KI-Unterstützung. Die Handlung und die Felstür sind erfunden.</p>`,back,'Gavans letzter Gast')
+ tell('Unterwegs mit Jakov',`<p>Tippe vorne oder hinten auf den Boden. Jakov umgeht Menschen und Möbel. Das Auge zeigt alle Ziele. Tippe auf Personen und Fundstücke, um sie anzusprechen oder zu untersuchen.</p><p>Wähle einen Gegenstand in der Tasche und dann sein Ziel. Für eine Kombination die Tasche erneut öffnen. Im Feldbuch stehen Jakovs Beobachtungen. „Denkanstoß“ und „Lösung zeigen“ sind freiwillig.</p><p>Tippen oder Leertaste blättert in Gesprächen und Zwischentafeln. Die Ziffern wählen Themen und Antworten, Esc beendet ein Gespräch. Was du schon gefragt hast, ist abgedunkelt.</p><p>M öffnet die Orte in Sarajevo, I die Tasche, F das Feldbuch, H die Ziele und Esc die Pause.</p><hr><p>FG Arkada · Gavans letzter Gast<br>Digitale Illustrationen und Umsetzung mit KI-Unterstützung. Die Handlung und die Felstür sind erfunden.</p>`,back,'Gavans letzter Gast')
 }
 function pause(){
- lock();tell('Pause',`<div class="list">${opt('go','Zurück ins Spiel')}${opt('save','Speichern')}${opt('load','Laden')}${opt('cfg','Einstellungen')}${opt('learn','Steuerung')}${opt('back','Hauptmenü')}</div>`,idle,rooms[s.room][0]+' · Kapitel '+roman[s.ch]+(s.ch===1?' · '+elapsed():''));
+ lock();tell('Pause',`<div class="list">${opt('go','Zurück ins Spiel')}${opt('save','Speichern')}${opt('load','Laden')}${opt('cfg','Einstellungen')}${opt('learn','Steuerung')}${opt('back','Hauptmenü')}</div>`,idle,rooms[s.room][0]+' · Kapitel '+roman[s.ch]+(inSarajevo()?' · '+elapsed():''));
  $on('go',idle);$on('save',()=>slots(true,pause));$on('load',()=>slots(false,pause));$on('cfg',()=>config(pause));$on('learn',()=>help(pause));
  $on('back',()=>{saveGame();menu()})
 }
@@ -126,7 +128,7 @@ document.addEventListener('keydown',e=>{
  if(mode==='dlg'){
  if(advancer&&[' ','enter'].includes(key)){e.preventDefault();advancer()}else if(/^[1-9]$/.test(key))one(`[data-ans="${+key-1}"]`)?.click();return}
  if(!['room','moveFree'].includes(mode))return;
- if(key==='m'&&s.ch===1)travel();if(key==='i')bag();if(key==='f')journal();if(key==='h')$('eye')?.click()
+ if(key==='m'&&inSarajevo())travel();if(key==='i')bag();if(key==='f')journal();if(key==='h')$('eye')?.click()
 });
 function unlock(){S.init();soundUnlocked=true;let b=$('introSound');if(b)b.style.visibility='hidden'}
 document.addEventListener('pointerdown',unlock,{passive:true});

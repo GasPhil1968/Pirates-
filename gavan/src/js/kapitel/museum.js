@@ -213,9 +213,8 @@ async function leaveMuseum(){
  else await say('e|Und wer hat jetzt wieder für mich unterschrieben?','Nur ich. Für mich. Deinen Teil musst du selbst schreiben.','e|Das werde ich.');
  if(f.stone)await say('Auf dem Stein im Garten liegt ein zweiter Daumen an der Hand. Genau wie auf deiner Zeichnung.','e|Du hast damals meinen Daumen für einen Messfehler gehalten.','Es war kein besonders guter Sommer für meine Messungen.');
  await say('e|Nach der Rückfahrt lag die Kassette eine Nacht bei Rahela. Am nächsten Tag war der Knoten anders.','Jemand könnte das Glas ausgetauscht haben.','e|Rahela hat eben angerufen. Vor ihrer Tür lag etwas von David. Am Telefon wollte sie es mir nicht beschreiben.','Und wenn das Gesicht doch mir gehört?','e|Dann hätte ich zu der Hand noch eine Frage.');
- f.phase=2;s.bag=['hand','photo'];f.newPhoto=true;note('Der Wagen gehört Niko. Wer ihn gefahren hat, weiß ich nicht. Die Kassette lag in Rahelas Kaffeehaus. Der Knoten war danach ein anderer.');
- await montage([clip('sarajevo','bell','Sarajevo   ·   25. März, nachmittags','Bis Mittag will der Direktor wissen, wozu ein Museum Berichtigungen braucht. '+(f.apology==='ester'?'Unterwegs am Fluss liest Ester das Blatt. An der vierten Brücke ist der halbe Rand vollgeschrieben.':'Unterwegs am Fluss probiert Ester drei Anreden für ihren eigenen Brief aus. Keine davon taugt für die Post.'),5500),clip('cafe','cup','Baščaršija','Die Stunden am Basar',2900)]);
- place('cafe',...coordinates.cafe);await mahaStart();badge()
+ note('Der Wagen gehört Niko. Wer ihn gefahren hat, weiß ich nicht. Die Kassette lag in Rahelas Kaffeehaus. Der Knoten war danach ein anderer.');
+ await startChapter(2)
 }
 
 

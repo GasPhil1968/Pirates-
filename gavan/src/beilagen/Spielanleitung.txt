@@ -1,5 +1,5 @@
 GAVANS LETZTER GAST
-Ein Abenteuer mit Jakov Soldo · FG Arkada · Version 4.0
+Ein Abenteuer mit Jakov Soldo · FG Arkada · Version 5 in Arbeit
 Deutsche Fassung · PC, Mac und Tablet im Querformat
 
 Sarajevo, 25. März 1941. Ester bringt zwei Glasplatten in den
@@ -55,10 +55,12 @@ Bei der letzten Entscheidung gibt es keine vorgegebene Lösung.
 
 Klicke oder tippe im Gespräch, um weiterzulesen. Wähle eine Antwort,
 wenn die Auswahl erscheint. Was du anderen anvertraust, kann später
-einen Unterschied machen.
+einen Unterschied machen. Nach einem Thema kehrt das Gespräch zur
+Themenliste zurück, bis du dich verabschiedest. Was du schon gefragt
+hast, ist abgedunkelt. Auch Zwischentafeln blättern beim Antippen weiter.
 
-In Sarajevo öffnet „Orte“ die Schauplätze des aktuellen Abschnitts.
-Die drei Abschnitte haben jeweils eine eigene Karte.
+Das Spiel hat sieben Kapitel. Die ersten drei spielen in Sarajevo. Dort
+öffnet „Orte“ die Karte mit den Schauplätzen des Kapitels.
 
 Im Menü „Einstellungen“ regelst du die Geräusche. Mausklänge sind
 beim ersten Start ausgeschaltet. Die Effekte entstehen lokal im Browser.
@@ -70,9 +72,10 @@ M                 Orte in Sarajevo
 I                 Tasche
 F                 Feldbuch
 H                 Hotspots ein- und ausblenden
-Leertaste/Enter   Nächste Dialogzeile
-1, 2, 3           Antwort wählen
-Esc               Fenster schließen, Film überspringen oder pausieren
+Leertaste/Enter   Nächste Dialogzeile oder Zwischentafel
+1 bis 9           Thema oder Antwort wählen
+Esc               Fenster schließen, Gespräch beenden, Film überspringen
+                  oder pausieren
 
 SPIELSTÄNDE
 
@@ -83,14 +86,13 @@ manuellen Plätze bleiben bestehen. Bereits freigespielte Kapitel sind
 im Hauptmenü anwählbar. Nach dem Ende kannst du die letzte Entscheidung
 erneut treffen.
 
-V4 speichert die überarbeitete Reise getrennt von älteren Ständen.
-Wenn im selben Browser an derselben Adresse frühere Stände aus V1 bis
-V3 liegen, können sie als „Älterer Stand“ erscheinen. Sie beginnen
-in Sarajevo am Anfang des jeweiligen Abschnitts und danach am Anfang
-des erreichten Kapitels. Einzelne Handlungen und Gegenstände aus dem
-alten Rätselsystem werden dabei zurückgesetzt. Die früheren Speicherdaten
-bleiben bestehen. Für alle neuen Gespräche von Anfang an „Neues Spiel“
-wählen.
+Diese Fassung speichert getrennt von älteren Ständen. Wenn im selben
+Browser an derselben Adresse Stände aus V1 bis V4 liegen, erscheinen sie
+als „Älterer Stand“. Sie beginnen am Anfang des Kapitels, das erreicht
+war. Frühere Entscheidungen gelten weiter. Einzelne Handlungen und
+Gegenstände aus dem alten Rätselsystem werden zurückgesetzt. Die früheren
+Speicherdaten bleiben bestehen. Für alle neuen Gespräche von Anfang an
+„Neues Spiel“ wählen.
 
 Gespeichert wird lokal im Browserprofil. Lokale Datei, bereitgestellte
 Website und installierte Web-App können getrennte Speicherbereiche
