@@ -21,7 +21,7 @@ function museum(z,w){
       if(w.lejla&&!f.lejla)return {raum:'lab',ziel:'Lejla Babić',ant:[w.lejla-1]};
       return {raum:'archive',ziel:'Gerahmte Aufnahme'}
      }
-     return {raum:'court',ziel:'Grünes Handrad',mit:'stopPin'}
+     return {raum:'court',ziel:'Handrad am Brunnen',mit:'stopPin'}
     }
     if(!hat(z,'mold'))return {raum:'lab',ziel:'Formtisch',mit:w.siegel==='tisch'?'disc':null};
     return {kombi:['disc','mold']}

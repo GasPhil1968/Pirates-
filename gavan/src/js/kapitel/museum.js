@@ -1,7 +1,7 @@
 'use strict';
 Object.assign(inventory,{
  record:[17,'Fundmappe 17','Imotski, 14. August 1937. Ein heller Fleck auf dem Deckel, daneben ein vergilbtes Band.'],
- stopPin:[42,'Eisenstift','Verrostet, der Kopf breit wie mein Daumen. Auf der glatten Hälfte hängt ein bisschen grüner Lack.'],
+ stopPin:[42,'Eisenstift','Verrostet, der Kopf breit wie mein Daumen. Auf der glatten Hälfte sitzt ein Rest Goldbronze.'],
  disc:[18,'Messingbruch','Drei flache Scherben. Auf der Unterseite tiefe Rillen, das fehlende Stück ist kaum größer als ein Zahn.'],
  mold:[32,'Bienenwachs','Noch warm. Die Haut meiner Fingerkuppe hat sich bis in die feinsten Linien abgezeichnet.'],
  stampC:[33,'Wachssiegel','Ein Blütenblatt steht schief. Zwischen zwei Kerben erscheint der Buchstabe C.'],
@@ -118,12 +118,12 @@ function archive(){
  hot('pin','Gerahmte Aufnahme',0,0,0,0,0,!f.sorted?'Rahmen richten':'Betrachten',async k=>{
   if(!f.sorted){
    f.sorted=true;take('stopPin');sound('metal');
-   note('Hinter dem Rahmen steckte ein Eisenstift mit grünem Lack. Am Kopf steht „Gartenbau“.');
+   note('Hinter dem Rahmen steckte ein Eisenstift mit einem Rest Goldbronze. Am Kopf steht „Gartenbau“.');
    return say('Der Rahmen hängt schief, weil hinten etwas dazwischensteckt.','„Gartenbau“. Schön, dass der Mann endlich ein Fach für seine Ersatzteile gefunden hat.')
   }
   if(k==='record')return say('Im Hintergrund hängt die erste Ausstellung. Ich sehe jetzt, wie Vater vor der Beschriftung steht. Seine Brille steckt in meiner Jackentasche.');
   return say('Die Aufnahme stand letztes Jahr auf dem Kopf im Jahresbericht. Das war die einzige Korrektur, die ich damals eingereicht habe.');
- },()=>f.sorted?'Ein grauer Umriss an der Wand. Die Sonne hat das ganze Zimmer bis auf dieses eine Rechteck ausgebleicht.':'Unter dem Rahmen steht ein eiserner Kopf hervor. Quer darüber ein Strich grüner Farbe.','record stopPin');
+ },()=>f.sorted?'Ein grauer Umriss an der Wand. Die Sonne hat das ganze Zimmer bis auf dieses eine Rechteck ausgebleicht.':'Unter dem Rahmen steht ein eiserner Kopf hervor. Quer darüber ein Strich Goldbronze.','record stopPin');
  if(!f.unlocked)hot('cabinet','Plattenschrank',0,0,0,0,0,'Öffnen',async k=>{
   if(k!=='key'){sound('rattle');return say('Verschlossen. Neben dem C hat jemand eine kleine Blüte ins Holz geritzt.');}
   sound('key');drop('key');f.unlocked=true;take('old');
@@ -132,14 +132,14 @@ function archive(){
  },'Drei Fächer. Zwei davon gähnen leer, am dritten hängt ein kleines Schloss.','key record stampC signed')
 }
 function garden(){
- hot('water',f.flow?'Festgestelltes Handrad':'Grünes Handrad',0,0,0,0,0,'Drehen',async k=>{
+ hot('water',f.flow?'Festgestelltes Handrad':'Handrad am Brunnen',0,0,0,0,0,'Drehen',async k=>{
   if(f.disc)return say('Das Wasser läuft wieder. Bis der Gärtner kommt, bin ich über alle Berge.');
   if(f.flow)return say('Das Rad hält. Der Pegel ist schon fast bis auf den Boden gesunken.');
   if(k!=='stopPin'){sound('lever');f.triedWheel=true;return say(k==='hand'?'Die Finger sind zu dick für die Bohrung. Ich habe eben fünfhundert Jahre Patina aufs Spiel gesetzt.':'Nach einer halben Umdrehung liegen zwei Bohrungen genau übereinander. Sobald ich loslasse …','… springt das Rad zurück.','Der Gärtner hat einen ausgesprochen kräftigen Händedruck. Jetzt weiß ich auch, warum.')}
   f.flow=true;drop('stopPin');sound('water');applyChanges();
   note('Die Feder ist arretiert. Das Laub am Brunnenrand hat sich gesenkt. Etwas im Gitter fängt das Licht.');
-  await say('Passt genau. Dasselbe Grün unter dem Rost.','Ich schulde dem Gärtner eine Entschuldigung. Und dem Direktor einen Nagel.');
- },'Frisch gestrichenes Eisen. Im Lack beschreibt der Kopf einer Speiche einen kurzen Bogen bis zu einem leeren Loch.','stopPin hand');
+  await say('Passt genau. Dieselbe Goldbronze unter dem Rost.','Ich schulde dem Gärtner eine Entschuldigung. Und dem Direktor einen Nagel.');
+ },'Eisen unter frischer Goldbronze. Im Anstrich beschreibt der Kopf einer Speiche einen kurzen Bogen bis zu einem leeren Loch.','stopPin hand');
  if(!f.disc)hot('grate','Brunnengitter',0,0,0,0,0,'Durchsuchen',async k=>{
   if(!f.flow){f.wet=true;sound('water');return say('Mit jedem Schwall kommt das Messing bis an die Stäbe heran. Beim nächsten ist es schon wieder weg.','Die rechte Manschette ist jetzt so sauber wie die linke. Fast.')}
   f.disc=true;f.flow=false;take('disc');sound('grate');applyChanges();
