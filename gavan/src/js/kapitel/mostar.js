@@ -62,6 +62,12 @@ async function coastIbro(k){
   const a=await ask('p','Ach, du meine Güte. Dora hat mir die sechs Karten vor der Abfahrt zum Aufheben gegeben. Ich hab sie in die Tüte mit den Kifle gesteckt.','Erzähl mir von der Fahrt.','Wie geriet dein Junge da hinein?','Wer hat den Wagen bezahlt?');
   if(a===1)await say('p|Er saß zu Hause über seinen Vokabeln. Niko hat eine ganze Lage Blankoscheine von ihm unterschreiben lassen. Einer für jeden Tag seiner Lehre.','Wie lange geht die noch?','p|Gestern hätte ich gesagt, noch zwei Jahre.');
   if(a===2)await say('p|Dora hat mich bezahlt. Und ehe ich den Lohn in die Tasche stecken konnte, hatte sie mir schon die diesjährige Steuer abgezogen.','e|Dann hat sie dich gern. Bei mir rechnet sie bis ins nächste Jahr.');
+  await say('Niko schreibt mit eigener Hand „leer“. Und dann lässt er den Wagen unterwegs anhalten?',
+   'p|Weil er es selbst geglaubt hat. Der Siebzehner fährt jeden Samstag leer nach Imotski und voll zurück. Mit Kisten, nach denen ich nicht frage. Den Schein dafür lässt er keinen anderen unterschreiben.',
+   'e|Und wo der Chef unterschreibt, hebt kein Gendarm die Plane.',
+   'p|Deshalb wollte Dora den Siebzehner und keinen sonst. Bloß die Waage war nicht eingeweiht. Um eins lag ihr Schein auf seinem Tisch. Vierhundert Kilo zu viel.',
+   'Da wart ihr längst unterwegs.',
+   'p|Hinter Široki Brijeg. Er brauchte nur in Imotski anzurufen. Da stehen seine Leute samstags sowieso und warten auf die Kisten.');
   await say('p|Ich saß am Steuer. Dora und die fünf anderen hinten. Kurz vor dem See stand ein Wagen quer. Dora hat die Männer deines Bruders erkannt.','Und die sechs?','p|Alle runter. Da war ein Weg in den Büschen. Ich bin zum See weiter, damit seine Männer mir folgen.','e|Wie lange warst du weg? Als ich ankam, stand dort bloß der Wagen.','p|Eine Viertelstunde. Ich lag hinter der Mauer und hab meiner Frau im Geist schon alles gebeichtet, sogar die Sache mit dem Kegelabend.','Was hatten die Männer gegen Dora?','p|Sie hat entdeckt, dass für jeden Laster zweimal Geld kommt. Von diesem deutschen Erzankäufer Veit und von einem Büro in Zadar.','e|Seit Samstag fehlt von allen sechs jede Nachricht.','p|Heute früh kam ein Telegramm aus Split. Pension Jadran. Dora und ihre Begleiter hätten dort am Sonntag die Zimmer bezogen.','Ich hätte den Fall für meinen Vortrag in Sarajevo gebrauchen können.','e|Welchen Teil?','Über den Wert einer schriftlichen Quelle, sobald ein zweiter Zeuge auftaucht.');
   f.yDriver=true;
   await startChapter(3);return
@@ -100,7 +106,7 @@ function yard(){
  },'Im hellen Blech sieht man jede Delle. Die Nummer am Kühler fehlt.','photo');
  hot('bill','Frachtblock',13,79,14,11,24,f.weighed||got('bill')?'Lesen':'Blatt lösen',async()=>{
   if(f.weighed||got('bill'))return say('Auf der nächsten Seite steht „ein Ballen Baumwolle“. Manchmal gibt es hier auch einen ganz gewöhnlichen Dienstag.');
-  take('bill');sound('paper');await say('„Wagen 17. Leerfahrt nach Imotski. 2.860 Kilo.“ Niko hat am Samstag selbst unterschrieben.','e|Ist da ein Schnitt quer durch seinen Namen?','Nur eine Rille. Da ist jemand mit einer sehr harten Feder drübergefahren.');
+  take('bill');sound('paper');await say('„Wagen 17. Leerfahrt nach Imotski. 2.860 Kilo.“ Niko hat am Samstag selbst unterschrieben.','e|Der Chef persönlich? Für einen leeren Wagen?','Er unterschreibt sonst nur, was Geld bringt.','e|Und quer durch seinen Namen läuft ein Schnitt.','Nur eine Rille. Da ist jemand mit einer sehr harten Feder drübergefahren.');
  },'Die obere Seite wellt sich unter der Unterschrift.');
  hot('yLamp','Stalllaterne',pcX(85),pcY(169),pcX(66),pcY(85),[227,360],'Abschirmen',async k=>{
   if(k==='bill')return coastLight(false);
