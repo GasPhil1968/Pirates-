@@ -24,10 +24,13 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 ```
 node tools/build.mjs
 node tools/build.mjs --zip Gavans-letzter-Gast.zip
+node tools/build.mjs --demo 1
 ```
 
 Es braucht nur Node. Das Ergebnis liegt in `dist/`. Die Fassung im Service Worker
 ist die Prüfsumme der fertigen Seite und ändert sich mit jedem geänderten Build.
+`--demo 1` baut eine einzelne Datei mit Kapitel I nach `dist-demo/`, mit eigener
+Schlusstafel (`src/js/demo.js`) und eigenen Spielständen. Möglich sind 1 bis 3.
 
 ## Prüfen
 
@@ -37,6 +40,7 @@ node tests/sackgassen.mjs     erst wahllos spielen, dann muss jedes Kapitel lös
 node tests/altstaende.mjs     echte Spielstände aus V4 öffnen und einordnen
 node tests/offline.mjs        Service Worker, neue Fassung, einzelne Datei ohne Netz
 node tests/statisch.mjs       Texte, Gegenstände, Entscheidungen und Bilder in den Quellen
+node tests/demo.mjs           Demo auf allen Wegen, auch im hochformatigen Fenster und ohne Speicher
 ```
 
 Die ersten vier spielen über die Oberfläche und melden Konsolenfehler. Sie brauchen
