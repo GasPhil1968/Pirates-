@@ -1,0 +1,113 @@
+GAVANS LETZTER GAST
+Ein Abenteuer mit Jakov Soldo · FG Arkada · Version 4.0
+Deutsche Fassung · PC, Mac und Tablet im Querformat
+
+Sarajevo, 25. März 1941. Ester bringt zwei Glasplatten in den
+Vortragssaal. Auf der einen ist ein leerer Weg am Roten See zu sehen.
+Auf der anderen stehst du. Zur selben Stunde hast du in Sarajevo einen
+Vortrag gehalten.
+
+SPIELSTART
+
+• Am Rechner das ZIP vollständig entpacken und index.html in einem
+  aktuellen Browser öffnen. Du kannst direkt offline spielen. Die
+  Spieldaten sind in der HTML-Datei eingebettet.
+• Auf Netlify den entpackten Ordner mit index.html auf der obersten
+  Ebene als statische Seite bereitstellen. Es ist kein Build nötig.
+  Die Dateien sw.js, manifest.webmanifest, _headers und die zwei
+  PNG-Symbole bleiben zusammen mit der Startdatei im Hauptverzeichnis.
+• Auf dem iPad die bereitgestellte HTTPS-Adresse in Safari besuchen.
+  Über Teilen und „Zum Home-Bildschirm“ hinzufügen. Das neue Symbol
+  bei bestehender Verbindung öffnen. Warte im Hauptmenü auf „Offline
+  bereit“. Starte danach einmal im Flugmodus zur Kontrolle. Verwende
+  die installierte Web-App auch für spätere Sitzungen.
+• Im Intro kann „Ton einschalten“ die Geräusche freischalten. Du
+  kannst das Intro überspringen und im Hauptmenü erneut ansehen.
+
+SPIELEN
+
+Tippe oder klicke auf den Boden, um Jakov durch den Raum zu bewegen.
+Auf allen 16 begehbaren Schauplätzen kannst du bis in den Hintergrund
+gehen. Jakov läuft um Möbel und Personen herum. Tippe während des
+Gehens auf eine andere Stelle, um das Ziel zu ändern. Bei einer Aktion
+geht er selbstständig bis zum passenden Punkt. „Lauftempo“ in den
+Einstellungen beschleunigt ihn. Für die letzte Entscheidung wechselt
+das Spiel in eine Nahansicht.
+
+Das Auge oben rechts markiert Personen, Fundstücke und Ausgänge.
+Wähle Ansehen oder die jeweils passende Handlung. Am Rechner dient
+die rechte Maustaste als Abkürzung zum Ansehen.
+
+Öffne die Tasche und wähle einen Gegenstand. Klicke anschließend
+auf eine Person oder einen Gegenstand in der Szene. Zum Kombinieren
+öffnest du die Tasche erneut und wählst das zweite Stück. Ein Klick
+auf den ausgewählten Gegenstand am unteren Rand hebt die Auswahl auf.
+
+Alle Rätsel spielen sich in den Schauplätzen, der Tasche und den
+Gesprächen ab. Einige Situationen lassen sich auf mehrere Arten lösen.
+Es gibt keinen Zeitdruck und keine separaten Logikspiele.
+
+Im Feldbuch stehen Jakovs Beobachtungen und eine offene Frage.
+Nur wenn du „Denkanstoß“ wählst, erscheint ein Hinweis. Erst danach
+wird auf Wunsch mit „Lösung zeigen“ die konkrete Handlung eingeblendet.
+Beim Schließen des Feldbuchs oder beim Blättern verschwindet die Hilfe.
+Bei der letzten Entscheidung gibt es keine vorgegebene Lösung.
+
+Klicke oder tippe im Gespräch, um weiterzulesen. Wähle eine Antwort,
+wenn die Auswahl erscheint. Was du anderen anvertraust, kann später
+einen Unterschied machen.
+
+In Sarajevo öffnet „Orte“ die Schauplätze des aktuellen Abschnitts.
+Die drei Abschnitte haben jeweils eine eigene Karte.
+
+Im Menü „Einstellungen“ regelst du die Geräusche. Mausklänge sind
+beim ersten Start ausgeschaltet. Die Effekte entstehen lokal im Browser.
+Es gibt keine Sprachausgabe. Auch akustische Hinweise sind lesbar.
+
+TASTEN
+
+M                 Orte in Sarajevo
+I                 Tasche
+F                 Feldbuch
+H                 Hotspots ein- und ausblenden
+Leertaste/Enter   Nächste Dialogzeile
+1, 2, 3           Antwort wählen
+Esc               Fenster schließen, Film überspringen oder pausieren
+
+SPIELSTÄNDE
+
+Das Spiel sichert nach abgeschlossenen Aktionen automatisch. Im
+Pausenmenü oben rechts gibt es zusätzlich drei manuelle Plätze. Beim
+Neustart eines Kapitels wird der automatische Stand ersetzt. Die
+manuellen Plätze bleiben bestehen. Bereits freigespielte Kapitel sind
+im Hauptmenü anwählbar. Nach dem Ende kannst du die letzte Entscheidung
+erneut treffen.
+
+V4 speichert die überarbeitete Reise getrennt von älteren Ständen.
+Wenn im selben Browser an derselben Adresse frühere Stände aus V1 bis
+V3 liegen, können sie als „Älterer Stand“ erscheinen. Sie beginnen
+in Sarajevo am Anfang des jeweiligen Abschnitts und danach am Anfang
+des erreichten Kapitels. Einzelne Handlungen und Gegenstände aus dem
+alten Rätselsystem werden dabei zurückgesetzt. Die früheren Speicherdaten
+bleiben bestehen. Für alle neuen Gespräche von Anfang an „Neues Spiel“
+wählen.
+
+Gespeichert wird lokal im Browserprofil. Lokale Datei, bereitgestellte
+Website und installierte Web-App können getrennte Speicherbereiche
+haben. Verschieben oder Umbenennen der Datei, privates Surfen oder
+Löschen der Website-Daten kann gespeicherte Stände unzugänglich machen.
+Die Offline-Dateien einer installierten Web-App können bei Speicherknappheit
+vom Gerät entfernt werden. In diesem Fall noch einmal online öffnen.
+
+ZUR GESCHICHTE
+
+Die Handlung spielt zwischen dem 22. März und dem 6. April 1941. Die
+Gavan-Sage aus dem Raum Imotski ist ihr Ausgangspunkt. Die Familienfassung
+der Soldos, die Aufnahmen der Fotografin und der Mechanismus am See sind
+erfunden. Die historischen Ereignisse bilden den Hintergrund für eine
+fiktive Geschichte über Flucht, politische Gewalt und Verantwortung.
+
+Grafik und Umsetzung mit KI-Unterstützung. Gemalte WebP-Kulissen,
+animierte Einzelbilder, HTML, CSS, SVG und lokale Geräuschsynthese.
+Die Lizenzen der eingebetteten Schriftfamilien Lora und Lato stehen in
+Schriften.txt.

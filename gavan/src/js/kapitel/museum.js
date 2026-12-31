@@ -1,0 +1,214 @@
+'use strict';
+Object.assign(inventory,{
+ record:[17,'Fundmappe 17','Imotski, 14. August 1937. Ein heller Fleck auf dem Deckel, daneben ein vergilbtes Band.'],
+ stopPin:[42,'Eisenstift','Verrostet, der Kopf breit wie mein Daumen. Auf der glatten Hälfte hängt ein bisschen grüner Lack.'],
+ disc:[18,'Messingbruch','Drei flache Scherben. Auf der Unterseite tiefe Rillen, das fehlende Stück ist kaum größer als ein Zahn.'],
+ mold:[32,'Bienenwachs','Noch warm. Die Haut meiner Fingerkuppe hat sich bis in die feinsten Linien abgezeichnet.'],
+ stampC:[33,'Wachssiegel','Ein Blütenblatt steht schief. Zwischen zwei Kerben erscheint der Buchstabe C.'],
+ signed:[17,'Besiegelte Mappe','Der gelbe Fleck in der Mitte ist wieder ausgefüllt. Lejlas Vermerk ist noch feucht.'],
+ key:[2,'Archivschlüssel','Schrank C. Die Öse ist vom jahrelangen Drehen auf einer Seite fast durchgewetzt.'],
+ proof:[16,'Druckfahne','„Fotografie und Erstdeutung E. Altarac.“ Quer darüber mein kräftiger roter Strich.'],
+ lens:[6,'Gelenklupe','Die Schraube hat Spiel. Das Glas dagegen ist nach all den Jahren immer noch tadellos.']
+});
+async function opening(){
+ await say('e|Wie viele Menschen waren am Samstag hier im Saal?','Achtzig. Bei der letzten Frage noch zwölf.','e|Und wer stand da oben und hat geredet?','Der einzige Mensch, der auch bei der letzten Frage noch stand. Grüß dich, Ester.');
+ let a=await ask('e','Sag mir, Jakov. Wie lange braucht man für die Fahrt von hier zum Roten See?',
+ 'Länger als eine Frage. Warum?','Du warst wieder am See?','Vier Jahre und du fängst mit dem Fahrplan an?');
+ f.greeting=a;
+ if(a===1)await say('e|Ich konnte mich an jeden einzelnen Stein erinnern. An das Gesicht deines Bruders nicht mehr.');
+ if(a===2)await say('e|Ich habe den anderen Anfang auf der Treppe ausprobiert. Da bin ich nur bis zu deinem Namen gekommen.');
+ await say('e|Dora Winter hätte am Samstag mit fünf anderen an der alten Mauer auf mich warten sollen. Ich hatte Zimmer für sie in Split.','Dora aus der Pension in Wien? Sie hat uns drei Monate Miete vorgestreckt.','e|Es sind sechs jüdische Flüchtlinge, Jakov. Einer davon ist David. Mein Vetter.','Und am See?','e|Ein leerer Lastwagen. Ich habe zweimal die Mauer fotografiert. Die erste Aufnahme siehst du da an der Wand.','Die zweite?','e|Auf der stehst du.');
+ note('25. März 1941. Dora Winter und fünf weitere Menschen sind am Roten See verschwunden. Laut Ester war ich dort. Ich habe den Samstag hier vor diesen achtzig Stühlen verbracht.');
+}
+function museumQuestion(){
+ if(!f.projector)return ['Was hat Ester am See fotografiert?','Zieh im Vortragssaal den Wechselrahmen aus dem Projektor.','Das Bild auf der Leinwand ist die erste von zwei Aufnahmen.'];
+ if(!f.handTaken)return ['Was haben wir damals am See gefunden?','Nimm die Bronzehand vom roten Filz im Vortragssaal.','Das einzige Fundstück, das ich in jeden meiner Vorträge mitnehme.'];
+ if(!f.file)return ['Unter welcher Nummer steht die Grabung im Archiv?','Öffne im Fotoarchiv die Fundkartei. Jakov kennt jetzt die Fundnummer.','Unsere Glasplatten laufen unter der Nummer des Fundes.'];
+ if(!f.disc&&!f.sorted&&!f.lejla)return ['Was ist aus der Freigabe für Fund 17 geworden?','Sprich in der Restaurierung mit Lejla oder zeige ihr die Fundmappe.','Eine Restauratorin achtet auf unscheinbare Dinge. Auch auf solche, die fehlen.'];
+ if(!f.disc&&!got('stopPin')&&!f.flow)return ['Was ist aus dem Siegelstock geworden?','Nimm den Eisenstift an der gerahmten Aufnahme im Fotoarchiv.','An einem Bilderrahmen steckt ein Stück Metall, das auffallend wenig mit Fotografie zu tun hat.'];
+ if(!f.flow&&!f.disc)return ['Was ist unter der Wasseroberfläche?','Benutze den Eisenstift am Handrad im Botanischen Garten.','Hinter der Speiche sitzt ein leeres Loch. Die Feder ist stärker als mein Arm.'];
+ if(!f.disc)return ['Was hat das Gewitter zurückgelassen?','Untersuche das Gitter unter dem Brunnen im Garten.','Im nassen Laub ist ein heller Reflex geblieben.'];
+ if(!f.seal&&!got('mold'))return ['Was war in das Messing geschnitten?','Nimm am Formtisch in der Restaurierung ein Stück Bienenwachs.','An Lejlas Material bleibt sogar ein Fingerabdruck haften.'];
+ if(!f.seal)return ['Wem gehörte das Zeichen?','Kombiniere Messingbruch und Bienenwachs in der Tasche.','Ein Siegel liest sich auf seinem Abdruck leichter als auf dem Metall.'];
+ if(!got('key')&&!f.unlocked)return ['Welche Aufnahme ist für uns freigegeben?','Zeige Lejla in der Restaurierung das Wachssiegel oder die damit besiegelte Mappe.','Die Registratur überlässt die Ausgabe der Schlüssel der Restaurierung.'];
+ if(!f.unlocked)return ['Was bewahrt das Museum von der Grabung auf?','Benutze den Archivschlüssel am Plattenschrank im Fotoarchiv.','Schrank C trägt einen Rest des gleichen Musters.'];
+ if(!f.layers)return ['Wer hat die erste Aufnahme gemacht?','Benutze die Platte von 1937 an der Streiflichtlampe in der Restaurierung.','Schräges Licht macht selbst Druckstellen im Papier lesbar.'];
+ if(!f.corrected)return ['Wer hat Esters Namen verschwinden lassen?','Benutze die Druckfahne an der Fundkartei im Fotoarchiv. Entscheide, wer die Korrektur zuerst bekommt.','Mein Vermerk liegt noch im Archiv. Über eine gedruckte Lüge kann ich schlecht mit Tinte schweigen.'];
+ if(!got('pair'))return ['Wie sah der Fels vor vier Jahren aus?','Kombiniere die beiden Glasplatten in der Tasche.','Die Ecken sind an derselben Stelle abgeschrägt.'];
+ if(!f.exposed)return ['Was hat sich am See verändert?','Lege das Plattenpaar auf den Leuchttisch im Vortragssaal.','Der Fels bleibt derselbe. Licht von unten macht die Unterschiede sichtbar.'];
+ return ['Wen habe ich auf dem Bild erkannt?','Sprich mit Ester im Vortragssaal über den Lastwagen.','Die Spur führt in die eigene Familie.'];
+}
+function museumCombine(a,b){
+ const both=(x,y)=>[a,b].includes(x)&&[a,b].includes(y);
+ if(both('disc','mold')){
+  drop('disc','mold');take('stampC');f.seal=true;sound('stamp');
+  note('Auf dem Abdruck ist eine Rosette mit einem beschädigten Blatt zu sehen. Im Blütenkelch ein C.');
+  return say('So hat das Ding also ausgesehen. Ausgerechnet die fehlende Ecke macht den Unterschied. Ein C. Kein O.');
+ }
+ if(both('stampC','record')){
+  drop(a,b);take('signed');sound('stamp');
+  return say('Die alten Wachsränder schließen genau an. Der Fleck hat vier Jahre länger durchgehalten als der Direktor.');
+ }
+ if(both('glass','old')){
+  if(!f.layers)return say('Die aufgeklebten Zettel sind dicker als das Glas. Der unterste trägt blaue Tinte.');
+  drop(a,b);take('pair');sound('glass');return say('Dieselbe Scharte in beiden Ecken. Ester hat ihre alte Kamera noch.');
+ }
+ if(both('hand','disc'))return say('Messing und Bronze. Das eine ist dreißig Jahre alt, das andere hat einen ganzen Friedhof überlebt.');
+ if(both('hand','record'))return say('Meine Maße stimmen. Das ist immerhin mehr, als ich von der Bildunterschrift sagen kann.');
+}
+function museum(){
+ if(!f.projector)hot('projector','Diaprojektor',0,0,0,0,0,'Rahmen ziehen',async()=>{
+  sound('projector');f.projector=true;take('glass');wipe('flash');applyChanges();
+  await say('Die rechte Hand ist weiß. Als hätte man einen Streifen Leinen darumgewickelt.','e|Ich habe mir auf dem Weg hierher eingeredet, ich hätte einen Fehler gemacht.','Du hast doch nie einen Fehler gemacht.','e|Einen ziemlich großen. Im Sommer siebenunddreißig.');
+  note('Auf der zweiten Platte steht ein Mann mit verbundener Hand. An der gleichen Stelle lag 1937 unser Grabungsschnitt.');
+ },'Der Projektor hat zwei Schächte. Im hinteren steht ein Rahmen schief.');
+ hot('screen','Die Felswand',0,0,0,0,0,'Betrachten',async()=>{
+  if(!f.projector)return say('Die Mauer von Imotski. Links davon haben wir vier Wochen in der Sonne gehockt. Und eine Nacht im Regen.');
+  await still('vision','22. März 1941','Glasplatte Nr. 2   ·   Ester Altarac');
+  if(!f.sawScreen){f.sawScreen=true;await say('Das weiße Stück Stoff am Ärmel, die Tasche mit der verkehrten Schnalle. Sogar der schiefe Kragen stimmt.','e|Den Kragen habe ich als Erstes erkannt.')}
+ },'Esters Bilder sind immer ein wenig heller als die Erinnerung.','glass pair');
+ if(!f.handTaken)hot('token','Bronzehand',0,0,0,0,0,'Einstecken',async()=>{
+  take('hand');f.handTaken=true;applyChanges();note('Fund 17. Eine offene Hand, innen blank gerieben. Ester nannte sie damals „die Gastgeberin“.');
+  await say('e|Wie viele Rinder hast du inzwischen mit deiner berühmten Viehmarke gebrandmarkt?','Das war eine vorläufige Deutung.','e|Sie steht jetzt auf sechs Ansichtskarten.','Nummer siebzehn. Auf dem Rücken ist noch deine Schrift.','e|Nur auf dem Rücken?');
+ },'Vier Jahre später sind die Fingerspitzen immer noch heller als die Handfläche.');
+ hot('table','Leuchttisch',0,0,0,0,0,'Untersuchen',async k=>{
+  if(f.exposed)return say('Fünf Nieten in einer Reihe. Die sechste habe ich geschlagen. Das sieht man selbst auf Glas.');
+  if(k!=='pair'){
+   if(k==='glass'||k==='old')return say('Eine Hälfte der Führung bleibt leer. Die Lupe hängt genau über der Naht.');
+   return say('Mein Vorgänger hat das Gestell für zwei Gläser bauen lassen. Bezahlt hat er für eins.');
+  }
+  if(!f.corrected)return say('Ester hält den Finger auf meinen Namen.','e|Die Zeitschrift hat mich nach einem Beleg gefragt. Ich konnte ihnen nur die gedruckte Fassung schicken. Mit deinem Namen.','Die Freigabe von damals trägt meine Unterschrift. Die gilt noch.');
+  f.exposed=true;sound('magic');wipe('flash');
+  await still('vision','Zwei Aufnahmen  ·  Vier Jahre','Im unteren Bildrand decken sich die Felsen. Eine helle Kante ragt über die alte Mauer.');
+  note('Das helle Stück Blech hat sechs Nieten. Die letzte sitzt schief. Ich war dabei, als Niko den Kotflügel repariert hat.');
+  await say('Als wir die letzte Niete einschlugen, hielt Niko den Dorn. Ich hatte den Hammer.','e|Sein kleiner Finger?','Seitdem kann er beim Trinken unheimlich vornehm aussehen.','e|Jakov. Wessen Wagen ist das?');
+ },'Zwei Führungen, eine Gelenklupe. Im Glas spiegelt sich ein sehr müder Mann.','pair glass old');
+ hot('archive','Ins Fotoarchiv',0,0,0,0,0,'Gehen',()=>go('archive',87,-1));
+ npc('e',async k=>{
+  if(f.exposed)return leaveMuseum();
+  if(k==='proof')return say('e|Weißt du noch, was du gesagt hast? Der Setzer sei schuld.','Ich weiß.','e|Der Mann hat sich bei mir entschuldigt, Jakov.');
+  if(k==='hand')return say('e|Ich habe sie einmal in die Hand genommen. Die Finger zeigen zum eigenen Körper.','Wer etwas abwehrt, dreht die Hand andersherum.','e|Genau das stand in meinem ersten Entwurf.');
+  if(k==='glass'||k==='pair')return say('e|Du trägst die Tasche auf der falschen Schulter.','Nur wenn ich auf dem Heimweg bin.','e|Ich weiß.');
+  const a=await ask('e','Du ziehst schon wieder an der Naht deiner Tasche.','Wie geht es David?','Was ist nach der Grabung passiert?','Warum ausgerechnet ich, Ester?');
+  if(a===0)return say('e|Er ist siebzehn. Als er zuletzt schrieb, hatte er schon eine Wohnung in Split gefunden. Direkt über einem Kino.','Und was läuft?','e|Er hat geschrieben, wenn wir kommen, könnte er sich zum ersten Mal eine Karte leisten.');
+  if(a===1)return say('e|Dein Aufsatz kam in einer schönen blauen Mappe. Meine Bilder darin sahen großartig aus.','Ich wollte dich damals anrufen.','e|Das Telefon hätte ich schlechter abbestellen können als die Zeitschrift.');
+  return say('e|Mit einem Bild von dir kann ich schlecht zur Polizei gehen. Und du warst der Einzige, der in dem Sommer die andere Seite der Mauer gesehen hat.','Zweiunddreißig Platten von einem Haufen Steine.','e|Dreiunddreißig. Eine von dir, schlafend.');
+ },'Sie hat den rechten Handschuh ausgezogen. So wartet sie auf gutes Licht.','hand glass old pair proof record')
+}
+
+async function correctCard(){
+ if(f.corrected)return say('Zwei Zeilen in meiner Schrift. Für die falsche habe ich länger gebraucht.');
+ const x=await ask('j','„Der Unterzeichnete berichtigt seine Angabe vom August 1937.“','Die erste Abschrift gehört Ester.','Ich schicke es gleich an die Redaktion.','Das ist eine dürftige Entschuldigung. Ich warte.');
+ if(x===2)return say('Auf dem Briefbogen ist mehr Platz, als mir lieb ist.');
+ f.apology=x?'press':'ester';f.corrected=true;sound('write');drop('proof','record');
+ note(x?'Ich habe die Berichtigung auf den Weg zur Redaktion gegeben. Hätte ich Ester fragen sollen?':'Die erste Abschrift der Berichtigung ist für Ester. Ihre Unterschrift gehört nur ihr.');
+ await say('„Fotografie und Erstdeutung der Bronzehand durch Ester Altarac. Die Änderung der Druckfahne erfolgte ohne ihre Zustimmung.“','Es ist erstaunlich, wie leserlich ich schreiben kann, wenn es mir peinlich ist.')
+}
+function archive(){
+ hot('exit','In den Vortragssaal',0,0,0,0,0,'Gehen',()=>go('museum',16,1));
+ hot('file','Fundkartei',0,0,0,0,0,f.layers&&!f.corrected?'Eintrag prüfen':'Nachschlagen',async k=>{
+  if(f.corrected)return say('Unten stehen jetzt zwei Namen. Sieht aus, als wäre es immer so gedacht gewesen.');
+  if(f.layers&&k==='proof')return correctCard();
+  if(!f.handTaken)return say('Geordnet nach Fundnummern. Ich habe das System selbst vorgeschlagen. Das werde ich hier für mich behalten.');
+  if(f.file)return say(f.layers?'Auf der Karte steht unter „Verantwortlich“ mein Name. Zum ersten Mal auf dieser Seite stimmt er.':'Auf der Karte ist Platz für das Ausgabesiegel. Im Papier ist ein Abdruck wie von einer Blüte.');
+  f.file=true;take('record');sound('drawer');
+  note('Aufnahme zu Fund 17. „Ausgabe durch die Restaurierung.“ In der Mappe kleben ein paar gelbe Krümel.');
+  await say('August siebenunddreißig. Drei Zelte, vierundzwanzig Dosen Sardinen und ein Fotografenhonorar von null Dinar.','„Ausgabe durch die Restaurierung.“ Der Direktor hat Papier immer mehr vertraut als den Leuten, die es ausfüllen.');
+ },'Im Buchrücken steckt ein alter Zettel. „Ausgabe C · Sichtvermerk L. Babić.“','hand proof record signed stampC old pair');
+ hot('pin','Gerahmte Aufnahme',0,0,0,0,0,!f.sorted?'Rahmen richten':'Betrachten',async k=>{
+  if(!f.sorted){
+   f.sorted=true;take('stopPin');sound('metal');
+   note('Hinter dem Rahmen steckte ein Eisenstift mit grünem Lack. Am Kopf steht „Gartenbau“.');
+   return say('Der Rahmen hängt schief, weil hinten etwas dazwischensteckt.','„Gartenbau“. Schön, dass der Mann endlich ein Fach für seine Ersatzteile gefunden hat.')
+  }
+  if(k==='record')return say('Im Hintergrund hängt die erste Ausstellung. Ich sehe jetzt, wie Vater vor der Beschriftung steht. Seine Brille steckt in meiner Jackentasche.');
+  return say('Die Aufnahme stand letztes Jahr auf dem Kopf im Jahresbericht. Das war die einzige Korrektur, die ich damals eingereicht habe.');
+ },()=>f.sorted?'Ein grauer Umriss an der Wand. Die Sonne hat das ganze Zimmer bis auf dieses eine Rechteck ausgebleicht.':'Unter dem Rahmen steht ein eiserner Kopf hervor. Quer darüber ein Strich grüner Farbe.','record stopPin');
+ if(!f.unlocked)hot('cabinet','Plattenschrank',0,0,0,0,0,'Öffnen',async k=>{
+  if(k!=='key'){sound('rattle');return say('Verschlossen. Neben dem C hat jemand eine kleine Blüte ins Holz geritzt.');}
+  sound('key');drop('key');f.unlocked=true;take('old');
+  note('Die Platte von 1937 trägt zwei Etiketten übereinander. Auf dem oberen steht mein Name. Am Rand des unteren ein blauer Schnörkel.');
+  await say('Vier Jahre in einem dunklen Schrank. Das Bild ist klarer als in meiner Erinnerung.','Mit Bleistift und Tusche beschriftet. Ich hatte auf der ganzen Reise nur einen roten Stift.');
+ },'Drei Fächer. Zwei davon gähnen leer, am dritten hängt ein kleines Schloss.','key record stampC signed')
+}
+function garden(){
+ hot('water',f.flow?'Festgestelltes Handrad':'Grünes Handrad',0,0,0,0,0,'Drehen',async k=>{
+  if(f.disc)return say('Das Wasser läuft wieder. Bis der Gärtner kommt, bin ich über alle Berge.');
+  if(f.flow)return say('Das Rad hält. Der Pegel ist schon fast bis auf den Boden gesunken.');
+  if(k!=='stopPin'){sound('lever');f.triedWheel=true;return say(k==='hand'?'Die Finger sind zu dick für die Bohrung. Ich habe eben vierhundert Jahre Patina aufs Spiel gesetzt.':'Nach einer halben Umdrehung liegen zwei Bohrungen genau übereinander. Sobald ich loslasse …','… springt das Rad zurück.','Der Gärtner hat einen ausgesprochen kräftigen Händedruck. Jetzt weiß ich auch, warum.')}
+  f.flow=true;drop('stopPin');sound('water');applyChanges();
+  note('Die Feder ist arretiert. Das Laub am Brunnenrand hat sich gesenkt. Etwas im Gitter fängt das Licht.');
+  await say('Passt genau. Dasselbe Grün unter dem Rost.','Ich schulde dem Gärtner eine Entschuldigung. Und dem Direktor einen Nagel.');
+ },'Frisch gestrichenes Eisen. Im Lack beschreibt der Kopf einer Speiche einen kurzen Bogen bis zu einem leeren Loch.','stopPin hand');
+ if(!f.disc)hot('grate','Brunnengitter',0,0,0,0,0,'Durchsuchen',async k=>{
+  if(!f.flow){f.wet=true;sound('water');return say('Mit jedem Schwall kommt das Messing bis an die Stäbe heran. Beim nächsten ist es schon wieder weg.','Die rechte Manschette ist jetzt so sauber wie die linke. Fast.')}
+  f.disc=true;f.flow=false;take('disc');sound('grate');applyChanges();
+  note('Drei Bruchstücke aus Messing. Die Linien sind vertieft und spiegelverkehrt. Der Rand einer Rosette ist noch zu erkennen.');
+  await say('Im Schlamm liegen drei Teile von ein und demselben Stück. Die Rückseite ist glatt. Vorne hat einer in Spiegelschrift gearbeitet.','Den Stift hänge ich an die Kette am Rad. Der Mann muss ja morgen wieder gießen.');
+ },'Zwischen den Blättern glänzt etwas Goldenes. Um die Rinne hat sich ein Rand aus feinem gelbem Staub abgesetzt.','stopPin hand mold');
+ hot('stecak','Relief am Stećak',0,0,0,0,0,'Betrachten',async k=>{
+  if(!f.stone){
+   f.stone=true;sound('stone');note('Eine offene Hand am Stećak im Garten. Auf der Innenseite ist noch ein zweiter Daumen zu erkennen.');
+   return say('Das ist kein sechster Finger. Das ist der Daumen einer zweiten Hand.','Ester hat das damals schon auf acht Schritte gesehen. Ich hatte sogar ein Maßband dabei.');
+  }
+  return say(k==='hand'?'Fast dieselbe Geste. Nur am Handgelenk fehlt der Bronze etwas.':'Seit dem Regen sehe ich sogar die kleine Falte am Ballen.');
+ },'Die gehobene Hand sieht von vorn wie ein Gruß aus. An der Seite liegen noch zwei flachere Linien.','hand')
+}
+async function issueKey(k){
+ if(f.keyGiven)return say('l|Wegen des Schlüssels habe ich dich übrigens als „auswärtigen Gast“ eingetragen. Das war die einzige Spalte, in der du keinen Vorgesetzten brauchst.');
+ if(!f.file)return say('l|Die Rosette des Direktors. Ein Siegel ohne Akte hat bei ihm ungefähr denselben Wert wie mein Verlobungsring.','Seit wann bist du verlobt?','l|Eben.');
+ if(!f.lejla){f.lejla=true;await say('l|Es ist wirklich deins. Was du für ein Gesicht machen kannst, wenn du etwas zurückbringst.');}
+ f.keyGiven=true;drop('signed','stampC','record');take('key');sound('stamp');
+ note('Lejla hat den Schlüssel für Schrank C auf meinen Namen ausgegeben. Im Ausgabebuch hat Ester für die Platte von 1937 unterschrieben.');
+ await say(k==='signed'?'l|Schief, aber echt. Na, den Vermerk kann ich verantworten.':'l|Das fehlende Blatt, unverkennbar. Auf der Mappe sieht es so aus, als wäre es nie fort gewesen.','l|Hier, C. Im Sommer siebenunddreißig hat die Fotografin das Stück selbst eingestellt.','Sie hat mit ihrem Namen unterschrieben?','l|In der dritten Spalte. Dieselbe Tinte wie auf ihren Fingern. Ich war dabei.');
+}
+function workshop(){
+ npc('l',async k=>{
+  if(k==='signed'||k==='stampC')return issueKey(k);
+  if(k==='disc')return say('l|Das ist von meinem Siegelstock. Verdammt. Die feinen Linien sind noch da, aber die Bruchkanten schneiden.','Wichtige Anschaffungen?','l|Drei Schreibmaschinen für zwei Direktoren. Ein neuer Siegelstock ist im Haushalt erst für 1948 vorgesehen.');
+  if(k==='old'||k==='proof')return say('l|Die blaue Tusche habe ich für Ester angerührt. Der Fleck da unten ist von mir. Sie hat mir an dem Tag vom Antrag eines gewissen Studenten erzählt.','Auf ein Stipendium.','l|Das hat sie hinterher auch behauptet.');
+  if(k==='mold')return say('l|Im Winter riechen hier alle nach Honig. Der Bäcker gegenüber hat sich schon zweimal beschwert.');
+  if(!f.lejla){
+   f.lejla=true;note('Lejla vermisst ihren Siegelstock. Gestern lag er am Rand des Hofbrunnens. Heute war dort nur noch gelber Staub.');
+   await say('l|Wenn du zum Direktor willst, sein Büro ist jetzt im kleinen Lesesaal.','Schon wieder ein Umzug?','l|Die Decke ist auf seinen Schreibtisch gefallen. Laut Protokoll war er noch da.');
+   let a=await ask('l','Du siehst aus, als wolltest du etwas von mir.','Ich suche die Aufnahmen von Imotski.','Hat Ester dich schon besucht?','Du hast da etwas im Haar.');
+   if(a===0)await say('l|Dein Jahrhundertfund. Es hat mich immer gewundert, dass der Herr Doktor so gut fotografiert.','Den Herrn Doktor auch.');
+   if(a===1)await say('l|Sie hat hier auf dich gewartet. Vier Tassen Kaffee lang.','Hat sie etwas gesagt?','l|Ab der dritten Tasse ziemlich viel.');
+   if(a===2)await say('l|Kalk. Neuerdings übernehmen wir hier auch die Restaurierung der Restauratorin.');
+   await say('l|Ich kann dir heute keine einzige Mappe siegeln. Gestern lag der Siegelstock noch auf dem Brunnenrand.','Und dann kam das Gewitter.','l|Da stand ich hier mit zwei Eimern. Der Direktor nennt das Dach übrigens immer noch „fast dicht“.');
+   return
+  }
+  if(k==='record')return say('l|Mein Name, mein Datum. Und hier fehlt die Rosette. Die mit dem kleinen abgebrochenen Blatt.','Der Direktor bemerkt so etwas?','l|Er hat den Schaden damals selbst angerichtet.');
+  const a=await ask('l','Der Tee ist kalt, der Kaffee war nie warm.','Wie geht es deiner Schwester?','Was hatte das Siegel am Brunnen zu suchen?','Ich nehme ein Glas Regenwasser.');
+  if(a===0)return say('l|Sie studiert jetzt in Zagreb. Hat schon dreimal geschrieben, dass sie mich vermisst.','Das freut mich.','l|Am Monatsende. Jedes Mal am Monatsende.');
+  if(a===1)return say('l|Ich habe den roten Siegellack abgekocht. Siehst du den Fleck da? Unser einziges Waschbecken fehlt.','Eingestürzt?','l|In der Direktion. Für die neue Espressomaschine.');
+  return say('l|Mit oder ohne Putz?','Ohne, ich muss nachher noch lächeln.');
+ },'Am Ärmel klebt ein Stückchen Blattgold. Das ist vermutlich ihre letzte Gehaltserhöhung.','disc record mold signed stampC old proof key');
+ if(!got('mold')&&!f.seal)hot('bench','Formtisch',0,0,0,0,0,'Probe nehmen',async k=>{
+  take('mold');sound('cloth');await say('Unter der Gipsform liegt ein Rest Bienenwachs. Sogar der Abdruck von Lejlas Ehering ist zu erkennen.','l|Das ist eine Unterlegscheibe.','Ich werde nie wieder eine Auskunft über dich erteilen.');
+  if(k==='disc')return museumCombine('disc','mold');
+ },'Eine hölzerne Gussform, ein Gipspositiv und ein Topf warmes Bienenwachs. Der Henkel hat einen Abdruck im Wachs hinterlassen.','disc hand');
+ hot('lamp','Streiflichtlampe',0,0,0,0,0,'Einschalten',async k=>{
+  sound('switch');
+  if(f.layers)return say('Die Schrift ist wieder unsichtbar, sobald ich das Glas kippe. Meine Unterschrift darunter leider nicht.');
+  if(k!=='old')return say(k==='glass'?'Unbeschriftet. Nur der kleine Kratzer vom Wechselrahmen.':'Das flache Licht macht aus jedem Strich im Papier einen Gebirgszug. Selbst hier, wo der Text längst ausradiert ist.');
+  f.layers=true;take('proof');note('Unter meinem Etikett stand „Aufnahme und Deutung E. Altarac“. Auf der alten Druckfahne habe ich beide Angaben gestrichen.');
+  await say('Unter meinem Zettel steht noch einer. „Ester Altarac. Ein Beschlag, den zwei Hände fassen.“','l|Hier ist der Durchschlag der Druckfahne. Auf der Rückseite habe ich ein Rezept für Quittengelee.','Der rote Strich ist von mir. Ich habe behauptet, der Setzer hätte ihren Namen vergessen.','l|Ich weiß. Seitdem bewahre ich Rezepte auf.');
+ },'Das Licht streift fast waagerecht über die Arbeitsfläche. Jede Unebenheit wirft einen langen Schatten.','old glass record proof')
+}
+async function leaveMuseum(){
+ const a=await ask('e','Niko hat dir das Studium bezahlt. Wie viel von deiner Antwort hast du ihm schon versprochen?',
+ 'Der Lastwagen gehört Niko. Den Kotflügel kenne ich.','Ich habe Angst, was ich über ihn erfahren werde.','Gib mir noch einen Moment.');
+ if(a===2)return say('e|Ich bin hier, Jakov.');
+ if(a===1)await say('e|Ich auch.','Es ist Nikos Wagen. In Mostar haben wir ihn zusammen repariert.');
+ await say('Es gibt noch eine zweite Sache. Ich habe deinen Namen damals selbst gestrichen. Der Setzer hatte damit nichts zu tun.',f.apology==='ester'?'Die Berichtigung liegt hier. Du entscheidest, ob sie so hinausgeht.':'Ich habe die Berichtigung heute Mittag abgeschickt.','e|Ich habe die Geschichte mit dem Setzer geglaubt. Vier ganze Tage lang.');
+ if(f.apology==='ester')await say('e|Da fehlt noch etwas.','Sag es.','e|Mein Honorar. Ich schicke denen eine Rechnung. Vier Jahre Zinsen.');
+ else await say('e|Und wer hat jetzt wieder für mich unterschrieben?','Nur ich. Für mich. Deinen Teil musst du selbst schreiben.','e|Das werde ich.');
+ if(f.stone)await say('Auf dem Stein im Garten liegt ein zweiter Daumen an der Hand. Genau wie auf deiner Zeichnung.','e|Du hast damals meinen Daumen für einen Messfehler gehalten.','Es war kein besonders guter Sommer für meine Messungen.');
+ await say('e|Nach der Rückfahrt lag die Kassette eine Nacht bei Rahela. Am nächsten Tag war der Knoten anders.','Jemand könnte das Glas ausgetauscht haben.','e|Rahela sagt, heute früh sei etwas von David zurückgekommen. Sie wollte es mir am Telefon nicht beschreiben.','Und wenn das Gesicht doch mir gehört?','e|Dann hätte ich zu der Hand noch eine Frage.');
+ f.phase=2;s.bag=['hand','photo'];f.newPhoto=true;note('Der Wagen gehört Niko. Wer ihn gefahren hat, weiß ich nicht. Die Kassette lag in Rahelas Kaffeehaus. Der Knoten war danach ein anderer.');
+ await montage([clip('sarajevo','bell','Sarajevo   ·   25. März, nachmittags',f.apology==='ester'?'Ester liest die Berichtigung auf dem Weg über die Miljacka. Am anderen Ufer ist der halbe Rand vollgeschrieben.':'Auf der Brücke probiert Ester drei Anreden für ihren Brief an die Redaktion aus. Keine davon taugt für die Post.',5500),clip('cafe','cup','Baščaršija','Die Stunden am Basar',2900)]);
+ place('cafe',...coordinates.cafe);await mahaStart();badge()
+}
+
+

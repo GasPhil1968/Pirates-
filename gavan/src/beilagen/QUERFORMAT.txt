@@ -1,0 +1,13 @@
+QUERFORMAT UND VOLLBILD
+
+Öffne das Spiel im Querformat. Beim ersten Tippen oder Klicken fordert das
+Spiel Vollbild an, sofern der Browser es unterstützt. Das Vollbildsymbol
+oder Umschalt + Eingabe wechselt zwischen Fenster und Vollbild. Um das
+Symbol einzublenden, bewege die Maus an den oberen Rand oder tippe dort
+auf eine freie Stelle. Mit Esc verlässt du am Computer das Vollbild.
+
+Auf dem iPad kannst du die Spieladresse in Safari öffnen und über „Teilen“
+und „Zum Home-Bildschirm“ hinzufügen. Wähle „Als Web-App öffnen“, falls
+die Option erscheint. Starte das Spiel anschließend über das Symbol.
+Bei einem schmalen Fenster das iPad drehen oder das Fenster vergrößern.
+

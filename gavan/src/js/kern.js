@@ -1,0 +1,98 @@
+'use strict';
+const $=i=>document.getElementById(i), one=q=>document.querySelector(q), all=q=>[...document.querySelectorAll(q)], wait=n=>new Promise(r=>setTimeout(r,n)), el=(container,content='')=>$(container).innerHTML=content;
+const stage=$('stage'), lim=(v,l,h)=>Math.max(l,Math.min(v,h)), copy=x=>JSON.parse(JSON.stringify(x));
+const storeName='gavan41-v4-',temp={};
+let noDisk=false;
+function earlier(k,d){
+ const text=localStorage.getItem('gavan41-v2-'+k)||localStorage.getItem('gavan41-v1-'+k);
+ if(!text)return d;
+ const a=JSON.parse(text);
+ if(k==='prefs'||k.startsWith('end'))return a;
+ if(!a||!a.flags||!Array.isArray(a.bag)||!(a.ch>=1&&a.ch<=5))return d;
+ let ch=a.ch,phase=ch===1?(a.flags.phase||1):1,flags={phase},room=['','museum','truck','quay','kitchen','ruin'][ch];
+ if(phase===2)room='cafe';if(phase===3)room='print';
+ for(const key of ['apology','stone','warned','route','letterHome','delivered','honest','legend','brother','namedDora']){
+  if(key in a.flags&&((ch>1||phase>1)&&!['warned','letterHome','delivered','namedDora'].includes(key)||ch>1))flags[key]=a.flags[key]
+ }
+ if(ch===1&&phase>1){flags.exposed=true;flags.corrected=true}
+ if(ch>1)flags.phase=3;
+ return {v:1,ch,room,x:43,dir:1,flags,notes:[],bag:ch===1?(phase===1?[]:phase===2?['hand','photo']:['hand','photo','mhLetter']):ch===4?['hand','photo','mail']:ch===5?['hand','ledger','parcel','hook','photo']:['hand','photo'],stamp:a.stamp||Date.now(),imported:true}
+}
+function read(k,d=null){try{if(k in temp)return copy(temp[k]);let v=localStorage.getItem(storeName+k);return v?JSON.parse(v):earlier(k,d)}catch{return temp[k]??d}}
+
+function write(k,v){temp[k]=copy(v);try{localStorage.setItem(storeName+k,JSON.stringify(v))}catch{noDisk=true}}
+let settings=read('prefs',{mute:false,motion:true,fast:false});
+const names={j:'Jakov Soldo',e:'Ester Altarac',p:'Ibro Hadžić',v:'Dr. Konrad Veit',u:'Vuk Radović',m:'Mama · Kata Soldo',d:'Dora Winter',n:'Niko Soldo'};
+const roles='pvumdn';
+const chapterNames=['','Der Mann auf dem Glas','Vierhundert Kilo Luft','Unberührte Betten','Das Brot der Fremden','Gavans letzter Gast'];
+const roman=['','I','II','III','IV','V'];
+// locality, detail, minimum & maximum walk x, floor at both ends, relative size of a standing person
+const rooms={
+ museum:['Sarajevo','Landesmuseum · Vortragssaal',13,91,88,89,31.8],
+ archive:['Sarajevo','Fotografisches Archiv',12,92,87,86,33],
+ truck:['Mostar','Frachthof an der Neretva',24,88,83,85,27.2],
+ quay:['Split','An der Riva',15,79,87,87,30.5],
+ inn:['Split','Pension Jadran',12,92,86,85,33],
+ kitchen:['Roško Polje','Im Wirtshaus der Soldos',24,91,88,83,33],
+ ruin:['Imotski','Zwischen den Seen',12,84,86,73,28.5],
+ lake:['Crveno jezero','Am Felsentor',19,83,85.5,77.7,27.3],
+ threshold:['Crveno jezero','Die Schwelle',0,100,0,0,0]};
+const inventory={
+ hand:[3,'Bronzehand','Fund 17. Alle Finger sind abgenutzt. Im Handgelenk klafft ein kleines rundes Loch. Eine erstaunlich schwere Begrüßung.'],
+ glass:[4,'Esters Platte','Glasnegativ, 22. März. Der dunkle Fleck am Rand sieht aus wie ein Stück vom Himmel.'],
+ old:[5,'Platte von 1937','An der Schmalseite kleben mehrere Lagen Papier. Die älteste trägt blaue Tinte.'],
+ pair:[7,'Plattenpaar','Zwei Tage aus meinem Leben, getrennt durch einen halben Millimeter Luft.'],
+ photo:[5,'Esters Foto','Die verbundene Hand. Die helle Kotflügelkante. Das Licht auf der Schwelle.'],
+ mail:[11,'Doras Brief','Die Tinte ist verlaufen. Die Unterschrift würde ich unter hundert anderen erkennen.'],
+ hook:[13,'Ofenhaken','Langer Eisenschaft, flache Spitze. Vater hat das obere Ende selbst zur Öse gebogen.'],
+ ledger:[14,'Fahrtenbuch','Trübrote Leinwand, ein Fettfleck am Einband. Mein Bruder hat hier jeden Liter Benzin abgerechnet.'],
+ line:[15,'Sicherungsseil','Eine schwere Trosse mit einer gespleißten Schlaufe.']};
+let s,f,mode='boot',selected='',markers=false,active=[],roomActors={},walkSerial=0,autoHide,msgTimer,skipMovie,stamp=0,advancer=null,panelClose=null,owner='',cachedHints={};
+function prefs(){stage.dataset.reduced=String(!settings.motion);S.level(settings.volume??.83);S.mute(settings.mute);write('prefs',settings)}
+function sound(n,o){S.fx(n,o)}
+function notice(t,d=2100){clearTimeout(msgTimer);$('msg').textContent=t;msgTimer=setTimeout(()=>el('msg'),d)}
+function wipe(k='change'){let a=$('fade');a.className='';void a.offsetWidth;a.className=k}
+function itemPic(i){const file=i>=32?'props':i>=16?'caseitems':'items';i%=16;return `<span class="prop" style="background-image:url('${art(file)}');background-position:${i%4*100/3}% ${Math.floor(i/4)*100/3}%"></span>`}
+function icon(name){const d={eye:'M2 12Q12 -3 22 12Q12 27 2 12ZM16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0',menu:'M5 6H19M5 12H19M5 18H19',off:'M3 9h4l5-4v14l-5-4H3z M16 9l6 6m0-6-6 6',on:'M3 9h4l5-4v14l-5-4H3z M16 9q3 3 0 6M19 6q6 6 0 12',full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15'};return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${d[name]}"/></svg>`}
+function cleanUI(){closeConversation();$('home').inert=false;for(const id of ['panel','speaking','badge','hud','tools','zones','hover','home','movie','msg'])el(id);clearTimeout(autoHide);panelClose=null;selected='';advancer=null;markers=false;walkSerial++}
+function scenePic(id){ground=null;$('painting').style.backgroundImage=`url("${art(id)}")`;$('frieze').style.setProperty('--art',$('painting').style.backgroundImage);atmosphere(id);el('changes');el('people');roomActors={}}
+function saveGame(k='auto'){if(!s)return;s.stamp=Date.now();write(k,s)}
+function got(k){return s.bag.includes(k)}
+function take(k){if(!got(k)){s.bag.push(k);s.newBag=true;sound(({hand:'metal',glass:'glass',old:'glass',key:'key',mhTray:'metal',line:'rope',bill:'paper',weight:'paper',copy:'paper',satz:'metal',foil:'paper',lastkey:'key',tape:'telegraph',tag:'paper'})[k]||'take')}}
+function drop(...ids){s.bag=s.bag.filter(k=>!ids.includes(k))}
+function note(t){if(!s.notes.some(n=>n.t===t)){s.notes.push({n:s.ch,t});s.newNote=true}}
+function framed(a,src,rect,center,bottom,h){
+ const [w,H,x,y,x2,y2]=rect;let c=a.firstElementChild.firstElementChild;
+ c.style.backgroundImage='url("'+art(src)+'")';c.style.backgroundSize=`${w/(x2-x)*100}% ${H/(y2-y)*100}%`;
+ c.style.backgroundPosition=`${x/(w-(x2-x))*100}% ${y/(H-(y2-y))*100}%`;
+ let unit=a._size/h;c.style.width=unit*(x2-x)+'cqh';c.style.height=unit*(y2-y)+'cqh';c.style.bottom=unit*(bottom-y2)+'cqh';c.style.left=unit*(x-center)+'cqh';
+}
+function reflect(){
+ const crop=document.createElement('div');crop.className='reflected';
+ const watcher=actor('u',70.5,34.4,18,1);
+ delete roomActors.u;crop.appendChild(watcher);$('changes').appendChild(crop);
+ pose(watcher,1);setTimeout(()=>{if(watcher.isConnected)pose(watcher,0)},1300);
+}
+function pose(a,n=0,walk=false){
+ if(!a)return;let id=a.dataset.person,isW=id==='j'&&(s?.room==='lake'||f?.anchor)&&!$('home').hasChildNodes();
+ if(id==='j'&&ground&&(walk||!n||(s.heading?.length>1||s.heading==='N'||s.heading==='S')&&mode!=='dlg'&&mode!=='busy')){
+   jCel(a,s.heading||(s.dir===-1?'W':'E'),walk?n:-1,isW);return
+ }
+ if(id==='j'||id==='e'){
+  let r=(id==='e'||walk)?1:0;let x=r&&isW?[0,411,700,1090,1448]:[0,354,703,1075,1448];
+  n=n%4;
+  framed(a,isW?'wrapped':'couple',[1448,1086,x[n],r*543,x[n+1],r*543+543],(r?(isW?[217,521,884,1231]:[209,532,867,1210]):[212,532,852,1184])[n],r?1057:528,r?494:506);return}
+ if(townIDs.includes(id))return townPose(a,id,n);let k=roles.indexOf(id),x=n?[0,288,505,764,1024,1244,1536]:[0,277,513,752,1023,1244,1536];
+ framed(a,'npcs',[1536,1024,x[k],n*512,x[k+1],(n+1)*512],(n?[136,374,629,868,1113,1362]:[151,398,630,884,1136,1364])[k],n?1001:488,id==='m'?437:466)
+}
+function face(a,dir){
+ if(!a)return;
+ a._sign=dir<0?-1:1;
+ const factor=a._depth||1;
+ a.style.transform='scale('+(a._sign*factor)+','+factor+')'
+}
+function stand(a,x,y){a.style.left=x+'%';a.style.bottom=(100-y)+'%';a.style.zIndex=Math.round(pxY(y)*2)}
+
+function actor(id,x,y,h,dir=1){
+ const a=document.createElement('div');a.className='actor '+(id==='j'?'lead':'npc');a.dataset.person=id;a._size=h;a.style.height=h+'cqh';a.innerHTML='<div class="anim"><div class="cel"></div></div>';a.firstElementChild.style.animationDelay=-x/12+'s';stand(a,x,y);face(a,dir);pose(a);$('people').appendChild(a);roomActors[id]=a;return a
+}

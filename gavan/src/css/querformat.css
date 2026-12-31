@@ -1,0 +1,7 @@
+
+html,body{overscroll-behavior:none}
+html:fullscreen,html:fullscreen body{margin:0;width:100%;height:100%;overflow:hidden}
+html:-webkit-full-screen,html:-webkit-full-screen body{margin:0;width:100%;height:100%;overflow:hidden}
+html[data-fg-turn] body>:not(#fg-view){visibility:hidden!important;pointer-events:none!important}
+html[data-fg-turn] body>:not(#fg-view) *{animation-play-state:paused!important}
+body:has(#home #screen) #fg-view{--fg-btn:none} html.fg-installed #home #screen{display:none!important}

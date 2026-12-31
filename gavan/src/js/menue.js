@@ -1,0 +1,131 @@
+const $on=(k,cb)=>{if($(k))$(k).onclick=cb};
+const opt=(k,label)=>`<button class="orn" id="${k}">${label}</button>`;
+let soundUnlocked=false;
+function clip(sc,evt,loc,word,ms){return {sc,evt,loc,word,ms:Math.max(ms,word.length*47+780)}}
+function montage(sequence,chapter=0){
+ mode='film';cleanUI();if(chapter)sound('chapter');stage.classList.add('film');
+ return new Promise(resolve=>{
+ let pos=-1,delay,done=false,bell;
+ const finish=()=>{if(done)return;done=true;clearTimeout(delay);clearTimeout(bell);skipMovie=null;stage.classList.remove('film');el('movie');resolve()};
+ const next=()=>{
+ clearTimeout(bell);let seg=sequence[++pos];if(!seg)return finish();
+ let {sc,evt,loc,word,ms}=seg;
+ scenePic(sc);if(sc==='rail'){
+ el('changes',Array.from({length:6},(_,n)=>`<i class="steam" style="animation-delay:-${n*.5}s"></i>`).join(''))
+ }
+ $('set').style.animation='none';void $('set').offsetWidth;$('set').style.animation='';
+ if(sc==='vision')$('painting').style.filter='sepia(.92) saturate(.53) contrast(1.11)';else $('painting').style.filter='';
+ wipe(evt==='camera'?'flash':'change');if(sc==='rail')S.scene('rail');if(evt)sound(evt);
+ if(evt==='collapse')bell=setTimeout(()=>sound('splash'),1200);
+ if(evt==='knock')bell=setTimeout(()=>sound('knock'),780);
+ let sub=chapter&&pos===sequence.length-1?`<div class="intertitle"><div class="eyebrow">Kapitel ${roman[chapter]}</div><h2>${chapterNames[chapter]}</h2><p>${loc}</p></div>`:`<div class="subtitle"><div class="eyebrow">${loc}</div>${word}</div>`;
+ el('movie',sub+`<div class="timeline" style="--duration:${ms}ms"></div><button id="skip" class="skip">Überspringen &nbsp; ›</button>`);
+ if(!soundUnlocked&&!settings.mute){
+ $('movie').insertAdjacentHTML('beforeend','<button id="introSound" class="skip">Ton einschalten</button>');
+ $('introSound').onclick=unlock;
+ }
+ $('skip').onclick=()=>{sound('cut');finish()};delay=setTimeout(next,ms)
+ };
+ skipMovie=finish;next()
+ }).then(()=>{$('painting').style.filter='';mode='busy'})
+}
+async function intro(){
+ S.scene('intro');await montage([
+ clip('lake','knock','Imotski   ·   22. März 1941','„Am Abend klopfte ein Fremder an Gavans Tür. Der reiche Mann zählte gerade die Laibe in seiner Kammer.“',3900),
+ clip('prologue','thunder','Ester Altarac   ·   Fotografin','„Deine Mutter, Jakov, konnte mitten in einer Geschichte aufhören. Genau da, wo es weh tat.“',4300),
+ clip('vision','camera','Glasplatte Nr. 2','„Als das Bild in der Schale auftauchte, dachte ich zuerst, ich hätte dich aus Versehen mit nach Hause genommen.“',4600)
+ ]);menu()
+}
+async function chapterMovie(n){
+ let route=[
+ [],[clip('museum','projector','Sarajevo  ·  25. März 1941','',2700)],
+ [clip('rail','train','Unterwegs   ·   Im Tal der Neretva','Ester schläft mit der Kamera auf dem Schoß. Als der Zug bremst, sagt sie im Schlaf einen Namen. David.',5800),clip('truck','','Mostar  ·  27. März 1941','',2750)],
+ [clip('quay','train','Die Küste','Am Kai zählt Ester sechs Koffer. Die Passagiere sind längst von Bord. Keiner kommt zurück, um sie abzuholen.',4250),clip('inn','door','Split  ·  29. März 1941','',2800)],
+ [clip('rail','train','Auf dem Weg ins Hinterland','Am Ende der Bahnstrecke warten ein Postbus und vier Stunden Fußweg. Jakov trägt beide Koffer.',4800),clip('kitchen','fire','Roško Polje  ·  1. April 1941','',2800)],
+ [clip('ruin','knock','Jenseits des Zavelim  ·  4. April','Eine Sprengladung erschüttert den Hang. In der Nacht rollt ein Lastwagen ohne Licht durchs Tal.',4800),clip('ruin','','Imotski  ·  5. April 1941','',3000)]
+ ];S.scene(n===1?'museum':n===2?'intro':n===3?'quay':n===4?'kitchen':'ruin');
+ await montage(route[n],n)
+}
+async function still(key,title,text){await montage([clip(key,'camera',title,text,5500)]);place(s.room,s.x,s.dir,true)}
+function menu(){
+ mode='home';cleanUI();s=null;f=null;owner='';scenePic('lake');atmosphere('menu');S.scene('menu');
+ actor('j',62.8,65,29,1);wipe();const can=read('auto');
+ el('home',`<section class="front"><div class="titleBlock"><div class="eyebrow">Ein Abenteuer mit Jakov Soldo</div><h1>Gavans<br><em>letzter Gast</em></h1><div class="thread"></div><nav class="titles">${can?'<button id="resume">Fortsetzen</button>':''}<button id="new">Neues Spiel</button><button id="chapters">Kapitel</button><button id="slots">Spielstände</button><button id="config">Einstellungen</button><button id="again">Intro ansehen</button></nav></div><footer>FG ARKADA &nbsp; · &nbsp; V4 <span id="cacheState"></span></footer>
+ <div class="quick"><button id="sound" class="sq" aria-label="Ton umschalten">${icon(settings.mute?'off':'on')}</button><button id="screen" data-fg-toggle class="sq" aria-label="Vollbild">${icon('full')}</button></div></section>`);
+ if(location.protocol==='file:')$('cacheState').textContent=' · Lokale Ausgabe';
+ else if('serviceWorker' in navigator){
+   const label=$('cacheState');label.textContent=' · Offline-Dateien werden geladen';
+   navigator.serviceWorker.ready.then(async registration=>{
+     const items=await Promise.all(['./index.html','./icon-192.png','./icon-512.png','./manifest.webmanifest'].map(path=>caches.match(new URL(path,document.baseURI).href)));
+     if(items.every(Boolean))label.textContent=' · Offline bereit';else label.textContent='';
+   }).catch(()=>{label.textContent=''})
+ }
+ $on('sound',()=>{settings.mute=!settings.mute;prefs();$('sound').innerHTML=icon(settings.mute?'off':'on');sound('click')});
+ $on('screen',full);$on('again',intro);$on('new',()=>can?confirmIt('Neue Reise beginnen?','Der automatische Spielstand wird ersetzt. Manuelle Spielstände und freigeschaltete Kapitel bleiben erhalten.',fresh,menu):fresh());$on('resume',()=>loadGame(can));
+ $on('chapters',chapters);$on('slots',()=>slots(false,menu));$on('config',()=>config(menu))
+}
+function full(){window.fgToggleFullscreen()}
+function confirmIt(title,desc,done,back){
+ tell(title,`<p>${desc}</p><div class="actions">${opt('no','Abbrechen')}${opt('yes','Bestätigen')}</div>`,back);
+ $on('yes',()=>{el('panel');done()});$on('no',back)
+}
+async function fresh(){
+ cleanUI();s={v:1,ch:1,room:'museum',x:43,dir:1,bag:[],notes:[],flags:{}};f=s.flags;
+ await startChapter(1);idle()
+}
+function loadGame(data){
+ if(!data||data.v!==1||!Object.hasOwn(rooms,data.room)||!data.flags||!Array.isArray(data.notes)||!Array.isArray(data.bag)||data.bag.some(k=>!Object.hasOwn(inventory,k)))return notice('Dieser Stand konnte nicht geöffnet werden.');
+ mode='busy';cleanUI();sound('load');s=copy(data);f=s.flags;
+ if(s.imported){resumeOld();return}
+ place(s.room,s.x,s.dir,true);idle();badge()
+}
+function chapters(){
+ tell('Kapitel',`<div class="list">${chapterNames.slice(1).map((name,i)=>`<button class="orn" data-ch="${i+1}" ${i&&!read('start'+(i+1))?'disabled':''}>${roman[i+1]} &nbsp; · &nbsp; ${i&&!read('start'+(i+1))?'Noch nicht erreicht':name}</button>`).join('')}</div><p>Die Reise schaltet jedes Kapitel mit deinen bisherigen Entscheidungen frei.</p>`,menu,'Gavans letzter Gast');
+ all('[data-ch]').forEach(b=>b.onclick=()=>{
+ const n=+b.dataset.ch;let run=async()=>{if(n===1)return fresh();let data=read('start'+n);s=copy(data);f=s.flags;await startChapter(n);idle()};
+ if(read('auto'))confirmIt('Kapitel neu beginnen?','Das ersetzt den automatischen Spielstand.',run,chapters);else run()})
+}
+function slots(saving,back){
+ const ks=saving?['1','2','3']:['auto','1','2','3'];
+ tell(saving?'Spiel sichern':'Spiel laden',`<section class="list">${ks.map(k=>{
+ let v=read(k);if(!v||v.v!==1||!rooms[v.room])v=null;return `<button data-slot="${k}" ${!v&&!saving?'disabled':''} class="slot orn"><i style="background-image:${v?'url('+art(v.room)+')':'none'}"></i><div><b>${k==='auto'?'Automatisch':'Platz '+k} · ${v?rooms[v.room][0]:'Frei'}</b><small>${v?(v.imported?'Älterer Stand · ':'')+roman[v.ch]+' · '+new Date(v.stamp).toLocaleString('de-DE'):'Leer'}</small></div></button>`}).join('')}</section>`,back);
+ all('[data-slot]').forEach(b=>b.onclick=()=>{
+ let k=b.dataset.slot,old=read(k);
+ function run(){if(!saving)return loadGame(old);saveGame(k);back();sound('save');notice(noDisk?'Diese Sitzung erlaubt nur temporäres Speichern.':'Auf Platz '+k+' gespeichert.')}
+ if(saving&&old)confirmIt('Platz '+k+' überschreiben?','Der bisherige Spielstand auf diesem Platz wird ersetzt.',run,()=>slots(saving,back));else run()
+ })
+}
+function config(back){
+ tell('Einstellungen',`<div class="list">${opt('mute','Geräusche · '+(settings.mute?'Aus':'An'))}<label class="volume">Lautstärke <input id="volume" type="range" min="0" max="100" value="${Math.round(100*(settings.volume??.83))}"><output id="volP">${Math.round(100*(settings.volume??.83))} %</output></label>${opt('hoverSound','Mausklänge · '+(settings.hover?'An':'Aus'))}${opt('motion','Umgebungsbewegung · '+(settings.motion?'An':'Reduziert'))}${opt('fast','Lauftempo · '+(settings.fast?'Schnell':'Normal'))}${opt('full','Vollbild umschalten')}${opt('help','Steuerung & Mitwirkende')}</div>`,back);
+ $('volume').oninput=e=>{settings.volume=e.target.value/100;S.level(settings.volume);$('volP').textContent=e.target.value+' %';write('prefs',settings)};
+ $('volume').onchange=()=>sound('click');
+ $on('hoverSound',()=>{settings.hover=!settings.hover;prefs();config(back);sound('click')});
+ for(let k of ['mute','motion','fast'])$on(k,()=>{settings[k]=!settings[k];prefs();config(back);sound('click')});
+ $on('full',full);$on('help',()=>help(()=>config(back)))
+}
+function help(back){
+ tell('Unterwegs mit Jakov',`<p>Tippe vorne oder hinten auf den Boden. Jakov umgeht Menschen und Möbel. Das Auge zeigt alle Ziele. Tippe auf Personen und Fundstücke, um sie anzusprechen oder zu untersuchen.</p><p>Wähle einen Gegenstand in der Tasche und dann sein Ziel. Für eine Kombination die Tasche erneut öffnen. Im Feldbuch stehen Jakovs Beobachtungen. „Denkanstoß“ und „Lösung zeigen“ sind freiwillig.</p><p>Tippen oder Leertaste blättert im Gespräch. Die Tasten 1 bis 3 wählen Antworten. M öffnet die Orte in Sarajevo, I die Tasche, F das Feldbuch, H die Ziele und Esc die Pause.</p><hr><p>FG Arkada · Gavans letzter Gast<br>Digitale Illustrationen und Umsetzung mit KI-Unterstützung. Die Handlung und die Felstür sind erfunden.</p>`,back,'Gavans letzter Gast')
+}
+function pause(){
+ lock();tell('Pause',`<div class="list">${opt('go','Zurück ins Spiel')}${opt('save','Speichern')}${opt('load','Laden')}${opt('cfg','Einstellungen')}${opt('learn','Steuerung')}${opt('back','Hauptmenü')}</div>`,idle,rooms[s.room][0]+' · Kapitel '+roman[s.ch]+(s.ch===1?' · '+elapsed():''));
+ $on('go',idle);$on('save',()=>slots(true,pause));$on('load',()=>slots(false,pause));$on('cfg',()=>config(pause));$on('learn',()=>help(pause));
+ $on('back',()=>{saveGame();menu()})
+}
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;
+ const key=e.key.toLowerCase();
+ if(key==='escape'){
+ if(mode==='film')skipMovie?.();else if(panelClose)panelClose();else if(mode==='fan'||selected)idle();else if(['room','moveFree'].includes(mode))pause();return}
+ if(mode==='dlg'){
+ if(advancer&&[' ','enter'].includes(key)){e.preventDefault();advancer()}else if(['1','2','3','4'].includes(key))one(`[data-ans="${+key-1}"]`)?.click();return}
+ if(!['room','moveFree'].includes(mode))return;
+ if(key==='m'&&s.ch===1)travel();if(key==='i')bag();if(key==='f')journal();if(key==='h')$('eye')?.click()
+});
+function unlock(){S.init();soundUnlocked=true;let b=$('introSound');if(b)b.style.visibility='hidden'}
+document.addEventListener('pointerdown',unlock,{passive:true});
+document.addEventListener('keydown',unlock,{passive:true});
+document.addEventListener('visibilitychange',()=>S.mute(document.hidden||settings.mute));
+document.addEventListener('contextmenu',e=>e.preventDefault());
+prefs();intro();
+
+

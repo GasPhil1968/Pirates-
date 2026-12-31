@@ -1,0 +1,4 @@
+const VERSION='gavan-{{pruefsumme}}';
+self.addEventListener('install',e=>e.waitUntil(caches.open(VERSION).then(cache=>cache.addAll(['./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'])).then(()=>self.skipWaiting())));
+self.addEventListener('activate',ev=>ev.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('gavan-')&&k!==VERSION).map(k=>caches.delete(k)))).then(()=>clients.claim())));
+self.addEventListener('fetch',ev=>{if(ev.request.method!=='GET'||new URL(ev.request.url).origin!==location.origin)return;ev.respondWith(caches.open(VERSION).then(cache=>cache.match(ev.request.mode==='navigate'?'./index.html':ev.request,{ignoreSearch:true})).then(x=>x||fetch(ev.request)))})
