@@ -1,6 +1,6 @@
 # Gavans letzter Gast · Änderungen
 
-Stand: V5 in Arbeit. Phase 1 und 2 sind fertig und geprüft, dazu gibt es eine Demo mit Kapitel I. Die Phasen 3 bis 6 liegen als Entwurf in [DESIGN.md](DESIGN.md) und warten auf Freigabe.
+Stand: V5 in Arbeit. Die Phasen 1 bis 3 sind fertig und geprüft. Phase 4 bis 6 sind in [DESIGN.md](DESIGN.md) freigegeben und werden jetzt gebaut.
 
 ## Grundlage
 
@@ -52,42 +52,66 @@ Stand in Git: Commit `7c87911`, Markierung `gavan-v5-phase2`
 - **Spielstände** haben ein neues Format. Alte Stände aus V1 bis V4 öffnen sich als „Älterer Stand“ am Anfang des erreichten Kapitels.
 - **Jedes Kapitel** beginnt mit einer festen Tasche. Entscheidungen, die später zählen, wandern mit.
 
+## Phase 3 · Esters Lage
+
+Stand in Git: Markierung `gavan-v5-phase3`, siehe [Noch offen](#noch-offen)
+
+| Kapitel | Neu |
+| --- | --- |
+| I | Warum David in Split wohnt · „Sechs Betten“ · die gedruckte Haggada von 1898 im Archiv, der Tresor und Lejlas Satz „Dann ist sie auf Reisen“ · sieben Stühle zu Pessach |
+| II | Das Radio gegenüber, und Rahela sagt einmal ohne Umschweife, wovor sie Angst hat · Fach elf für Ester |
+| III | Die Bank um zehn nach zwei in der Nacht: vier Jahre Ruf, kein Tag für ihre Lage · die übrige Passhülle |
+| IV | Drei Minuten am Telefon mit Esters Mutter, zwei Wege dorthin |
+| V | Zimmer sieben, bezahlt bis Ende April · das Passbild, zwei Wege dorthin |
+| VI | Katas Kammer, das Angebot, über das niemand spricht |
+| VII | Veit prüft Jakov, und hinter seinem Rücken holt Ester den Achsstift. Oder er führt seinen Motor vor. · Vier Flüchtlinge bekommen Namen und je einen eigenen Satz |
+| Epilog | Der Morgen des 6. April ist spielbar. Ester bekommt drei Angebote und geht ihren eigenen Weg. Danach zehn Schlusstafeln ohne Musik |
+
+- **Hineinreden:** In drei Gesprächen steht der Knopf „Etwas sagen“ im Bild. Wer ihn drückt, verliert einen Satz.
+- **Frühere Antworten zählen.** Ester weiß auf der Bank, wie oft Jakov sich entschuldigt hat. Was er dort sagt, kommt am Morgen des 6. April zurück.
+- **Veit** nennt Ester nie beim Namen und antwortet nie ihr.
+- **Quellen:** Die wichtigsten habe ich nach der Netzfreigabe am Original gelesen. Zwei Angaben sind danach berichtigt, siehe [DESIGN 7.1](DESIGN.md#71-wie-sicher-ist-das-alles).
+- **Vier neue Familiennamen:** In den Opferdatenbanken stehen eine Selma Lindner und eine Elsa Marbach. Die Schwestern heißen deshalb Blumau, das Ehepaar Lichtenau.
+- **Bilder, die noch fehlen,** sind im Spiel beschriftet: dunkle Kacheln für neue Gesichter, gestrichelte Felder für Gegenstände, getönte Ausschnitte für Orte.
+- **Spielstände** behalten ihr Format. Vor der Schwelle wird zusätzlich gesichert, damit „Zurück zur Schwelle“ auch nach dem Epilog noch geht.
+
 ## Demo mit Kapitel I
 
 - Als einzelne Datei: `node tools/build.mjs --demo 1`
 - Als vollständige Auslieferung für Netlify: `node tools/build.mjs --demo 1 --netlify --zip <datei.zip>`
 - Die Demo endet mit einer eigenen Tafel und hat eigene Spielstände. Kommt später das ganze Spiel unter dieselbe Adresse, löst es die Demo ab. Beim ersten Besuch danach erscheint noch einmal die Demo, ab dem zweiten das ganze Spiel. Stände aus V4 bleiben erhalten.
 
-## Entwurf für die Phasen 3 bis 6
+## Entwurf für die Phasen 4 bis 6
 
-- [DESIGN.md](DESIGN.md): Kapitelplan, alle Dialoge der Phase 3 im Wortlaut, Raum- und Rätselpläne, Wegeplan, Stimmenblatt, Belege.
+- [DESIGN.md](DESIGN.md): Kapitelplan, alle Dialoge der Phase 3 im Wortlaut, Raum- und Rätselpläne, Wegeplan, Stimmenblatt, Belege. Was beim Bauen anders wurde, steht in Abschnitt 9.
 - [ASSETS_TODO.md](ASSETS_TODO.md): ein Auftrag für jedes fehlende Bild, mit Lageskizzen in `entwurf/skizzen/`.
 
 ## Prüfstand
 
-Gefahren am 31. Dezember 2026 auf den fertigen Auslieferungen. Ganzes Spiel: Fassung `12f35273a8f7`. Demo: `335e50e1a078`.
+Gefahren am 31. Dezember 2026 auf den fertigen Auslieferungen. Ganzes Spiel: Fassung `cb0c0be89e4f`. Demo: `6f85cc131749`.
 
 | Prüfung | Was sie tut | Ergebnis |
 | --- | --- | --- |
-| `durchlauf.mjs` | Vier Reisen durch alle sieben Kapitel, zwei davon mit Touch, auf allen Lösungswegen und zu allen Enden | bestanden, acht Schlusstafeln, keine Konsolenfehler |
+| `durchlauf.mjs` | Vier Reisen durch alle sieben Kapitel und den Morgen des 6. April, zwei davon mit Touch, auf allen Lösungswegen und zu allen Enden | bestanden, acht verschiedene Schlüsse mit je zehn Tafeln, keine Konsolenfehler |
 | `sackgassen.mjs` | 28 Läufe spielen erst wahllos drauflos und lösen das Kapitel dann aus genau diesem Stand | keine Sackgasse |
 | `altstaende.mjs` | Öffnet echte Spielstände aus V4 | alle 22 Fälle bestanden |
 | `offline.mjs` | Spielt ohne Netz, auch aus der einzelnen `index.html` | bestanden |
 | `demo.mjs` | Spielt die Demo auf beiden Wegen, mit Maus, mit Touch und im Telefonformat | bestanden |
 | `adresse.mjs` | Legt V4, Demo und ganzes Spiel nacheinander unter dieselbe Adresse | bestanden, alte Stände bleiben erhalten |
-| `statisch.mjs` | Prüft Quelltexte, Gegenstände und Bilder | bestanden |
+| `statisch.mjs` | Prüft Quelltexte, Gegenstände, Bilder, gesperrte Wörter und die Länge der Dialogzeilen | bestanden |
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt.
 
 ## Noch offen
 
-- Phase 3 bis 6. Davon ist nichts eingebaut.
+- Phase 4 bis 6.
 - Alle 78 Bilder aus [ASSETS_TODO.md](ASSETS_TODO.md).
 - Das Spiel nennt sich bis Phase 6 „V5 in Arbeit“.
-- Die beiden Markierungen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt drei Zeilen:
+- Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:
 
 ```
 git tag gavan-v5-phase1 927cff9
 git tag gavan-v5-phase2 7c87911
-git push origin gavan-v5-phase1 gavan-v5-phase2
+git tag gavan-v5-phase3 8b03bc3
+git push origin gavan-v5-phase1 gavan-v5-phase2 gavan-v5-phase3
 ```
