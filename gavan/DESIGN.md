@@ -1166,7 +1166,7 @@ Papo schreibt o und e, Kamhi u und i. Eine Fachperson sollte die Schreibung angl
 
 - **29. März bis 1. April:** Ein muslimischer Kulturverein gab den Juden Sarajevos in einer Versammlung die Schuld an Gerüchten, La Benevolencija antwortete öffentlich ([Greble](https://doi.org/10.7591/cornell/9780801449215.001.0001)). Jakov und Ester sind da schon in Split, und in einem Nebensatz wäre es falsch aufgehoben.
 - **Wirkliche Personen:** Kalmi Baruh, Stjepan Tomić, Laura Papo, Leon Finci, Derviš Korkut und andere treten nicht auf und werden im Dialog nicht genannt. Korkut und Petrović stehen nur auf der Schlusstafel.
-- **Das Wort Ustaša im Dialog:** Niemand im Spiel braucht es. Falls doch, wäre „die Frankovci“ im Dorf der sicherere Ausdruck.
+- **Das Wort Ustaša in neuen Dialogen:** Heute sagen es zwei, die es von Berufs wegen kennen, Vuk in Split und Veit am See. Dabei bleibt es. Im Dorf hätte man eher „die Frankovci“ gesagt.
 - **Zehn-Dinar-Schein mit der Alten Brücke:** kam erst um den 8. April in Umlauf.
 
 ## 8. Reihenfolge nach der Freigabe

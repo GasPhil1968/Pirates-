@@ -5,14 +5,17 @@
      node tools/build.mjs                      baut nach dist/
      node tools/build.mjs --ziel <ordner>      baut in einen anderen Ordner
      node tools/build.mjs --zip <datei.zip>    packt die Auslieferung zusätzlich
-     node tools/build.mjs --demo <n> --ziel <ordner>
-                                               eine einzelne Datei mit den Kapiteln I bis n (n = 1 bis 3)
+     node tools/build.mjs --demo <n>           eine einzelne Datei mit den Kapiteln I bis n (n = 1 bis 3)
+     node tools/build.mjs --demo <n> --netlify dieselbe Demo als vollständige Auslieferung, offline spielbar
+
+   Beide Demos vertragen --ziel und --zip.
 
    Platzhalter in den Quelltexten:
      {{js/kern.js}}              Inhalt der Datei, ohne den letzten Zeilenwechsel
      {{daten:beilagen/x.png}}    Datei als Data-URI
      {{bilder}}                  alle Bilder aus src/assets, alphabetisch nach Dateiname
-     {{pruefsumme}}              nur in sw.js: Prüfsumme der fertigen index.html           */
+     {{pruefsumme}}              nur in sw.js: Prüfsumme der fertigen index.html
+     {{kapitel}}                 nur in den Beilagen der Demo: „Kapitel I“, „Kapitel I und II“ …  */
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -21,8 +24,10 @@ import {fileURLToPath} from 'node:url';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..'),src=path.join(root,'src');
 const option=name=>{const i=process.argv.indexOf(name);return i<0?null:process.argv[i+1]};
-const demo=+option('--demo')||0;
-const ziel=path.resolve(option('--ziel')||path.join(root,demo?'dist-demo':'dist'));
+const demo=+option('--demo')||0,netlify=process.argv.includes('--netlify');
+if(demo>3)throw Error('Eine Demo gibt es nur für die Kapitel I bis III.');
+const kapitel=['','Kapitel I','Kapitel I und II','Kapitel I bis III'][demo];
+const ziel=path.resolve(option('--ziel')||path.join(root,!demo?'dist':netlify?'dist-demo-netlify':'dist-demo'));
 const typen={'.webp':'image/webp','.png':'image/png','.ttf':'font/ttf'};
 const beilagen=['sw.js','manifest.webmanifest','_headers','icon-192.png','icon-512.png','QUERFORMAT.txt','Schriften.txt','Spielanleitung.txt'];
 
@@ -64,25 +69,29 @@ function zip(dateien,wohin){
 
 let text=setzen(fs.readFileSync(path.join(src,'index.html'),'utf8').replace(/\n$/,''),'index.html');
 if(demo){
- if(demo>3)throw Error('Eine Demo gibt es nur für die Kapitel I bis III.');
  const tausche=(alt,neu)=>{if(text.split(alt).length!==2)throw Error('Für die Demo nicht genau einmal gefunden: '+alt);text=text.replace(alt,()=>neu)};
- const kapitel=['','Kapitel I','Kapitel I und II','Kapitel I bis III'][demo];
  tausche('<title>Gavans letzter Gast · V5 in Arbeit','<title>Gavans letzter Gast · Demo');
  tausche('Point-and-Click-Adventure in sieben Kapiteln.',`Point-and-Click-Adventure. Demo mit ${kapitel}.`);
- // Eine einzelne Datei hat keinen Service Worker und eigene Spielstände.
- tausche("if(location.protocol.startsWith('http'))",'if(false)');
- tausche("if(location.protocol==='file:')$('cacheState').textContent=' · Lokale Ausgabe';\n else if('serviceWorker' in navigator){",`if(true)$('cacheState').textContent=' · Demo mit ${kapitel}';\n else if(false){`);
+ // Eigene Spielstände: Das ganze Spiel und die Demo dürfen nacheinander unter derselben Adresse liegen.
  tausche("storeName='gavan41-v5-'","storeName='gavan41-demo-'");
- // Auch in einem hochformatigen Fenster spielbar. Nur auf dem Telefon kommt die Bitte ums Querformat.
- tausche("matchMedia('(orientation: portrait)')","matchMedia('(orientation: portrait) and (max-width: 559px)')");
+ if(netlify)tausche('V5 in Arbeit <span id="cacheState">',`Demo mit ${kapitel} <span id="cacheState">`);
+ else{
+  // Eine einzelne Datei hat keinen Service Worker.
+  tausche("if(location.protocol.startsWith('http'))",'if(false)');
+  tausche("if(location.protocol==='file:')$('cacheState').textContent=' · Lokale Ausgabe';\n else if('serviceWorker' in navigator){",`if(true)$('cacheState').textContent=' · Demo mit ${kapitel}';\n else if(false){`);
+  // Auch in einem hochformatigen Fenster spielbar. Nur auf dem Telefon kommt die Bitte ums Querformat.
+  tausche("matchMedia('(orientation: portrait)')","matchMedia('(orientation: portrait) and (max-width: 559px)')")
+ }
  tausche('</body></html>',`<script>${fs.readFileSync(path.join(src,'js/demo.js'),'utf8').replace(/\n$/,'').replace('const bis=1',`const bis=${demo}`)}</script></body></html>`)
 }
 const seite=Buffer.from(text);
 const summe=crypto.createHash('sha256').update(seite).digest('hex').slice(0,12);
-const ausgabe=[['index.html',seite],...(demo?[]:beilagen).map(n=>{
- const b=fs.readFileSync(path.join(src,'beilagen',n));
- return [n,n==='sw.js'?Buffer.from(b.toString('utf8').replace('{{pruefsumme}}',summe)):b];
-})];
+/* Der Demo liegen eigene Fassungen bei, soweit es sie in beilagen/demo gibt. */
+const beilage=n=>{
+ const eigene=path.join(src,'beilagen/demo',n),b=fs.readFileSync(demo&&fs.existsSync(eigene)?eigene:path.join(src,'beilagen',n));
+ return /\.(js|txt|webmanifest)$/.test(n)?Buffer.from(b.toString('utf8').replace('{{pruefsumme}}',summe).replaceAll('{{kapitel}}',kapitel)):b
+};
+const ausgabe=[['index.html',seite],...(demo&&!netlify?[]:beilagen).map(n=>[n,beilage(n)])];
 fs.mkdirSync(ziel,{recursive:true});
 for(const [n,b] of ausgabe)fs.writeFileSync(path.join(ziel,n),b);
 const paket=option('--zip');if(paket)zip([...ausgabe].sort((a,b)=>a[0]<b[0]?-1:1),path.resolve(paket));

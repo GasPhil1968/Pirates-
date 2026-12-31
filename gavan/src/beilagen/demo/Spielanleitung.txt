@@ -1,0 +1,86 @@
+GAVANS LETZTER GAST · DEMO
+Ein Abenteuer mit Jakov Soldo · FG Arkada
+{{kapitel}} von sieben Kapiteln · PC, Mac und Tablet im Querformat
+
+Sarajevo, 25. März 1941. Ester bringt zwei Glasplatten in den
+Vortragssaal. Auf der einen ist ein leerer Weg am Roten See zu sehen.
+Auf der anderen stehst du. Zur selben Stunde hast du in Sarajevo einen
+Vortrag gehalten.
+
+Die Demo endet mit einer Schlusstafel. Das ganze Spiel ist in Arbeit.
+
+BEREITSTELLEN
+
+• Auf Netlify den Inhalt dieses Ordners als statische Seite
+  bereitstellen, index.html auf der obersten Ebene. Es ist kein Build
+  nötig. Die Dateien sw.js, manifest.webmanifest, _headers und die zwei
+  PNG-Symbole bleiben zusammen mit der Startdatei im Hauptverzeichnis.
+• Ohne Netlify genügt index.html. Die Datei startet auch allein aus
+  einem Ordner in einem aktuellen Browser.
+• Ist das ganze Spiel fertig, kommt es unter dieselbe Adresse. Wer die
+  Demo schon einmal geöffnet hatte, sieht sie beim ersten Besuch noch
+  einmal. Beim nächsten Start läuft das ganze Spiel.
+
+AUF DEM TABLET
+
+• Die Adresse in Safari oder Chrome öffnen und über Teilen oder das
+  Menü zum Home-Bildschirm hinzufügen. Das neue Symbol bei bestehender
+  Verbindung öffnen und im Hauptmenü auf „Offline bereit“ warten.
+  Danach läuft die Demo auch ohne Netz.
+• Im Intro kann „Ton einschalten“ die Geräusche freischalten.
+
+SPIELEN
+
+Tippe oder klicke auf den Boden, um Jakov durch den Raum zu bewegen. Er
+läuft um Möbel und Personen herum. Bei einer Aktion geht er selbstständig
+bis zum passenden Punkt. „Lauftempo“ in den Einstellungen beschleunigt ihn.
+
+Das Auge oben rechts markiert Personen, Fundstücke und Ausgänge.
+Wähle Ansehen oder die jeweils passende Handlung. Am Rechner dient
+die rechte Maustaste als Abkürzung zum Ansehen.
+
+Öffne die Tasche und wähle einen Gegenstand. Klicke anschließend
+auf eine Person oder einen Gegenstand in der Szene. Zum Kombinieren
+öffnest du die Tasche erneut und wählst das zweite Stück. Ein Klick
+auf den ausgewählten Gegenstand am unteren Rand hebt die Auswahl auf.
+
+Im Feldbuch stehen Jakovs Beobachtungen und eine offene Frage.
+Nur wenn du „Denkanstoß“ wählst, erscheint ein Hinweis. Erst danach
+wird auf Wunsch mit „Lösung zeigen“ die konkrete Handlung eingeblendet.
+
+Klicke oder tippe im Gespräch, um weiterzulesen. Nach einem Thema kehrt
+das Gespräch zur Themenliste zurück, bis du dich verabschiedest. Was du
+schon gefragt hast, ist abgedunkelt. „Orte“ öffnet die Karte mit den
+Schauplätzen.
+
+TASTEN
+
+M                 Orte in Sarajevo
+I                 Tasche
+F                 Feldbuch
+H                 Hotspots ein- und ausblenden
+Leertaste/Enter   Nächste Dialogzeile oder Zwischentafel
+1 bis 9           Thema oder Antwort wählen
+Esc               Fenster schließen, Gespräch beenden, Film überspringen
+                  oder pausieren
+
+SPIELSTÄNDE
+
+Die Demo sichert automatisch, dazu gibt es drei manuelle Plätze im
+Pausenmenü oben rechts. Gespeichert wird lokal im Browser, getrennt von
+allen anderen Fassungen des Spiels. Stände aus V1 bis V4, die im selben
+Browser an derselben Adresse liegen, zeigt die Demo nicht an. Sie bleiben
+unverändert und stehen im ganzen Spiel als „Älterer Stand“ bereit.
+
+ZUR GESCHICHTE
+
+Die Handlung spielt zwischen dem 22. März und dem 6. April 1941. Die
+Gavan-Sage aus dem Raum Imotski ist ihr Ausgangspunkt. Die Familienfassung
+der Soldos, die Aufnahmen der Fotografin und der Mechanismus am See sind
+erfunden. Die historischen Ereignisse bilden den Hintergrund für eine
+fiktive Geschichte über Flucht, politische Gewalt und Verantwortung.
+
+Grafik und Umsetzung mit KI-Unterstützung. Gemalte WebP-Kulissen,
+animierte Einzelbilder, HTML, CSS, SVG und lokale Geräuschsynthese.
+Die Lizenzen der eingebetteten Schriftfamilien Lora und Lato stehen in
+Schriften.txt.

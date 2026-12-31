@@ -1,4 +1,5 @@
 dist/
 dist-demo/
+dist-demo-netlify/
 *.zip
 tests/ergebnis/
