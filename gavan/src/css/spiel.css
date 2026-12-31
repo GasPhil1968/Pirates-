@@ -488,3 +488,6 @@ body{height:100vh;height:100dvh;isolation:isolate}
 #stage .topics .asked:hover,#stage .topics .asked:focus-visible{color:#ffd799}
 #stage .topics .leave{border-top:1px solid #8e61467a;font:1.55cqw Lato,Arial,sans-serif;letter-spacing:.03em;color:#e8c597}
 #stage .topics .leave:before{content:'‹';width:auto;height:auto;rotate:none;border:0;background:none;box-shadow:none;color:var(--gold)}
+/* Zwischentitel: Antippen blättert weiter. */
+#stage.film #movie{pointer-events:auto;cursor:pointer}
+#movie .turn{display:block;color:var(--gold);font-size:1.1cqw;margin-top:.9cqw;animation:pulse 1.56s infinite}

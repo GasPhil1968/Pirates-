@@ -47,7 +47,7 @@ const inventory={
  hook:[13,'Ofenhaken','Langer Eisenschaft, flache Spitze. Vater hat das obere Ende selbst zur Öse gebogen.'],
  ledger:[14,'Fahrtenbuch','Trübrote Leinwand, ein Fettfleck am Einband. Mein Bruder hat hier jeden Liter Benzin abgerechnet.'],
  line:[15,'Sicherungsseil','Eine schwere Trosse mit einer gespleißten Schlaufe.']};
-let s,f,mode='boot',selected='',markers=false,active=[],roomActors={},walkSerial=0,autoHide,msgTimer,skipMovie,stamp=0,advancer=null,panelClose=null,owner='',cachedHints={};
+let s,f,mode='boot',selected='',markers=false,active=[],roomActors={},walkSerial=0,autoHide,msgTimer,skipMovie,nextFrame,stamp=0,advancer=null,panelClose=null,owner='',cachedHints={};
 function prefs(){stage.dataset.reduced=String(!settings.motion);S.level(settings.volume??.83);S.mute(settings.mute);write('prefs',settings)}
 function sound(n,o){S.fx(n,o)}
 function notice(t,d=2100){clearTimeout(msgTimer);$('msg').textContent=t;msgTimer=setTimeout(()=>el('msg'),d)}

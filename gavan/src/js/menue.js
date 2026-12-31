@@ -1,14 +1,15 @@
 const $on=(k,cb)=>{if($(k))$(k).onclick=cb};
 const opt=(k,label)=>`<button class="orn" id="${k}">${label}</button>`;
 let soundUnlocked=false;
-function clip(sc,evt,loc,word,ms){return {sc,evt,loc,word,ms:Math.max(ms,word.length*47+780)}}
+// Standzeit einer Tafel: in Ruhe zu lesen, auch laut. Wer fertig ist, tippt weiter.
+function clip(sc,evt,loc,word,ms){return {sc,evt,loc,word,ms:Math.max(ms,4800,word.length*75+2000)}}
 function montage(sequence,chapter=0){
  mode='film';cleanUI();if(chapter)sound('chapter');stage.classList.add('film');
  return new Promise(resolve=>{
  let pos=-1,delay,done=false,bell;
- const finish=()=>{if(done)return;done=true;clearTimeout(delay);clearTimeout(bell);skipMovie=null;stage.classList.remove('film');el('movie');resolve()};
+ const finish=()=>{if(done)return;done=true;clearTimeout(delay);clearTimeout(bell);skipMovie=nextFrame=$('movie').onclick=null;stage.classList.remove('film');el('movie');resolve()};
  const next=()=>{
- clearTimeout(bell);let seg=sequence[++pos];if(!seg)return finish();
+ clearTimeout(bell);clearTimeout(delay);let seg=sequence[++pos];if(!seg)return finish();
  let {sc,evt,loc,word,ms}=seg;
  scenePic(sc);if(sc==='rail'){
  el('changes',Array.from({length:6},(_,n)=>`<i class="steam" style="animation-delay:-${n*.5}s"></i>`).join(''))
@@ -18,15 +19,20 @@ function montage(sequence,chapter=0){
  wipe(evt==='camera'?'flash':'change');if(sc==='rail')S.scene('rail');if(evt)sound(evt);
  if(evt==='collapse')bell=setTimeout(()=>sound('splash'),1200);
  if(evt==='knock')bell=setTimeout(()=>sound('knock'),780);
- let sub=chapter&&pos===sequence.length-1?`<div class="intertitle"><div class="eyebrow">Kapitel ${roman[chapter]}</div><h2>${chapterNames[chapter]}</h2><p>${loc}</p></div>`:`<div class="subtitle"><div class="eyebrow">${loc}</div>${word}</div>`;
+ let sub=chapter&&pos===sequence.length-1?`<div class="intertitle"><div class="eyebrow">Kapitel ${roman[chapter]}</div><h2>${chapterNames[chapter]}</h2><p>${loc}</p><i class="turn">◆</i></div>`:`<div class="subtitle"><div class="eyebrow">${loc}</div>${word}<i class="turn">◆</i></div>`;
  el('movie',sub+`<div class="timeline" style="--duration:${ms}ms"></div><button id="skip" class="skip">Überspringen &nbsp; ›</button>`);
  if(!soundUnlocked&&!settings.mute){
  $('movie').insertAdjacentHTML('beforeend','<button id="introSound" class="skip">Ton einschalten</button>');
  $('introSound').onclick=unlock;
  }
- $('skip').onclick=()=>{sound('cut');finish()};delay=setTimeout(next,ms)
+ $('skip').onclick=e=>{e.stopPropagation();sound('cut');finish()};delay=setTimeout(next,ms)
  };
- skipMovie=finish;next()
+ skipMovie=finish;
+ // Ein Doppeltipp soll nicht zwei Tafeln auf einmal überblättern.
+ let turned=performance.now();
+ nextFrame=()=>{if(performance.now()-turned<350)return;turned=performance.now();sound('page');next()};
+ $('movie').onclick=e=>{if(!e.target.closest('button'))nextFrame()};
+ next()
  }).then(()=>{$('painting').style.filter='';mode='busy'})
 }
 async function intro(){
@@ -116,6 +122,7 @@ document.addEventListener('keydown',e=>{
  const key=e.key.toLowerCase();
  if(key==='escape'){
  if(mode==='film')skipMovie?.();else if(mode==='dlg')one('.topics .leave')?.click();else if(panelClose)panelClose();else if(mode==='fan'||selected)idle();else if(['room','moveFree'].includes(mode))pause();return}
+ if(mode==='film'){if([' ','enter','arrowright'].includes(key)){e.preventDefault();nextFrame?.()}return}
  if(mode==='dlg'){
  if(advancer&&[' ','enter'].includes(key)){e.preventDefault();advancer()}else if(/^[1-9]$/.test(key))one(`[data-ans="${+key-1}"]`)?.click();return}
  if(!['room','moveFree'].includes(mode))return;
