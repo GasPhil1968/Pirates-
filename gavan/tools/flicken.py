@@ -12,6 +12,7 @@ und speichert durchsichtige Flicken in voller Bühnengröße nach src/assets:
    keller-aus, keller-offen-aus   die Kerze auf der Kiste brennt nicht (ganze Bilder)
 
    saal-platz       Veits Stuhl ohne Veit, aus saal-halb
+   court-still      der Brunnen ohne fallendes Wasser, wenn das Handrad hält
 
    python3 -I tools/flicken.py
 
@@ -125,3 +126,79 @@ for quelle, feld in (
     platz = platz * (1 - m[..., None]) + quelle * m[..., None]
     d = np.maximum(d, np.round(m * 255).astype(np.uint8))
 speichere('saal-platz', platz, cv2.GaussianBlur(d, (0, 0), 2).astype(np.float32) / 255)
+
+
+# Das Handrad hält: kein Wasser mehr aus der Schale und aus den drei Läufen. Alles, was die
+# Fäden verdeckt haben, kommt aus demselben Gemälde: Beet, Busch, Mauer und Wellen von
+# nebenan, die linke Säulenkante aus der rechten. Punkte in einer Lupe mit drei Punkten je
+# Bildpunkt, Ursprung (1132, 322).
+b = lade('court').astype(np.uint8)
+H, W = b.shape[:2]
+
+
+def m(punkte, weich=.8):
+    e = np.zeros((H, W), np.uint8)
+    cv2.fillPoly(e, [np.array([((x / 3 + 1132) * 16, (y / 3 + 322) * 16) for x, y in punkte], np.int32)], 255, cv2.LINE_AA, 4)
+    return (cv2.GaussianBlur(e, (0, 0), weich) if weich else e).astype(np.float32) / 255
+
+
+def leg(unten, oben, wo):
+    return unten * (1 - wo[..., None]) + oben * wo[..., None]
+
+
+def schieb(q, dx, dy):
+    return np.roll(q, (round(dy / 3), round(dx / 3)), (0, 1))
+
+
+def oeffne(q, n):
+    return cv2.morphologyEx(q.astype(np.uint8), cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_RECT, (n, 1))).astype(np.float32)
+
+
+still = b.astype(np.float32)
+# 1. Fäden: waagrecht öffnen nimmt jedes Helle, das schmaler ist als der Kern, und lässt Laub und Schatten stehen
+luft = m([(60, 40), (100, 28), (150, 100), (210, 160), (330, 200), (345, 215), (318, 310), (318, 420), (40, 420), (60, 200)])
+luft2 = m([(575, 190), (690, 130), (770, 35), (808, 40), (812, 440), (600, 440), (585, 320)])
+schale = [m([(190, 45), (228, 48), (228, 175), (190, 160)]), m([(292, 65), (338, 68), (338, 200), (292, 190)]), m([(608, 70), (636, 66), (636, 165), (608, 180)]), m([(660, 55), (700, 50), (700, 135), (660, 150)]), m([(740, 35), (800, 20), (805, 80), (740, 110)])]
+o = cv2.GaussianBlur(oeffne(b, 13), (0, 0), .9)
+for e in (luft, luft2):
+    still = leg(still, o, e)
+o2 = cv2.GaussianBlur(oeffne(b, 11), (0, 0), .9)
+for e in schale:
+    still = leg(still, o2, e)
+# 2. linke Säulenkante aus der rechten gespiegelt (Achse x = 445 in der Lupe)
+achse = 445 / 3 + 1132
+sp = np.zeros_like(still)
+xs = np.round(2 * achse - np.arange(W)).astype(int)
+ok = (xs >= 0) & (xs < W)
+sp[:, ok] = still[:, xs[ok]]
+still = leg(still, sp * np.array([.93, .93, .96]), m([(302, 308), (348, 304), (352, 478), (296, 478)], 1))
+# 3. drei Läufe: die bemooste Wand aus den Lücken dazwischen
+nah = still.copy()
+for p, dx, dy in (([(1146, 352), (1206, 346), (1180, 505), (1118, 505)], -52, -6), ([(1238, 366), (1302, 360), (1268, 530), (1206, 530)], -55, -14), ([(1336, 372), (1408, 372), (1372, 570), (1296, 570)], 52, 14)):
+    still = leg(still, schieb(nah, dx, dy), m(p, 1.4))
+wand = m([(1140, 345), (1414, 366), (1392, 566), (1118, 500)], 0) > .5
+hell = cv2.cvtColor(np.clip(still, 0, 255).astype(np.uint8), cv2.COLOR_RGB2LAB)[..., 0] > 88
+still = cv2.inpaint(np.clip(still, 0, 255).astype(np.uint8), cv2.dilate((wand & hell).astype(np.uint8), np.ones((3, 3), np.uint8)), 3, cv2.INPAINT_TELEA).astype(np.float32)
+for p in ([(1162, 338), (1214, 331), (1217, 352), (1204, 368), (1160, 374)], [(1254, 356), (1305, 349), (1308, 368), (1296, 384), (1252, 386)], [(1340, 372), (1400, 362), (1410, 366), (1408, 392), (1338, 404)]):
+    still = leg(still, np.broadcast_to(np.array([38, 28, 30], np.float32), still.shape), m(p, 1.5) * .92)
+# 4. Hinter den Fäden geht links das Blumenbeet weiter und rechts der dunkle Busch
+quelle = b.astype(np.float32)
+still = leg(still, schieb(quelle, 262, 2) * .9, m([(58, 62), (92, 40), (138, 112), (212, 166), (334, 200), (340, 216), (318, 262), (58, 262)], 2))
+still = leg(still, schieb(quelle, -190, 196) * .86, m([(598, 196), (690, 140), (776, 52), (800, 30), (816, 60), (836, 150), (830, 285), (700, 274), (584, 262)], 2))
+# 5. Wasser: die ruhigen Wellen vom linken Beckenrand und vom dunklen rechten Ende
+for p, dx, dy in (([(36, 332), (180, 322), (180, 480), (30, 486), (20, 420)], 150, 0), ([(160, 322), (312, 318), (312, 470), (380, 486), (160, 488)], 290, -6),
+                ([(584, 324), (704, 334), (704, 496), (560, 490), (584, 468)], 690, 4), ([(684, 332), (770, 342), (836, 360), (846, 430), (836, 500), (684, 498)], 842, -5)):
+    still = leg(still, schieb(quelle, dx, dy), m(p, 2.2))
+for p, dx, dy in (([(1058, 488), (1120, 482), (1206, 512), (1196, 548), (1100, 536)], 172, 62), ([(1186, 512), (1290, 540), (1290, 584), (1186, 560)], 268, 84), ([(1276, 548), (1392, 566), (1384, 612), (1290, 610)], 388, 112)):
+    still = leg(still, schieb(quelle, dx, dy), m(p, 1.4))
+# Spiegelungen der Fäden vorn im Becken
+o3 = oeffne(still, 9)
+for p in ([(66, 486), (230, 486), (230, 560), (66, 540)], [(636, 490), (806, 490), (806, 584), (636, 584)]):
+    still = leg(still, o3, m(p, 2) * .85)
+# Das stehende Becken ist flacher gezeichnet als das bewegte
+ruhig = m([(-330, 395), (-180, 335), (40, 316), (312, 312), (584, 318), (760, 336), (968, 392), (1060, 470), (1392, 566), (1384, 606), (1290, 606), (1110, 540), (900, 580), (560, 592), (200, 572), (-120, 520), (-330, 430)], 2)
+still = leg(still, cv2.GaussianBlur(still, (0, 0), sigmaX=3, sigmaY=1.1), ruhig * .55)
+# 6. Linke Säulenkante zuletzt, damit sie vor dem Wasser steht
+still = leg(still, sp * np.array([.93, .93, .96]), m([(313, 308), (348, 304), (352, 478), (313, 470)], .7))
+d = np.clip(cv2.dilate((np.abs(still - b).max(2) > 2).astype(np.uint8), np.ones((3, 3), np.uint8)), 0, 1).astype(np.float32)
+speichere('court-still', still, cv2.GaussianBlur(d, (0, 0), 1.1))

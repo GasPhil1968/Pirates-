@@ -25,6 +25,7 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 | `src/js/personen.js` | was Jakov über jede Figur notiert, wenn er sie ansieht |
 | `src/js/leben.js` | Bewegung in den Gemälden: eine Tabelle, je Raum einige Zeilen |
 | `src/js/mimik.js` | Kopf, Atem, Nähe, Sprechen und Blinzeln der Figuren, je Figur eine Zeile |
+| `src/js/ruhe.js`, `src/css/ruhe.css` | Ruhebewegungen: je Figur eine Liste von Gesten, dazu ihre Keyframes |
 | `src/js/rueckmeldung.js` | Schild, Leuchten und Ton der Tasche |
 | `src/js/reise.js` | Reisekarte zwischen den Kapiteln: Stationen, Wege, Sätze |
 | `src/js/ortskarte.js`, `src/css/ortskarte.css` | Ortskarte: Stadtplan von Sarajevo, Lageplan des Museums, Wege mit Rotstift |
@@ -62,7 +63,7 @@ node tests/sackgassen.mjs     erst wahllos spielen, dann muss jedes Kapitel lös
 node tests/altstaende.mjs     echte Spielstände aus V4 öffnen und einordnen
 node tests/offline.mjs        Service Worker, neue Fassung, einzelne Datei ohne Netz
 node tests/bedienung.mjs      Tippen, Halten, Maus, Tasten und Größe aller Ziele auf vier Formaten
-node tests/leben.mjs          Bewegung in Räumen und Figuren, Nähe, Sprechen, Schalter
+node tests/leben.mjs          Bewegung in Räumen und Figuren, Gesten, Nähe, Sprechen, Schalter
 node tests/menue.mjs          Hauptmenü, Tafeln und Intro auf allen Formaten
 node tests/raetsel.mjs        Hand, Steintisch und Korb aus der Nähe auf fünf Bildschirmen
 node tests/reise.mjs          Reisekarte: Linie, Überspringen, Beschriftung auf jedem Format
@@ -95,7 +96,7 @@ gehört der Name in die Zeile „Schon im Spiel“ in ASSETS_TODO.md. Bei Räume
 `floor`, `mark` und `hot` in `src/js/neuland.js` mit dem Gemälde verglichen werden.
 
 `pflock.py` und `flicken.py` schneiden aus den fertigen Gemälden die Flicken, die das Spiel
-braucht: gezogene Pflöcke, Türen auf und zu, eine Kerze, die nicht brennt. Kommt eines dieser
+braucht: gezogene Pflöcke, Türen auf und zu, eine Kerze, die nicht brennt, einen Brunnen, der steht. Kommt eines dieser
 Gemälde neu, laufen sie noch einmal. `flicken.py` braucht zusätzlich OpenCV. `planblatt.py`
 macht aus dem kleinen Blatt auf `karte` das leere Papier für den Lageplan und braucht SciPy.
 

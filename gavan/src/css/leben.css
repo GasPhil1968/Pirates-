@@ -1,6 +1,6 @@
 /* Bewegung in Räumen (leben.js) und Figuren (mimik.js). Nur Lage, Drehung, Größe und
    Deckkraft ändern sich, damit das Tablet jede Ebene ohne Neuzeichnen schieben kann. */
-#painting>.lb{position:absolute;background-image:inherit;background-color:inherit;background-blend-mode:inherit;background-repeat:no-repeat;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
+#painting>.lb,.sceneryCut>.lb{position:absolute;background-image:inherit;background-color:inherit;background-blend-mode:inherit;background-repeat:no-repeat;pointer-events:none;will-change:transform,opacity;backface-visibility:hidden}
 .rand-o{-webkit-mask-image:radial-gradient(var(--rx) var(--ry) at var(--mx) var(--my),#000 62%,transparent);mask-image:radial-gradient(var(--rx) var(--ry) at var(--mx) var(--my),#000 62%,transparent)}
 .rand-e,.rand-h{-webkit-mask-composite:source-in;mask-composite:intersect}
 .rand-e{-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent)}
@@ -28,15 +28,15 @@
 @keyframes lb-lampe{0%,100%{opacity:var(--von)}9%{opacity:var(--bis)}17%{opacity:calc(var(--bis)*.6)}31%{opacity:calc(var(--bis)*.85)}44%{opacity:calc(var(--bis)*.4)}58%{opacity:var(--bis)}69%{opacity:calc(var(--bis)*.55)}84%{opacity:calc(var(--bis)*.8)}}
 #stage[data-reduced=true] .lb,#stage[data-sparsam] .lb{display:none}
 /* Figuren */
-.actor .anim{animation:atem var(--atem,3.8s) ease-in-out var(--seit,0s) infinite,gewicht calc(var(--atem,3.8s)*2.7) ease-in-out var(--seit,0s) infinite;transition:rotate .6s ease-out}
-.actor .kopf{position:absolute;background-repeat:no-repeat;transition:rotate .55s cubic-bezier(.3,.9,.4,1),translate .55s ease-out;animation:kopfweg var(--takt,12s) ease-in-out var(--seit,0s) infinite}
+.actor .anim{animation:atem var(--atem,3.8s) ease-in-out var(--seit,0s) infinite,gewicht calc(var(--atem,3.8s)*2.7) ease-in-out var(--seit,0s) infinite,var(--geste-leib,none);animation-composition:replace,replace,add;transition:rotate .6s ease-out}
+.actor .kopf{position:absolute;background-repeat:no-repeat;transition:rotate .55s cubic-bezier(.3,.9,.4,1),translate .55s ease-out;animation:kopfweg var(--takt,12s) ease-in-out var(--seit,0s) infinite,var(--geste-kopf,none);animation-composition:replace,add}
 @keyframes atem{0%,100%{scale:1 1}45%{scale:1.004 .991}}
 @keyframes gewicht{0%,100%{transform:skewX(0deg)}23%,38%{transform:skewX(var(--gewicht))}61%,82%{transform:skewX(calc(var(--gewicht)*-1))}}
 @keyframes kopfweg{0%,17%,31%,52%,74%,100%{transform:none}20%,28%{transform:rotate(calc(var(--kopfweg)*-1))}56%,69%{transform:rotate(var(--kopfweg))}78%{transform:rotate(calc(var(--kopfweg)*-.4))}}
 .actor.moving .anim{rotate:none;transition:none}
 .actor.nah .kopf{rotate:calc(-1.2deg - 2deg*var(--zu,1));translate:calc(.7%*var(--zu,1)) -.25%}
 .actor.nah .anim{rotate:calc(.55deg*var(--zu,1))}
-.actor.merkt .anim{animation:atem var(--atem,3.8s) ease-in-out var(--seit,0s) infinite,gewicht calc(var(--atem,3.8s)*2.7) ease-in-out var(--seit,0s) infinite,aufatmen 1.15s ease-out 1}
+.actor.merkt .anim{animation:atem var(--atem,3.8s) ease-in-out var(--seit,0s) infinite,gewicht calc(var(--atem,3.8s)*2.7) ease-in-out var(--seit,0s) infinite,var(--geste-leib,none),aufatmen 1.15s ease-out 1;animation-composition:replace,replace,add,replace}
 @keyframes aufatmen{0%,100%{scale:1 1}30%{scale:1.006 1.016}62%{scale:1.005 .993}}
 .actor.spricht .kopf{animation:nicken var(--rede,1s) ease-in-out var(--silben,2)}
 @keyframes nicken{0%,100%{transform:none}22%{transform:rotate(var(--nicken))}41%{transform:rotate(calc(var(--nicken)*-.35))}63%{transform:rotate(calc(var(--nicken)*.7))}82%{transform:rotate(calc(var(--nicken)*-.5))}}

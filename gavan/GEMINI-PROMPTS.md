@@ -95,6 +95,28 @@ Der Streifen zwischen den Häusern und den Palmen bleibt leer, ebenso das Wasser
 Papier, Falz, Flecken, die eingerissenen Ränder, die Eselsohren und der einfarbige dunkle Grund rundherum bleiben genau, wie sie sind. Keine Schrift, keine Buchstaben, keine Zahlen, kein Nordpfeil, kein Maßstab, keine Fahnen.
 ```
 
+## Auf Wunsch · zwei Figuren für Ruhebewegungen
+
+Beide Bilder braucht das Spiel nicht. Sie würden zwei Gesten möglich machen, für die es keine gemalte Vorlage gibt. Die Figuren stehen dann in denselben Haltungen wie bisher.
+
+**Ester im Mantel.** Stilbild: Esters Zeile aus [`couple`](src/assets/couple.webp)
+
+```text
+FIGUREN, grüner Hintergrund #00ff00. Die Frau aus dem angehängten Bild in zwei Haltungen nebeneinander. Gesicht, Frisur, Größe und Strich bleiben genau gleich. Über Jacke und Rock trägt sie einen wadenlangen dunkelgrünen Wollmantel der späten dreißiger Jahre mit breitem Revers, offen getragen. Die Kamera hängt am Riemen vor dem Bauch.
+1: Sie steht ruhig, beide Hände in den Manteltaschen, der Blick geht geradeaus.
+2: Sie spricht, eine Hand ist halb erhoben, die andere bleibt in der Tasche.
+Beide Arme haben deutlichen Abstand zum Körper, damit man sie einzeln bewegen kann.
+```
+
+**Rahela mit Schürze und Tuch.** Stilbild: Rahela aus [`townSprites`](src/assets/townSprites.webp)
+
+```text
+FIGUREN, grüner Hintergrund #00ff00. Die Frau im grünen Kleid aus dem angehängten Bild in zwei Haltungen nebeneinander. Gesicht, Frisur, Kleid, Brosche, Größe und Strich bleiben genau gleich. Über dem Rock trägt sie eine schlichte helle Leinenschürze, im Bund steckt ein gefaltetes Geschirrtuch.
+1: Sie steht ruhig, beide Hände liegen locker vorn auf der Schürze, nebeneinander und ohne sich zu verdecken.
+2: Sie spricht, eine Hand ist offen nach vorn gestreckt, die andere hält das Geschirrtuch.
+Die Unterarme heben sich klar von Kleid und Schürze ab.
+```
+
 ## Erledigt
 
 82 von 86 Bildern sind gemalt und eingebaut.

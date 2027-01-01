@@ -1,0 +1,80 @@
+/* Ruhebewegungen der Figuren (ruhe.js). Langsam hin, kurz bleiben, langsam zurück. Wege
+   zählen in Pixeln der gemalten Tafel: --px. */
+.actor .teil{z-index:-1}
+.actor .teil.vorn{z-index:1}
+.actor .kopf{z-index:2}
+.actor .teil.alt{position:absolute;inset:0;z-index:3;animation:idle-verblasst .42s ease-in-out both}
+@keyframes idle-verblasst{to{opacity:0}}
+.actor .inhand{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--grad))}
+.actor .inhand .prop{display:block;width:100%;filter:none}
+.actor .blatt{position:absolute;z-index:-1;animation:var(--geste-blatt,none)}
+.actor .blatt .prop{filter:brightness(.9) sepia(.25)}
+/* Kopf, um den Hals */
+@keyframes idle-neigen{0%,100%{transform:none}26%,66%{transform:rotate(-5deg) translateX(calc(var(--px)*-1))}}
+@keyframes idle-senken{0%,100%{transform:none}28%,68%{transform:rotate(8deg) translateY(var(--px))}}
+@keyframes idle-lesen{0%,100%{transform:none}14%{transform:rotate(7deg)}44%{transform:rotate(9.5deg)}54%{transform:rotate(7deg)}82%{transform:rotate(9.5deg)}}
+@keyframes idle-heben{0%,100%{transform:none}30%,48%{transform:translateY(calc(var(--px)*-3.4)) rotate(-1.5deg)}72%{transform:translateY(calc(var(--px)*.8)) rotate(1.5deg)}}
+@keyframes idle-blick-hinunter{0%,100%{transform:none}45%{transform:rotate(2deg)}70%{transform:rotate(-1deg)}}
+@keyframes idle-mitbeugen{0%,100%{transform:none}34%,62%{transform:translate(var(--hx),var(--hy)) rotate(4deg) translate(calc(var(--hx)*-1),calc(var(--hy)*-1)) rotate(3deg)}}
+/* Die ganze Figur über den Sohlen: von einem Bein aufs andere */
+@keyframes idle-standbein{0%,100%{transform:none}18%,42%{transform:skewX(-1.5deg) scaleY(.994)}60%,84%{transform:skewX(1.2deg) scaleY(.995)}}
+/* Schultern samt Armen, um die Taille */
+@keyframes idle-schultern{0%,100%{transform:none}30%,48%{transform:translateY(calc(var(--px)*-3.4))}72%{transform:translateY(calc(var(--px)*.8))}}
+/* Lejla liest mit dem Finger: Der Arm kommt hoch, zwei Zeilen lang, und sinkt wieder. Die
+   Hand ist offen gemalt, gespiegelt zeigt die Fläche nach unten. */
+@keyframes idle-lejla-zeile{0%,100%{transform:rotate(44deg) scaleY(-1)}14%{transform:rotate(-34deg) scaleY(-1)}46%{transform:translateX(calc(var(--px)*8)) rotate(-38deg) scaleY(-1)}54%{transform:translateY(calc(var(--px)*2)) rotate(-31deg) scaleY(-1)}86%{transform:translate(calc(var(--px)*8),calc(var(--px)*2)) rotate(-35deg) scaleY(-1)}}
+/* Mit der Bronze auf der Hand: Der Arm trägt, die Bronze dreht sich ein wenig */
+@keyframes idle-lejla-traegt{0%,100%{transform:rotate(22deg)}50%{transform:translateY(calc(var(--px)*2)) rotate(25deg)}}
+.actor .teil .inhand{animation:idle-dreht 5.2s ease-in-out}
+@keyframes idle-dreht{0%,100%{rotate:0deg}30%{rotate:-11deg}70%{rotate:8deg}}
+/* Ester */
+@keyframes idle-still{to{opacity:1}}
+@keyframes idle-nase-kopf{0%,100%{transform:none}30%,72%{transform:rotate(5deg)}}
+@keyframes idle-nase-arm{0%,100%{transform:translate(calc(var(--px)*-45),calc(var(--px)*15)) rotate(75deg)}13%,86%{transform:translate(calc(var(--px)*-8),calc(var(--px)*3)) rotate(38deg)}27%,38%{transform:rotate(-11deg)}47%{transform:rotate(-8.5deg)}56%{transform:rotate(-11.5deg)}64%,73%{transform:rotate(-9deg)}}
+@keyframes idle-ester-gurt{0%,16%,84%,100%{transform:none}32%{transform:translate(calc(var(--px)*-3),calc(var(--px)*-1)) rotate(-2deg)}48%{transform:translate(calc(var(--px)*2),0)}62%{transform:translate(calc(var(--px)*-2),calc(var(--px)*-1)) rotate(-1.5deg)}}
+@keyframes idle-ester-beugt{0%,100%{transform:none}34%,62%{transform:rotate(4deg)}}
+/* Jakov: Die Hand verschwindet hinter der Hose, der Ellbogen geht ein Stück hinaus */
+@keyframes idle-tasche-v{0%,100%{transform:none}8%{transform:translateY(calc(var(--px)*-5)) rotate(-3deg)}18%,80%{transform:translateY(calc(var(--px)*-5)) rotate(17deg)}90%{transform:translateY(calc(var(--px)*-5)) rotate(-2deg)}}
+@keyframes idle-tasche-h{0%,100%{transform:none}8%{transform:translateY(calc(var(--px)*-9)) rotate(3deg)}18%,80%{transform:translateY(calc(var(--px)*-11)) rotate(-18deg)}90%{transform:translateY(calc(var(--px)*-9)) rotate(2deg)}}
+/* Veit: Das Blatt kippt ein wenig, als führe der Daumen darüber */
+@keyframes idle-veit-blatt{0%,100%{transform:none}24%,40%{transform:translateY(calc(var(--px)*-3)) rotate(-1.6deg)}56%{transform:translateY(calc(var(--px)*-2)) rotate(1.1deg)}74%{transform:translateY(calc(var(--px)*-3)) rotate(-1.2deg)}}
+/* Rahela */
+@keyframes idle-rahela-wischt{0%,100%{transform:none}20%{transform:translateY(calc(var(--px)*-9)) rotate(-4deg)}34%{transform:translateY(calc(var(--px)*-1)) rotate(-8deg)}50%{transform:translateY(calc(var(--px)*-9)) rotate(-4deg)}64%{transform:translateY(calc(var(--px)*-1)) rotate(-8deg)}82%{transform:translateY(calc(var(--px)*-1)) rotate(-2deg)}}
+@keyframes idle-rahela-hinten{0%,100%{transform:none}20%{transform:translateY(calc(var(--px)*-5)) rotate(6deg)}34%{transform:translateY(calc(var(--px)*-1)) rotate(9deg)}50%{transform:translateY(calc(var(--px)*-5)) rotate(6deg)}64%{transform:translateY(calc(var(--px)*-1)) rotate(9deg)}82%{transform:rotate(3deg)}}
+@keyframes idle-rahela-flicken{0%,100%{opacity:1}}
+/* Dora */
+@keyframes idle-tiefer{0%,100%{transform:none}28%,70%{transform:translateY(calc(var(--px)*3.4)) rotate(1deg)}}
+
+/* Räume. Köpfe im Publikum sind meist still, dann neigt sich einer und kommt zurück. */
+.lb-haupt{transform-origin:50% 92%;animation:lb-haupt var(--t) ease-in-out infinite}
+@keyframes lb-haupt{0%,58%,100%{transform:none}66%,82%{transform:rotate(var(--a))}90%{transform:rotate(calc(var(--a)*-.25))}}
+/* Das stehende Becken. Sinkt das Wasser vor den Augen des Spielers, blendet es langsam. */
+#painting>.auflage{position:absolute;inset:0;background:center/100% 100% no-repeat}
+#stage .auflage.sinkt{animation:sinkt-ein 2.6s ease-in-out both}
+@keyframes sinkt-ein{from{opacity:0}}
+/* Das Becken liegt im Spiel in einem Ausschnitt vor den Figuren, nicht in #atmo. */
+.sceneryCut .av{position:absolute;display:block;pointer-events:none}
+.sceneryCut .av-crop{overflow:hidden}
+#stage[data-reduced=true] .sceneryCut .av{display:none}
+.av-ring{border:max(1px,.07cqw) solid rgba(214,240,246,.75);border-radius:50%;opacity:0;animation:av-ring var(--av-t) ease-out var(--av-d) infinite}
+@keyframes av-ring{0%{opacity:0;transform:scale(.12)}14%{opacity:.55}100%{opacity:0;transform:scale(1)}}
+.av-streif{background:radial-gradient(closest-side,rgba(206,236,246,.62),transparent);opacity:0;animation:av-streif var(--av-t) ease-in-out var(--av-d) infinite}
+@keyframes av-streif{0%,100%{opacity:0;transform:translateX(-16%) scaleX(.7)}30%{opacity:.55}60%{opacity:.35}85%{opacity:0;transform:translateX(16%) scaleX(1.05)}}
+.av-tropfen{background:linear-gradient(transparent,#e8f6ff);border-radius:50%;min-width:1px;opacity:0;animation:av-tropfen var(--av-t) linear var(--av-d) infinite}
+@keyframes av-tropfen{0%{opacity:0;transform:none}3%{opacity:.9;transform:none;animation-timing-function:cubic-bezier(.5,0,.9,.6)}9%{opacity:.8;transform:translateY(var(--fall))}9.2%,100%{opacity:0;transform:translateY(var(--fall))}}
+.av-platsch{border:max(1px,.06cqw) solid rgba(232,244,255,.85);border-radius:50%;opacity:0;animation:av-platsch var(--av-t) ease-out var(--av-d) infinite}
+@keyframes av-platsch{0%,8.8%{opacity:0;transform:scale(.1)}9.4%{opacity:.8;transform:scale(.2)}18%,100%{opacity:0;transform:scale(1)}}
+/* Das Licht des Projektors atmet, sehr langsam, auf Leinwand und Parkett. */
+.av-atem{opacity:.2;animation:av-atem var(--av-t) ease-in-out var(--av-d) infinite}
+@keyframes av-atem{0%,100%{opacity:.16}46%{opacity:.62}58%{opacity:.56}}
+#changes .dia::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,rgba(255,246,214,.95),rgba(255,226,160,.25) 70%,transparent);opacity:.05;animation:dia-atem 9.4s ease-in-out -2s infinite}
+@keyframes dia-atem{0%,100%{opacity:.03}46%{opacity:.27}58%{opacity:.23}}
+/* Schwere Wolke am Archivfenster */
+.av-wolke{background:radial-gradient(closest-side,rgba(9,12,30,.72),rgba(9,12,30,.5) 45%,transparent);opacity:0;animation:av-wolke var(--av-t) ease-in-out var(--av-d) infinite}
+@keyframes av-wolke{0%,56%{opacity:0;transform:translateX(-72%)}68%{opacity:.85}78%{opacity:.9}94%,100%{opacity:0;transform:translateX(72%)}}
+.av-dunkelt{background:radial-gradient(closest-side,rgba(20,12,16,.6),transparent);opacity:0;animation:av-dunkelt var(--av-t) ease-in-out var(--av-d) infinite}
+@keyframes av-dunkelt{0%,62%,94%,100%{opacity:0}73%,82%{opacity:.8}}
+/* Der See: Etwas Dunkles hebt sich unter der Fläche und sinkt wieder */
+.av-tiefe{background:radial-gradient(closest-side,rgba(2,4,18,.85),rgba(2,4,18,.45) 55%,transparent);opacity:0;animation:av-tiefe var(--av-t) ease-in-out var(--av-d) infinite}
+@keyframes av-tiefe{0%,100%{opacity:0;transform:translate(-9%,10%) scale(.72,.6)}38%{opacity:.62;transform:translate(0,0) scale(1)}62%{opacity:.5;transform:translate(6%,-4%) scale(1.06,1)}}
+#stage[data-reduced=true] #changes .dia::after{animation:none}

@@ -177,7 +177,7 @@ function archive(){
 function garden(){
  hot('water',f.flow?'Festgestelltes Handrad':'Handrad am Brunnen',0,0,0,0,0,'Drehen',async k=>{
   if(f.disc)return say('Das Wasser läuft wieder. Bis der Gärtner kommt, bin ich über alle Berge.');
-  if(f.flow)return say('Das Rad hält. Der Pegel ist schon fast bis auf den Boden gesunken.');
+  if(f.flow)return say('Das Rad hält. Unter dem Gitter ist der Pegel schon fast bis auf den Boden gesunken.');
   if(k!=='stopPin'){
    const neu=!f.triedWheel&&!got('stopPin');sound('lever');f.triedWheel=true;
    if(neu)note('Das Handrad am Brunnen springt zurück. An der Nabe hängt eine leere Kette, der Stift dazu fehlt. '+(f.file?'Der Laufzettel darüber steckt im Archiv. Darunter steht, dass dem Hausmeister die Nägel ausgegangen sind.':'In diesem Haus gibt es über so etwas einen Zettel.'));

@@ -89,6 +89,41 @@
         add('seed',between(x,x+1),between(y,y+1.4),d,d*.78,between(9,18),{color:tint});
       }
     }
+    // Was hinter einen Umriss gehört: Wasser im Becken, der See unter der Wand.
+    // Umriss in Bühnenpunkten (960 × 540), Inhalt ebenfalls.
+    function flaeche(punkte) {
+      const xs=punkte.map(q=>q[0]),ys=punkte.map(q=>q[1]),x=Math.min(...xs),y=Math.min(...ys),w=Math.max(...xs)-x,h=Math.max(...ys)-y;
+      const halter=add('crop',x/9.6,y/5.4,w/9.6,h/5.4,0,{clipPath:'polygon('+punkte.map(([u,v])=>p((u-x)/w*100)+' '+p((v-y)/h*100)).join(',')+')'});
+      return (name,cx,cy,b,t,sek,extra,phase)=>add(name,(cx-b/2-x)/w*100,(cy-t/2-y)/h*100,b/w*100,t/h*100,sek,extra,halter,phase);
+    }
+    // Langsame, dunkle Dünung: Etwas Großes hebt sich unter der Fläche und sinkt wieder.
+    function duenung(punkte,tiefen,gleiten) {
+      const ins=flaeche(punkte);
+      for (const [x,y,b,h,t,phase] of tiefen) ins('tiefe',x,y,b,h,t,{},phase);
+      for (const [x,y,b,h,t,phase] of gleiten) ins('streif',x,y,b,h*2,t,{backgroundImage:'radial-gradient(closest-side,rgba(150,176,214,.26),transparent)'},phase);
+    }
+    const becken=[[584,268],[600,253],[640,245],[704,241],[706,279],[735,288],[766,279],[768,241],[830,247],[858,258],[866,269],[848,285],[800,297],[735,301],[670,298],[608,286]];
+    // Nach dem Gewitter tropft es noch aus dem Baum, auch wenn der Brunnen steht.
+    function tropft() {
+      for (const [x,y,tief,t,phase] of [[152,128,486,13,-2],[243,120,452,11,-7.3],[326,102,432,9,-4.1],[404,88,402,14,-10.6]]) {
+        const fall=add('tropfen',x/9.6,y/5.4,.1,1.5,t,{},air,phase);
+        fall.style.setProperty('--fall',(tief-y)/5.4+'cqh');
+        add('platsch',x/9.6-.9,tief/5.4-.45,1.9,.95,t,{},air,phase);
+      }
+    }
+    function court() {
+      const ins=flaeche(becken);
+      // Wo die Fäden aus der Schale auftreffen, laufen Ringe über das Becken.
+      for (const [x,y,b,t,phase] of [[672,272,104,5.6,0],[672,272,104,5.6,-2.8],[790,272,110,6.2,-1.1],[790,272,110,6.2,-4.2],[735,292,86,7,-3]]) ins('ring',x,y,b,b*.25,t,{},phase);
+      ins('streif',650,262,120,9,11,{},-3);ins('streif',810,274,110,8,13,{},-8);
+      tropft();
+    }
+    // Das Rad ist festgestellt: Das Becken steht. Nur der letzte Rest tropft aus der Schale.
+    function steht() {
+      const ins=flaeche(becken);
+      ins('ring',682,276,74,18,11,{},-2);ins('streif',650,262,120,8,23,{},-4);ins('streif',806,272,110,7,27,{},-15);
+      tropft();
+    }
     function museum() {
       rain(65.8,2.1,34,41.6,'0% 29%, 63% 0, 100% 0,100% 100%,45% 88%,0% 64%');
       rain(14.5,0,45,7.9,'0% 0%,100% 0%,96% 33%,52% 32%,36% 100%,0% 68%');
@@ -99,9 +134,11 @@
       glow(32.4,30.77,3.8,6.53,'255,234,143,.82',2.25,0,'lamp');
       glow(49.7,44,31,16,'255,212,117,.61',2.25,0,'lamp');
       motes(14,35,27.2,5.6,2.04);motes(12,39,19.5,2.7,6);
+      glow(49.75,17.4,20,23,'255,226,158,.5',9.4,-2,'atem');
     }
     // Derselbe Strahl, aber kein Regen: Am 22. März ist der Himmel klar.
     function saal() {
+      glow(49.9,18,23,26,'255,226,158,.5',9.4,-2,'atem');glow(49.7,40,30,15,'255,212,140,.42',9.4,-2,'atem');
       add('beam',32.25,8.65,9.7,22.9,2.25,{clipPath:'polygon(0 93%,100% 0,100% 72%,0 100%)'},air,0);
       add('gate',42.74,9.23,14.02,16.33,2.25,{clipPath:'polygon(0 0,100% 0,100% 100%,0 97%)'},air,0);
       glow(32.4,30.77,3.8,6.53,'255,234,143,.82',2.25,0,'lamp');
@@ -139,7 +176,24 @@
       glow(22.9,46.6,17.84,14.7,'255,226,108,.21',5.05,0);
       glow(92.6,9.4,4.62,8.55,'255,168,53,.54',2.62,-.3);
       glow(93.19,33.78,1.31,9.24,'255,186,98,.38',2.62,-.3);
-      motes(15,21,42.8,5.3,3.8);motes(5,20.72,47.25,3.31,2.6);
+      motes(21,21,42.8,5.3,3.8);motes(8,20.72,47.25,3.31,2.6);
+      // Staub auch im kalten Streifen vom Fenster zum Boden
+      motes(9,24,22,20,22,'#cfe0ff');
+      // Ganz selten zieht eine schwere Wolke am Fenster vorbei. Dann dunkelt auch der Fleck am Boden.
+      const fenster=flaeche([[46,232],[40,60],[70,20],[110,0],[175,0],[212,30],[224,90],[222,196]]);
+      fenster('wolke',130,110,250,300,47,{},-29);
+      add('dunkelt',34.4,36.3,26,14.5,47,{},air,-29);
+    }
+    // Der Rote See liegt zu tief für Wellen. Er hebt und senkt sich nur.
+    function see() {
+      lake();
+      duenung([[45,312],[44,262],[62,236],[100,196],[160,166],[232,152],[340,152],[420,164],[474,184],[440,200],[404,222],[350,230],[300,240],[240,262],[190,276],[130,300],[72,316]],
+        [[190,232,250,86,29,-6],[320,186,230,54,37,-21]],[[150,246,190,10,31,-12],[300,206,200,8,26,-3]]);
+    }
+    function schacht() {
+      duenung([[520,540],[516,526],[548,512],[640,500],[800,492],[960,488],[960,540]],
+        [[690,522,330,44,31,-5],[880,514,260,34,39,-24]],[[640,520,240,6,28,-9],[850,506,220,5,34,-19]]);
+      wind(38,38,'#d9b27c',3);wind(47,24,'#caa06e',2);
     }
     // Nikos Kontor: Staub im Streifen der Abendsonne
     function kontor() {
@@ -258,6 +312,7 @@
       birds(90.5,8.35,-39.37,3,'#30243e',.94,21);
       wind(79.22,77.9,'#b68645');
       glow(73.72,53.79,4.12,1.41,'255,190,110,.48',5.8,-1.8);
+      add('tiefe',56,60,30,15,33,{},air,-9);
     }
     function threshold() {
       // Only the water moves. Do not privilege one of the two targets.
@@ -265,7 +320,7 @@
       water(44.2,29.52,1.43,6.76,6,'rgba(247,217,154,.55)',.61);
       water(49,33.23,1.7,3.8,3,'rgba(244,210,140,.43)',.58);
     }
-    const scenes={saal,'saal-halb':saal,'saal-leer':saal,bank,museum,truck,lake,archive,kontor,'kontor-leer':kontor,tabak,bruecke,cafesplit,grenzhof,'grenzhof-schein':grenzhof,vorhof:gavans,sommerhof:sommer,winterhof:winterlich,'keller-offen-aus':backstube,riva1:riva,riva2,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,grabung,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
+    const scenes={saal,'saal-halb':saal,'saal-leer':saal,bank,museum,truck,court,'court-still':steht,lake:see,schacht,archive,kontor,'kontor-leer':kontor,tabak,bruecke,cafesplit,grenzhof,'grenzhof-schein':grenzhof,vorhof:gavans,sommerhof:sommer,winterhof:winterlich,'keller-offen-aus':backstube,riva1:riva,riva2,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,grabung,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
     if (Object.prototype.hasOwnProperty.call(scenes,id)) scenes[id]();
     layer.replaceChildren(air);
   };

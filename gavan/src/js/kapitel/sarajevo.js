@@ -30,6 +30,18 @@ function localRoom(){
  if(s.room==='lab')return workshop();
  museum();
 }
+/* Steht das Handrad fest, liegt ein ruhiges Becken über dem gemalten Brunnen. Der Brunnen
+   ist zugleich ein Ausschnitt vor den Figuren. Was sich in ihm bewegt, muss mit nach vorn. */
+raumbild.court=()=>{
+ const steht=!!f.flow&&gibt('court-still'),k=steht?'court-still':'court',vorn=scenery[0]?.cut;
+ if(steht!==!!one('#painting>.auflage')){
+  belebe(k);atmosphere(k);
+  if(steht)$('painting').insertAdjacentHTML('beforeend',auflage(k).replace('auflage',vorn?'auflage sinkt':'auflage'))
+ }
+ if(!vorn||vorn.dataset.stand===k)return;
+ const imBecken=all('#painting>:is(.lb-rinnt,.lb-wasser)').filter(e=>parseFloat(e.style.left)<88);
+ vorn.dataset.stand=k;vorn.replaceChildren(...imBecken,...all('#painting>.auflage').map(e=>e.cloneNode()),...all('#atmo>.av-crop'))
+};
 function townChanges(){
  if(!coordinates[s.room])return;
  const target=document.createElement('span');target.className='townFx';
@@ -42,7 +54,7 @@ function townChanges(){
  switch(s.room){
  case 'court':
  for(let i=0;i<11;i++)fx('drift',1+i%6*4,5+i%4*3,.37,.45,10+i%4,i*1.72);
- shimmer(63,47,24,5);shimmer(31,68,31,12);if(f.flow&&!f.disc)glow(74,66,8,2.4,1.3);break;
+ shimmer(63,47,24,5,f.flow?3:9);shimmer(31,68,31,12);if(f.flow&&!f.disc)glow(74,66,8,2.4,1.3);break;
  case 'lab':glow(84,46,7,9,1.7);glow(85,55,18,8,2.4);fx('shiver',46,74,13,7,9);glow(69,13,5,4,3.8);break;
  case 'print':glow(64,25,8,7,1.5);glow(61,35,22,10,4);fx('shiver',50,50,13,6,7);break;
  case 'cafe':glow(17.5,17,7,12,1.2);vapor(25.8,38,.85);fx('shiver',34,39,9,6,6);break;

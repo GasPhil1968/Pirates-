@@ -51,7 +51,7 @@ const nahAn=1.15,nahAus=1.4;   // Abstand in Körpergrößen der Figur
 {const alt=framed;framed=function(a,src,rect,center,bottom,h){
  alt(a,src,rect,center,bottom,h);
  const k=!a.classList.contains('umriss')&&koepfe[src]?.[rect[2]+' '+rect[3]],anim=a.firstElementChild,leib=anim.firstElementChild;
- let kopfbild=leib.nextElementSibling;
+ let kopfbild=anim.querySelector(':scope>.kopf');
  if(!k){leib.style.clipPath='';kopfbild?.remove();return}
  if(!kopfbild){kopfbild=document.createElement('div');kopfbild.className='kopf';anim.appendChild(kopfbild)}
  const [,,x,y,x2,y2]=rect,px=v=>((v-x)/(x2-x)*100).toFixed(2)+'%',py=v=>((v-y)/(y2-y)*100).toFixed(2)+'%',[l,r,hals,dreh]=k;

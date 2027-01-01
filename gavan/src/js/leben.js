@@ -15,6 +15,7 @@
    boot     schaukelt                    a Grad · d Hub · t
    licht    hellt auf und verblasst      k Helligkeit · von · bis Deckkraft · t
    lampe    wie licht, aber unruhig
+   haupt    ein Kopf im Publikum, meist still   a Grad · t
    rand: 'o' oval (üblich) · 'e' eckig mit weichem Saum · 'h' hängt: oben fest */
 const leben={
  museum:[
@@ -23,7 +24,16 @@ const leben={
  saal:[
   ['lampe',556,122,60,52,{k:1.35,von:.05,bis:.5,t:5.5}],
   ['licht',800,128,90,64,{k:1.5,von:.1,bis:.7,t:7}],
-  ['licht',128,62,90,150,{k:1.35,bis:.6,t:14.4,rand:'e'}]],
+  ['licht',128,62,90,150,{k:1.35,bis:.6,t:14.4,rand:'e'}],
+  ['haupt',550,400,43,52,{a:2.2,t:17}],
+  ['haupt',666,389,39,49,{a:-1.8,t:23}],
+  ['haupt',636,332,32,50,{a:2,t:19}],
+  ['haupt',535,342,45,43,{a:-2,t:29}],
+  ['haupt',410,265,26,30,{a:2.4,t:21}],
+  ['haupt',762,386,48,52,{a:1.8,t:27}],
+  ['haupt',435,394,40,51,{a:-2.2,t:25}],
+  ['haupt',675,295,28,35,{a:2.2,t:31}],
+  ['haupt',876,360,44,50,{a:1.2,t:37}]],
  kontor:[
   ['licht',186,340,500,140,{k:1.3,bis:.7,t:15}],
   ['licht',118,30,136,270,{k:1.25,bis:.6,t:15,rand:'e'}],
@@ -266,6 +276,13 @@ const leben={
   ['ast',556,126,80,40,{a:1,um:'50% 100%',t:6.1}],
   ['ast',660,474,110,70,{a:1.1,um:'50% 100%',t:5.3}],
   ['ast',124,426,70,70,{a:1.4,um:'50% 100%',t:4.7}]],
+ schacht:[
+  ['zug',560,-8,380,90,{d:12,t:61}],
+  ['ast',216,20,64,62,{a:1,um:'50% 100%',t:6.3}],
+  ['ast',230,310,76,60,{a:1.1,um:'50% 100%',t:5.5}],
+  ['ast',0,330,150,90,{a:.8,um:'40% 100%',t:6.9}],
+  ['ast',500,114,70,30,{a:1.1,um:'50% 100%',t:5.8}],
+  ['wasser',516,486,444,54,{d:1.4,t:11}]],
  prologue:[
   ['zug',420,-8,280,80,{d:18,t:40}],
   ['zug',660,-8,310,70,{d:18,t:47}],
@@ -283,7 +300,13 @@ const leben={
   ['ast',90,-14,260,130,{a:.8,um:'0% 50%',t:5.6}],
   ['wasser',480,400,330,130,{d:2.4,t:3.8}]]
 };
-leben['grenzhof-schein']=[...leben.grenzhof,['zug',764,76,170,110,{d:6,h:-4,t:12}],['lampe',690,166,170,40,{k:1.45,von:.2,bis:.9,t:1.7}]];leben['kitchen-offen']=leben['kitchen-morgen'];leben['bank-ester']=leben.bank;leben['saal-leer']=leben['saal-halb']=leben.saal;leben['pferdehof-offen']=leben.pferdehof;
+leben['grenzhof-schein']=[...leben.grenzhof,['zug',764,76,170,110,{d:6,h:-4,t:12}],['lampe',690,166,170,40,{k:1.45,von:.2,bis:.9,t:1.7}]];leben['kitchen-offen']=leben['kitchen-morgen'];leben['bank-ester']=leben.bank;
+/* Je leerer der Saal, desto weniger Köpfe. Wer gegangen ist, nickt nicht mehr. */
+{const licht=leben.saal.filter(e=>e[0]!=='haupt');
+leben['saal-halb']=[...licht,['haupt',550,400,43,52,{a:2.2,t:17}],['haupt',666,389,39,49,{a:-1.8,t:23}],['haupt',410,265,26,30,{a:2.4,t:21}],['haupt',457,302,28,34,{a:-2,t:29}],['haupt',636,332,32,50,{a:2,t:19}],['haupt',315,390,43,52,{a:1.8,t:31}]];
+leben['saal-leer']=[...licht,['haupt',410,265,26,30,{a:2.4,t:21}],['haupt',550,400,43,52,{a:2.2,t:17}],['haupt',636,332,32,50,{a:2,t:23}]]}
+/* Der stehende Brunnen: derselbe Garten, aber kein fallendes Wasser und keine Wellen. */
+leben['court-still']=leben.court.filter(([art])=>art!=='rinnt'&&art!=='wasser');
 /* Ein Ausschnitt x, y, b, h aus einem Bild von B × H als Hintergrund eines Elements derselben Größe. */
 const ausschnitt=(B,H,x,y,b,h)=>`background-size:${B/b*100}% ${H/h*100}%;background-position:${x/(B-b)*100}% ${y/(H-h)*100}%;`;
 /* Legt die bewegten Ausschnitte auf das Gemälde k. Ein Platzhalter bekommt sie nur,

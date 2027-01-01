@@ -238,14 +238,3 @@ function jCel(a, angle, frame, bandaged) {
  const n=frame&7,k=n%4,x=[0,448,878,1327,1774],y=n<4?0:444;
  return framed(a,'walk',[1774,887,x[k],y,x[k+1],y?887:444],[237,679,1091,1506,236,678,1083,1502][n],y?877:435,419);
 }
-
-let tick=0;
-setInterval(()=>{
- if(!settings.motion||!['room','home','dlg','walk'].includes(mode))return;
- let k=Object.keys(roomActors).filter(k=>!(roomActors[k].classList.contains('moving')||owner===k||k==='j'&&mode==='dlg'));
- if(!k.length)return;tick++;let id=k[tick%k.length],a=roomActors[id];
- if(a._halt&&stimmen[id])return;
- let next=id==='e'?(tick%3===0?3:tick%2+1):1;
- pose(a,next);if(id==='e'&&next===3&&mode==='room')sound('camera');
- setTimeout(()=>{if(a===roomActors[id]&&!a.classList.contains('moving')&&owner!==id)pose(a)},id==='j'?1510:1140)
-},2880);

@@ -202,6 +202,24 @@ Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel:
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt. Musik und Geräusche sind gemessen, aber nicht mit dem Ohr abgehört.
 
+## Nach V5 · Ruhebewegungen und stille Hintergründe
+
+Bisher sprang alle drei Sekunden irgendeine Figur in ihre Sprechhaltung, auch wenn niemand redete. Diese Uhr ist weg.
+
+- **Eine Geste alle 8 bis 15 Sekunden,** nie zwei zugleich, nie dieselbe zweimal nacheinander. Ansprechen oder Losgehen beendet sie sofort.
+- **Lejla** neigt den Kopf, fährt mit dem Finger zwei Zeilen entlang, hebt kurz die Schultern. Kommt sie im Auftakt mit der Bronzehand aus den Reihen zurück, steht sie einen Moment da und dreht sie.
+- **Ester** berührt ihre Nase, rückt den Kameragurt zurecht, beugt sich leicht vor. Selten macht sie ein Foto.
+- **Jakov** verlagert das Gewicht, schiebt die Hände in die Hosentaschen, sieht sich um. In Archiv, Saal, Restaurierung und am Leuchttisch hebt er müde die Schultern. Mit dem Verband am See bleiben die Hände draußen.
+- **Dr. Veit** hält an der Brücke jetzt das gefaltete Blatt, von dem der Text spricht, und bewegt es ein wenig. Den Kopf senkt er nur selten.
+- **Rahela** streicht die Hände am Kleid ab. Eine Schürze ist ihr nicht gemalt.
+- **Dora** schiebt die Hände tiefer in die Manteltaschen. Alle anderen neigen den Kopf oder wechseln das Standbein.
+- **Brunnen:** Ringe, wo die Fäden ins Becken fallen, und Tropfen aus dem nassen Baum. Hält das Handrad, versiegt das Wasser, und das Becken steht. Nach dem Griff ins Gitter läuft es wieder. Die gemalten Wasserfäden bewegten sich schon vorher, lagen aber hinter dem Ausschnitt des Brunnens und waren nicht zu sehen.
+- **Vortragssaal:** Das Projektorlicht atmet auf Leinwand und Parkett, solange der Projektor läuft. Einzelne Zuhörer neigen den Kopf, neun im vollen Saal, drei am Ende.
+- **Archiv:** mehr Staub im Licht, und selten zieht eine schwere Wolke am Fenster vorbei. Dann dunkelt auch der Fleck auf dem Boden.
+- **Roter See, Prolog und Felsenschacht:** Tief unten hebt sich sehr langsam etwas Dunkles unter der Fläche und sinkt wieder.
+- **Technik:** `src/js/ruhe.js` und `src/css/ruhe.css`. Gesten sind Ausschnitte der gemalten Tafeln, bewegt werden nur Lage, Drehung, Größe und Deckkraft. Ein neues Bild: `court-still.webp`, von `tools/flicken.py` aus dem Gartenbild gemacht. Ein Satz am Handrad sagt jetzt, dass der Pegel unter dem Gitter sinkt.
+- **Abschalten:** „Atmosphäre und Animationen“ in den Einstellungen, wie bisher.
+
 ## Nach V5 · Was Jakov selbst angeht
 
 Am Anfang war zu leise, warum ihn die Sache betrifft. Keine neuen Rätsel und Szenen, nur Zeilen und Feldbuch:

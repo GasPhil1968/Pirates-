@@ -65,7 +65,10 @@ async function imStrahl(){
 async function durchDieReihen(){
  await say('l|Gib her. Ich habe Beine.');inReihen=true;drop('hand');roomActors.l.remove();
  await say('0|Die Hand geht durch achtzig Hände. An der Stille hört man, wo sie gerade ist.','C|Innen ist sie ganz glatt.');
- place(s.room,s.x,s.dir,true);take('hand');inReihen=false;weg('reihen','lejla');
+ place(s.room,s.x,s.dir,true);
+ // Sie steht da und hat die Bronze noch auf der Hand.
+ if(settings.motion&&!settings.fast){geste(roomActors.l,gesten.bronze);await wait(gesten.bronze.t*1000)}
+ take('hand');inReihen=false;weg('reihen','lejla');
  await say('l|Eine alte Frau hinten wollte sie nicht mehr hergeben.','Und dann?','l|Ich habe ihr meine gegeben. Zum Tausch.','0|Die Bronze ist warm.');
  note('Lejla ist mit der Bronzehand durch alle Reihen gegangen. Sie kam warm zurück.');
  await fragestunde()
