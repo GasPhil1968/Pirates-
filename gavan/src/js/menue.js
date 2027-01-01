@@ -165,6 +165,8 @@ for(const n of ['pointerdown','pointerup','keydown'])document.addEventListener(n
 document.addEventListener('visibilitychange',()=>S.mute(document.hidden||settings.mute));
 document.addEventListener('contextmenu',e=>e.preventDefault());
 /* Beim allerersten Öffnen läuft das Vorspiel, danach nur noch auf Wunsch über „Intro ansehen“. */
-prefs();settings.vorspiel?menu():intro();
+prefs();
+/* Erst wenn alle Skripte da sind: Die Demo hängt hinter diesem noch eines an, das die Kapitelliste kürzt. */
+addEventListener('DOMContentLoaded',()=>settings.vorspiel?menu():intro());
 
 
