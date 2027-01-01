@@ -93,7 +93,7 @@ async function vorspiel(name,groesse,{touch=false,ganz=false,motion=true}={}){
  const ruhe=(await p.waitForTimeout(1500),await lies()).bild;
  for(const raus of [()=>p.keyboard.press('Escape'),()=>sp.treffe('#skip')]){
   await sp.treffe('#again');await p.waitForFunction(()=>mode==='film');await p.waitForTimeout(700);if(!motion)gilt(await p.evaluate(()=>getComputedStyle($('set')).transform==='none'),wo('Die Kamera fährt trotz Schalter'));
-  await p.keyboard.press('ArrowRight');await p.waitForTimeout(500);await raus();await p.waitForFunction(()=>mode==='home');await p.waitForTimeout(1400);if(!touch)await p.mouse.move(groesse.width/2,groesse.height/2);await p.waitForTimeout(touch?0:1200);
+  await p.keyboard.press('ArrowRight');await p.waitForTimeout(500);await raus();await p.waitForFunction(()=>mode==='home');await p.waitForTimeout(1400);/* Auf einem ausgelasteten Rechner braucht die Kamera länger. */await p.waitForFunction(()=>!$('set').getAnimations().some(a=>a instanceof CSSTransition&&a.playState==='running'),null,{timeout:6000});if(!touch)await p.mouse.move(groesse.width/2,groesse.height/2);await p.waitForTimeout(touch?0:1200);
   const jetzt=(await lies()).bild;gilt(Math.max(...jetzt.map((v,i)=>Math.abs(v-ruhe[i])))<=12,wo('Nach dem Überspringen steht das Bild falsch: '+jetzt+' statt '+ruhe))
  }
  if(sp.fehler.length)befunde.push(wo(sp.fehler.join(' | ')));await sp.ende()
