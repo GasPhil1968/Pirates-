@@ -6,6 +6,7 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 - [CHANGELOG.md](CHANGELOG.md): was sich seit V4 geändert hat
 - [DESIGN.md](DESIGN.md): Entwurf für die Phasen 3 bis 6, Stimmenblatt und historische Belege
 - [ASSETS_TODO.md](ASSETS_TODO.md): Aufträge für die fehlenden Bilder
+- [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md): dieselben Aufträge als fertige Prompts
 
 ## Aufbau
 

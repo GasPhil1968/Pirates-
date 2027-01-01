@@ -117,7 +117,7 @@ Zusammen sind das 82 Dateien: 24 Hintergründe, 7 Zustände, 12 Überlagerungen 
 
 **Skizzen** zeigen nur die Lage. Grün ist begehbar, braun sind Möbel im Boden, blau gestrichelt ist die Bedienung, die Figuren stehen in richtiger Größe. Die Zahlen dazu liegen in [entwurf/raeume.json](entwurf/raeume.json).
 
-**Mit einem Bildgenerator:** Skizze und genannte Vorlage als Bilder mitgeben, dazu Stilblock, Motiv, Licht und Palette kopieren. Die Koordinaten braucht er nicht. Bei `bank`, `huelle`, `karte`, `mulde`, `strasse` und `schacht` entfällt der Satz über den freien Boden.
+**Mit einem Bildgenerator:** Fertige Prompts für alle 82 Bilder stehen in [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md). Wer eigene schreibt: Skizze und genannte Vorlage als Bilder mitgeben, dazu Stilblock, Motiv, Licht und Palette kopieren. Die Koordinaten braucht er nicht. Bei `bank`, `huelle`, `karte`, `mulde`, `strasse` und `schacht` entfällt der Satz über den freien Boden.
 
 **Für jedes Bild gilt**
 
