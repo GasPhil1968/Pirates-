@@ -175,6 +175,22 @@ def main():
         neu = nachtrag(bild, NACHTRAG[name])
     elif name == 'strasse-wagen':
         neu = ausschnitt(bild, (1672, 941), True)
+    elif name == 'strasse-schranke':
+        # Nur Böcke und Balken. Das gemalte Stück Boden würde auf der Straße schweben.
+        halb = [[(300, 990), (375, 990), (331, 1168), (264, 1165)], [(462, 990), (530, 990), (572, 1167), (512, 1170)],
+                [(303, 1006), (518, 1010), (521, 1066), (304, 1060)], [(395, 990), (447, 990), (432, 1106), (378, 1102)],
+                [(445, 990), (562, 990), (565, 1016), (445, 1014)], [(548, 990), (609, 990), (638, 1103), (594, 1107)]]
+        maske = Image.new('L', (1932, 1932))
+        d = ImageDraw.Draw(maske)
+        d.rectangle((0, 0, 1932, 992), fill=255)
+        for v in halb:
+            d.polygon(v, fill=255)
+            d.polygon([(1932 - x, y) for x, y in v], fill=255)
+        neu = ausschnitt(bild, (1024, 1024))
+        neu.putalpha(Image.fromarray(np.minimum(np.asarray(neu)[..., 3], np.asarray(maske.filter(ImageFilter.GaussianBlur(1.2)).resize((1024, 1024), Image.LANCZOS)))))
+        # Die Füße stehen so tief im Feld wie die Räder des Karrens.
+        m = 1024 / 1932
+        neu = neu.crop(tuple(round(v * m) for v in (230, 1312 - 1472, 1702, 1312))).resize((512, 512), Image.LANCZOS)
     elif name.startswith('strasse-'):
         neu = ausschnitt(bild, (512, 512))
     elif name == 'strasse':

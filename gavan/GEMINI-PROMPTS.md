@@ -49,21 +49,9 @@ Bestätige in einem Satz, dass du bereit bist. Male noch nichts.
 ÄNDERUNG am angehängten Archivraum. Statt der Regennacht ist es jetzt sechs Uhr früh im März. Hinter den nassen Scheiben liegt graublaue Dämmerung mit einem hellen Streifen über den Dächern. Kein Mond. Die Schreibtischlampe brennt noch. Auch der Gang rechts hinter der Tür wird etwas heller. Alle Möbel bleiben genau an ihrer Stelle.
 ```
 
-## D · Mostar, Split und die Nachtfahrt
-
-**Stilbilder:** [`lab`](src/assets/lab.webp), [`truck`](src/assets/truck.webp), [`quay`](src/assets/quay.webp)
-
-### 47 · strasse-schranke
-
-**Anhängen:** fertiges Bild `strasse`
-
-```text
-GEGENSTAND, hier gerade und von vorn gesehen. Ein Stück abgebrochener Straße, notdürftig mit zwei Holzböcken und einem Querbalken gesperrt, als fast schwarzer Schattenriss. Nur die oberen Kanten sind in kaltem Nachtblau etwas heller, passend zum angehängten Bild. Hintergrund: reines Grün #00FF00.
-```
-
 ## Erledigt
 
-81 von 83 Bildern sind gemalt und eingebaut.
+82 von 83 Bildern sind gemalt und eingebaut.
 
 **A · Köpfe:** `kopf-david`, `kopf-selma`, `kopf-irma`, `kopf-emil`, `kopf-else`, `kopf-sead`, `kopf-bote`, `kopf-vuksmann`, `kopf-junge`, `kopf-korporal`, `kopf-bergleute`
 
@@ -71,7 +59,7 @@ GEGENSTAND, hier gerade und von vorn gesehen. Ein Stück abgebrochener Straße, 
 
 **C · Sarajevo, Reise und Epilog:** `saal`, `saal-halb`, `saal-leer`, `bank`, `bank-ester`, `kitchen-morgen`, `kitchen-offen`, `huelle`, `karte`, `karte-sarajevo`, `grabung`
 
-**D · Mostar, Split und die Nachtfahrt:** `kontor`, `kontor-leer`, `tabak`, `bruecke`, `cafesplit`, `riva1`, `riva2`, `strasse`, `strasse-wagen`, `strasse-karren`, `strasse-steine`
+**D · Mostar, Split und die Nachtfahrt:** `kontor`, `kontor-leer`, `tabak`, `bruecke`, `cafesplit`, `riva1`, `riva2`, `strasse`, `strasse-wagen`, `strasse-karren`, `strasse-steine`, `strasse-schranke`
 
 **E · Die Höfe und der See:** `tischhof`, `tischhof-abend`, `tischhof-decke`, `pferdehof`, `pferdehof-offen`, `grenzhof`, `grenzhof-schein`, `keller`, `keller-offen`, `vorhof`, `sommerhof`, `winterhof`, `winterhof-wasser`, `schacht`
 

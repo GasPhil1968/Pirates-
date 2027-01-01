@@ -270,7 +270,7 @@ function pferdehof(){
 }
 
 /* Hof 3. Freitag, Abend. Der Stein vor dem Haus nimmt eine Hand. */
-raumbild.grenzhof=()=>{zustandswechsel();if(f.schein&&!gibt('grenzhof-schein'))$('changes').insertAdjacentHTML('beforeend',auflage('grenzhof-schein','Staub und Feuerschein',620,60,300,90));loch()};
+raumbild.grenzhof=()=>{zustandswechsel();if(f.schein&&!gibt('grenzhof-schein'))$('changes').insertAdjacentHTML('beforeend',auflage('grenzhof-schein','Staub und Feuerschein',620,60,300,90));steinzeichen(relief('hof3'),511,264,46,34,.8,405.5);loch()};
 async function hof3Start(){
  note('4. April, abends. Der dritte Hof hat kein Dach mehr. Davor steht ein Stein mit einer Mulde für eine Hand.');
  await say('Kein Dach. Nur der Stein davor steht noch gerade.','e|Hier hat schon lange keiner mehr einen Schlüssel.','0|Wir haben den Tag hinter der Mauer verschlafen. Jetzt geht die Sonne unter.')

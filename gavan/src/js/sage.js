@@ -20,10 +20,11 @@ const reliefWort=ort=>fassungen[relief(ort)][1];
 /* Wer vor dem Relief steht, hat es gesehen. Danach nennt auch das Feldbuch das Zeichen. */
 function besieh(ort,wo){const g=sage(),wer=relief(ort);if(!g.gesehen.some(x=>x[0]===ort)){g.gesehen.push([ort,wo]);s.newNote=true;applyChanges()}return reliefWort(ort)}
 function erzaehlt(wer){const g=sage();if(!g.da.includes(wer)){g.da.push(wer);s.newNote=true}}
-/* Legt ein Zeichen in ein leeres Steinfeld: Mitte, Breite und Höhe auf der Bühne. */
-function steinzeichen(wer,x,y,w,h,kraft=.8){
+/* Legt ein Zeichen in ein leeres Steinfeld: Mitte, Breite und Höhe auf der Bühne. tief braucht
+   nur ein Stein, hinter den man gehen kann. */
+function steinzeichen(wer,x,y,w,h,kraft=.8,tief=0){
  const bild='relief-'+fassungen[wer][2];
- $('changes').insertAdjacentHTML('beforeend',`<i class="steinzeichen" style="left:${pcX(x-w/2)}%;top:${pcY(y-h/2)}%;width:${pcX(w)}%;height:${pcY(h)}%;--kraft:${kraft};background-image:url('${art(bild)}')"></i>`)
+ $('changes').insertAdjacentHTML('beforeend',`<i class="steinzeichen"${tief?` data-tief="${tief}"`:''} style="left:${pcX(x-w/2)}%;top:${pcY(y-h/2)}%;width:${pcX(w)}%;height:${pcY(h)}%;--kraft:${kraft};background-image:url('${art(bild)}')"></i>`)
 }
 const gelesen=ort=>sage().gesehen.some(x=>x[0]===ort);
 /* So steht die Hand richtig: ein krummer Finger, die übrigen gestreckt. */
