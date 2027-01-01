@@ -12,12 +12,12 @@ const blaetter={
   inseln:[[[16.38,43.33],[16.55,43.385],[16.73,43.36],[16.87,43.33],[16.87,43.285],[16.65,43.262],[16.45,43.285]],[[16.38,43.19],[16.6,43.195],[16.72,43.165],[17.19,43.125],[16.9,43.113],[16.6,43.135],[16.44,43.168]],[[16.2,43.4],[16.3,43.402],[16.38,43.37],[16.33,43.35],[16.22,43.375]],[[16.64,42.96],[16.85,42.975],[17.14,42.965],[17.1,42.91],[16.8,42.9]],[[16.05,43.055],[16.18,43.08],[16.26,43.04],[16.1,43.015]],[[17.03,43.035],[17.27,43.012],[17.5,42.925],[17.69,42.84],[17.4,42.89],[17.18,42.972]]],
   fluesse:[[[18.36,43.52],[18.2,43.6],[17.96,43.655],[17.76,43.66],[17.715,43.58],[17.71,43.53],[17.8,43.42],[17.81,43.34],[17.75,43.2],[17.7,43.115],[17.65,43.05],[17.56,43.018],[17.45,43.02]],[[16.43,43.97],[16.55,43.85],[16.7,43.72],[16.73,43.62],[16.84,43.5],[16.9,43.43],[16.8,43.43],[16.69,43.443]],[[18.27,43.82],[18.18,43.95],[18.1,44.08]]],
   berge:[[16.55,43.98],[16.62,43.93],[16.85,43.74],[16.94,43.69],[17.24,43.6],[17.29,43.55],[17,43.37],[17.07,43.32],[17.12,43.27],[17.5,43.64],[17.58,43.6],[17.86,43.56],[17.95,43.52],[17.97,43.35],[18.14,43.74],[18.25,43.72],[18.55,43.75],[18.45,43.55],[18.3,43.4],[17.4,43.8],[17.62,43.85]],
-  worte:[['Adria',[16.26,43.245]],['Neretva',[18.185,43.528]],['Zavelim',[17.345,43.575],2]]},
+  worte:[['Adria',[16.512,43.237]],['Neretva',[18.185,43.528]],['Zavelim',[17.345,43.575],2]]},
  stadt:{bild:'karte-sarajevo',ort:([l,b])=>[(l-18.392)*17800,(43.8695-b)*24650],
   fluesse:[[[18.46,43.8575],[18.445,43.8583],[18.435,43.8587],[18.4312,43.8577],[18.4289,43.8574],[18.425,43.8571],[18.4212,43.8564],[18.418,43.8561],[18.414,43.8562],[18.41,43.8554],[18.406,43.8541],[18.4,43.8533],[18.393,43.8528],[18.38,43.852]]],
   gassen:[[[18.4335,43.8597],[18.4295,43.8595],[18.4225,43.859],[18.418,43.8585],[18.413,43.8578],[18.406,43.856],[18.399,43.8551],[18.385,43.8545]],[[18.413,43.8578],[18.4125,43.8625],[18.411,43.868]],[[18.4295,43.8595],[18.429,43.8635],[18.43,43.868]],[[18.4215,43.859],[18.4205,43.8635]]],
   bruecken:[[18.406,43.8541],[18.414,43.8562],[18.4212,43.8564],[18.425,43.8571],[18.4289,43.8574],[18.4312,43.8577],[18.435,43.8587]],
-  worte:[['Miljacka',[18.3985,43.8518]]]}
+  worte:[['Miljacka',[18.4041,43.8518]]]}
 };
 const stationen={
  museum:['Landesmuseum',18.4025,43.8557],basar:['Baščaršija',18.4312,43.8602],fenjer:['Druckerei Fenjer',18.4168,43.8606],
@@ -40,16 +40,17 @@ const wege={
 };
 /* zoom und mitte: welcher Teil des Blatts zu sehen ist. Auf dem iPad fällt links und rechts
    etwas weg, Orte gehören deshalb zwischen x 130 und 830. da: Orte, die schon beschriftet
-   sind. Der Name steht rechts vom Punkt, mit „<“ links, „v“ darunter, „^“ darüber.
+   sind. Der Name steht rechts vom Punkt, mit „<“ links, „v“ darunter, „^“ darüber,
+   „v>“ und „^>“ rücken ihn dabei nach rechts.
    titel steht statt Kapitel und Überschrift, wenn die Reise mitten im Kapitel liegt. */
 const reisen=[,,
- {blatt:'stadt',zoom:.9,mitte:[18.4165,43.858],alt:[],neu:'kai',da:['museum'],klang:'bell',ort:'Baščaršija · 25. März 1941, am Nachmittag',seite:{museum:'^',basar:'^'},
+ {blatt:'stadt',zoom:.9,mitte:[18.4165,43.858],alt:[],neu:'kai',da:['museum'],klang:'bell',ort:'Baščaršija · 25. März 1941, am Nachmittag',seite:{museum:'^>',basar:'^'},
   satz:()=>f.apology==='ester'?'Unterwegs liest Ester das Blatt. An der vierten Brücke ist der halbe Rand vollgeschrieben.':'Unterwegs probiert Ester drei Anreden für ihren eigenen Brief aus. Keine davon taugt für die Post.'},
- {blatt:'stadt',zoom:.9,mitte:[18.4165,43.858],alt:['kai'],neu:'gasse',da:['museum','basar'],klang:'bell',ort:'Druckerei Fenjer · 25. März 1941, am Abend',seite:{museum:'^',basar:'^',fenjer:'^'},
+ {blatt:'stadt',zoom:.9,mitte:[18.4165,43.858],alt:['kai'],neu:'gasse',da:['museum','basar'],klang:'bell',ort:'Druckerei Fenjer · 25. März 1941, am Abend',seite:{museum:'^>',basar:'^',fenjer:'^'},
   satz:()=>'Zwei Studenten teilen sich ein Extrablatt. In Wien hat die Regierung den Dreimächtepakt unterzeichnet. Als der eine das Blatt zerknüllt, liest der andere noch.'},
  {blatt:'land',zoom:1.14,mitte:[18.02,43.545],alt:[],neu:'neretva',da:['sarajevo'],klang:'train',ort:'Mostar · 27. März 1941',seite:{sarajevo:'<',konjic:'v'},
   satz:()=>'Hinter Konjic steht der Zug eine ganze Nacht auf dem Nebengleis. Im Schlaf sagt Ester einen Namen. David.'},
- {blatt:'land',zoom:1.13,mitte:[17.2,43.39],alt:['neretva'],neu:'bus',zweite:()=>f.allein&&'dampfer',da:['mostar'],klang:'motor',ort:'Split · 29. März 1941',seite:{split:'v'},
+ {blatt:'land',zoom:1.13,mitte:[17.2,43.39],alt:['neretva'],neu:'bus',zweite:()=>f.allein&&'dampfer',da:['mostar'],klang:'motor',ort:'Split · 29. März 1941',seite:{split:'v>'},
   satz:()=>f.allein?'Am Kai stehen sechs Koffer. Die Passagiere sind längst von Bord. An der Laterne daneben ist ein Kreidestrich, so hoch wie Esters Schulter.':'Am Kai zählt Ester sechs Koffer. Die Passagiere sind längst von Bord. Keiner kommt zurück, um sie abzuholen.'},
  {blatt:'land',zoom:1.9,mitte:[16.92,43.59],alt:['neretva','bus'],neu:'cetina',da:['split'],klang:'motor',ort:'Roško Polje · 1. April 1941',seite:{split:'v'},
   satz:()=>'Hinter Aržano geht der Motor aus. Das letzte Stück rollt der Wagen bergab, und im Dorf schlägt kein Hund an.'},
@@ -83,7 +84,7 @@ function reisekarte(r,still){
  const leg=p=>{const [x,y]=b.ort(typeof p==='string'?stationen[p].slice(1):p);return [480+(x-mx)*k,270+(y-my)*k]},linie=(p,zu)=>geschwungen(p.map(leg),zu);
  const strich=(d,art,mehr='')=>`<path class="${art}" d="${d}"${mehr}/>`,marke=(name,art)=>{
   const [x,y]=leg(name),s=r.seite?.[name]||'>',t=stationen[name][0];
-  return `<g class="station ${art}"><circle cx="${x}" cy="${y}" r="7"/><text x="${s==='<'?x-15:'v^'.includes(s)?x:x+15}" y="${s==='v'?y+31:s==='^'?y-17:y+8}" text-anchor="${s==='<'?'end':'v^'.includes(s)?'middle':'start'}">${t}</text></g>`};
+  return `<g class="station ${art}"><circle cx="${x}" cy="${y}" r="7"/><text x="${s==='<'?x-15:s[1]?x-10:'v^'.includes(s)?x:x+15}" y="${s[0]==='v'?y+31:s[0]==='^'?y-17:y+8}" text-anchor="${s==='<'?'end':!s[1]&&'v^'.includes(s)?'middle':'start'}">${t}</text></g>`};
  let grund='';
  if(!gemalt){
   if(b.see)grund+=strich(linie(b.see)+'L-900 900L-900 -200Z','meer')+strich(linie(b.see),'kueste')+b.inseln.map(i=>strich(linie(i,true),'insel')).join('');
@@ -91,7 +92,8 @@ function reisekarte(r,still){
   grund+=(b.bruecken||[]).map(p=>{const [x,y]=leg(p);return strich(`M${x-2} ${y-11}L${x+2} ${y+11}`,'bruecke')}).join('');
   grund+=(b.berge||[]).map(p=>{const [x,y]=leg(p),g=5+k*3.4;return strich(`M${x-g} ${y+g*.7}L${x} ${y-g*.6}L${x+g} ${y+g*.7}M${x} ${y-g*.6}l${g*.12} ${g*.8}`,'berg')}).join('');
  }
- grund+=b.worte.map(([t,p,ab=0])=>{const [x,y]=leg(p);return k<ab||x<8||y>440?'':`<text class="wort${ab?' hoch':''}" x="${x}" y="${y}">${t}</text>`}).join('');
+ // Gewässernamen stehen nur da, wo sie auch auf dem iPad ganz zu sehen sind.
+ grund+=b.worte.map(([t,p,ab=0])=>{const [x,y]=leg(p);return k<ab||x<130||x>740||y>440?'':`<text class="wort${ab?' hoch':''}" x="${x}" y="${y}">${t}</text>`}).join('');
  // Der neue Weg: Jeder Abschnitt bekommt Zeit nach seiner Länge, dazwischen ein Halt.
  const teile=wege[r.neu],lang=teile.map(t=>t.map(leg).reduce((n,p,i,a)=>i?n+Math.hypot(p[0]-a[i-1][0],p[1]-a[i-1][1]):0,0)),ganz=lang.reduce((a,b)=>a+b);
  let zeit=tempo.vor,neu='',punkte='';const letzter=teile.at(-1).at(-1);
