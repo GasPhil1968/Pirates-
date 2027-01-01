@@ -1,6 +1,6 @@
 # Gavans letzter Gast V5 · Prompts für Gemini
 
-Ein Startprompt und 82 Aufträge, einer für jedes Bild aus [ASSETS_TODO.md](ASSETS_TODO.md).
+Ein Startprompt und 83 Aufträge, einer für jedes Bild aus [ASSETS_TODO.md](ASSETS_TODO.md).
 
 1. Öffne für jede Gruppe einen neuen Chat in Gemini.
 2. Hänge die Stilbilder der Gruppe an und schick sie mit dem Startprompt ab.
@@ -131,10 +131,10 @@ FIGUREN, drei Haltungen. Selma vom angehängten Kopfbild, ganze Figur. Blaues Ko
 
 ### 14 · figur-irma
 
-**Anhängen:** fertiges Bild `kopf-irma`, fertiges Bild `figur-selma`
+**Anhängen:** fertiges Bild `kopf-irma`
 
 ```text
-FIGUREN, drei Haltungen. Irma vom angehängten Kopfbild, ganze Figur, gleich groß und im selben Maßstab wie ihre Schwester auf dem zweiten Bild. Weinrotes Kopftuch, keine Brille, grauer Wollmantel, feste Schuhe, eine dunklere und etwas größere Reisetasche als ihre Schwester. 1: Sie steht, die Tasche in der Hand. 2: Sie spricht, die freie Hand offen nach vorn. 3: Sie sitzt am Boden, die Tasche neben sich. Hintergrund: reines Grün #00FF00.
+FIGUREN, drei Haltungen. Irma vom angehängten Kopfbild, ganze Figur. Weinrotes Kopftuch, keine Brille, grauer Wollmantel, hier ganz zugeknöpft, feste Schuhe. Ihre Tasche ist groß, hoch und fast schwarz, mit zwei Riemen und Schnallen, prall gefüllt, oben schauen vergilbte Notenblätter heraus. 1: Sie steht und drückt die Tasche mit beiden Armen vor den Bauch. 2: Sie spricht, die Tasche unter den einen Arm geklemmt, die andere Hand mit erhobenem Zeigefinger. 3: Sie sitzt am Boden, die Beine seitlich untergeschlagen, die Tasche auf dem Schoß, beide Arme darum. Hintergrund: reines Grün #00FF00.
 ```
 
 ### 15 · figur-emil
@@ -242,7 +242,7 @@ FIGUREN, zwei Haltungen. Die Frau mit den dunklen Locken von den angehängten Bi
 **Anhängen:** fertiges Bild `saal-halb`
 
 ```text
-ÄNDERUNG am angehängten Bild. Nur noch zwölf Leute sitzen weit verstreut, dazu der blonde Mann im hellen Mantel rechts außen. Alle anderen Stühle sind leer und hochgeklappt.
+ÄNDERUNG am angehängten Bild. Nur noch zwölf Leute sitzen weit verstreut. Auch der blonde Mann im hellen Mantel rechts außen ist gegangen, sein Stuhl ist leer. Alle leeren Sitze sind hochgeklappt. Ändere sonst nichts, auch nicht den Bildausschnitt.
 ```
 
 ### 28 · bank
@@ -447,7 +447,15 @@ RAUM. Eine verlassene Bauernstube in den Bergen in der letzten blauen Dämmerung
 RAUM. Eine kleine Bauernstube, die jemand zum Stall gemacht hat, am Tag. Gebaut wie die Stube auf dem angehängten Bild, aber ein anderes Haus. Stroh auf dem Steinboden, links eine Bank, ganz rechts eine Krippe. Das Fenster links ist mit einem Sack verhängt. Hinten links von der Mitte die Haustür, im Steinbalken darüber ein leeres, glattes Feld. Rechts von der Tür bleibt viel freier Platz für ein Pferd, das Pferd selbst ist nicht zu sehen. Neben der Schwelle steckt ein frischer Holzpflock. Tageslicht kommt nur durch Ritzen und den Türspalt, als scharfe helle Streifen im Staub. Farben: #1d1a26 #4b3a38 #7c5b45 #b99468 #dfe3ea.
 ```
 
-### 52 · grenzhof
+### 52 · pferdehof-offen
+
+**Anhängen:** fertiges Bild `pferdehof`
+
+```text
+ÄNDERUNG am angehängten Bild. Die Haustür steht weit offen, der Türflügel ist nach innen an die Wand geklappt. Draußen ist blendend heller Tag, man sieht einen hellen Kiesweg und einen kahlen Hang. Das Licht fällt als breiter Streifen durch die Tür auf den Boden. Niemand ist zu sehen. Ändere sonst nichts.
+```
+
+### 53 · grenzhof
 
 **Anhängen:** [`ruin`](src/assets/ruin.webp), [Skizze](entwurf/skizzen/grenzhof.png)
 
@@ -455,7 +463,7 @@ RAUM. Eine kleine Bauernstube, die jemand zum Stall gemacht hat, am Tag. Gebaut 
 RAUM im Freien. Mauerreste ohne Dach an einem Berghang am Abend, mit einem leeren Türloch links. In der Mitte ein alter, schulterhoher Stein, in seiner Vorderseite eine flache Mulde in Form einer Hand, darüber ein leeres, glattes Feld. Neben dem Türloch steckt ein frischer Holzpflock. Rechts führt ein Weg hinunter, dahinter sieht man den Rand eines tiefen Kraters. Letztes Rot am Horizont, darüber schon Blau, kein Mond im Bild. Dieselbe Landschaft wie auf der angehängten Ruine, aber ein anderer Platz. Farben: #1b2140 #44406b #7d5a78 #c57f6b #e79a74.
 ```
 
-### 53 · grenzhof-schein
+### 54 · grenzhof-schein
 
 **Anhängen:** fertiges Bild `grenzhof`
 
@@ -463,7 +471,7 @@ RAUM im Freien. Mauerreste ohne Dach an einem Berghang am Abend, mit einem leere
 ÄNDERUNG am angehängten Bild. Rechts am Horizont steht eine Staubwolke, in der ein matter, rötlicher Lichtschein liegt, als wäre weit weg etwas eingestürzt. Ändere sonst nichts.
 ```
 
-### 54 · keller
+### 55 · keller
 
 **Anhängen:** [Skizze](entwurf/skizzen/keller.png)
 
@@ -471,7 +479,7 @@ RAUM im Freien. Mauerreste ohne Dach an einem Berghang am Abend, mit einem leere
 RAUM. Eine vergessene, niedrige Backstube unter der Erde, halb gemauert, halb Fels. Links ein riesiger alter Backofen mit schwarzem Mundloch, daneben ein schmaler dunkler Spalt in der Wand. Hinten in der Mitte der verschüttete Eingang, Schutt bis unter die Decke. Rechts eine geschlossene Steintür mit einer flachen Mulde in Form einer Hand, an ihrem Rand eine feine Ritze. Vorn zwei Koffer, gefaltete Decken und eine Kiste mit einem brennenden Kerzenstummel. Die Kerze ist das einzige Licht. Farben: #120d12 #33221f #6a3b26 #b5622c #f0a650.
 ```
 
-### 55 · keller-offen
+### 56 · keller-offen
 
 **Anhängen:** fertiges Bild `keller`
 
@@ -479,7 +487,7 @@ RAUM. Eine vergessene, niedrige Backstube unter der Erde, halb gemauert, halb Fe
 ÄNDERUNG am angehängten Bild. Die Steintür rechts steht jetzt offen. Dahinter liegt ein hoher Raum im Fels, von dort fällt kaltes, violettes Abendlicht über den Boden bis zum Backofen. Die Kerze brennt noch.
 ```
 
-### 56 · vorhof
+### 57 · vorhof
 
 **Anhängen:** [`lake`](src/assets/lake.webp), [Skizze](entwurf/skizzen/vorhof.png)
 
@@ -487,7 +495,7 @@ RAUM. Eine vergessene, niedrige Backstube unter der Erde, halb gemauert, halb Fe
 RAUM. Ein hoher Saal im Fels, vor sehr langer Zeit aus Kalkstein gehauen, leer, staubig und genau gearbeitet. Die Decke verliert sich im Dunkeln. Links eine offene Felstür wie auf dem angehängten Bild, daneben ein schmaler senkrechter Schlitz, durch den Abendlicht fällt. An der Rückwand ein leeres, glattes Steinfeld. Rechts eine geschlossene Steintür mit einer flachen Mulde in Form einer Hand. Davor ein kniehoher, oben glatt geklopfter Stein. Das Licht zieht einen dünnen Streifen quer über den Boden. Kein Gold, keine Statuen, keine Knochen, keine Fallen. Farben: #191c2e #3b3a52 #6a6475 #a08a80 #e0a878.
 ```
 
-### 57 · sommerhof
+### 58 · sommerhof
 
 **Anhängen:** fertiges Bild `vorhof`, [Skizze](entwurf/skizzen/sommerhof.png)
 
@@ -495,7 +503,7 @@ RAUM. Ein hoher Saal im Fels, vor sehr langer Zeit aus Kalkstein gehauen, leer, 
 RAUM. Ein weiter, trockener Saal aus gelbem Kalkstein, von denselben Leuten gehauen wie der Saal auf dem angehängten Bild, aber warm. In der Mitte ein langer, sechseckiger Steintisch, in seiner Platte genau sieben tellergroße flache Mulden in einer Reihe. Links und rechts je ein offener Durchgang. An der Rückwand ein leeres, glattes Steinfeld, hoch oben ein schmaler Lichtschlitz. Warmes, gleichmäßiges Licht, als hätte der Stein die Sonne behalten. Leer, kein Gold, keine Knochen. Farben: #2a211f #6e4a33 #a9763f #d9a55a #f3d49a.
 ```
 
-### 58 · winterhof
+### 59 · winterhof
 
 **Anhängen:** fertiges Bild `vorhof`, [Skizze](entwurf/skizzen/winterhof.png)
 
@@ -503,7 +511,7 @@ RAUM. Ein weiter, trockener Saal aus gelbem Kalkstein, von denselben Leuten geha
 RAUM. Ein kalter Saal aus blaugrauem Fels, von denselben Leuten gehauen wie der Saal auf dem angehängten Bild. Kalkspuren von altem Wasser an den Wänden. Eine tiefe, trockene Rinne läuft von der Rückwand nach vorn durch den Boden, in der Mitte führt eine flache Steinplatte hinüber. Links ein schwerer Schieber aus Holz und Eisen. Rechts an der Rückwand ein eisernes Gitter, dahinter draußen im Tageslicht ein großes Handrad. Ganz rechts ein offener Durchgang. An der Rückwand ein leeres, glattes Steinfeld. Kühles Licht kommt durch das Gitter. Farben: #0f1a2b #23415a #3f6f86 #8aa9b4 #d7dfe0.
 ```
 
-### 59 · winterhof-wasser
+### 60 · winterhof-wasser
 
 **Anhängen:** fertiges Bild `winterhof`
 
@@ -511,7 +519,7 @@ RAUM. Ein kalter Saal aus blaugrauem Fels, von denselben Leuten gehauen wie der 
 ÄNDERUNG am angehängten Bild. In der Rinne steht jetzt klares, dunkles Wasser bis knapp unter die Steinplatte. Ändere sonst nichts. Boden, Wände und Licht bleiben gleich.
 ```
 
-### 60 · schacht
+### 61 · schacht
 
 **Anhängen:** [`lake`](src/assets/lake.webp), [`ruin`](src/assets/ruin.webp), [Skizze](entwurf/skizzen/schacht.png)
 
@@ -523,7 +531,7 @@ Kein begehbarer RAUM, sondern eine hohe Felswand von der Seite gesehen, Querform
 
 **Stilbilder:** [`lab`](src/assets/lab.webp), [`ruin`](src/assets/ruin.webp)
 
-### 61 · lab-buecher
+### 62 · lab-buecher
 
 **Anhängen:** [`lab`](src/assets/lab.webp)
 
@@ -531,7 +539,7 @@ Kein begehbarer RAUM, sondern eine hohe Felswand von der Seite gesehen, Querform
 ÄNDERUNG am angehängten Raum. Auf dem Arbeitstisch links liegen vor dem Glas mit den Pinseln jetzt fünf schmale Bücher mit Leinenrücken. Eines ist aufgeschlagen, daraus ragen Lesezeichen aus Zeitungspapier. Ändere sonst nichts.
 ```
 
-### 62 · truck-apparat
+### 63 · truck-apparat
 
 **Anhängen:** [`truck`](src/assets/truck.webp)
 
@@ -539,7 +547,7 @@ Kein begehbarer RAUM, sondern eine hohe Felswand von der Seite gesehen, Querform
 ÄNDERUNG am angehängten Hof. An der roten Wand ganz links hängt rechts neben der Laterne jetzt ein Telefon mit Kurbel in einem Holzkasten. Der Hörer hängt an der Seite, ein Draht läuft nach oben unter das Dach. Es ist etwas größer als in Wirklichkeit, damit man es erkennt. Die Laterne beleuchtet es warm von links. Ändere sonst nichts.
 ```
 
-### 63 · inn-laken
+### 64 · inn-laken
 
 **Anhängen:** [`inn`](src/assets/inn.webp)
 
@@ -547,7 +555,7 @@ Kein begehbarer RAUM, sondern eine hohe Felswand von der Seite gesehen, Querform
 ÄNDERUNG am angehängten Raum. Vor dem Schlüsselbrett hinter dem Tresen hängt jetzt ein weißes Laken, an beiden oberen Ecken des Bretts befestigt, mit den Falten vom Zusammenlegen. Darunter zeichnen sich ein paar Schlüssel ab. Warmes Licht von links wie im Raum. Ändere sonst nichts.
 ```
 
-### 64 · ruin-motor
+### 65 · ruin-motor
 
 **Anhängen:** [`ruin`](src/assets/ruin.webp)
 
@@ -559,7 +567,7 @@ Kein begehbarer RAUM, sondern eine hohe Felswand von der Seite gesehen, Querform
 
 **Stilbilder:** [`items`](src/assets/items.webp), [`caseitems`](src/assets/caseitems.webp), [`props`](src/assets/props.webp)
 
-### 65 · hand-offen
+### 66 · hand-offen
 
 **Anhängen:** [`items`](src/assets/items.webp)
 
@@ -567,7 +575,7 @@ Kein begehbarer RAUM, sondern eine hohe Felswand von der Seite gesehen, Querform
 GEGENSTAND, hier gerade und genau von vorn. Die Bronzehand oben rechts auf dem angehängten Bild, groß und genau. Blick auf die Handfläche, der Daumen ist links im Bild. Die Finger zeigen nach oben, sind gestreckt und leicht gespreizt und überdecken einander nicht. Fünfhundert Jahre alte Bronze, braun, an den Gelenken grün angelaufen. Jedes Fingerglied hat ein eigenes Scharnier. Unten eine schmale Manschette mit einem runden Loch, darin fehlt ein Stift. Farben: #3a2a1c #6b4a2a #a87a3e #d9ad62 #4f6b58. Hintergrund: reines Magenta #FF00FF.
 ```
 
-### 66 · hand-zu
+### 67 · hand-zu
 
 **Anhängen:** fertiges Bild `hand-offen`
 
@@ -575,7 +583,7 @@ GEGENSTAND, hier gerade und genau von vorn. Die Bronzehand oben rechts auf dem a
 ÄNDERUNG am angehängten Bild. Alle fünf Finger sind an ihren Scharnieren nach vorn auf die Handfläche gebeugt, jeder in seiner eigenen Spur, ohne einen anderen zu überdecken. Handfläche und Manschette bleiben Punkt für Punkt an derselben Stelle und gleich groß. Der magentafarbene Hintergrund bleibt.
 ```
 
-### 67 · hand-jakov
+### 68 · hand-jakov
 
 **Anhängen:** fertiges Bild `hand-offen`
 
@@ -583,7 +591,7 @@ GEGENSTAND, hier gerade und genau von vorn. Die Bronzehand oben rechts auf dem a
 GEGENSTAND, hier gerade und genau von vorn. Eine lebendige Männerhand, um die dreißig, in genau derselben Haltung, Größe und mit denselben Umrissen wie die Bronzehand auf dem angehängten Bild. Sonnengebräunt, Kalkstaub in den Falten. Statt der Manschette ein hochgekrempelter heller Hemdsärmel. Hohes Mittagslicht von links oben. Farben: #5a3a2a #a8704c #d9a47c #f0cda6 #e9dfd0. Hintergrund: reines Grün #00FF00.
 ```
 
-### 68 · hand-jakov-zu
+### 69 · hand-jakov-zu
 
 **Anhängen:** fertiges Bild `hand-jakov`, fertiges Bild `hand-zu`
 
@@ -591,7 +599,7 @@ GEGENSTAND, hier gerade und genau von vorn. Eine lebendige Männerhand, um die d
 ÄNDERUNG am ersten angehängten Bild. Alle fünf Finger sind auf die Handfläche gebeugt wie bei der Bronzehand auf dem zweiten Bild. Handfläche und Ärmel bleiben Punkt für Punkt an derselben Stelle und gleich groß. Der grüne Hintergrund bleibt.
 ```
 
-### 69 · mulde
+### 70 · mulde
 
 **Anhängen:** [`court`](src/assets/court.webp)
 
@@ -599,7 +607,7 @@ GEGENSTAND, hier gerade und genau von vorn. Eine lebendige Männerhand, um die d
 Kein begehbarer RAUM, sondern eine Nahaufnahme, Querformat 16:9, genau von vorn. Eine Platte aus hellem Kalkstein füllt das ganze Bild, Stein wie bei den alten Grabsteinen links auf dem angehängten Bild. In der Mitte eine flache Mulde, in die eine Hand passt, der Daumen links im Bild: Ballen, fünf Rinnen für die Finger, unten ein rundes Loch. Die Ränder sind von vielen Händen glatt gerieben. Streiflicht von links. Farben: #4a4346 #7d6f6a #b3a08f #d9c6ae #8fa3b8.
 ```
 
-### 70 · relief-schuh
+### 71 · relief-schuh
 
 **Anhängen:** [`court`](src/assets/court.webp)
 
@@ -607,7 +615,7 @@ Kein begehbarer RAUM, sondern eine Nahaufnahme, Querformat 16:9, genau von vorn.
 Querformat 4:3, genau von vorn. Ein flaches, verwittertes Relief in hellem Kalkstein, der Stein füllt das ganze Bild. Es zeigt in der Mitte einen einfachen Bundschuh, auf seiner Spitze liegt eine Brotkruste. Wenige, grobe Meißelstriche, wie auf den alten Grabsteinen links auf dem angehängten Bild. Streiflicht von links.
 ```
 
-### 71 · relief-kohl
+### 72 · relief-kohl
 
 **Anhängen:** fertiges Bild `relief-schuh`
 
@@ -615,7 +623,7 @@ Querformat 4:3, genau von vorn. Ein flaches, verwittertes Relief in hellem Kalks
 Querformat 4:3, genau von vorn. Derselbe Stein, dieselbe Hand, dieselbe Größe und dasselbe Licht wie auf dem angehängten Relief. Statt des Schuhs zeigt es in der Mitte ein einzelnes Kohlblatt mit kräftiger Mittelrippe.
 ```
 
-### 72 · relief-hand
+### 73 · relief-hand
 
 **Anhängen:** fertiges Bild `relief-schuh`
 
@@ -623,13 +631,13 @@ Querformat 4:3, genau von vorn. Derselbe Stein, dieselbe Hand, dieselbe Größe 
 Querformat 4:3, genau von vorn. Derselbe Stein, dieselbe Hand, dieselbe Größe und dasselbe Licht wie auf dem angehängten Relief. Statt des Schuhs zeigt es in der Mitte eine offene, leere Hand, die Finger nach oben.
 ```
 
-### 73 · korb
+### 74 · korb
 
 ```text
 GEGENSTAND, hier gerade und von vorn. Ein geflochtener Förderkorb aus dunklem Weidengeflecht, groß genug für zwei Personen, leer. Er hängt an drei Ketten, die oben in einem Eisenring zusammenlaufen. Der Ring liegt genau in der Mitte am oberen Bildrand, der Boden des Korbs am unteren Bildrand. Zwischen den Ketten sieht man nur den Hintergrund. Hintergrund: reines Grün #00FF00.
 ```
 
-### 74 · ding-huelle
+### 75 · ding-huelle
 
 **Anhängen:** fertiges Bild `huelle`
 
@@ -637,7 +645,7 @@ GEGENSTAND, hier gerade und von vorn. Ein geflochtener Förderkorb aus dunklem W
 GEGENSTAND. Die leere Passhülle aus grauem Stoff vom angehängten Bild, zugeklappt, mit grünem Garn genäht. Hintergrund: reines Magenta #FF00FF.
 ```
 
-### 75 · ding-platte
+### 76 · ding-platte
 
 **Anhängen:** fertiges Bild `huelle`
 
@@ -645,7 +653,7 @@ GEGENSTAND. Die leere Passhülle aus grauem Stoff vom angehängten Bild, zugekla
 GEGENSTAND. Die Glasplatte vom angehängten Bild, in schwarzes Papier eingeschlagen, mit einem leeren Papieretikett. Hintergrund: reines Grün #00FF00.
 ```
 
-### 76 · ding-gelenkstift
+### 77 · ding-gelenkstift
 
 **Anhängen:** fertiges Bild `hand-offen`
 
@@ -653,37 +661,37 @@ GEGENSTAND. Die Glasplatte vom angehängten Bild, in schwarzes Papier eingeschla
 GEGENSTAND. Ein kurzer Stift aus derselben Bronze wie die angehängte Hand, mit rundem Kopf, an einem Ende grün angelaufen. Hintergrund: reines Magenta #FF00FF.
 ```
 
-### 77 · ding-kopierblatt
+### 78 · ding-kopierblatt
 
 ```text
 GEGENSTAND. Ein Blatt hauchdünnes, welliges Kopierpapier. Darauf eine violette Handschrift, nur als unlesbare Striche. Hintergrund: reines Grün #00FF00.
 ```
 
-### 78 · ding-abreibung
+### 79 · ding-abreibung
 
 ```text
 GEGENSTAND. Ein Blatt Papier, fast ganz mit grauem Bleistift schraffiert, wie beim Abreiben eines Steins. In der Schraffur ist kein Motiv zu erkennen. Hintergrund: reines Grün #00FF00.
 ```
 
-### 79 · ding-kerze
+### 80 · ding-kerze
 
 ```text
 GEGENSTAND. Ein kurzer, nicht brennender Kerzenstummel auf einer Untertasse, Wachs ist auf den Rand gelaufen. Hintergrund: reines Grün #00FF00.
 ```
 
-### 80 · ding-feder
+### 81 · ding-feder
 
 ```text
 GEGENSTAND. Eine einzelne braune Hühnerfeder. Hintergrund: reines Grün #00FF00.
 ```
 
-### 81 · ding-wehrpass
+### 82 · ding-wehrpass
 
 ```text
 GEGENSTAND. Ein abgegriffenes kleines Militärbuch mit dunklem Einband, ohne Schrift und ohne Wappen, die Ecken rund gestoßen. Hintergrund: reines Grün #00FF00.
 ```
 
-### 82 · ding-kohle
+### 83 · ding-kohle
 
 ```text
 GEGENSTAND. Ein daumenlanges Stück Holzkohle mit grauer Bruchkante. Hintergrund: reines Grün #00FF00.

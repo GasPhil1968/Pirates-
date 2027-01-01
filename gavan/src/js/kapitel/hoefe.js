@@ -8,7 +8,7 @@
 'use strict';
 Object.assign(inventory,{
  wehrpass:[['wehrpass',14,'sepia(.7) saturate(.5) brightness(.8)'],'Wehrpass','Soldo, Jakov. Das Foto ist zehn Jahre alt. Der Mann darauf wollte noch gefragt werden.'],
- decke:[36,'Wolldecke','Schwer, grau, zweimal gestopft. Dahinter wird es sogar am Mittag Nacht.'],
+ decke:[36,'Wolldecke','Schwer, hell, mit roten Streifen. Dahinter wird es sogar am Mittag Nacht.'],
  klammern:[46,'Zwei Wäscheklammern','Selbst geschnitzt. In jede ist ein kleines Kreuz geritzt, damit sie keiner verwechselt.'],
  kerze:[['kerze',32,'brightness(1.3)'],'Kerzenstummel','Noch zwei Finger hoch. Das reicht für ein Gebet oder für ein Relief.'],
  kohle:[['kohle',45,'brightness(.16)'],'Stück Holzkohle','Aus dem kalten Herd. Es färbt auf alles ab, nur nicht gleichmäßig.'],
@@ -27,7 +27,7 @@ async function hoefeStart(){
  for(const k of Object.keys(fassungen))erzaehlt(k);
  if(f.bleistift&&!got('bleistift'))s.bag.push('bleistift');
  note('2. April. Der erste Hof am Zavelim. Tagsüber bleiben wir liegen, nachts gehen wir. Vier Teller stehen auf dem Tisch.');
- await say('Die Tür war nur angelehnt.','e|Vier Teller. Vier Löffel.','Mama sagt, die Söhne arbeiten im Ausland. Die Alten sind im Winter nachgezogen.','e|Und vorher haben sie noch gedeckt.','Vielleicht wollten sie nur kurz weg.','0|Draußen wird der Himmel grau. Unten auf der Straße fährt ein Wagen, langsam.')
+ await say('Die Tür war nur angelehnt.','e|Vier Teller. Und mehr Löffel als Teller.','Mama sagt, die Söhne arbeiten im Ausland. Die Alten sind im Winter nachgezogen.','e|Und vorher haben sie noch gedeckt.','Vielleicht wollten sie nur kurz weg.','0|Draußen wird der Himmel grau. Unten auf der Straße fährt ein Wagen, langsam.')
 }
 function hoefeQuestion(){
  if(s.room==='keller')return kellerQuestion();
@@ -35,7 +35,7 @@ function hoefeQuestion(){
  if(s.room==='tischhof'){
   if(!f.hof1){
    if(f.abend)return ['Was steht über dem Herd?','Sieh dir jetzt das Feld über dem Herd an. Die Sonne fällt flach durch die Tür.','Auf einen Stein muss Licht von der Seite fallen.'];
-   const rest=f.zu?f.flach?`Reibe das Feld mit ${f.bleistift?'dem Bleistift':'der Holzkohle aus dem Herd'} ab.`:'Halte die Kerze an das Feld über dem Herd.':'Nimm die Decke aus der Truhe, die Klammern vom Fenster und die Kerze vom Tisch. Hänge mit Decke und Klammern das Fenster zu und halte dann die Kerze an das Feld.';
+   const rest=f.zu?f.flach?`Reibe das Feld mit ${f.bleistift?'dem Bleistift':'der Holzkohle aus dem Herd'} ab.`:'Halte die Kerze an das Feld über dem Herd.':'Nimm die Decke von der Truhe, die Klammern vom Fenster und die Kerze von der Bank hinter dem Tisch. Hänge mit Decke und Klammern das Fenster zu und halte dann die Kerze an das Feld.';
    return ['Was steht über dem Herd?',rest+' Zweiter Weg: Warte an der Haustür, bis es Abend wird.','Der Stein ist flach gearbeitet. Es fehlt Licht von der Seite, aber keines, das man unten auf der Straße sieht.']
   }
   return ['Welcher Weg führt zum zweiten Hof?',`Geh zur Haustür. Über dem Herd steht ${reliefWort(ort)}, dort gilt also ${fassungVon[w]}: ${oft[angabe('klopf',w)].toLowerCase()} geklopft. Nimm den Weg mit ${zahlwort[angabe('klopf',w)].toLowerCase()} Kerben.`,'An jedem Weg steht, wie oft geklopft wurde.']
@@ -60,7 +60,7 @@ function hoefeCombine(a,b){
 const kilometer={tischhof:['elf','eine Elf'],pferdehof:['sieben','eine Sieben'],grenzhof:['zwei','eine Zwei']},steckt=()=>!(f.gezogen||[]).includes(s.room);
 async function pflock(){
  const n=(f.gezogen||[]).length;
- await say(`Frisches Holz, die Spitze rot. Darauf ${kilometer[s.room][1]}, sehr dünn und sehr gerade.`,...(f.pfahl?['e|Er ist gründlich.']:['e|So spitz schreibt nur einer.','Kilometer bis zum See. Er hat die Strecke für seine Wagen abgesteckt.']));
+ await say(`Frisches Holz, oben glatt gesägt. Darauf ${kilometer[s.room][1]}, sehr dünn und sehr gerade.`,...(f.pfahl?['e|Er ist gründlich.']:['e|So spitz schreibt nur einer.','Kilometer bis zum See. Er hat die Strecke für seine Wagen abgesteckt.']));
  f.pfahl=true;
  if(await ask('j','Der Pflock sitzt locker.','Herausziehen.','Stecken lassen.'))return say('Soll er glauben, dass hier niemand war.');
  f.gezogen=[...(f.gezogen||[]),s.room];sound('slide');applyChanges();
@@ -70,7 +70,15 @@ async function pflock(){
 const pflockDa=()=>{if(steckt())hot('pflock','Holzpflock',0,0,0,0,0,'Anfassen',pflock,'Zu neu für dieses Haus.')};
 
 /* Hof 1. Mittwoch. Das Feld über dem Herd braucht Licht von der Seite. */
-raumbild.tischhof=()=>{if(f.zu)$('changes').insertAdjacentHTML('beforeend',auflage('tischhof-decke','Decke am Fenster',203,92,108,110))};
+const loch=()=>{const k=gemalt+'-ohnepflock';if(!steckt()&&gibt(k))$('changes').insertAdjacentHTML('beforeend',auflage(k))};
+raumbild.tischhof=()=>{
+ zustandswechsel();const c=$('changes');
+ if(f.zu)stage.dataset.dunkel=3;else delete stage.dataset.dunkel;
+ if(f.zu&&!gibt('tischhof-decke'))c.insertAdjacentHTML('beforeend',auflage('tischhof-decke','Decke am Fenster',203,92,108,110));
+ if(got('decke')&&gibt('tischhof-decke'))c.insertAdjacentHTML('beforeend',stueck('tischhof-decke',18,278,204,150));
+ if(f.flach&&f.zu)c.insertAdjacentHTML('beforeend','<i class="kerzenschein"></i>');
+ loch()
+};
 async function streife(){
  sound('motor');await say('0|Ein kleines Licht in einem leeren Haus. Man sieht es bis hinunter.','0|Der Wagen hält.','e|Aus.');
  sound('cloth');await say('0|Wir zählen beide. Ester ist bei neunzig, als er weiterfährt.','Sie haben entschieden, dass hier keiner wohnt.','e|Das haben andere auch schon entschieden.');
@@ -89,23 +97,23 @@ async function tag1(){
 }
 function tischhof(){
  hot('teller','Vier Teller',0,0,0,0,0,'Anfassen',()=>say('Unter dem dritten liegt eine Bohne.','e|Ein Kind. Erwachsene verstecken nichts unter Tellern.'),'Der Staub liegt auch auf den Löffeln.');
- if(!got('kerze')&&!f.flach&&!f.abend)hot('kerze','Kerzenstummel',0,0,0,0,0,'Nehmen',()=>{take('kerze');return say('Zwei Finger hoch. Streichhölzer habe ich noch vier.')},'Jemand hat ihn nach dem Essen ausgeblasen.');
+ if(!got('kerze')&&!f.flach&&!f.abend)hot('kerze','Kerzenstummel',0,0,0,0,0,'Nehmen',()=>{take('kerze');return say('Er ist unter den Tisch gerollt und auf der hinteren Bank liegen geblieben. Zwei Finger hoch. Streichhölzer habe ich noch vier.')},'Auf der Bank hinter dem Tisch liegt etwas, halb im Dunkeln.');
  hot('fenster','Kleines Fenster',0,0,0,0,0,f.zu||f.abend||got('klammern')?'Hinaussehen':'Klammern nehmen',async k=>{
   if(f.zu)return say('Kein Strich Licht. Von unten ist dieses Haus jetzt leer.');
   if(f.abend)return say('Unten ist nichts mehr zu sehen. Die Straße liegt schon im Schatten.');
   if(k==='decke'||k==='klammern'){
-   if(!got('klammern'))return say('Die Decke rutscht sofort wieder herunter. An der Schnur hängen zwei Klammern.');
+   if(!got('klammern'))return say('Die Decke rutscht sofort wieder herunter. Hinter dem Fensterladen hängt eine Schnur mit zwei Klammern.');
    if(!got('decke'))return say('Zwei Klammern halten noch keine Nacht draußen. Dazu brauche ich etwas Dickes.');
    f.zu=true;drop('decke','klammern');sound('cloth');applyChanges();return say('Eine Klammer links, eine rechts.','e|Jetzt sieht es aus, als wohnte hier jemand.')
   }
-  if(!got('klammern')){take('klammern');return say('An der Schnur hängen noch zwei Klammern. Die Wäsche haben sie mitgenommen.')}
+  if(!got('klammern')){take('klammern');return say('Hinter dem Laden hängt eine Schnur, daran noch zwei Klammern. Die Wäsche haben sie mitgenommen.')}
   return say('Dreihundert Meter tiefer liegt die Straße. Alle halbe Stunde fährt dort einer langsam vorbei.','e|Der sucht nicht nach Wild.')
  },'Von hier sieht man die Straße. Von der Straße sieht man das hier.','decke klammern kerze');
- if(!got('decke')&&!f.zu&&!f.abend)hot('truhe','Truhe',0,0,0,0,0,'Öffnen',()=>{take('decke');sound('drawer');return say('Eine Wolldecke. Darunter noch eine, darunter nichts.','e|Das gute Bettzeug ist weg. Sie haben richtig gepackt.')},'Der Deckel trägt ein Datum und zwei Namen. Eine Aussteuer.');
+ if(!got('decke')&&!f.zu&&!f.abend)hot('truhe','Truhe',0,0,0,0,0,'Öffnen',()=>{take('decke');sound('drawer');applyChanges();return say('Ich nehme die Wolldecke herunter und sehe hinein. Innen im Deckel stehen ein Datum und zwei Namen. Darunter nichts.','e|Das gute Bettzeug ist weg. Sie haben richtig gepackt.')},'Eine Aussteuertruhe. Obenauf liegt eine Wolldecke, Kante auf Kante.');
  hot('herd','Kalter Herd',0,0,0,0,0,'Anfassen',()=>{
   if(!got('bleistift')&&!got('kohle')&&!f.hof1&&!f.abend){take('kohle');return say('In der Asche liegt noch ein Stück Kohle. Damit kann man schreiben, wenn man nicht eitel ist.')}
   return say('Kalt seit Monaten.','e|Feuer machen wir keins.','Nein.')
- },'Jemand hat ihn zum Abschied noch ausgefegt.');
+ },'Ein paar verkohlte Scheite. Das letzte Feuer ist allein ausgegangen.');
  hot('relief','Feld über dem Herd',0,0,0,0,0,'Abtasten',async k=>{
   if(f.hof1)return say(gilt('hof1'));
   if(f.abend)return lies('abend');
@@ -116,7 +124,7 @@ function tischhof(){
   if(k==='bleistift'||k==='kohle')return f.flach?lies('kerze'):say('Im Dunkeln schraffiere ich den halben Kamin.');
   return say('Ein glattes Feld, so groß wie eine Tafel. Mit den Fingern spüre ich Kerben. Mit den Augen nichts.','e|Dir fehlt Licht von der Seite.','Licht haben wir. Es darf nur keiner sehen.')
  },()=>f.hof1?gilt('hof1'):'Ein blankes Steinfeld über der Feuerstelle. Zu glatt für Zierde.','kerze bleistift kohle');
- hot('haken','Leerer Haken',0,0,0,0,0,'Anfassen',()=>say('Blank gerieben, neben der Tür. Hier hing der Schlüssel.','e|Hier hat jemand den Schlüssel mitgenommen, als käme er wieder.','Vielleicht kommt er wieder.','e|Meine Mutter schließt auch zweimal ab.'),'Darunter ist die Wand heller. Ein großer Schlüssel.');
+ hot('haken','Leerer Haken',0,0,0,0,0,'Anfassen',()=>say('Blank gerieben, neben der Tür. Hier hing der Schlüssel.','e|Hier hat jemand den Schlüssel mitgenommen, als käme er wieder.','Vielleicht kommt er wieder.','e|Meine Mutter schließt auch zweimal ab.'),'Ein Haken für genau einen Schlüssel. Einen großen.');
  pflockDa();
  hot('tuer','Haustür',0,0,0,0,0,f.abend?'Aufbrechen':'Warten',async()=>{
   if(!f.abend){if(await ask('j','Draußen wird es hell. Vor der nächsten Nacht können wir nicht weiter.','Wir warten.','Noch nicht.'))return;return tag1()}
@@ -131,12 +139,12 @@ function tischhof(){
   ['weit','Wie geht es deinen Füßen?',()=>say('e|Acht Kilometer. Der linke sagt zehn.','Und der rechte?','e|Der spricht nicht mehr mit mir.')],
   ['david','Woran denkst du?',()=>say('e|An Davids Schuhe. Er hat nur die guten mitgenommen.','Für den Hafen?','e|Für Split. Er wollte aussehen wie einer, der dort wohnt.')],
   f.hof1&&['wege','Welchen Weg nimmst du?',()=>say('e|Den, der klopft.','Das hilft mir nicht.','e|Doch. Du musst nur wissen, wie oft.')]
- ]),'Sie hat sich auf keinen der vier Stühle gesetzt.','wehrpass abreibung')
+ ]),'Sie hat sich auf keine der beiden Bänke gesetzt.','wehrpass abreibung')
 }
 
 /* Hof 2. Donnerstag. Ein Pferd in der Stube und ein Korporal vor der Tür. */
 raumbild.pferdehof=()=>{
- if(f.pferdweg)return;const n=f.tuch?1:0,bild='figur-pferd',da=gibt(bild);
+ loch();if(f.pferdweg)return;const n=f.tuch?1:0,bild='figur-pferd',da=gibt(bild);
  $('changes').insertAdjacentHTML('beforeend',`<div class="pferd${da?'':' feld skizze'}${f.tuch?' still':''}" style="left:${pcX(540)}%;top:${pcY(150)}%;width:${pcX(300)}%;height:${pcY(240)}%${da?`;background-image:url('${art(bild)}');background-size:200% 100%;background-position:${n*100}% 0`:''}">${da?'':`<span>Pferd${f.tuch?', Tuch über den Augen':''}<br>Bild fehlt noch</span>`}</div>`)
 };
 async function hof2Start(){
@@ -177,8 +185,10 @@ async function schnaubt(){
  await say('0|Hinter mir schnaubt der Schrank.','0|Der Korporal sieht an mir vorbei ins Dunkel. Er lässt sich Zeit.',...[['o|Meine hieß Zora. Die hat auch immer gedacht, man hört sie nicht.','o|Ich gehe einmal ums Haus. Das dauert. Dann klopfe ich noch einmal.'],['o|Zora hat Türen aufgemacht. Mit dem Maul. Den Riegel, dann die Klinke.','o|Ich sehe nach dem Brunnen. Danach komme ich wieder und frage.'],['o|Im Februar haben wir sie verkauft.','o|Ich gehe noch eine Runde.']][Math.min(2,(f.runden||0))]);
  f.runden=(f.runden||0)+1
 }
+/* Der Korporal steht in der offenen Tür, sobald das Bild dazu gemalt ist, sonst davor. */
+function anDerTuer(){if(gibt('pferdehof-offen')){kulisse('pferdehof-offen');el('changes');raumbild.pferdehof()}return dress('o',469,316,1,1)}
 async function korporalKommt(){
- sound('knock');const o=dress('o',386,268,1,1);
+ sound('knock');const o=anDerTuer();
  const a=await ask('o',f.runden?'So. Ich frage noch einmal. Steht hier ein Pferd?':'Guten Tag. Ich schreibe Pferde auf. Steht hier eins?','Landesmuseum Sarajevo. Wir vermessen Grenzsteine.','Hier ist mein Wehrpass.','Ja. Es steht in der Stube.','Einen Augenblick, bitte.');
  const fort=()=>{o.remove();delete roomActors.o;place(s.room,s.x,s.dir,true)};
  if(a===3){await say('o|Bitte. Ich habe heute nur noch diesen Hof.');return fort()}
@@ -222,10 +232,10 @@ function pferdehof(){
   f.scheu=true;return say('Bei jedem Schritt draußen stellt es die Ohren auf.','q|Es sieht den Spalt unter der Tür. Wenn es nichts sieht, hört es auch nichts.','Das kenne ich aus der Verwaltung.')
  },'Klein, dunkelbraun, Winterfell. Es füllt die halbe Stube und tut, als wäre es nicht da.');
  hot('fenster','Verhängtes Fenster',0,0,0,0,0,'Hinaussehen',()=>say(...(f.korporal?['Der Weg ist leer. Ganz unten glänzt etwas. Vierzig Rücken in der Sonne.']:['Ein Korporal, unrasiert, mit einem Heft in der Hand. Er bleibt stehen und verschnauft.','e|Allein?','Allein. Und freundlich. Das wird schwieriger.'])),'Ein Sack mit einem Loch, gerade groß genug für ein Auge.');
- hot('krippe','Krippe',0,0,0,0,0,'Anfassen',()=>say('Das gute Heu. In der Stube, damit es keiner riecht.','q|Großvater schläft solange im Stall.'),'Ein Backtrog, umgedreht und wieder umgedreht.');
+ hot('krippe','Krippe',0,0,0,0,0,'Anfassen',()=>say('Das gute Heu. In der Stube, damit es keiner riecht.','q|Großvater schläft solange im Stall.'),'Aus dem Stall hereingetragen, zusammen mit dem Pferd.');
  hot('bank','Bank',0,0,0,0,0,'Anfassen',async()=>{
-  if(f.gemessen)return say('Sieben Kerben im Pfosten. Die letzte ist noch hell.');
-  await say('Sechs Kerben im Pfosten neben der Bank. Jede ein Stück höher als die letzte.',...(f.pferdweg?['Dieses Jahr hat noch keiner gemessen.']:['q|Das bin ich. Dieses Jahr hat noch keiner gemessen.','e|Stell dich hin.','0|Ester legt ihm die flache Hand auf den Kopf. Ich schneide die siebte.']));
+  if(f.gemessen)return say('Sieben Striche im Putz. Der letzte ist noch hell.');
+  await say('Sechs Striche im Putz über der Bank, mit dem Nagel geritzt. Jeder ein Stück höher als der letzte.',...(f.pferdweg?['Dieses Jahr hat noch keiner gemessen.']:['q|Das bin ich. Dieses Jahr hat noch keiner gemessen.','e|Stell dich hin.','0|Ester legt ihm die flache Hand auf den Kopf. Ich ritze den siebten.']));
   if(!f.pferdweg)f.gemessen=true
  },'Unten abgewetzt, oben glatt.');
  hot('relief','Relief im Türsturz',0,0,0,0,0,'Nähertreten',async()=>{
@@ -235,7 +245,7 @@ function pferdehof(){
  },'Im Streiflicht der Türritze steht ein Zeichen.');
  pflockDa();
  hot('tuer','Haustür',0,0,0,0,0,f.korporal?'Aufbrechen':'Öffnen',async k=>{
-  if(!f.korporal){if(k==='wehrpass'){sound('knock');const o=dress('o',386,268,1,1);return zeigeWehrpass(()=>{o.remove();delete roomActors.o;place(s.room,s.x,s.dir,true)})}return korporalKommt()}
+  if(!f.korporal){if(k==='wehrpass'){sound('knock');const o=anDerTuer();return zeigeWehrpass(()=>{o.remove();delete roomActors.o;place(s.room,s.x,s.dir,true)})}return korporalKommt()}
   if(!f.pferdweg)return say('e|Frag ihn. Er wohnt hier.');
   if(!f.hof2)return say('Drei Wege. Einer über den Winterhang, einer über den Sommerhang, einer auf dem Grat.','e|Der Junge fragt dich gerade nicht, welchen du nimmst.');
   return aufbruch2(false)
@@ -249,7 +259,7 @@ function pferdehof(){
    f.korporal&&['weg','Zeig uns den Weg.',async()=>{await aufbruch2(true);return ENDE}]
   ])
  },'Er steht so, dass man erst an ihm vorbeimuss.','wehrpass');
- npc('e',()=>talk('e','hof2.e','Er hat ihm Heu in den Backtrog gelegt. Das gute.',()=>[
+ npc('e',()=>talk('e','hof2.e','Er hat ihm Heu in die Krippe gelegt. Das gute.',()=>[
   f.scheu&&!f.tuch&&['tuch','Es darf die Tür nicht sehen. Hast du etwas?',async()=>{
    f.tuch=true;sound('cloth');applyChanges();await say('e|Mein Kopftuch. In Split war es für die Kirche.','0|Sie legt es dem Pferd über die Augen und bindet es unter dem Halfter fest. Das Pferd seufzt.','q|Jetzt sieht er aus wie Großmutter.')
   }],

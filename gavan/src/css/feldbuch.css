@@ -5,7 +5,6 @@
 #changes .dia b.krumm{clip-path:polygon(0 0,71% 0,71% 24%,62% 44%,100% 38%,100% 100%,0 100%)}
 #changes .dia .prop{display:block;width:100%;height:100%}
 #changes .saaldunkel{position:absolute;inset:0;background:#070614c9;animation:appear .5s}
-#changes .feld.stuehle{left:23%;top:75%;width:52%;height:21%;background:repeating-linear-gradient(90deg,#1b131d 0 2.6cqw,#2b1c24 2.6cqw 3.4cqw)}
 .vorspann{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;background:#0908166b;animation:appear .9s;text-shadow:0 .36cqw 1cqw #0b0813}
 .vorspann h1{margin:1.6cqw 0 0;font:700 7.4cqw/.96 Lora,Georgia,serif;letter-spacing:-.043em;color:#ffedc5}
 .vorspann em{font-size:6.4cqw;font-style:normal;color:#f8bf79}

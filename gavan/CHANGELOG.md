@@ -202,7 +202,7 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 
 ## Nach V5 · Die ersten gemalten Bilder
 
-- Nikos Kontor ist da. David, Selma, Irma, Emil und Else haben jeweils ein Gesicht und drei Haltungen. Damit sind alle sechs aus dem Keller gemalt. Sead sitzt an der Brücke auf der Mauer. Der Hut des Boten ist nicht mehr zu eng, sondern zu schön, und der Umschlag steckt in seinem Mantel. Vuks Mann sitzt ihm im Café mit der Zeitung gegenüber. Der Junge am zweiten Hof hat das Halfter in der Hand. An der Tür steht Jakov jetzt neben dem Korporal statt vor ihm. Ob dessen Uniform stimmt, ist nicht belegt, siehe ASSETS_TODO.md. Auch die Bergleute, das Pferd in der Stube und Ester im Sommer 1937 sind da. Das Pferd schaut im Spiel nach links, zur Haustür. Wege, Tippflächen und Licht im Kontor folgen dem Gemälde.
+- Nikos Kontor ist da. David, Selma, Irma, Emil und Else haben jeweils ein Gesicht und drei Haltungen. Damit sind alle sechs aus dem Keller gemalt. Sead sitzt an der Brücke auf der Mauer. Der Hut des Boten ist nicht mehr zu eng, sondern zu schön, und der Umschlag steckt in seinem Mantel. Vuks Mann sitzt ihm im Café mit der Zeitung gegenüber. Der Junge am zweiten Hof hat das Halfter in der Hand. An der Tür steht Jakov jetzt neben dem Korporal statt vor ihm. Ob dessen Uniform stimmt, ist nicht belegt, siehe ASSETS_TODO.md. Auch die Bergleute, das Pferd in der Stube und Ester im Sommer 1937 sind da. Das Pferd schaut im Spiel nach links, zur Haustür. Die ersten drei gemalten Räume sind der Vortragssaal, der gedeckte Tisch in drei Zuständen und die Stube mit dem Pferd. Böden, Wege und Trefferflächen sind nach den Gemälden neu vermessen. Im Saal liegt die Bronzehand jetzt auf dem Pult, Veits Bleistift auf dem Tuch. Im ersten Hof verschwindet die Decke von der Truhe, hängt dann vor dem Fenster, und die Kerze wirft Licht auf das Feld über dem Herd. Veits Pflöcke sind mitgemalt. Wer sie herauszieht, sieht einen Flicken aus dem Gemälde selbst (`tools/pflock.py`). Ein Auftrag kam dazu: `pferdehof-offen`, die offene Tür, in der der Korporal steht. Wege, Tippflächen und Licht im Kontor folgen dem Gemälde.
 - Fehlt von einem gemalten Raum noch ein zweiter Zustand, steht so lange der Raum selbst da, etwas dunkler und mit dem Hinweis „fehlt noch“. Bisher sprang das Bild auf einen ganz anderen Raum.
 - David sagte am 6. April, er habe den Schuh wieder an. Kurz vorher hält er ihn in der Hand, und so ist er auch gemalt. Jetzt kommt er noch nicht hinein.
 - Selma trägt Kopftuch, also steckt der platte Hut in ihrer Tasche. Auf dem Sims steht Davids Schuh neben ihm, und jede der Schwestern hat ihre eigene Tasche. Emil trägt keine Krawatte, also bürstet er im Dunkeln den Hut. Elses Schlüssel hängt überall am Hals.
@@ -211,7 +211,7 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 
 ## Noch offen
 
-- 58 von 82 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md). Bis dahin stehen beschriftete Platzhalter im Spiel.
+- 54 von 83 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md). Bis dahin stehen beschriftete Platzhalter im Spiel.
 - Eine Fachperson liest einmal die vier spaniolischen Sätze, bevor das Spiel veröffentlicht wird. Sie stehen in [DESIGN 7.4](DESIGN.md#74-die-spaniolischen-sätze).
 - Ein Probelauf auf einem echten Tablet und bei Netlify.
 - Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:

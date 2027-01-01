@@ -40,7 +40,7 @@ function auftakt(z,w){
   return w.hand==='lejla'?{ziel:'Lejla Babić',mit:'hand',ant:fragen}:{ziel:'Diaprojektor',mit:'hand',ant:[{hand:[0,0,0,0,0]},...fragen]}
  }
  if(w.stift&&!f.stift)return {ziel:w.hand==='lejla'?'Lejla Babić':'Diaprojektor',mit:'hand'};
- if(w.bleistift&&!f.bleistift)return {ziel:'Letzter Platz am Gang'};
+ if(w.bleistift&&!f.bleistift)return {ziel:'Etwas auf dem Tuch'};
  return {ziel:'Diaprojektor'}
 }
 

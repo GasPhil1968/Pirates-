@@ -41,7 +41,7 @@ function male(e,k){
  st.transform=v?.spiegel?'scaleX(-1)':''
 }
 /* Ein Raum kann mehrere Bilder haben. Katas Küche ist am Morgen des 6. April eine andere. */
-const ansicht=r=>r==='saal'?saalBild():r==='kontor'&&f?.warned?'kontor-leer':r==='tischhof'&&f?.abend?'tischhof-abend':r==='backstube'?'keller-offen':r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
+const ansicht=r=>r==='saal'?saalBild():r==='kontor'&&f?.warned?'kontor-leer':r==='tischhof'&&f?.abend?'tischhof-abend':r==='tischhof'&&f?.zu&&gibt('tischhof-decke')?'tischhof-decke':r==='backstube'?'keller-offen':r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
 /* Tauscht nur das gemalte Bild samt den Kulissen davor. Wer im Raum steht, bleibt. */
 function kulisse(k){
  gemalt=k;male($('painting'),k);belebe(k);
@@ -49,6 +49,10 @@ function kulisse(k){
  for(const {cut} of scenery)male(cut,k);
  el('fehlt',gibt(k)?'':`Platzhalter · Bild „${k}“ fehlt noch`)
 }
+/* Wechselt das Bild, wenn der Raum seinen Zustand geändert hat. Aufzurufen aus raumbild. */
+function zustandswechsel(){const k=ansicht(s.room);if(gemalt!==k){kulisse(k);atmosphere(k)}}
+/* Ein Stück aus einem anderen gemalten Zustand desselben Raums, mit weichem Rand. */
+const stueck=(k,x,y,w,h)=>`<i class="stueck rand-e" style="left:${pcX(x)}%;top:${pcY(y)}%;width:${pcX(w)}%;height:${pcY(h)}%;background-image:url('${art(k)}');${ausschnitt(960,540,x,y,w,h)}"></i>`;
 /* Ein Gegenstand, der in ein vorhandenes Bild gehört: Datei in voller Bühnengröße
    oder ein beschriftetes Feld an derselben Stelle, gefüllt mit etwas Ähnlichem. */
 function auflage(k,wort,x,y,w,h){

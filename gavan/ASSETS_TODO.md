@@ -67,7 +67,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`riva2`](#riva2--schuhputzer-und-kirchentür) | Hintergrund | 5 |  | nötig |
 | [`strasse`](#strasse--fahrt-ohne-licht) | Hintergrund | 5 | `strasse-wagen`, `strasse-karren`, `strasse-steine`, `strasse-schranke` | nötig |
 | [`tischhof`](#tischhof--erster-hof-der-gedeckte-tisch) | Hintergrund | 5 | `tischhof-abend`, `tischhof-decke` | nötig |
-| [`pferdehof`](#pferdehof--zweiter-hof-das-pferd-in-der-stube) | Hintergrund | 5 |  | nötig |
+| [`pferdehof`](#pferdehof--zweiter-hof-das-pferd-in-der-stube) | Hintergrund | 5 | `pferdehof-offen` | nötig |
 | [`grenzhof`](#grenzhof--dritter-hof-der-grenzstein) | Hintergrund | 5 | `grenzhof-schein` | nötig |
 | [`keller`](#keller--die-backstube-unter-dem-hühnerstall) | Hintergrund | 5 | `keller-offen` | nötig |
 | [`vorhof`](#vorhof--gavans-vorhof) | Hintergrund | 5 |  | nötig |
@@ -84,9 +84,9 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`ding-gelenkstift`](#gegenstände) | Gegenstände | 4 |  | nötig |
 | [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kohle` | Gegenstände | 5 |  | schöner mit |
 
-Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selma`, `kopf-irma`, `figur-irma`, `kopf-emil`, `figur-emil`, `kopf-else`, `figur-else`, `kopf-sead`, `figur-sead`, `kopf-bote`, `figur-bote`, `kopf-vuksmann`, `figur-vuksmann`, `kopf-junge`, `figur-junge`, `kopf-korporal`, `figur-korporal`, `kopf-bergleute`, `figur-pferd`, `figur-1937`.
+Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selma`, `kopf-irma`, `figur-irma`, `kopf-emil`, `figur-emil`, `kopf-else`, `figur-else`, `kopf-sead`, `figur-sead`, `kopf-bote`, `figur-bote`, `kopf-vuksmann`, `figur-vuksmann`, `kopf-junge`, `figur-junge`, `kopf-korporal`, `figur-korporal`, `kopf-bergleute`, `figur-pferd`, `figur-1937`, `tischhof`, `tischhof-abend`, `tischhof-decke`, `pferdehof`, `saal`.
 
-Zusammen sind das 82 Dateien: 24 Hintergründe, 7 Zustände, 12 Überlagerungen und lose Bildteile, 7 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
+Zusammen sind das 83 Dateien: 24 Hintergründe, 8 Zustände, 12 Überlagerungen und lose Bildteile, 7 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 
 ## Vorgaben für alle Bilder
 
@@ -119,7 +119,7 @@ Zusammen sind das 82 Dateien: 24 Hintergründe, 7 Zustände, 12 Überlagerungen 
 
 **Skizzen** zeigen nur die Lage. Grün ist begehbar, braun sind Möbel im Boden, blau gestrichelt ist die Bedienung, die Figuren stehen in richtiger Größe. Die Zahlen dazu liegen in [entwurf/raeume.json](entwurf/raeume.json).
 
-**Mit einem Bildgenerator:** Fertige Prompts für alle 82 Bilder stehen in [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md). `tools/bild.py` bringt Köpfe, Figuren und Räume daraus auf Maß. Wer eigene Prompts schreibt: Skizze und genannte Vorlage als Bilder mitgeben, dazu Stilblock, Motiv, Licht und Palette kopieren. Die Koordinaten braucht er nicht. Bei `bank`, `huelle`, `karte`, `mulde`, `strasse` und `schacht` entfällt der Satz über den freien Boden.
+**Mit einem Bildgenerator:** Fertige Prompts für alle 83 Bilder stehen in [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md). `tools/bild.py` bringt Köpfe, Figuren und Räume daraus auf Maß. Wer eigene Prompts schreibt: Skizze und genannte Vorlage als Bilder mitgeben, dazu Stilblock, Motiv, Licht und Palette kopieren. Die Koordinaten braucht er nicht. Bei `bank`, `huelle`, `karte`, `mulde`, `strasse` und `schacht` entfällt der Satz über den freien Boden.
 
 **Für jedes Bild gilt**
 
@@ -266,7 +266,7 @@ Auftakt, 18 Uhr. DESIGN 3.2. Die ersten Minuten des Spiels.
 - **Palette:** #251c2c #464161 #6e5a86 #844435 #c78f64
 - **Begehbar:** der Streifen vor der Leinwand und der Gang links bis zur Tür. Umriss (126,214) (136,148) (196,148) (197,185) (612,194) (745,290) (700,330) (270,330) (200,527) (60,527) (39,420) (32,278). Eine Figur ist 71 hoch, wenn sie bei y 145 steht, und 267 bei y 530.
 - **Verdeckt:** die Stuhlreihen vorn verdecken Beine, der Projektor verdeckt, wer dahinter steht.
-- **Zustände:** `saal` (alle achtzig Stühle besetzt) · `saal-halb` (gut die Hälfte ist gegangen, Stühle hochgeklappt) · `saal-leer` (zwölf Leute, dazu der blonde Mann).
+- **Zustände:** `saal` (alle achtzig Stühle besetzt) · `saal-halb` (gut die Hälfte ist gegangen, Stühle hochgeklappt) · `saal-leer` (zwölf Leute. Der Stuhl des blonden Mannes ist leer, denn er steht in dieser Szene auf. Bis dahin legt der Code ihn aus `saal` darüber).
 - **Vorlage:** `museum`. **Bis dahin:** `museum`, das Publikum hört man nur.
 
 ### `hand-offen`, `hand-zu` · Die Bronzehand aus der Nähe
@@ -440,7 +440,7 @@ Kapitel VII, Do 3. April, Tag. DESIGN 4.4.
 - **Palette:** #1d1a26 #4b3a38 #7c5b45 #b99468 #dfe3ea
 - **Begehbar:** der ganze Boden, das Pferd sperrt der Code. Umriss (60,530) (85,420) (215,318) (385,254) (580,248) (740,300) (880,400) (920,530). Eine Figur ist 124 hoch, wenn sie bei y 246 steht, und 266 bei y 530.
 - **Verdeckt:** die Krippe.
-- **Zustände:** keine.
+- **Zustände:** `pferdehof` · `pferdehof-offen` (die Haustür steht offen, draußen blendend heller Kies und ein Hang, sonst nichts geändert. Zu sehen, solange der Korporal in der Tür steht. Schöner mit, geht auch ohne).
 - **Vorlage:** `kitchen`. **Bis dahin:** gespiegelter Ausschnitt aus derselben Küche, blasser.
 
 ### `grenzhof` · Dritter Hof, der Grenzstein
@@ -546,7 +546,7 @@ Vorlage für alle: `townSprites` und `npcs`, für die Köpfe `cast`. **Bis dahin
 | `figur-junge`, `kopf-junge` | Der Junge vom zweiten Hof, zehn | Weste vom Vater, bis an die Knie. Kurz geschorenes Haar, Strohhalme am Ärmel. | hält ein Halfter · spricht |
 | `figur-korporal`, `kopf-korporal` | Korporal, um die vierzig | Müde, unrasiert, freundlich. Uniform des jugoslawischen Heeres 1941, Abzeichen nur angedeutet. Gemalt und im Spiel, aber nicht belegt: Farbe und Kragenspiegel sind ungeprüft, und statt der langen Hose in Schnürstiefeln gehören nach dem, was ich finden konnte, eine Kniehose und Wickelgamaschen hin. | steht mit Notizbuch · spricht |
 | `kopf-bergleute` | Zwei Bergleute, Mitte vierzig und Anfang dreißig | Beide auf einem Bild, der Jüngere halb hinter dem Älteren. Staubige Jacken, Karbidlampen am Helm, einer hält eine gefaltete Zeitung. | keine Figur nötig, sie stehen oben am Schacht und sind nur zu hören |
-| `figur-selma`, `figur-irma` | Die Schwestern Blumau | wie ihre Köpfe, feste Schuhe, jede mit einer Tasche | steht · spricht · sitzt |
+| `figur-selma`, `figur-irma` | Die Schwestern Blumau | wie ihre Köpfe, feste Schuhe. Selma mit einer braunen Reisetasche, Irma mit einer größeren, fast schwarzen voller Noten | steht · spricht · sitzt |
 | `figur-emil`, `figur-else` | Das Ehepaar Lichtenau | wie ihre Köpfe. Er hält eine Taschenuhr, sie den Schlüssel. | steht · spricht · sitzt |
 | `figur-pferd` | Das Pferd im zweiten Hof | Kleines, kräftiges Bergpferd, dunkelbraun, Winterfell, Halfter | unruhig, Kopf hoch · ruhig, ein Tuch über den Augen. Felder hier 640 × 512. |
 | `figur-1937` | Ester, vier Jahre jünger | Helle Bluse, Strohhut im Nacken, das Haar kürzer, dieselbe Kamera. Jakov geht mit seiner gewohnten Figur. | steht · fotografiert |

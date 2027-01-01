@@ -145,6 +145,13 @@
     function kontor() {
       motes(9,31,24,11,24);motes(8,30,54,24,16);
     }
+    // Gavans Nachbarn: Staub im blauen, roten oder weißen Streifen
+    function hof() {
+      motes(9,31,24,13,24);motes(8,30,52,22,16);
+    }
+    function hofabend() {
+      motes(9,58,40,8,16);motes(8,40,58,24,18);
+    }
     function inn() {
       water(5.96,26.3,6.1,3.5,8,'rgba(226,247,255,.82)',.52);
       add('sun',26.68,20.1,10.2,15,13.2,{clipPath:'polygon(0 0,100% 92%,100% 100%,53% 100%,0 46%)'},air,-3);
@@ -208,7 +215,7 @@
       water(44.2,29.52,1.43,6.76,6,'rgba(247,217,154,.55)',.61);
       water(49,33.23,1.7,3.8,3,'rgba(244,210,140,.43)',.58);
     }
-    const scenes={saal,museum,truck,lake,archive,kontor,'kontor-leer':kontor,quay,inn,kitchen,ruin,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
+    const scenes={saal,museum,truck,lake,archive,kontor,'kontor-leer':kontor,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
     if (Object.prototype.hasOwnProperty.call(scenes,id)) scenes[id]();
     layer.replaceChildren(air);
   };

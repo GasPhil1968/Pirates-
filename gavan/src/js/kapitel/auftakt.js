@@ -5,32 +5,38 @@ Object.assign(names,{A:'Dritte Reihe',B:'Ganz hinten',C:'Eine Frau in der Mitte'
 Object.assign(inventory,{bleistift:[41,'Bleistift','Sechskantig, sehr hart, nadelspitz. So spitzt nur einer, der damit misst.']});
 /* Bis zum Ende dieses Abends sitzt im Handgelenk noch ein Stift. */
 {const ohne=inventory.hand[2];Object.defineProperty(inventory.hand,2,{enumerable:true,get:()=>s?.ch===0&&!f.stiftweg?'Fund 17. Alle Finger sind abgenutzt, aber sie bewegen sich noch. Im Handgelenk hält ein kurzer runder Stift alles zusammen.':ohne})}
-/* Derselbe Saal wie in museum, nur steht das Publikum zwischen uns und der Leinwand. */
-world.saal={...world.museum,start:[560,262],entry:[150,232],
- floor:[[126,214],[136,148],[196,148],[197,185],[612,194],[745,290],[700,330],[270,330],[200,527],[60,527],[39,420],[32,278]],
- mark:{projector:[355,274],screen:[427,214],token:[668,318],table:[662,309],tuer:[164,170],leute:[470,318],stuhl:[684,322]},
- hot:{projector:[286,171,74,79],screen:[476,94,152,100],token:[902,280,84,66],table:[777,244,146,78],tuer:[161,120,95,150],leute:[430,455,330,100],stuhl:[660,440,74,74]},
+/* Derselbe Saal wie in museum, am Abend und voll. Die Stuhlreihen lassen nur den Gang links
+   und den Streifen vor der Leinwand frei. */
+world.saal={sizes:[145,71,530,267],start:[528,222],
+ floor:[[10,300],[82,251],[112,247],[124,216],[212,184],[300,182],[612,190],[628,196],[700,236],[690,246],[672,236],[625,226],[420,224],[405,238],[385,262],[363,300],[345,340],[323,380],[282,402],[247,470],[238,528],[20,528]],
+ block:[[[252,250],[290,240],[317,252],[317,268],[292,277],[253,268]],[[560,200],[606,200],[606,219],[560,219]]],
+ layers:[
+  [277,[[253,270],[253,203],[250,196],[265,192],[265,161],[273,153],[276,145],[273,138],[276,135],[291,135],[295,140],[292,148],[295,154],[303,160],[314,158],[316,170],[303,175],[303,190],[317,193],[314,202],[314,255],[317,258],[317,266],[292,277]]],
+  [218,[[563,217],[566,210],[567,160],[563,152],[569,148],[571,138],[579,133],[587,139],[587,148],[603,152],[600,158],[601,209],[604,215],[583,218]]]],
+ mark:{projector:[350,300],screen:[470,214],token:[536,222],table:[664,228],stuhl:[664,228],tuer:[176,222],leute:[336,336]},
+ hot:{projector:[285,164,76,76],screen:[479,96,152,108],token:[588,144,46,46],table:[860,300,190,160],tuer:[168,128,96,130],leute:[560,400,400,250],stuhl:[756,226,76,52]},
  cast:()=>[['l',146,300,.94,1]]
 };
 const saalBild=()=>{const k=f?.leute<=12?'saal-leer':f?.leute<=34?'saal-halb':'saal';return gibt(k)?k:'saal'};
+let inReihen=false;
 raumbild.saal=()=>{
- const c=$('changes'),dreh=[180,90,0][f.dia||0];
+ const c=$('changes'),dreh=[180,90,0][f.dia||0],stand=f.leute<=12?'saal-leer':f.leute<=34?'saal-halb':'saal';
+ if(!gibt(stand))el('fehlt',`Platzhalter · Bild „${stand}“ fehlt noch`);
  if(f.aus){c.insertAdjacentHTML('beforeend','<div class="saaldunkel"></div>');return}
  c.insertAdjacentHTML('beforeend',`<div class="dia"><i style="background-image:url('${art('lake')}');transform:rotate(${dreh}deg)${dreh===90?' scale(.68)':''}"></i>${f.schatten?`<b class="${f.schatten}">${itemPic(3)}</b>`:''}</div>`);
- if(got('hand'))c.insertAdjacentHTML('beforeend','<div class="emptyfelt"></div>');
- if(!gibt('saal'))c.insertAdjacentHTML('beforeend',`<div class="feld stuehle"><span class="oben">Stuhlreihen, ${f.leute||80} besetzt<br>Bild fehlt noch</span></div>`);
- if(f.veit&&!f.bleistift)c.insertAdjacentHTML('beforeend',`<div class="traceItem" style="left:66.4%;top:79%;width:3.4cqw;--angle:18deg">${itemPic(41)}</div>`)
+ if(!got('hand')&&!inReihen)c.insertAdjacentHTML('beforeend',`<div class="traceItem" style="left:${pcX(590)}%;top:${pcY(146.5)}%;width:2.1cqw;--angle:62deg">${itemPic(3)}</div>`);
+ if(f.veit&&!f.bleistift)c.insertAdjacentHTML('beforeend',`<div class="traceItem" style="left:${pcX(756)}%;top:${pcY(226)}%;width:2.9cqw;--angle:8deg">${itemPic(41)}</div>`)
 };
 function klappen(n){f.leute=n;sound('stuhl');kulisse(saalBild());applyChanges()}
 async function saalStart(){
  f.leute=80;applyChanges();
  note('22. März 1941, sechs Uhr abends. Vortrag über unseren Fund vom Roten See. Achtzig Stühle, und auf jedem sitzt einer.');
- await say('Guten Abend. Das hier ist der Rote See bei Imotski.','A|Links oben fehlt der Himmel.','B|Der See läuft aus.','l|Der Rahmen steckt verkehrt herum. Dreh ihn. Der Projektor steht neben dir.')
+ await say('Guten Abend. Das hier ist der Rote See bei Imotski.','A|Links oben fehlt der Himmel.','B|Der See läuft aus.','l|Der Rahmen steckt verkehrt herum. Geh zum Projektor und dreh ihn.')
 }
 function saalQuestion(){
  if(s.room==='prologue')return ['Wie lange reicht das Licht noch?','Drück auf den Auslöser der Kamera, zweimal.','Der kleine Knopf oben am Gehäuse.'];
  if((f.dia||0)<2)return ['Was stimmt an dem Bild nicht?','Dreh den Rahmen im Diaprojektor, bis der See unten liegt. Zweimal genügt.','Der See gehört nach unten.'];
- if(!f.gezeigt)return ['Wie sieht man die Hand bis in die letzte Reihe?',(got('hand')?'':'Nimm die Bronzehand vom roten Filz. ')+'Benutze die Hand am Diaprojektor und strecke dort den krummen Finger. Zweiter Weg: Gib sie Lejla.','Im Strahl wird alles größer.'];
+ if(!f.gezeigt)return ['Wie sieht man die Hand bis in die letzte Reihe?',(got('hand')?'':'Nimm die Bronzehand vom Pult neben der Leinwand. ')+'Benutze die Hand am Diaprojektor und strecke dort den krummen Finger. Zweiter Weg: Gib sie Lejla.','Im Strahl wird alles größer.'];
  return ['Ist für heute Schluss?','Schalte den Diaprojektor aus.','Zwölf Leute warten darauf, dass jemand das Licht ausmacht.']
 }
 async function rahmen(){
@@ -40,7 +46,7 @@ async function rahmen(){
  await say('Im Programm steht: die Sage in vier Sätzen. Meine Mutter braucht dafür einen Abend.',
   'Hier stand der Hof eines reichen Mannes. Er hieß Gavan, und seine Tür blieb zu.','Eines Nachts klopfte ein Fremder und bat um Brot. Man trat ihm eine Kruste vor die Füße.','In derselben Nacht versank der Hof, und wo er stand, liegen heute zwei Seen.','Nur der Knecht, der sein Brot geteilt hatte, kam davon.');
  note('Die Sage in vier Sätzen: Gavans Tür blieb zu. Ein Fremder bekam eine Kruste. Der Hof versank. Der Knecht, der geteilt hatte, kam davon.');
- await say('C|Und davon haben Sie etwas gefunden?','Eine Mauer. Und eine Hand aus Bronze. Dort drüben auf dem Filz.','B|Man sieht hier hinten nichts!')
+ await say('C|Und davon haben Sie etwas gefunden?','Eine Mauer. Und eine Hand aus Bronze. Dort auf dem Pult, unter der Lampe.','B|Man sieht hier hinten nichts!')
 }
 async function imStrahl(){
  f.schatten='krumm';sound('projector');applyChanges();
@@ -53,9 +59,9 @@ async function imStrahl(){
  await fragestunde()
 }
 async function durchDieReihen(){
- await say('l|Gib her. Ich habe Beine.');drop('hand');roomActors.l.remove();
+ await say('l|Gib her. Ich habe Beine.');inReihen=true;drop('hand');roomActors.l.remove();
  await say('0|Die Hand geht durch achtzig Hände. An der Stille hört man, wo sie gerade ist.','C|Innen ist sie ganz glatt.');
- place(s.room,s.x,s.dir,true);take('hand');weg('reihen','lejla');
+ place(s.room,s.x,s.dir,true);take('hand');inReihen=false;weg('reihen','lejla');
  await say('l|Eine alte Frau hinten wollte sie nicht mehr hergeben.','Und dann?','l|Ich habe ihr meine gegeben. Zum Tausch.','0|Die Bronze ist warm.');
  note('Lejla ist mit der Bronzehand durch alle Reihen gegangen. Sie kam warm zurück.');
  await fragestunde()
@@ -77,7 +83,8 @@ async function letzteFrage(){
  await say('Eine Frage nehmen wir noch.');
  f.vonWem=1+await ask('V','Eine Kleinigkeit. Die Aufnahme ist vorzüglich. Von wem ist sie?','Vom Institut.','Von der Grabung.','Das steht nicht dabei.');
  await say('V|Sehen Sie. So lernt man es bei mir.');
- sound('step');const v=dress('v',664,316,1,-1);face(roomActors.j,pxX(s.x)<664?1:-1);
+ sound('step');/* Er kommt von hinten den Gang herauf und bleibt neben Jakov stehen. */
+ const links=pxX(s.x)<290,v=dress('v',links?292:248,374,1,links?-1:1);face(roomActors.j,links?1:-1);
  await say('Herr Doktor Veit.','v|Ich war in der Gegend, Herr Soldo, und da Sie mir meinen Hoernes ohnehin noch schulden, dachte ich, ich hole ihn einfach bei Ihnen ab.','Welchen Hoernes?','v|Die „Dinarischen Wanderungen“. Halbleder, mit meinen Anmerkungen.','Der stand in Wien im Institut.','v|Dort steht er eben nicht mehr.');
  const g=await ask('v','Dürfte ich die Hand einmal halten? Man schreibt zwanzig Jahre über solche Dinge, und dann liegen sie doch immer hinter Glas.','Bitte.','Ich halte sie Ihnen hin.');
  sound('metal');
@@ -85,7 +92,7 @@ async function letzteFrage(){
  f.stiftweg=f.veit=true;
  await say('v|Man hat sie gut behandelt.','Man hat sie oft benutzt.','v|Fahren Sie in diesem Frühjahr noch einmal hinunter?','Die Grabung ist abgeschlossen.','v|Das ist sie immer, Herr Soldo, bis einer weitergräbt.');
  v.remove();delete roomActors.v;sound('door');
- await say('0|Er geht den Gang hinauf und schließt die Tür so leise, dass sich niemand umdreht.');
+ await say('0|Er geht durch die offene Tür, so leise, dass sich niemand umdreht.');
  note('In der letzten Reihe saß Dr. Konrad Veit, mein alter Dozent aus Wien. Er wollte wissen, von wem die Aufnahme ist. Ich habe geantwortet und keinen Namen gesagt.')
 }
 /* Wer die Hand danach noch einmal ansieht, merkt, was fehlt. */
@@ -118,19 +125,19 @@ function saal(){
  if(!got('hand'))hot('token','Bronzehand',0,0,0,0,0,'Nehmen',async()=>{
   take('hand');applyChanges();await say('Fund siebzehn. Sie ist schwerer, als man denkt. Die Finger bewegen sich noch.');
  },'Bronze, etwa fünfhundert Jahre alt. An den Gelenken ist sie blank.');
- hot('table','Leuchttisch',0,0,0,0,0,'Benutzen',()=>say('Der bleibt heute aus. Für zwei Lampen reicht die Sicherung nicht.'),'Auf dem Glas liegen die Bilder für die zweite Hälfte. Es gibt keine zweite Hälfte.');
- hot('leute','Publikum',0,0,0,0,0,'Zunicken',()=>say(...(f.veit?['Danke, dass Sie geblieben sind.','A|Wir warten auf unsere Mäntel.']:(f.dia||0)<2?['Einen Augenblick, bitte.','B|Wir laufen nicht weg. Der See schon.']:['Sieht man es hinten?','B|Nein.'])),()=>f.veit?'Zwölf Leute. Zwei schlafen, drei warten auf die Straßenbahn.':'Achtzig Hinterköpfe. In der ersten Reihe hält einer seinen Fes auf den Knien.');
+ hot('table','Leuchttisch',0,0,0,0,0,'Benutzen',()=>say('Der bleibt heute aus. Für zwei Lampen reicht die Sicherung nicht.'),'Unter dem Tuch liegen die Bilder für die zweite Hälfte. Es gibt keine zweite Hälfte.');
+ hot('leute','Publikum',0,0,0,0,0,'Zunicken',()=>say(...(f.veit?['Danke, dass Sie geblieben sind.','A|Wir warten auf unsere Mäntel.']:(f.dia||0)<2?['Einen Augenblick, bitte.','B|Wir laufen nicht weg. Der See schon.']:['Sieht man es hinten?','B|Nein.'])),()=>f.veit?'Zwölf Leute. Zwei schlafen, drei warten auf die Straßenbahn.':'Achtzig Hinterköpfe. Die Hüte liegen auf den Knien, nur ein Fes bleibt oben.');
  hot('tuer','Saaltür',0,0,0,0,0,'Hinausgehen',()=>say(f.veit?'Erst das Licht. Sonst rechnet Lejla mir die Birne vor.':'Es wäre der erste Vortrag, bei dem der Redner als Erster geht.'),'Dahinter liegt das Treppenhaus. Jedes Mal, wenn jemand geht, zieht es.');
- if(f.veit&&!f.bleistift)hot('stuhl','Letzter Platz am Gang',0,0,0,0,0,'Nehmen',async()=>{
+ if(f.veit&&!f.bleistift)hot('stuhl','Etwas auf dem Tuch',0,0,0,0,0,'Nehmen',async()=>{
   f.bleistift=true;take('bleistift');applyChanges();await say('Ein Bleistift. Er hat ihn liegen lassen.','l|Fundsachen kommen in die Kiste.','Den behalte ich, bis er wiederkommt.','l|Dann hoffe ich, du musst ihn lange behalten.');
- },'Auf dem Klappsitz liegt etwas Dünnes, genau parallel zur Kante.');
+ },'Neben dem letzten Platz liegt etwas Dünnes auf dem Tuch, genau parallel zur Kante.');
  npc('l',async k=>{
   if(k==='bleistift')return say('l|Den habe ich gestern schon klopfen hören. Unten, an der Ausgabe.');
   if(k==='hand'){
    if((f.dia||0)<2)return say('l|Erst der See. Dann gehe ich gern spazieren.');
    return f.veit?stiftFehlt():durchDieReihen()
   }
-  return talk('l','saal.l',f.veit?'Der letzte Herr hat sich nicht einmal den Mantel geben lassen.':'Red weiter. Ich stehe nur hier, damit keiner die Vitrine anfasst.',()=>[
+  return talk('l','saal.l',f.veit?'Der letzte Herr hat sich nicht einmal den Mantel geben lassen.':'Red weiter. Ich stehe nur hier, damit die Tür offen bleibt.',()=>[
    (f.dia||0)>1&&!f.gezeigt&&['hinten','Hinten sieht man die Hand nicht.',()=>say('l|Halt sie in den Strahl. Oder gib sie mir, ich habe Beine.')],
    f.veit&&['herr','Hast du den Mann schon einmal gesehen?',()=>say('l|Gestern. Er hat im Archiv nach unseren Bänden gefragt. Nach allen.','Wofür?','l|Zur Ansicht.')],
    ['voll','Achtzig Leute, Lejla.',()=>say('l|Oben ist geheizt. Bis Monatsende.','Also nicht wegen der Hand.','l|Zwei wegen der Hand.')],
