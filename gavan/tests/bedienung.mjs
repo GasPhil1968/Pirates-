@@ -143,13 +143,13 @@ async function flaechen(format){
  /* Die Fenster am Steintisch und am Korb: alles groß genug und ganz auf der Bühne. */
  for(const [name,room,flags] of [['Steintisch','sommerhof',{tor:true}],['Korb','lake',{draussen:true,tor:true,oben:true,werkzeugda:true}]]){
   await sp.raum(room,{flags});
-  const r=await p.evaluate(async k=>{(k==='Korb'?korbtisch:steintisch)();await new Promise(r=>setTimeout(r,250));
+  const r=await p.evaluate(async k=>{(k==='Korb'?korbtisch:steintisch)();await Promise.all(document.querySelector('.raetsel').getAnimations().map(a=>a.finished)); // erst messen, wenn die Tafel steht
    if(k==='Korb'){document.querySelector('[data-wer=w]').click();document.querySelector('[data-wer=x]').click();document.getElementById('korbLos').click()}
    const st=stage.getBoundingClientRect(),q=document.querySelector('.steintisch,.korbtisch').getBoundingClientRect();
-   const knoepfe=[...document.querySelectorAll('#panel button')].filter(b=>b.getClientRects().length).map(b=>{const g=b.getBoundingClientRect();return [b.getAttribute('aria-label')||b.textContent.trim(),g.width,g.height]});
+   const knoepfe=[...document.querySelectorAll('#panel button')].filter(b=>b.getClientRects().length).map(b=>{const g=b.getBoundingClientRect();return [b.getAttribute('aria-label')||b.textContent.trim(),g.width,g.height,g.left>=-1&&g.top>=-1&&g.right<=innerWidth+1&&g.bottom<=innerHeight+1]});
    const drin=q.left>=st.left-1&&q.right<=st.right+1&&q.top>=st.top-1&&q.bottom<=st.bottom+1;panelClose();return {knoepfe,drin,q:[q.width,q.height],st:[st.width,st.height]}},name);
   gilt(r.drin,`${format}: Das Fenster ${name} ragt über die Bühne: ${r.q.map(Math.round)} auf ${r.st.map(Math.round)}`);
-  for(const [t,w,h] of r.knoepfe)gilt(Math.min(w,h)>=(t==='Schließen'?30:format==='rechner'?36:40),`${format}: ${name}, Taste ${t} nur ${Math.round(w)}×${Math.round(h)}`);
+  for(const [t,w,h,da] of r.knoepfe){gilt(Math.min(w,h)>=(format==='rechner'?36:43.5),`${format}: ${name}, Taste ${t} nur ${Math.round(w)}×${Math.round(h)}`);gilt(da,`${format}: ${name}, Taste ${t} ragt aus dem Bild`)}
   await p.waitForFunction(()=>mode!=='panel');await p.evaluate(()=>{mode='room'})
  }
  if(klein.length)befunde.push(`${format}: Ziele unter 44 Bildpunkten: ${klein.join(', ')}`);
