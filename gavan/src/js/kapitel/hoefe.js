@@ -254,8 +254,8 @@ function pferdehof(){
    f.tuch=true;sound('cloth');applyChanges();await say('e|Mein Kopftuch. In Split war es für die Kirche.','0|Sie legt es dem Pferd über die Augen und bindet es unter dem Halfter fest. Das Pferd seufzt.','q|Jetzt sieht er aus wie Großmutter.')
   }],
   ['junge','Er ist zehn.',()=>say('e|David war auch zehn, als er beschlossen hat, auf alle aufzupassen.','Und?','e|Er hat nicht damit aufgehört.')],
-  ['angst','Der Mann da draußen ist kein schlechter Kerl.',()=>say('e|Das sagst du, weil er ein Heft hat und kein Gewehr.','Er hat beides.','e|Dann rede mit ihm über das Heft.')]
- ]),()=>f.tuch?'Ohne Kopftuch friert sie an den Ohren. Sie sagt es nicht.':'Das dunkle Kopftuch hat sie seit Split nicht abgenommen.')
+  ['angst','Der Mann da draußen ist kein schlechter Kerl.',()=>say('e|Das sagst du, weil er ein Heft hat und kein Gewehr.','Mit dem Heft hat er vierzig Pferde geholt.','e|Dann rede mit ihm über das Heft.')]
+ ]),()=>f.tuch?'Ohne Kopftuch friert sie an den Ohren. Sie sagt es nicht.':'Das helle Kopftuch hat sie seit Split nicht abgenommen.')
 }
 
 /* Hof 3. Freitag, Abend. Der Stein vor dem Haus nimmt eine Hand. */

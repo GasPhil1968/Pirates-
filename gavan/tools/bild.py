@@ -6,6 +6,7 @@
 kopf-*   quadratisch, 512 × 512
 figur-*  grüner oder magentafarbener Grund wird entfernt, jede Haltung bekommt ein Feld
          von 384 × 512, Scheitel der ersten Haltung bei 10, Sohlen bei 500
+         (figur-pferd: Felder von 640 × 512, beide Haltungen an den Hufen ausgerichtet)
 sonst    Raum, 1672 × 941
 Das Ergebnis liegt danach in src/assets/<Name>.webp. Braucht Pillow und NumPy."""
 import sys
@@ -75,7 +76,7 @@ def haltungen(da):
     return [fein == i + 1 for i in gross]
 
 
-def figuren(bild):
+def figuren(bild, feld=384, tier=False):
     p = abstimmen(freistellen(bild))
     masken, felder, masse = haltungen(p[..., 3] > 20), [], []
     for maske in masken:
@@ -85,16 +86,16 @@ def figuren(bild):
         masse.append((y[0], y[-1] + 1))
     oben, unten = masse[0]
     m = 490 / (unten - oben)
-    blatt = Image.new('RGBA', (384 * len(felder), 512))
+    blatt = Image.new('RGBA', (feld * len(felder), 512))
     p[..., :3] *= p[..., 3:] / 255
     for i, ((x0, x1), (y0, y1)) in enumerate(zip(felder, masse)):
         fuss = np.flatnonzero((masken[i] & (p[..., 3] > 100))[int(y1 - (unten - oben) * .1):y1, x0:x1].any(0)) + x0
-        steht = y1 - y0 > .8 * (unten - oben)
+        steht = tier or y1 - y0 > .8 * (unten - oben)
         mitte = (fuss[0] + fuss[-1]) / 2 if steht else (x0 + x1) / 2
         links, rechts = (mitte - x0) * m, (x1 - mitte) * m
-        if links + rechts > 380:
-            sys.exit(f'Haltung {i + 1} ist zu breit für ein Feld: {links + rechts:.0f} von 384')
-        ort = 192 + max(0, links - 190) - max(0, rechts - 190)
+        if links + rechts > feld - 4:
+            sys.exit(f'Haltung {i + 1} ist zu breit für ein Feld: {links + rechts:.0f} von {feld}')
+        ort = feld / 2 + max(0, links - feld / 2 + 2) - max(0, rechts - feld / 2 + 2)
         rand = 4
         teil = (p * masken[i][..., None])[max(0, y0 - rand):y1 + rand, max(0, x0 - rand):x1 + rand]
         hoehe, breite = teil.shape[:2]
@@ -102,15 +103,17 @@ def figuren(bild):
         q = np.dstack([np.asarray(k) for k in kanal])
         a = np.clip(q[..., 3:], 0, 255)
         q = np.dstack([np.clip(q[..., :3] / np.maximum(a / 255, .02), 0, 255), a]).round().astype(np.uint8)
-        blatt.paste(Image.fromarray(q, 'RGBA'), (round(384 * i + ort - links - rand * m), round(500 - (unten - max(0, y0 - rand)) * m)))
-        print(f'Haltung {i + 1}: {round((y1 - y0) * m)} hoch, {round(links + rechts)} breit, Versatz {round(ort - 192)}')
+        blatt.paste(Image.fromarray(q, 'RGBA'), (round(feld * i + ort - links - rand * m), round(500 - (unten - max(0, y0 - rand)) * m)))
+        print(f'Haltung {i + 1}: {round((y1 - y0) * m)} hoch, {round(links + rechts)} breit, Versatz {round(ort - feld / 2)}')
     return blatt
 
 
 def main():
     name, datei = sys.argv[1:3]
     bild = ImageOps.exif_transpose(Image.open(datei))
-    if name.startswith('figur-'):
+    if name == 'figur-pferd':
+        neu = figuren(bild, 640, True)
+    elif name.startswith('figur-'):
         neu = figuren(bild)
     elif name.startswith('kopf-'):
         # Ein Hundertstel rundum fällt weg: dort malt der Generator manchmal eine dunkle Leiste.

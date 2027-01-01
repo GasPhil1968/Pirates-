@@ -15,6 +15,8 @@
 /* Das Pferd in der Stube. */
 #changes .pferd{position:absolute;background-repeat:no-repeat}
 #changes .pferd.feld{border:.14cqw dashed #f3d6a577;border-radius:38% 46% 10% 10%/46% 40% 8% 8%;background:#1a111c70}
+/* Gemalt schaut es nach rechts, die Haustür liegt links. */
+#changes .pferd:not(.feld){scale:-1 1}
 #changes .pferd:not(.still){animation:scharrt 5.2s ease-in-out infinite}
 @keyframes scharrt{0%,62%,100%{transform:none}68%{transform:translate(.25cqw,-.2cqw)}74%{transform:translateX(-.2cqw)}80%{transform:translate(.15cqw,-.12cqw)}}
 #stage[data-reduced=true] #changes .pferd{animation:none}
