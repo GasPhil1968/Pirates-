@@ -149,6 +149,10 @@
     function hof() {
       motes(9,31,24,13,24);motes(8,30,52,22,16);
     }
+    // Mücken im Lampenlicht über der Bank
+    function bank() {
+      motes(9,43,16,15,26);
+    }
     function hofabend() {
       motes(9,58,40,8,16);motes(8,40,58,24,18);
     }
@@ -215,7 +219,7 @@
       water(44.2,29.52,1.43,6.76,6,'rgba(247,217,154,.55)',.61);
       water(49,33.23,1.7,3.8,3,'rgba(244,210,140,.43)',.58);
     }
-    const scenes={saal,museum,truck,lake,archive,kontor,'kontor-leer':kontor,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
+    const scenes={saal,'saal-halb':saal,'saal-leer':saal,bank,museum,truck,lake,archive,kontor,'kontor-leer':kontor,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
     if (Object.prototype.hasOwnProperty.call(scenes,id)) scenes[id]();
     layer.replaceChildren(air);
   };

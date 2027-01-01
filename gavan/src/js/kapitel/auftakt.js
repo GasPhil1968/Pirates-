@@ -19,12 +19,14 @@ world.saal={sizes:[145,71,530,267],start:[528,222],
 };
 const saalBild=()=>{const k=f?.leute<=12?'saal-leer':f?.leute<=34?'saal-halb':'saal';return gibt(k)?k:'saal'};
 let inReihen=false;
+const sitztNoch=()=>gemalt==='saal-leer'&&!f.veit&&!roomActors.v;
 raumbild.saal=()=>{
  const c=$('changes'),dreh=[180,90,0][f.dia||0],stand=f.leute<=12?'saal-leer':f.leute<=34?'saal-halb':'saal';
  if(!gibt(stand))el('fehlt',`Platzhalter · Bild „${stand}“ fehlt noch`);
  if(f.aus){c.insertAdjacentHTML('beforeend','<div class="saaldunkel"></div>');return}
  c.insertAdjacentHTML('beforeend',`<div class="dia"><i style="background-image:url('${art('lake')}');transform:rotate(${dreh}deg)${dreh===90?' scale(.68)':''}"></i>${f.schatten?`<b class="${f.schatten}">${itemPic(3)}</b>`:''}</div>`);
  if(!got('hand')&&!inReihen)c.insertAdjacentHTML('beforeend',`<div class="traceItem" style="left:${pcX(590)}%;top:${pcY(146.5)}%;width:2.1cqw;--angle:62deg">${itemPic(3)}</div>`);
+ if(sitztNoch())c.insertAdjacentHTML('beforeend',auflage('saal-veit'));
  if(f.veit&&!f.bleistift)c.insertAdjacentHTML('beforeend',`<div class="traceItem" style="left:${pcX(756)}%;top:${pcY(226)}%;width:2.9cqw;--angle:8deg">${itemPic(41)}</div>`)
 };
 function klappen(n){f.leute=n;sound('stuhl');kulisse(saalBild());applyChanges()}
@@ -70,7 +72,7 @@ async function fragestunde(){
  f.gezeigt=true;f.schatten=0;applyChanges();
  const a=await ask('A','Was hat man damit gemacht?','Vieh gezeichnet. Das ist eine Marke.','Das wissen wir noch nicht.','Vielleicht jemanden begrüßt.');
  await say(...[['A|Dann hat die Kuh aber stillgehalten.'],['A|Und dafür bin ich mit der Straßenbahn gekommen.'],['A|Ohne Arm?','Der Arm fehlt noch.']][a]);
- klappen(61);await say('0|Neunzehn Stühle klappen hoch.');
+ klappen(61);await say('0|Neunzehn Stühle scharren.');
  const b=await ask('C','Stimmt die Geschichte vom Gavan?','Welche Fassung?','Die Seen stimmen.','Nein.');
  await say(...[['C|Gibt es mehrere?','In jedem Dorf eine. In manchen Küchen zwei.'],['C|Und der Rest?','Den erzählt man, weil die Seen da sind.'],['C|Meine Großmutter war aus Imotski.','Dann hatte sie recht.']][b]);
  klappen(34);await say('0|Siebenundzwanzig Stühle. Manche Leute sagen dabei gute Nacht.');
@@ -84,7 +86,7 @@ async function letzteFrage(){
  f.vonWem=1+await ask('V','Eine Kleinigkeit. Die Aufnahme ist vorzüglich. Von wem ist sie?','Vom Institut.','Von der Grabung.','Das steht nicht dabei.');
  await say('V|Sehen Sie. So lernt man es bei mir.');
  sound('step');/* Er kommt von hinten den Gang herauf und bleibt neben Jakov stehen. */
- const links=pxX(s.x)<290,v=dress('v',links?292:248,374,1,links?-1:1);face(roomActors.j,links?1:-1);
+ const links=pxX(s.x)<290,v=dress('v',links?292:248,374,1,links?-1:1);face(roomActors.j,links?1:-1);applyChanges();
  await say('Herr Doktor Veit.','v|Ich war in der Gegend, Herr Soldo, und da Sie mir meinen Hoernes ohnehin noch schulden, dachte ich, ich hole ihn einfach bei Ihnen ab.','Welchen Hoernes?','v|Die „Dinarischen Wanderungen“. Halbleder, mit meinen Anmerkungen.','Der stand in Wien im Institut.','v|Dort steht er eben nicht mehr.');
  const g=await ask('v','Dürfte ich die Hand einmal halten? Man schreibt zwanzig Jahre über solche Dinge, und dann liegen sie doch immer hinter Glas.','Bitte.','Ich halte sie Ihnen hin.');
  sound('metal');

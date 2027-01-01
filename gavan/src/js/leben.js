@@ -166,6 +166,9 @@ const leben={
   ['lampe',400,250,300,170,{k:1.35,von:.05,bis:.6,t:2.3}],
   ['lampe',680,80,180,130,{k:1.3,von:.05,bis:.6,t:1.9}],
   ['licht',80,330,170,190,{k:1.35,bis:.55,t:16}]],
+ bank:[
+  ['lampe',390,66,180,210,{k:1.18,von:.05,bis:.55,t:4.4}],
+  ['licht',58,190,50,54,{k:1.5,von:.05,bis:.7,t:6.5}]],
  'kitchen-morgen':[
   ['pendel',270,14,30,88,{a:.8,t:5.4}],
   ['pendel',298,14,30,76,{a:.9,t:4.9}]],
@@ -208,7 +211,7 @@ const leben={
   ['ast',90,-14,260,130,{a:.8,um:'0% 50%',t:5.6}],
   ['wasser',480,400,330,130,{d:2.4,t:3.8}]]
 };
-leben['kitchen-offen']=leben['kitchen-morgen'];leben.grabung=leben.ruin;
+leben['kitchen-offen']=leben['kitchen-morgen'];leben['bank-ester']=leben.bank;leben['saal-leer']=leben['saal-halb']=leben.saal;leben['pferdehof-offen']=leben.pferdehof;leben.grabung=leben.ruin;
 /* Ein Ausschnitt x, y, b, h aus einem Bild von B × H als Hintergrund eines Elements derselben Größe. */
 const ausschnitt=(B,H,x,y,b,h)=>`background-size:${B/b*100}% ${H/h*100}%;background-position:${x/(B-b)*100}% ${y/(H-h)*100}%;`;
 /* Legt die bewegten Ausschnitte auf das Gemälde k. Ein Platzhalter bekommt sie nur,

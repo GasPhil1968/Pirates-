@@ -139,7 +139,7 @@ function keller(){
  if(n<4)return;
  const gibt1=id=>f.brot&&!f.satt&&!(f.hat||[]).includes(id);
  npc('s',()=>gibt1('s')?gib('s'):say('s|Wir waren im Alt.','i|Ich im Sopran.','s|Sie hat eine Stufe höher gestanden, damit man uns auseinanderhält.'),'Zwei Taschen, zwei Hüte. Einer davon ist platt.');
- npc('i',()=>gibt1('s')?gib('s'):say('i|In Graz hatten wir zwei Zimmer und ein Klavier.','s|Das Klavier steht noch dort.','i|Es war verstimmt.','s|Es war sehr schön.'),'Sie hält die Hand ihrer Schwester und tut, als halte sie die Tasche.');
+ npc('i',()=>gibt1('s')?gib('s'):say('i|In Graz hatten wir zwei Zimmer und ein Klavier.','s|Das Klavier steht noch dort.','i|Es war verstimmt.','s|Es war sehr schön.'),'Sie hält die Tasche mit beiden Armen. Wenn es rieselt, hält sie die Hand ihrer Schwester.');
  npc('w',()=>gibt1('w')?gib('w'):say('w|Ich hatte elf Uhren im Fenster. Alle auf die Minute.','Und jetzt?','w|Jetzt habe ich eine. Die anderen gehen vermutlich nach.'),'Er hat den Deckel der Taschenuhr offen. Im Dunkeln liest er sie mit dem Daumen.');
  npc('x',()=>gibt1('x')?gib('x'):say(['x|Es ist die Wohnung mit dem Balkon.','x|Die Nachbarin gießt die Blumen. Ich habe ihr Geld dagelassen.','0|Sie schüttelt den Kopf. Das Klirren sagt genug.'][Math.min(2,f.else||0)]).then(()=>{f.else=(f.else||0)+1}),'Ein Wohnungsschlüssel, an einem Band um den Hals.');
  if(!f.drin)npc('d',()=>!f.kerze?stummel():gibt1('d')?gib('d'):f.gang?gang():say('d|Ich habe alle im Buch. Den Hühnern konnte ich keine Rechnung stellen.','Gab es denn noch welche?','d|Eins. Es hat uns nicht verraten.'),'Sie sitzt auf ihrem Koffer, das Notizbuch auf den Knien. Sie schreibt im Dunkeln.');

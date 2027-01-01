@@ -77,7 +77,7 @@ function applyChanges(){
  if(r==='museum'&&f.handTaken)$('changes').insertAdjacentHTML('beforeend','<div class="emptyfelt"></div>');
  if(inSarajevo())townChanges();
  if(r==='inn'&&f.sheet)$('changes').insertAdjacentHTML('beforeend',auflage('inn-laken','Laken',286,58,128,118));
- if(r==='kitchen'&&f.epi===1&&!got('huelle'))$('changes').insertAdjacentHTML('beforeend','<div class="traceItem" style="left:24.4%;top:33.6%;width:4.6cqw;--angle:-14deg">'+itemPic(inventory.huelle[0])+'</div>');
+ if(r==='kitchen'&&f.epi===1&&!got('huelle'))$('changes').insertAdjacentHTML('beforeend','<div class="traceItem" style="left:33%;top:39.8%;width:4cqw;z-index:640;--angle:-14deg">'+itemPic(inventory.huelle[0])+'</div>');
  if(r==='kitchen'&&f.epi>1&&!gibt('kitchen-offen'))$('changes').insertAdjacentHTML('beforeend','<div class="feld hell" style="left:49.8%;top:4.2%;width:9.4%;height:22%"><span>Tür offen<br>Bild fehlt noch</span></div>');
  if(r==='ruin'&&(!f.rig||f.traded))$('changes').insertAdjacentHTML('beforeend',auflage('ruin-motor','Motorwinde',650,225,90,75));
  if(r==='truck')$('changes').insertAdjacentHTML('beforeend',auflage('truck-apparat','Wandapparat',114,128,34,50));

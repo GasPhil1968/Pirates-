@@ -30,6 +30,8 @@ BILDER = {
     ],
 }
 
+BILDER['pferdehof-offen'] = BILDER['pferdehof']
+
 for name, stuecke in BILDER.items():
     datei = ORDNER / f'{name}.webp'
     if not datei.exists():
