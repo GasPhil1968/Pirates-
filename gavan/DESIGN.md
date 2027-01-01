@@ -683,7 +683,7 @@ Zwei Dinge machen ihn erkennbar. Er zieht überall den Stift heraus: am 22. Mär
 
 | Kapitel | Auftritt | Was es dem Spieler bringt |
 | --- | --- | --- |
-| Auftakt | Letzte Frage aus der letzten Reihe, dann der Gelenkstift | Bleistift auf dem Stuhl (für Abreibungen in VII). Wer den fehlenden Stift sofort bemerkt, findet einen Fundpunkt. |
+| Auftakt | Letzte Frage aus der letzten Reihe, dann der Gelenkstift | Bleistift auf dem Stuhl (für Abreibungen in VII). Wer den fehlenden Stift sofort bemerkt, findet einen Fundpunkt. Alle anderen merken es beim Einpacken. |
 | I | Leihzettel im Tafelband: „Zur Ansicht: Dr. K. Veit, Wien, 21. und 22. März“ | Er hat auch nach der Haggada gefragt. |
 | II | Geht durch die Gasse. „Wie geht es Ihrer Assistentin? Der Name ist mir entfallen.“ | Hamdijas „Herr mit dem schönen Hut“ ist ein anderer. Es sind also zwei. |
 | III | Der Mann mit den zwei Bleistiften am Bahnsteig, wie heute | wie heute |

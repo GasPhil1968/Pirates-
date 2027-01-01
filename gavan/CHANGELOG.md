@@ -202,6 +202,16 @@ Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel:
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt. Musik und Geräusche sind gemessen, aber nicht mit dem Ohr abgehört.
 
+## Nach V5 · Was Jakov selbst angeht
+
+Am Anfang war zu leise, warum ihn die Sache betrifft. Keine neuen Rätsel und Szenen, nur Zeilen und Feldbuch:
+
+- **22. März:** Dass der Stift im Handgelenk fehlt, bemerkte bisher nur, wer die Hand nach Veits Besuch noch einmal ansah. Jetzt merkt Jakov es spätestens beim Einpacken, und beide Male fällt Veits Name. Selbst nachzusehen bleibt ein anderer Weg im Feldbuch.
+- **25. März:** Ester nennt die Uhrzeit ihrer Aufnahme, fünf nach sechs. Um fünf nach sechs hat Jakov vor achtzig Leuten den See umgedreht. Also stand dort einer an seiner Stelle.
+- **Ausgabebuch:** Jakov braucht die Platte von 1937, um zu zeigen, was auf der neuen nicht stimmt. Mit falschem Namen beweist sie nichts.
+- **Brunnen:** Lejla sagt, wohin das Wasser etwas mitnimmt. Nachsehen muss man selbst. Zum leeren Handrad gibt es eine Notiz, die auf den Laufzettel im Archiv verweist.
+- **Offene Fragen:** zwei nach dem Vortrag, je nachdem, ob man den Stift schon vermisst, und eine neue am Morgen.
+
 ## Nach V5 · Die Ortskarte von Sarajevo
 
 - **Kein Fenster mehr mit Bild und Kacheln:** Wer in Sarajevo „Orte“ öffnet, sieht Jakovs Stadtplan. Er füllt den ganzen Bildschirm und klappt beim Öffnen am gemalten Falz auf.

@@ -40,7 +40,8 @@ function saalQuestion(){
  if(s.room==='prologue')return ['Wie lange reicht das Licht noch?','Drück auf den Auslöser der Kamera, zweimal.','Der kleine Knopf oben am Gehäuse.'];
  if((f.dia||0)<2)return ['Was stimmt an dem Bild nicht?','Dreh den Rahmen im Diaprojektor, bis der See unten liegt. Zweimal genügt.','Der See gehört nach unten.'];
  if(!f.gezeigt)return ['Wie sieht man die Hand bis in die letzte Reihe?',(got('hand')?'':'Nimm die Bronzehand vom Pult neben der Leinwand. ')+'Benutze die Hand am Diaprojektor und strecke dort den krummen Finger. Zweiter Weg: Gib sie Lejla.','Im Strahl wird alles größer.'];
- return ['Ist für heute Schluss?','Schalte den Diaprojektor aus.','Vier Leute warten darauf, dass jemand das Licht ausmacht.']
+ if(!f.stift)return ['Was wollte Veit an der Hand?','Sieh dir die Bronzehand in der Tasche noch einmal an. Für heute ist Schluss, sobald du den Diaprojektor ausschaltest.','Die Finger hat er nicht angesehen. Nur das Gelenk.'];
+ return ['Was will Veit mit einem Stift ohne Hand?','Heute erfährst du es nicht mehr. Schalte den Diaprojektor aus.','Vier Leute warten darauf, dass jemand das Licht ausmacht.']
 }
 async function rahmen(){
  f.dia=(f.dia||0)+1;sound('projector');applyChanges();
@@ -98,16 +99,21 @@ async function letzteFrage(){
  await say('0|Er geht durch die offene Tür, so leise, dass sich niemand umdreht.');
  note('In der letzten Reihe saß Dr. Konrad Veit, mein alter Dozent aus Wien. Er wollte wissen, von wem die Aufnahme ist. Ich habe geantwortet und keinen Namen gesagt.')
 }
-/* Wer die Hand danach noch einmal ansieht, merkt, was fehlt. */
+/* Wer die Hand danach noch einmal ansieht, merkt, was fehlt, und findet einen anderen Weg.
+   Wer es nicht tut, merkt es beim Einpacken in lichtAus(). Wissen muss es am Morgen jeder. */
 async function stiftFehlt(){
  if(f.stift)return say('Das Loch geht glatt hindurch. Der Stift war so lang wie ein Fingerglied.');
  f.stift=true;weg('stift','bemerkt');sound('reveal');
- note('Im Handgelenk der Bronze fehlt der Stift. Um sechs Uhr war er noch da.');
- await say('Der Stift ist weg. Um sechs saß er noch im Gelenk.','l|Vorhin waren achtzig Leute hier.',gehtDurchReihen()?'Als sie von denen zurückkam, war er noch da.':'Angefasst hat sie einer.','l|Dann fehlt morgen ein Stift und kein Museumsstück. Das schreibt keiner ins Protokoll.')
+ note('Im Handgelenk der Bronze fehlt der Stift. Um sechs Uhr war er noch da. Als Letzter hatte Veit sie zwischen den Fingern.');
+ await say('Der Stift ist weg. Um sechs saß er noch im Gelenk.','l|Vorhin waren achtzig Leute hier.',gehtDurchReihen()?'Als sie von denen zurückkam, war er noch da. Danach hat sie nur Veit angefasst.':'Angefasst hat sie außer mir nur einer. Veit.','l|Dann fehlt morgen ein Stift und kein Museumsstück. Das schreibt keiner ins Protokoll.','Den Stift nimmt er mit, die Hand lässt er da. Umgekehrt hätte ich es verstanden.')
 }
 const gehtDurchReihen=()=>s.notes.some(n=>/durch alle Reihen/.test(n.t));
 besehen.hand=()=>{if(s.ch===0&&f.stiftweg&&!f.stift){el('panel');mode='busy';panelClose=null;stiftFehlt().then(idle)}};
 async function lichtAus(){
+ if(!f.stift){
+  sound('metal');note('Beim Einpacken ist die Bronze im Gelenk abgeknickt. Der Stift fehlt. Um sechs Uhr war er noch da. Als Letzter hatte Veit sie zwischen den Fingern.');
+  await say('0|Beim Einpacken knickt die Bronze im Gelenk ab.','Da gehört ein Stift hinein. Um sechs war er noch drin.','l|Wer hatte sie zuletzt?','Veit.','l|Die Hand hat er dir gelassen.','Nicht ganz.')
+ }
  sound('switch');f.aus=true;drop('hand');applyChanges();
  await say('0|Das Bild geht aus. Der See ist weg, die Stühle sind noch da.','l|Achtzig Stühle.','Ich helfe dir.','l|Morgen. Heute siehst du aus wie der letzte Gast.');
  place('prologue',50,1);badge();

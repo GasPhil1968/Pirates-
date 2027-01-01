@@ -5,7 +5,7 @@
    In den Kapiteln steht weg('<Kennung>','<Lösung>') dort, wo etwas gelingt. */
 const andereWege={
  reihen:[0,'Achtzig Hände, und sie kam warm zurück.',1],
- stift:[0,'Der Gelenkstift fehlte schon am Abend.',1],
+ stift:[0,'Der Gelenkstift fehlte, bevor das Licht ausging.',1],
  stein:[1,'Die Bronze passt in die Hand am Stećak.',1],
  freigabe:[1,'Platte 1937: Lejlas Siegel oder Esters Name.',2],
  pulver:[2,'Mokkapulver: Tablett oder Lieferbuch.',2],
