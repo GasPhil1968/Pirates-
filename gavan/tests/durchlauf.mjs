@@ -15,9 +15,11 @@ import {abschnitt,spieleAbschnitt} from './wege.mjs';
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]},laut=process.argv.includes('--laut');
 const url=seiteVon(arg('--seite')),nur=arg('--nur'),ergebnis=path.join(path.dirname(fileURLToPath(import.meta.url)),'ergebnis');
 
-/* Vier Reisen decken zusammen jeden Lösungsweg und jede Antwort mit Folgen ab.
+/* Zehn Reisen nach dem Prüfplan (DESIGN.md, 5.4). Vier Spielarten decken zusammen jeden
+   Lösungsweg und jede Antwort mit Folgen ab. Der Plan darüber sorgt dafür, dass jedes Paar
+   großer Entscheidungen mindestens einmal zusammen vorkommt, und paare() rechnet das nach.
    An der Schwelle spielt jede Reise beide Enden. */
-const reisen=[
+const spielarten=[
  {name:'Post, ohne Handel',touch:false,fragen:true,bank:0,
   hand:'strahl',saal:[0,0,0,0,0],stift:true,bleistift:true,
   freigabe:'siegel',siegel:'lejla',berichtigung:0,abschied:0,relief:true,lejla:1,
@@ -55,6 +57,32 @@ const reisen=[
   gavan:0,kuh:true,karte:'tasche',haken:'tuch',veit:'ohne',pruefung:'hebel',patzer:{zeitung:[1],korporal:[0,2]},
   hof1:'abend',hof2:'vortrag',hof3:'papier',kerze:0}
 ];
+/* Spielart (Nummer oben) und darüber der Plan. sage: wessen Fassung an allen Türen gilt. */
+const plan=[
+ [3,{allein:false,durchschlag:'post',veit:'handel',sage:'gross',anruf:0,berichtigung:1,sead:1,bank:0}],
+ [2,{allein:true,durchschlag:'vuk',veit:'nein',sage:'ester',anruf:1,berichtigung:0,sead:0,bank:0}],
+ [1,{allein:false,durchschlag:'vuk',veit:'nein',sage:'kata',anruf:0,berichtigung:1,sead:1,bank:2}],
+ [4,{allein:true,durchschlag:'post',veit:'handel',sage:'kata',anruf:1,berichtigung:0,sead:2,bank:1}],
+ [3,{allein:false,durchschlag:'post',veit:'nein',sage:'ester',anruf:1,berichtigung:1,sead:0,bank:2}],
+ [4,{allein:true,durchschlag:'vuk',veit:'ohne',sage:'gross',anruf:0,berichtigung:0,sead:1,bank:1}],
+ [1,{allein:false,durchschlag:'vuk',veit:'ohne',sage:'gross',anruf:1,berichtigung:0,sead:2,bank:2}],
+ [1,{allein:false,durchschlag:'post',veit:'nein',sage:'ester',anruf:1,berichtigung:1,sead:2,bank:1}],
+ [2,{allein:true,durchschlag:'vuk',veit:'handel',sage:'ester',anruf:2,berichtigung:1,sead:2,bank:2}],
+ [3,{allein:false,durchschlag:'post',veit:'handel',sage:'kata',anruf:0,berichtigung:0,sead:2,bank:0}]
+];
+/* Wege durch Gavans Höfe und am Korb, quer zu den Spielarten. */
+const hoefe8=[{vorhof:'licht',verklopfen:true,siebte:'licht',kalk:'haken',letzte:'hand',verladen:true,niko8:0},{vorhof:'ruf',siebte:'finger',brotMit:true,kalk:'ruf',rueckwaerts:true,letzte:'emil',falscheHand:true,niko8:1},{vorhof:'licht',siebte:'finger',kalk:'ruf',letzte:'hand',verladen:true,rueckwaerts:true,niko8:2}];
+const reisen=plan.map(([art,w],i)=>{const a=spielarten[art-1];return {...a,...hoefe8[i%3],...w,veit:w.veit==='handel'||a.veit==='handel'||w.veit==='ohne'?w.veit:a.veit==='ohne'?'nein':w.veit,name:`${w.allein?'allein':'zu zweit'}, ${w.durchschlag==='post'?'Ibro':'Vuk'}, ${w.veit==='handel'?'Tausch':'kein Tausch'}`}});
+/* Jedes Paar aus zwei Spalten des Plans, das vorkommen kann. Ob angerufen wurde und ob Sead geschützt ist, zählt als Ja oder Nein. */
+function paare(){
+ const zeilen=plan.map(([,w])=>({...w,veit:w.veit==='handel',anruf:w.anruf===1,sead:w.sead!==2})),spalten=Object.keys(zeilen[0]),fehlt=[];let n=0;
+ const werte=Object.fromEntries(spalten.map(k=>[k,[...new Set(zeilen.map(z=>z[k]))]]));
+ spalten.forEach((a,i)=>spalten.slice(i+1).forEach(b=>{for(const x of werte[a])for(const y of werte[b]){n++;if(!zeilen.some(z=>z[a]===x&&z[b]===y))fehlt.push(`${a}=${x} mit ${b}=${y}`)}}));
+ return {n,fehlt}
+}
+/* Die Sage wird sonst beim ersten Gebrauch gewürfelt. Hier liegt der Würfel vorher. */
+const wuerfel=(wer,nr)=>{const dreh=(l,n)=>l.map((_,i)=>l[(i+n)%l.length]),n=['kata','gross','ester'],gib=l=>Object.fromEntries(n.map((k,i)=>[k,l[i]]));
+ return {werte:{klopf:gib(dreh([2,3,4],nr)),finger:gib(dreh([1,2,3,4],nr)),hof:gib(dreh(['winter','sommer','beide'],nr+Math.floor(nr/3)))},relief:Object.fromEntries(['hof1','hof2','hof3','tuer','vorhof','winterhof','back'].map(o=>[o,wer])),da:[],gesehen:[]}};
 const enden=new Set();
 
 async function reise(browser,w,nr){
@@ -63,6 +91,7 @@ async function reise(browser,w,nr){
  try{
   await sp.weiter();                                             // Vorspann bis zum Hauptmenü
   await sp.treffe('#new','Neues Spiel');let z=await sp.weiter();
+  await sp.page.evaluate(g=>{s.sage=g},wuerfel(w.sage,nr));
   while(z.mode!=='end'){
    const wo=abschnitt(z);stationen.push(wo);
    z=await spieleAbschnitt(sp,{...w,ende:'hand'},{feldbuch:nr===1});
@@ -88,8 +117,10 @@ async function reise(browser,w,nr){
 fs.mkdirSync(ergebnis,{recursive:true});
 const browser=await chromium.launch({args:['--mute-audio','--autoplay-policy=no-user-gesture-required']});
 const auswahl=reisen.map((w,i)=>[w,i+1]).filter(([,n])=>!nur||nur.split(',').includes(String(n)));
-const berichte=await Promise.all(auswahl.map(([w,n])=>reise(browser,w,n)));
-await browser.close();
+/* Vier Fenster zugleich, sonst bremsen sie einander aus. */
+const berichte=[],offen=[...auswahl],{n:paarzahl,fehlt}=paare();
+await Promise.all(Array.from({length:Math.min(+(arg('--fenster')||4),offen.length)},async()=>{while(offen.length)berichte.push(await reise(browser,...offen.shift()))}));
+berichte.sort((a,b)=>a.nr-b.nr);await browser.close();
 for(const b of berichte){
  console.log(`${b.fehler.length?'FEHLER':'ok    '} Reise ${b.nr} „${b.name}“: ${b.stationen.join(' → ')} · ${b.schritte} Schritte, ${b.zeilen} Zeilen, ${b.sekunden} s`);
  for(const e of b.enden||[])console.log('         Ende: '+e);
@@ -98,7 +129,8 @@ for(const b of berichte){
 }
 fs.writeFileSync(path.join(ergebnis,'durchlauf.json'),JSON.stringify(berichte,null,1));
 const speicher=berichte.find(b=>b.speicher)?.speicher;if(speicher)fs.writeFileSync(path.join(ergebnis,'speicher.json'),JSON.stringify(speicher));
-const n=berichte.reduce((a,b)=>a+b.fehler.length,0);
-if(!nur&&enden.size!==8)console.log(`FEHLER ${enden.size} verschiedene Schlusstafeln statt 8`);
+const n=berichte.reduce((a,b)=>a+b.fehler.length,0)+fehlt.length,soll=10;
+console.log(fehlt.length?`FEHLER Paare ohne Reise: ${fehlt.join(', ')}`:`${paarzahl} Paare von Entscheidungen, jedes kommt vor`);
+if(!nur&&enden.size!==soll)console.log(`FEHLER ${enden.size} verschiedene Schlusstafeln statt ${soll}`);
 console.log(n?`${n} Fehler`:`Durchlauf bestanden, ${enden.size} Schlusstafeln`);
-process.exit(n||!nur&&enden.size!==8?1:0);
+process.exit(n||!nur&&enden.size!==soll?1:0);

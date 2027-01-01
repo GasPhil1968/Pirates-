@@ -39,7 +39,7 @@ export class Spieler{
   return sp
  }
  merke(t){this.protokoll.push(t);if(this.laut)console.log('   ',this.name,t)}
- stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,tuer:s?.room==='lake'&&typeof krumm==='function'?krumm('tuer'):null,hof:s?.ch===7?{kerben:angabe('klopf',relief('hof1')),zuerst:angabe('hof',relief('hof2')),krumm:krumm('hof3')}:null,ruft:typeof rufer!=='undefined'&&!!rufer,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
+ stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,tuer:s?.room==='lake'&&typeof krumm==='function'?krumm('tuer'):null,hof:s?.ch===7?{kerben:angabe('klopf',relief('hof1')),zuerst:angabe('hof',relief('hof2')),krumm:krumm('hof3')}:null,gavan:s?.ch===8&&f.tor?{klopf:angabe('klopf',relief('vorhof')),siebte:siebte(),zug:hofsoll(),krumm:krumm('back'),korb:f.draussen?loesung():null}:null,ruft:typeof rufer!=='undefined'&&!!rufer,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
  /* Im Zeitraffer wäre schon ein gewöhnliches Tippen ein langes Drücken. Darum wartet das Spiel beim Tippen länger. */
  async geduld(ms){if(this.faktor>1)await this.page.evaluate(ms=>{if(typeof griff!=="undefined")griff.lang=ms},ms)}
  async tippe(x,y){await this.geduld(430*this.faktor*4);if(this.touch)await this.page.touchscreen.tap(x,y);else await this.page.mouse.click(x,y)}
@@ -86,6 +86,7 @@ export class Spieler{
      if(mode==='hand'&&document.querySelector('.handtisch'))return fertig({...lies(),hand:true});
      if(mode==='eile'&&document.querySelector('.eile'))return fertig({...lies(),eile:true});
      if(mode==='panel'&&document.querySelector('.fahne')){if(!document.querySelector('#zeile.weg'))return fertig({...lies(),fahne:true});ruhe=0;return setTimeout(takt,60)}
+     if(mode==='panel'&&document.querySelector('.steintisch,.korbtisch'))return fertig({...lies(),tisch:document.querySelector('.korbtisch')?'korb':'stein'});
      if(mode==='film'&&!filme&&document.getElementById('skip'))return fertig(lies());
      if(['room','home','end','panel'].includes(mode)){if(++ruhe>3)return fertig({...lies(),frei:true})}else ruhe=0;
      if(performance.now()>ende)return fertig({...lies(),haengt:true});
@@ -103,6 +104,8 @@ export class Spieler{
    if(z.eile){await this.spute();continue}
    /* Der Korrekturbogen von 1937. Wer wahllos spielt, macht ihn auch einmal wieder zu. */
    if(z.fahne){if(!offen&&antworten(['ja','nein'],false)){this.merke('      Bogen: zu');await this.treffe('.fahne .x','Bogen schließen')}else{this.merke('      Bogen: gestrichen');await this.treffe('#zeile','Zeile im Bogen')}continue}
+   /* Der Steintisch {mulde:3} und die Waage am Korb {korb:['k','i'],ab:true}. Ohne Plan wird einmal danebengegriffen und dann geschlossen. */
+   if(z.tisch){const i=offen?offen.findIndex(a=>a&&typeof a==='object'&&!(a instanceof RegExp)):-1;await this.tisch(z.tisch,i<0?null:offen.splice(i,1)[0]);continue}
    if(z.mode==='dlg'){
     if(z.wahl.length){
      let a=!offen?antworten(z.wahl,z.themen):offen.length?offen.shift():z.themen?z.wahl.length-1:0;
@@ -135,6 +138,7 @@ export class Spieler{
     if(mode!=='eile'||!document.querySelector('.eile'))return r({fertig:true});
     const decke=document.querySelector('.deckung:not([hidden])');
     if(daneben&&(decke&&!eile.frei&&!document.querySelector('.ertappt')||document.querySelector('.lenke')&&eile.frei))return r({wahl:decke?'.deckung:not([hidden])':`[data-lenke="${-eile.frei}"]`});
+    if(daneben&&document.querySelector('.eile.weht #seil'))return r({wahl:'#seil'});
     if(!daneben&&eile.frei)return r({wahl:decke?'.deckung:not([hidden])':document.querySelector('.lenke')?`[data-lenke="${eile.frei}"]`:'#seil'});
     if(performance.now()>bis)return r({haengt:true});setTimeout(takt,20)};takt()}),daneben);
    if(z.fertig)return;if(z.haengt)break;
@@ -143,6 +147,23 @@ export class Spieler{
    daneben=false;await this.page.waitForTimeout(60)
   }
   if(Date.now()>=ende)throw Error('Die Szene mit Tempo endet nicht')
+ }
+ async tisch(art,plan){
+  this.merke(`      ${art==='korb'?'Korb':'Steintisch'}: `+JSON.stringify(plan));const q=w=>this.page.evaluate(w=>document.querySelectorAll(w).length,w),lage=()=>this.page.evaluate(()=>document.querySelector('.lage')?.textContent);
+  if(art==='stein'){
+   for(const m of plan?.vorher||(plan?[]:[Math.floor(this.schritte%7)])){await this.treffe(`[data-mulde="${m}"]`,'Mulde');await this.treffe('#brotEin','Brot hineinlegen');if(!await q('.steintisch'))return;}
+   if(!plan)return this.treffe('#brotWeg','Zurück');
+   await this.treffe(`[data-mulde="${plan.mulde}"]`,'Mulde '+plan.mulde);return this.treffe('#brotEin','Brot hineinlegen')
+  }
+  const fuelle=async wer=>{for(const p of wer)await this.treffe(`[data-wer="${p}"]`,'Person '+p)};
+  for(const wer of plan?.vorher||(plan?[]:[await this.page.evaluate(n=>{const l=[...document.querySelectorAll('[data-wer]')].map(b=>b.dataset.wer);return [l[n%l.length],l[(n*3+1)%l.length]].filter((p,i,a)=>a.indexOf(p)===i)},this.schritte)])){
+   const vorher=await lage();await fuelle(wer);await this.treffe('#korbLos','Hochziehen');if(!await q('.korbtisch'))return;
+   if(plan&&await lage()===vorher)this.fehler.push('Der Korb sagt nicht, was falsch ist');await fuelle(wer)
+  }
+  if(!plan)return this.treffe('#korbWeg','Zurück');
+  await fuelle(plan.korb);
+  for(let i=0;i<2&&await q('.korbtisch');i++){await this.treffe('#korbLos','Hochziehen');if(await q('#ablegen:not([hidden])'))await this.treffe('#ablegen','Werkzeug hierlassen')}
+  if(await q('.korbtisch'))throw Error('Der Korb fährt nicht: '+await lage())
  }
  async stelle(plan){
   this.merke('      Hand: '+JSON.stringify(plan));

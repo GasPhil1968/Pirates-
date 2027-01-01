@@ -17,7 +17,7 @@ const beginnings=[
 ];
 /* Was über das Kapitel hinaus zählt, in dem es entschieden wurde. Alles andere
    beginnt mit jedem Kapitel neu. */
-const decisions={stift:0,bleistift:0,vonWem:0,apology:1,stone:1,toldEarly:1,setter:1,sorry:1,october:3,pencils:3,warned:3,allein:3,ySon:4,route:5,cow:6,pfloecke:7,notiert:7,pferdweg:7,kerze:7};
+const decisions={stift:0,bleistift:0,vonWem:0,apology:1,stone:1,toldEarly:1,setter:1,sorry:1,october:3,pencils:3,warned:3,allein:3,ySon:4,route:5,cow:6,pfloecke:7,notiert:7,kerze:7,luegen:4};
 function carried(flags,ch){return Object.fromEntries(Object.entries(flags||{}).filter(([k])=>decisions[k]<ch))}
 /* Ein älterer Stand beginnt noch einmal am Anfang seines Abschnitts, mit allem, was bis
    dahin entschieden war. */

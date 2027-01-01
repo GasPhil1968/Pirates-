@@ -10,7 +10,9 @@ import {chromium,seiteVon,Spieler} from './spieler.mjs';
 
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]};
 const url=seiteVon(arg('--seite')),bilder=arg('--bilder');if(bilder)fs.mkdirSync(bilder,{recursive:true});
-export const kapitelVon={museum:1,archive:1,court:1,lab:1,cafe:2,bazaar:2,studio:2,print:3,post:3,station:3,truck:4,quay:5,inn:5,kitchen:6,tischhof:7,pferdehof:7,grenzhof:7,keller:7,ruin:8,lake:8,threshold:8};
+export const kapitelVon={museum:1,archive:1,court:1,lab:1,cafe:2,bazaar:2,studio:2,print:3,post:3,station:3,truck:4,quay:5,inn:5,kitchen:6,tischhof:7,pferdehof:7,grenzhof:7,keller:7,ruin:8,lake:8,vorhof:8,sommerhof:8,winterhof:8,backstube:8,threshold:8};
+/* Räume, die in einem zweiten Zustand andere Ziele haben. */
+const zustaende={kitchen:[{},{epi:1,gerettet:true}],lake:[{},{draussen:true,tor:true,oben:true}],backstube:[{},{stuetze:true}]};
 const formate={tablet:{touch:true,groesse:{width:1180,height:820}},klein:{touch:true,groesse:{width:1024,height:768}},telefon:{touch:true,groesse:{width:844,height:390}},rechner:{touch:false,groesse:{width:1280,height:720}}};
 const befunde=[];let geprueft=0;
 const gilt=(ok,was)=>{geprueft++;if(!ok)befunde.push(was)};
@@ -117,7 +119,7 @@ async function rechner(){
 /* 3. Alle Räume: Größe der Ziele, Trefferfläche, Schild gegen Köpfe und Schaltflächen. */
 async function flaechen(format){
  const sp=await sitzung(format),p=sp.page,klein=[],eng=[];
- for(const [room,ch] of Object.entries(kapitelVon))for(const flags of room==='kitchen'?[{},{epi:1,gerettet:true}]:[{}]){
+ for(const [room,ch] of Object.entries(kapitelVon))for(const flags of zustaende[room]||[{}]){
   await sp.raum(room,{flags,ch:flags.epi?8:ch});
   const r=await p.evaluate(async()=>{
    const st=stage.getBoundingClientRect(),W=st.width,H=st.height,raus=[];
@@ -137,6 +139,18 @@ async function flaechen(format){
    if(z.deckt.length)befunde.push(`${format}: Das Schild von ${room}/${z.t} deckt ${z.deckt.join(', ')} zu`);
    if(!z.look)befunde.push(`${format}: ${room}/${z.t} hat keine Beschreibung`)
   }
+ }
+ /* Die Fenster am Steintisch und am Korb: alles groß genug und ganz auf der Bühne. */
+ for(const [name,room,flags] of [['Steintisch','sommerhof',{tor:true}],['Korb','lake',{draussen:true,tor:true,oben:true,werkzeugda:true}]]){
+  await sp.raum(room,{flags});
+  const r=await p.evaluate(async k=>{(k==='Korb'?korbtisch:steintisch)();await new Promise(r=>setTimeout(r,250));
+   if(k==='Korb'){document.querySelector('[data-wer=w]').click();document.querySelector('[data-wer=x]').click();document.getElementById('korbLos').click()}
+   const st=stage.getBoundingClientRect(),q=document.querySelector('.steintisch,.korbtisch').getBoundingClientRect();
+   const knoepfe=[...document.querySelectorAll('#panel button')].filter(b=>b.getClientRects().length).map(b=>{const g=b.getBoundingClientRect();return [b.getAttribute('aria-label')||b.textContent.trim(),g.width,g.height]});
+   const drin=q.left>=st.left-1&&q.right<=st.right+1&&q.top>=st.top-1&&q.bottom<=st.bottom+1;panelClose();return {knoepfe,drin,q:[q.width,q.height],st:[st.width,st.height]}},name);
+  gilt(r.drin,`${format}: Das Fenster ${name} ragt über die Bühne: ${r.q.map(Math.round)} auf ${r.st.map(Math.round)}`);
+  for(const [t,w,h] of r.knoepfe)gilt(Math.min(w,h)>=(t==='Schließen'?30:format==='rechner'?36:40),`${format}: ${name}, Taste ${t} nur ${Math.round(w)}×${Math.round(h)}`);
+  await p.waitForFunction(()=>mode!=='panel');await p.evaluate(()=>{mode='room'})
  }
  if(klein.length)befunde.push(`${format}: Ziele unter 44 Bildpunkten: ${klein.join(', ')}`);
  if(eng.length)befunde.push(`${format}: Ziele, von denen weniger als ein Drittel frei liegt: ${eng.join(', ')}`);

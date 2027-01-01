@@ -5,24 +5,31 @@ const stell=(...wer)=>{for(const [k,x,y,g=1,r=1] of wer){roomActors[k]?.remove()
 async function ending(save){
  saveGame('schwelle');
  sound(save?'clasp':'bolt');cleanUI();
+ /* Zum Greifen braucht Jakov beide Hände. Die Bronze fällt immer, das Buch nur, wenn oben
+    niemand das Führungsseil hält. */
  if(save){
-  await say('Niko. Hier.','n|Wenn du die loslässt, fällst du mit.','Dora?','d|Ihr Jackett ist bei mir. Ob Sie drinbleiben, liegt ganz bei Ihrem Schneider.','Das ist einer aus Travnik.');sound('rope');
+  f.versenkt=!f.traded&&!seadDa();
+  if(f.traded)await say('Niko. Hier.','0|Ich mache die Hand auf. Die Bronze schlägt einmal an den Sims. Danach höre ich nichts mehr von ihr.');
+  else if(f.versenkt)await say('Niko. Hier.','0|Ich mache beide Hände auf. Die Bronze schlägt einmal an den Sims, das rote Buch gar nicht.','0|Unten ist es so weit bis zum Wasser, dass man nichts hört.');
+  else await say('Niko. Hier.','0|Das Führungsseil schlägt neben mir an den Fels und bleibt straff.','g|Ich halte!','0|Ich hake den Arm ein, das Buch klemmt dazwischen. Nur die Bronze fällt. Sie schlägt einmal an den Sims.');
+  await say('n|Wenn du die loslässt, fällst du mit.','Dora?','d|Ihr Jackett ist bei mir. Ob Sie drinbleiben, liegt ganz bei Ihrem Schneider.','Das ist einer aus Travnik.');sound('rope');
  }else{
-  await say('Den Riegel hat ein Schmied vor fünf Jahrhunderten mit kleinen Blättern verziert.','n|Kleiner …');sound('lock');await wait(670);await say('Ich habe jedes einzelne davon unter der Hand gespürt.');
+  await say('0|Ich lege die Bronze in die Mulde. Sie sitzt. Von innen bekommt sie keiner mehr heraus.','Den Riegel hat ein Schmied vor fünf Jahrhunderten mit kleinen Blättern verziert.','n|Kleiner …');sound('lock');await wait(670);await say('Ich habe jedes einzelne davon unter der Hand gespürt.');
  }
- await montage([clip('ruin','rope','Die letzte Fahrt',save?'Dora steigt als Sechste aus. Der Korb fährt noch einmal. Oben zählt Ester zwei Männer und einen Ärmel, der nur noch am Futter hängt.':'Dora steigt als Sechste aus. Jakov kommt allein nach. Die Männer lassen den Korb noch zweimal hinunter.',4800),clip('kitchen','door','Roško Polje   ·   Vor Tagesanbruch','In Radovićs Wagen dauert der Weg drei Stunden. Er hat den Tisch in Katas Gaststube beschlagnahmt. Für den Kaffee hat er den vollen Preis bezahlt.',4100)]);
+ await montage([clip('ruin','rope','Die letzte Fahrt',save?`Dora steigt als Sechste aus. Der Korb fährt noch einmal. Oben zählt Ester zwei Männer, ${f.traded||f.versenkt?'vier':'drei'} leere Hände und einen Ärmel, der nur noch am Futter hängt.`:'Dora steigt als Sechste aus. Jakov kommt allein nach. Die Männer lassen den Korb noch zweimal hinunter.',4800),clip('kitchen','door','Roško Polje   ·   Vor Tagesanbruch',(f.route==='post'?'Im Siebzehner dauert der Weg vier Stunden. Radović war vor ihnen da und hat den Tisch':'In Radovićs Wagen dauert der Weg drei Stunden. Er hat den Tisch')+' in Katas Gaststube beschlagnahmt. Für den Kaffee hat er den vollen Preis bezahlt.',4100)]);
  place('kitchen',46,1);fit(roomActors.j,476,424);stell(['d',590,408,.94,-1],['u',533,298,1.02,1],...(save?[['n',767,353,1.02,-1]]:[]));
- if(save)await say('n|Hast du ihm schon erzählt, wer dir damals das Studium bezahlt hat?',f.cow?'u|Das hat Ihre Mutter zu Protokoll gegeben. Bis auf den Namen der Kuh.':'u|Das hat Ihre Mutter zu Protokoll gegeben. Sie hatte sogar noch die Postkarten.','Mein Bruder hat das Seil mit seinem Messer durchgeschnitten. Frau Winter war dabei.','n|Und dafür hast du mich da herausgeholt?','Damit du deinen Teil selbst erzählst.');
- else await say('u|Meine Männer suchen am unteren Ufer. Was war das Letzte, das Sie von ihm gesehen haben?','Die Hand. An der Schwelle.','u|Und dann haben Sie die Tür zugemacht.','Ich habe sie auch verriegelt. Das fehlt auf Ihrem Blatt.','m|Lass ihn schreiben, Jakove.');
+ if(save)await say('n|Hast du ihm schon erzählt, wer dir damals das Studium bezahlt hat?',f.cow?'u|Das hat Ihre Mutter zu Protokoll gegeben. Bis auf den Namen der Kuh.':'u|Das hat Ihre Mutter zu Protokoll gegeben. Sie hatte sogar noch die Postkarten.','Mein Bruder hat das Seil mit seinem Messer durchgeschnitten. Frau Winter war dabei.','n|Und dafür hast du mich da herausgeholt?',f.frage===2?'Du hast gesagt, da ist nicht mehr viel zu tragen. Es ging.':'Damit du deinen Teil selbst erzählst.',...(f.notiert?['u|Dazu kommen wir. Vorher noch etwas. Ein Korporal sucht in ganz Imotski ein Pferd namens Soldo.','Es ist untauglich.']:[]));
+ else await say('0|Meine Mutter steht am Herd. Ich gehe zuerst zu ihr.','Niko war draußen. Ich habe die Tür zugemacht.','0|Sie stellt die Kanne ab und dreht den Henkel nach rechts.','m|Hat er noch etwas gesagt?','Kleiner.','0|Sie nickt. Dann gießt sie dem Hauptmann ein.','u|Meine Männer suchen am unteren Ufer. Was war das Letzte, das Sie von ihm gesehen haben?','Die Hand. An der Schwelle.','u|Und dann haben Sie die Tür zugemacht.','Ich habe sie auch verriegelt. Das fehlt auf Ihrem Blatt.','m|Lass ihn schreiben, Jakove.');
  if(f.route==='vuk')await say('u|Der Mann aus der Pension hat meinen Kollegen bis zum Geldgeber in Zadar geführt. Zum ersten Mal haben wir seinen richtigen Namen.','Was ist mit der Seite, die wir Ihnen gegeben haben?','u|Der Bote hat sie über einer Kerze verbrannt. Mein Kollege hat ihm sogar Feuer gegeben.');
  else await say('u|Der Bote ist uns entwischt. In der Spedition fehlen sogar die Kohlen im Ofen.','e|Ibro hat vorhin angerufen. Seine Frau musste ein Stück Kofferfutter ausbessern.','u|Wie lange hatte er das Gespräch bestellt?','e|Drei Minuten. Den Rest hat er über seinen Sohn gesprochen.');
- if(f.traded)await say('Das Original habe ich Veit gegeben.','d|Hauptmann, wie viele Seiten haben Sie noch in diesem Heft?','u|Elf.','d|Das reicht für November. Ich fange mit den Kennzeichen an.',...(f.seite?['e|Den Dritten können Sie auslassen. Den habe ich.']:[]));
+ if(f.traded||f.versenkt)await say(f.traded?'Das Original habe ich Veit gegeben.':'Das Original liegt im See.','d|Hauptmann, wie viele Seiten haben Sie noch in diesem Heft?','u|Elf.','d|Das reicht für November. Ich fange mit den Kennzeichen an.',...(f.seite?['e|Den Dritten können Sie auslassen. Den habe ich.']:[]));
  else await say('Hier ist Doras Original. Bitte quittieren Sie ihr den Empfang.','d|Mit Datum, Herr Hauptmann. Auch wenn Sie im Augenblick noch nicht wissen, welcher Tag heute ist.');
  if(f.stiftdrin)await say('Ihr Knopf, Frau Winter. Er wurde nicht gebraucht.','d|Behalten Sie ihn. Dann haben Sie wieder etwas, das Sie mir schulden.');
  wipe();scenePic('kitchen');s.x=45;dress('j',432,372,1,1);dress('e',550,368,.94,-1);
  await say('0|Nebenan schlafen sie noch.',f.apology==='ester'?'e|Deine Berichtigung habe ich noch. Ich habe sie ein wenig gekürzt.':f.apology==='press'?'e|Die Redaktion bekommt morgen noch einen Brief von mir.':'e|Für die nächste Ausgabe der Zeitschrift habe ich schon einen Titel.','Wie viel von mir ist übrig?','e|„Der Mann am Roten See.“','Und wer hat das Bild gemacht?','e|Das steht diesmal direkt darunter.');
+ await say('e|Und die Bronze?',...(save?['Im See.','e|Ich habe sie auf vier Platten. Von allen Seiten.']:['Steckt in der Tür. Sie hält sie zu.','0|Sie fragt nicht weiter.']));
  await say('e|Übrigens, damals in dieser Küche hat Dora gefragt, ob du immer so tust, als würdest du schlafen.','Und was hast du geantwortet?','e|„Nur, wenn er bleiben möchte.“');
- f.epi=1;f.gerettet=save;drop('ledger','hook','hand','fixedHand','button','veitstift');
+ f.epi=1;f.gerettet=save;drop('ledger','hook','hand','fixedHand','button','veitstift','kante','line');
  place('kitchen',57,1);stell(['k']);S.scene('morgen');
  await say('0|Gegen sieben. Auf der Fensterbank spielt das Radio.');
  sound('ansage');await wait(1240);S.stop();S.scene('morgen-still');
@@ -85,7 +92,7 @@ function tafeln(seiten){
 async function finale(){
  const save=f.gerettet,p=(...t)=>t.map(x=>`<p>${x}</p>`).join('');
  const detail=save?'Unter Bewachung isst Niko seine erste Scheibe Brot. Die zweite schiebt er seinem Bruder hin.':'Kata legt die Brotkante neben Nikos Teller. Beim Abräumen lässt sie den Teller stehen.';
- const keep=!f.traded&&f.route==='post'?'Doras Fahrtenbuch liegt beim Hauptmann. Eine Seite davon reist in Ibros Koffer weiter.':!f.traded?'Radović hat das Fahrtenbuch und den Namen des Geldgebers aus Zadar.':f.route==='post'?'Veit fährt mit dem Buch davon. In Mostar trennt Ibro die Naht um den letzten Durchschlag auf.':'Radović kennt den Mann in Zadar. Für die Fahrten bleibt ihm nur noch Doras Gedächtnis'+(f.seite?' und eine Fotografie vom dritten November.':'.');
+ const keep=f.versenkt?f.route==='post'?'Doras Fahrtenbuch liegt im See. In Mostar trennt Ibro die Naht um den letzten Durchschlag auf.':'Doras Fahrtenbuch liegt im See. Was noch davon übrig ist, hat sie Radović in sein Heft diktiert.':!f.traded&&f.route==='post'?'Doras Fahrtenbuch liegt beim Hauptmann. Eine Seite davon reist in Ibros Koffer weiter.':!f.traded?'Radović hat das Fahrtenbuch und den Namen des Geldgebers aus Zadar.':f.route==='post'?'Veit fährt mit dem Buch davon. In Mostar trennt Ibro die Naht um den letzten Durchschlag auf.':'Radović kennt den Mann in Zadar. Für die Fahrten bleibt ihm nur noch Doras Gedächtnis'+(f.seite?' und eine Fotografie vom dritten November.':'.');
  write('end'+Number(save),true);
  await tafeln([
   {bild:'kitchen-offen',art:'links',text:`<h2>${save?'Ein Platz am Tisch':'Die zweite Hälfte'}</h2>${p(detail,keep)}`},

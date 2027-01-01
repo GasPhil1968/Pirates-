@@ -59,6 +59,28 @@ function hofBeiNacht(deckungen,ruf){
 }
 const el2=(q,t)=>{const e=one(q);if(e)e.textContent=t};
 
+/* Der Korb am Seil. In der Bö hält man fest, in der Ruhe danach gibt man Seil. Wer in der
+   Bö loslässt, dem schwingt der Korb gegen den Fels und rutscht ein Stück zurück. */
+const wind={ruhe:1900,boe:1700};
+function korbAmSeil(stufen,rufe){
+ return szeneMitTempo('korb',`<div class="tau"><i class="last${gibt('korb')?'':' form'}"${gibt('korb')?` style="background-image:url('${art('korb')}')"`:''}>${gibt('korb')?'':'<span>Korb · Bild fehlt noch</span>'}</i></div><div class="boe"></div><button id="seil"><b>Seil geben</b></button><div class="ruf" aria-live="polite"></div>`,spiel=>{
+  let hoch=0,boe=false,rest=wind.ruhe*.8,gegeben=false,schwung=0;const e=one('.eile'),tau=one('.eile .tau');
+  const wechsle=b=>{boe=b;gegeben=false;rest=b?wind.boe:wind.ruhe;e.classList.toggle('weht',b);if(b)sound('breath');el2('.eile .ruf',b?rufe.halt:rufe.gib)};
+  const gib=()=>{
+   if(!boe&&gegeben)return;
+   if(boe){schwung=1;hoch=Math.max(0,hoch-1);sound('rattle');el2('.eile .ruf',rufe.nein);spiel.fehler()}
+   else{gegeben=true;hoch++;sound('rope');if(hoch>=stufen)return spiel.ende()}
+   tau.style.setProperty('--hoch',hoch/stufen)
+  };
+  $('seil').onclick=ev=>{ev.stopPropagation();gib()};wechsle(false);tau.style.setProperty('--hoch',0);
+  return {taste:(k,noch)=>{if(!noch&&[' ','Enter','ArrowUp'].includes(k))gib()},takt(t,dt){
+   // Im ruhigen Modus wartet der Wind, bis der Spieler Seil gegeben hat.
+   if(!(gemach()&&!boe&&!gegeben))rest-=dt;if(rest<=0)wechsle(!boe);
+   schwung*=Math.pow(.9992,dt);eile.frei=!boe&&!gegeben&&rest>160;e.classList.toggle('jetzt',eile.frei);
+   tau.style.transform=`rotate(${((boe?3.4:.7)*Math.sin(t/430)+schwung*8*Math.sin(t/170)).toFixed(2)}deg)`
+  }}
+ })
+}
 /* Die Straße ohne Licht. Jemand ruft, was er sieht, ein wenig früher, als es da ist. Gelenkt
    wird mit zwei großen Flächen. rufe: [Text, freie Seite -1 links oder 1 rechts, Hindernis]. */
 const fahrt={frist:3000,pause:900};

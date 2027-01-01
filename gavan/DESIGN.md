@@ -913,7 +913,7 @@ Die Waage aus Mostar hängt am Korb, an der Winde steht „140 Kilo“. Zusammen
 
 **Einzige Lösung mit der alten Winde:** David und Irma (123), Emil und Selma (140), Dora und Else (137). Emil muss dafür sein Werkzeug zurücklassen, vier Kilo. Das ist Jures alter Trick: „Jure, 98 Kilo. Zurück, 97.“ Durchgerechnet: Ohne die vier Regeln gibt es achtzehn mögliche Reihenfolgen, mit ihnen genau eine.
 
-**Mehr Helfer oben** heben die Grenze auf 150 Kilo, dann gehen sechs Reihenfolgen. **Mit Veits Motor** sind es zwei Fahrten zu dritt bis 205 Kilo: David, Irma und Emil (204), dann Selma, Dora und Else (196).
+**Mehr Helfer oben** heben die Grenze auf 150 Kilo, dann gehen sechs Reihenfolgen. **Mit Veits Motor** sind es zwei Fahrten zu dritt bis 205 Kilo. Ein Motor braucht keinen Takt, also gehen zwei Reihenfolgen: David, Irma und Emil (204), dann Selma, Dora und Else (196), oder David, Selma und Emil (201), dann Irma, Dora und Else (199).
 
 Eine falsche Fahrt endet nicht im See. Der Korb setzt auf, die Waage zeigt die Zahl, und wer widerspricht, sagt warum. Danach kommt Niko. Sein Auftritt wird vom Text zur Szene, mit der Frage, was er gerettet haben will: das Buch, den Bruder oder sich.
 
@@ -994,20 +994,20 @@ Alle Pflichtszenen aus Abschnitt 2 kommen auf beiden Wegen vor.
 
 ### 5.4 Prüfplan
 
-Zwei Wege, zwei Enden und sieben weitere Entscheidungen ergeben zu viele Kombinationen, um alle zu spielen. Zehn Reisen genügen, damit jedes Paar von Entscheidungen mindestens einmal zusammen vorkommt. Das ist ausgerechnet, nicht geschätzt (177 Paare).
+Zwei Wege, zwei Enden und sieben weitere Entscheidungen ergeben zu viele Kombinationen, um alle zu spielen. Zehn Reisen genügen, damit jedes Paar von Entscheidungen mindestens einmal zusammen vorkommt. Das ist ausgerechnet, nicht geschätzt: `durchlauf.mjs` zählt bei jedem Lauf 141 Paare nach. Jede Reise spielt an der Schwelle beide Enden. So kommen alle zehn verschiedenen Schlusstafeln vor.
 
 | Reise | Unterwegs | Am See | Vorher entschieden |
 | --- | --- | --- | --- |
-| 1 | zu zweit, Ibro | Tausch, Riegel, Sage B | nicht angerufen, Berichtigung: Zeitung, Sead verraten, Bank: umgeblättert |
-| 2 | allein, Vuk | kein Tausch, Hand, Sage C | angerufen, Berichtigung: Ester, Sead geschützt, Bank: umgeblättert |
-| 3 | zu zweit, Vuk | kein Tausch, Riegel, Sage A | nicht angerufen, Berichtigung: Zeitung, Sead geschützt, Bank: geschwiegen |
-| 4 | allein, Ibro | Tausch, Hand, Sage A | angerufen, Berichtigung: Ester, Sead verraten, Bank: überlegt |
-| 5 | zu zweit, Ibro | Tausch, Hand, Sage C | angerufen, Berichtigung: Zeitung, Sead geschützt, Bank: geschwiegen |
-| 6 | allein, Vuk | kein Tausch, Riegel, Sage B | nicht angerufen, Berichtigung: Ester, Sead geschützt, Bank: überlegt |
-| 7 | zu zweit, Vuk | kein Tausch, Hand, Sage B | angerufen, Berichtigung: Ester, Sead verraten, Bank: geschwiegen |
-| 8 | zu zweit, Ibro | kein Tausch, Riegel, Sage C | angerufen, Berichtigung: Zeitung, Sead verraten, Bank: überlegt |
-| 9 | allein, Vuk | Tausch, Hand, Sage C | nicht angerufen, Berichtigung: Zeitung, Sead verraten, Bank: geschwiegen |
-| 10 | zu zweit, Ibro | Tausch, Riegel, Sage A | nicht angerufen, Berichtigung: Ester, Sead verraten, Bank: umgeblättert |
+| 1 | zu zweit, Ibro | Tausch, Sage B | nicht angerufen, Berichtigung: Zeitung, Sead geschützt, Bank: umgeblättert |
+| 2 | allein, Vuk | kein Tausch, Sage C | angerufen, Berichtigung: Ester, Sead geschützt, Bank: umgeblättert |
+| 3 | zu zweit, Vuk | kein Tausch, Sage A | nicht angerufen, Berichtigung: Zeitung, Sead geschützt, Bank: geschwiegen |
+| 4 | allein, Ibro | Tausch, Sage A | angerufen, Berichtigung: Ester, Sead verraten, Bank: überlegt |
+| 5 | zu zweit, Ibro | kein Tausch, Sage C | angerufen, Berichtigung: Zeitung, Sead geschützt, Bank: geschwiegen |
+| 6 | allein, Vuk | kein Tausch, Sage B | nicht angerufen, Berichtigung: Ester, Sead geschützt, Bank: überlegt |
+| 7 | zu zweit, Vuk | kein Tausch, Sage B | angerufen, Berichtigung: Ester, Sead verraten, Bank: geschwiegen |
+| 8 | zu zweit, Ibro | kein Tausch, Sage C | angerufen, Berichtigung: Zeitung, Sead verraten, Bank: überlegt |
+| 9 | allein, Vuk | Tausch, Sage C | nicht angerufen, Berichtigung: Zeitung, Sead verraten, Bank: geschwiegen |
+| 10 | zu zweit, Ibro | Tausch, Sage A | nicht angerufen, Berichtigung: Ester, Sead verraten, Bank: umgeblättert |
 
 Dazu wie bisher das wahllose Spielen mit anschließender Lösbarkeit (`sackgassen.mjs`), die alten Stände, Offline und Quelltexte. Neu kommen hinzu:
 
@@ -1208,3 +1208,22 @@ Nach jeder Phase laufen alle Prüfungen, es gibt einen Eintrag in `CHANGELOG.md`
 | 3.7 Musik | spielt | einmal beim Betreten, dann frühestens nach einer Dreiviertelminute wieder | Eine Schleife würde den Raumklang zudecken. |
 | 3.6 Reisekarte | gemalte Karte, auch im Epilog | Schon vor Phase 4 gebaut, mit angedeuteter Küste bis zum gemalten Bild. Sarajevo hat einen eigenen Stadtplan. | Drei der sieben Kapitel spielen in Sarajevo, auf der Landkarte stünde die Linie still. |
 | 2.9 Drei Angebote | nur Ester spricht | Dora, Kata, Vuk, David und Niko haben je einen Satz | Sie stehen im Raum und lassen sich ansprechen. |
+| 4.1 Rückblende | Schritt 3 im Juli | 14. August 1937, mit einem Zettel von K. V. | Die Grabung ist da vorbei, der Aufsatz geht in Satz. |
+| 4.2 Kontor | ein Kopierbuch | zwei Fassungen des Raums, je nach Anruf | wie in der Tabelle dort, als zwei Zustände desselben Bildes |
+| 4.2 Brücke | Seads Schlüssel | Sead kriecht auch unter die Plane und liest Veits Blatt | Auf dem Weg „Allein“ fehlt Ester. |
+| 4.3 Café | nur zusehen | dazu zwei Übergaben, die keine sind | Sonst gäbe es nichts herauszufinden. |
+| 4.3 Kreidezeichen | nur im Weg „Allein“ erwähnt | Sie sagen an jeder Station, wo Jakov stehen soll | Ester hilft auf beiden Wegen, nur anders. |
+| 4.3 Fahrt | Wahl zwischen Ibro und Vuk vor der Beschattung | danach | Erst dann weiß Jakov, wer der Mann aus Zadar ist. |
+| 4.3 Fahrt mit Vuk | eine Sperre, an der gefragt wird | Dahinter wird das Licht gelöscht, und Jakov fährt selbst | So hat jeder Weg seine Strecke ohne Licht. |
+| 4.4 Wege zwischen den Höfen | ein Relief, ein Weg | Klopfzahl, Reihenfolge und Finger, an jedem Hof eine andere Angabe | So braucht man die ganze Seite der Sage. |
+| 4.4 Falscher Weg | nur erzählt | Die Reisekarte zeichnet ihn ein und führt zurück | Man sieht, was die Nacht gekostet hat. |
+| 4.4 Das Pferd | zwei Ausgänge | dazu ein dritter: Jakov gibt es her | Wer so entscheidet, soll es dürfen. |
+| 4.5 Das letzte Brot | Brot | der letzte Zwieback | Katas Brot kommt erst mit Jakov. |
+| 4.6 Vorhof | Lichtschlitz | Ester wirft das Licht mit einer Glasplatte oder mit dem Bogen der Berichtigung, Dora mit dem Deckel ihrer Dose | je nachdem, wer draußen steht und was vorher entschieden wurde |
+| 4.6 Letzte Tür | Beschreibung von außen | David beschreibt sie von der anderen Seite | Er ist der Einzige, der dahinter etwas sieht. Darum ist alles spiegelverkehrt. |
+| 4.6 Ester am Sims | kommt mit hinunter | fährt vor den drei Fahrten wieder hinauf | Ihr Platz zählt sonst beim Gewicht mit. |
+| 4.7 Letzte Fahrt | nach der dritten ist Schluss | Niko kommt, bevor die dritte fährt | Dora steht dann noch unten, und der Korb wird gebraucht. |
+| 4.7 „Emil fährt nicht zuerst“ | nur Emil | Keiner über siebzig Kilo zuerst | Die Regel gilt dem Gewicht, nicht dem Mann. |
+| 4.8 Buch | fällt mit der Bronzehand | nur ohne Sead. Hält er das Führungsseil, fällt allein die Bronze. | wie in der Tabelle dort |
+| 4.8 Kata | Jakov sagt es ihr | Er sagt es mit einem Wort: „Kleiner.“ | So hat Niko ihn zuletzt gerufen. |
+| 4.9 Korb | halten und nachgeben | drei Züge, wenn Sead hilft, sonst fünf | Wer ihn geschützt hat, soll es merken. |

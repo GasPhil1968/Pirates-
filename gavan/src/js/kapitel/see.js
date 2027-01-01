@@ -14,14 +14,15 @@ async function hillStart(){
  for(const k of Object.keys(fassungen))erzaehlt(k);
  note('5. April. Vom Hühnerstall ist nichts übrig. Vor dem Schacht steht Dr. Konrad Veit, mein alter Dozent aus Wien. Er trägt noch denselben Anzug.');
  sound('knock');
- await say('v|Herr Soldo. Ist das meine Ausgabe von Mommsen unter Ihrem Arm?','Brot. Die Ausgabe haben Sie mir nie geliehen.','v|Sie hatten meine Ausgabe von Plinius noch zwei Jahre nach dem Examen.','e|Hat es da eben geklopft?','v|Hier klopft es seit gestern Abend, Herr Soldo.','Das war Frau Altaracs Frage.','v|Und eine sehr gute, Herr Soldo.','Und Sie stehen seit gestern hier?','v|Ich stehe hier, weil ich auf Sie warte.');
+ await say('v|Herr Soldo. Ist das meine Ausgabe von Mommsen unter Ihrem Arm?','Brot. Die Ausgabe haben Sie mir nie geliehen.','v|Sie hatten meine Ausgabe von Plinius noch zwei Jahre nach dem Examen.','e|Hat es da eben geklopft?','v|Hier klopft es seit gestern Abend, Herr Soldo. Alle dreißig Minuten.','Das war Frau Altaracs Frage.','v|Und eine sehr gute, Herr Soldo.','Und Sie stehen seit gestern hier?','v|Ich stehe hier, weil ich auf Sie warte.');
 }
 function hillQuestion(){
  if(f.epi>1)return ['Was bleibt zu tun?','Schließe die Tür zum Hof.','Es zieht.'];
  if(f.epi)return ['Was kann ich Ester anbieten?','Sprich mit Ester und frage sie, was sie braucht.','In Mostar habe ich sie das schon einmal gefragt.'];
- if(s.room==='threshold')return ['Wem öffne ich die Tür?',null,'Hier gibt es keine richtige Antwort. Beide Entscheidungen haben Folgen.'];
+ if(['vorhof','sommerhof','winterhof','backstube'].includes(s.room)||f.draussen&&s.room==='lake')return gavanQuestion();
+ if(s.room==='threshold')return ['Wem öffne ich die Tür?',null,'Hier gibt es keine richtige Antwort. Beide Wege kosten etwas. Sieh dir beide an, bevor du einen nimmst.'];
  if(s.room==='ruin'){
-  if(!f.dora)return ['Wer ist noch unter der Mauer?','Horche am verschütteten Eingang.','Die Antwort kann nur aus dem Inneren kommen.'];
+  if(!f.dora)return ['Wer ist unter der Mauer?','Horche am verschütteten Eingang.','Die Antwort kann nur aus dem Inneren kommen.'];
   if(f.rig)return ['Wer bleibt oben?','Sprich mit Ester über den Abstieg.','Einer muss für die Menschen unten erreichbar sein.'];
   if(got('pin'))return ['Kann die alte Winde sechs Menschen tragen?','Setze den Achsstift an der Seilwinde ein.','Die Sperrklinke schwingt frei und die Achse fehlt.'];
   if(!f.deal&&!f.triedWinch)return ['Was ist Veit sein guter Name wert?','Sprich mit Veit. Du kannst sein Angebot ohne Nachteil für die Rettung ablehnen. Wenn du handelst, bitte um nichts und habe es nie eilig: Er braucht das Buch dringender als du den Motor.','Seine Maschine läuft schon seit einer Stunde. Er wartet auf etwas.'];
@@ -52,13 +53,14 @@ function hillCombine(a,b){
  if(both('parcel','hand'))return say('Die Kruste sieht noch genau aus wie zu Hause. Meine Finger hinterlassen kleine dunkle Spuren darin.');
 }
 async function signalDora(){
- if(!f.dora)await say('Da. Dreimal kurz, direkt unter mir. Ich klopfe zurück.');
- sound('knock');
- if(f.dora)return say('d|Grüßen Sie Ester von ihrem Vetter. Er sagt, wenn ihm einer auf den gesunden Fuß tritt, spürt er den anderen kaum noch.','e|Sag ihm, ich tue ihm mit dem größten Vergnügen den Gefallen.');
- f.dora=true;
- await say('Hier oben ist Jakov Soldo!','d|Das ist jetzt aber ein weiter Weg, um die Miete vorbeizubringen.','Frau Winter. Wie viele können Sie hören?','d|Fünf schnarchen. Ich führe Buch.','e|David?','d|Macht am meisten Krach. Sein Fuß hat die Farbe einer Pflaume.','k|Ester? Ich kann das erklären.','e|Später.');
- await say('d|Ich habe Ihren Bruder an der Stimme erkannt. Er schrie, der Eingang sei frei. Dann kam uns die halbe Treppe entgegen.','Und wo sitzen Sie genau?','d|Unter dem Stall. Durch die Türritze sehe ich den See. Es ist eine sehr schöne Aussicht. Ich teile sie mit einem toten Huhn.');
- note('Dora, David, das Ehepaar und die beiden Schwestern leben. Bei der Sprengung war Niko am Eingang. Ihre Tür liegt über dem See.');
+ if(f.dora)return say('x|David lässt ausrichten, wenn ihm einer auf den gesunden Fuß tritt, spürt er den anderen kaum noch.','e|Sag ihm, ich tue ihm mit dem größten Vergnügen den Gefallen.');
+ await say('Da. Dreimal kurz, weit unten und viel zu weit links. Ich klopfe zurück.');
+ sound('knock');await wait(settings.fast?80:900);sound('pfiffe',{x:46});
+ await say('0|Es klopft nicht. Es pfeift. Zweimal, direkt unter meinen Sohlen.');
+ f.dora=true;sound('pfiffe',{x:62});
+ await say('0|Ester ist schon auf den Knien. Sie pfeift zurück.','e|David?','k|Ester? Ich kann das erklären.','e|Später.','Wie viele seid ihr?','w|Fünf. Seit neunzehn Uhr zweiunddreißig.','Und Frau Winter?','s|Sie ist durch den Gang hinter dem Ofen.','i|Danach war es kein Gang mehr.','k|Sie sitzt an einer Tür über dem See. Jede halbe Stunde klopft sie dreimal, und dann pfeife ich.');
+ await say('Was war gestern Abend?','k|Oben hat einer gerufen, der Eingang ist frei. Er klang wie du, nur fröhlicher.','Mein Bruder.','0|Unten sagt eine Weile niemand etwas.','e|Und dein Fuß?','k|Nicht der Rede wert.','x|Er hat die Farbe einer Pflaume.');
+ note('David, Emil, Else, Selma und Irma sitzen unter dem Hühnerstall. Dora ist durch einen Gang weitergekommen und wartet hinter einer Tür über dem See. Bei der Sprengung war Niko am Eingang.');
 }
 function readyRig(deal){
  f.deal=true;f.traded=deal;f.rig=true;take('line');if(!got('hook'))take('hook');
@@ -70,6 +72,7 @@ async function bargain(k){
  if(!f.dora)return say('v|Herr Soldo, im Bericht wird stehen, der Hang sei von selbst abgerutscht. Das ist bei diesem Gestein fast schon eine Gewissheit.','Sie haben Ihre Berichte immer gern vor der Grabung geschrieben.');
  if(!f.heard){
   f.heard=true;
+  if(f.pfloecke)await say('v|Mein zweiter Wagen ist seit gestern überfällig. Jemand hat die Markierung entfernt.','Der Wind.','v|Drei Pflöcke, Herr Soldo. Das ist ein sehr ordentlicher Wind.');
   await say('v|Ich habe den Motor, den Korb und zwei ausgeruhte Männer. Frau Winter hat Ihrer Mutter ein rotes Buch anvertraut.','Im Buch stehen Ihre Zahlungen. Für Erz haben Sie einen recht hohen Benzinverbrauch.','v|Die Abwehr will bei unserer Ankunft volle Tanks. Ihr Bruder hat der Ustaša dieselben Wagen für denselben Morgen versprochen.','Hat Berlin schon vom zweiten Geschäft erfahren?','v|Ich schätze sehr an Ihnen, dass man eine Frage selten zu Ende stellen muss.');
   note('Veit hat für die deutsche Abwehr Treibstoff und Lastwagen gekauft. Für dieselben Wagen ließ Niko die Ustaša bezahlen. Veit fürchtet den eigenen Bericht nach Berlin.');
  }
@@ -246,8 +249,8 @@ async function doorVoice(k){
  if(!f.anchor)return say('Unter meinem Absatz löst sich der Kies. Ich höre ihn noch springen, als ich schon wieder mit dem Rücken an der Wand stehe.','Ohne Seil gehe ich hier keinen Schritt weiter.');
  if(!f.sign){
   f.sign=true;sound('knock');
-  await say('Frau Winter?','d|Sie klingen ja noch heiserer als bei Ihrer ersten Prüfung.','Das ist die Tür.','d|Damals haben Sie gesagt, es wären die Mandeln.','Was macht David?','d|Er hat gerade zum dritten Mal gefragt, ob ich es auch rieche. Kümmel. Er hält es für ein schlechtes Zeichen, wenn man schon anfängt, von Brot zu träumen.');
-  note('Dora sitzt direkt hinter der Tür. Durch den Spalt passt eine flache Hand. David glaubt, er träumt von Katas Küche.');
+  await say('Frau Winter?','d|Sie klingen ja noch heiserer als bei Ihrer ersten Prüfung.','Das ist die Tür.','d|Damals haben Sie gesagt, es wären die Mandeln.','Sind Sie allein?','d|Seit gestern Abend. Ich klopfe, David pfeift. So haben wir es ausgemacht.','Geht die Tür von innen auf?','d|Sie hat eine Mulde für eine Hand. Meine lag schon oft genug darin. Ich glaube, sie will zwei.','d|Und ich bilde mir Kümmel ein. Das ist vermutlich kein gutes Zeichen.');
+  note('Dora sitzt allein hinter der Tür am See. Durch den Spalt passt eine flache Hand. Sie glaubt, sie bildet sich Katas Küche ein.');
   if(!k)return;
  }
  if(k==='parcel'&&!f.fed){
@@ -256,16 +259,14 @@ async function doorVoice(k){
   await say('Ein Messingknopf. Der ist bis an meine Stiefel gerollt.','d|Den ziehe ich Ihnen von der Kaution ab.','Ich habe nie eine bezahlt.','d|Stimmt. Was meinen Sie, wie oft ich an Sie gedacht habe?');
   note('Als Dora das Brot durch die Fuge zog, sprang ihr ein Knopf vom Ärmel. Ein kleiner Anker, darunter ihre Initialen.');
   sound('bread');
-  await say('0|Drinnen wird geteilt. Dora ruft auf wie aus einem Kassenbuch.','d|Blumau, Selma.','s|Aus Graz. Die letzten zwei Jahre waren wir aus Wien.','d|Blumau, Irma.','i|Ich bin die andere. Wir haben im Chor gesungen, bis er uns abbestellt hat. Seitdem üben wir unterwegs.',
-   'd|Lichtenau, Emil.','w|Uhrmacher. Zweiter Bezirk. Ihre Armbanduhr geht vier Minuten nach, Herr Doktor. Ich höre das bis hierher.','d|Lichtenau, Else.','x|Mein Mann stellt immer nur sich vor. Ich habe den Schlüssel von unserer Wohnung noch. Ich will nur, dass das jemand weiß.',
-   'k|Wer hungrig ist, komme und esse.','d|Das sagt man erst nächsten Freitag.','k|Ich übe.');
-  note('Selma und Irma Blumau aus Graz. Emil und Else Lichtenau aus Wien. Dora Winter. David. Ich habe die Namen zweimal nachgelesen.');
+  await say('0|Drinnen knistert Papier. Dann bricht etwas, sechsmal.','Meine Mutter hat Kerben geschnitten.','d|Sechs. Das gibt sieben Stücke. Ihre Mutter kann rechnen.','Essen Sie etwas.','d|Wenn alle da sind.');
+  note('Sechs Kerben, sieben Stücke. Dora hat noch keins davon gegessen.');
   await say('d|Sagen Sie Frau Altarac, in Split ist ein Zimmer bezahlt. Ich bekomme das Geld nicht zurück.','Das müssen Sie ihr selbst sagen.','d|Ich sage es seit Februar.');
   return;
  }
  if(k==='hook')return say('d|Ach, der Schlangenkopf. Ihre Mutter hat mich damit einmal sehr bestimmt auf einen Fleck auf dem Tischtuch hingewiesen.');
- if(f.fed)return say('d|Ich habe jedem seinen Anteil gegeben. Ein Stück ist übrig.','Meine Mutter hat doch nur sechs Kerben geschnitten.','d|Ja. Ich kann teilen.');
- return say('Ich höre sie da drinnen verhandeln, ob ein eingebildeter Laib für sechs reicht.');
+ if(f.fed)return say('d|Sieben Stücke. Ich habe sie eingeschlagen und zähle sie trotzdem jede Viertelstunde.','Für wen ist das siebte?','d|Das weiß ich, wenn er klopft.');
+ return say('0|Auf der anderen Seite riecht jemand an einer Ritze.');
 }
 async function stoneDoor(k){
  if(!f.anchor)return say('Vor der Tür wird der Sims schmaler als mein Schuh. In der Tiefe spiegelt sich ein sehr kleiner Mann mit einer sehr großen Angst.','Zuerst muss ich irgendwo festgebunden sein.');
@@ -278,9 +279,10 @@ async function stoneDoor(k){
  const r=await stelleHand({titel:'Die Mulde im Beschlag',text:`Fünf Finger tief im Metall. Darüber ist ${zeichen} eingeschlagen.`,relief:fassungen[relief('tuer')][2],gelenk:0,
   pruefe:(finger,gelenk)=>haltlos(krumm('tuer'),finger)||(gelenk===2?'':'Die Finger sitzen. Das Gelenk sträubt sich, als stünde ich auf der falschen Seite.')});
  if(!r)return say('Ich ziehe sie wieder heraus. Unter mir ist sehr viel Luft.');
- await rescue();
+ await torAuf();
 }
 function lake(){
+ if(f.draussen)return sims();
  hot('anchor','Eisenring',0,0,0,0,0,'Anfassen',async k=>{
   if(f.anchor)return say('Die Schlinge trägt. In meinem Rücken höre ich den Ring leise singen.');
   if(k!=='line')return say('Bis zum Anschlag im Fels. In die Mauer hat jemand „Jure, 98 Kilo“ geritzt. Darunter, in derselben Schrift, „Zurück, 97“.','Jure. Mamas Milchmann hat also hier gearbeitet. Daher kannte er den Weg unter den Stall.');
@@ -289,15 +291,4 @@ function lake(){
  },()=>f.anchor?'Das Seil steht stramm.':'Blank gescheuertes Eisen. Einzelne Hanffasern haben sich im Rost verfangen.','line hook');
  hot('gap','Spalt unter der Tür',0,0,0,0,0,'Horchen',doorVoice,'Ein schmaler Spalt zwischen Fels und Holz. Durch den Staub streicht ein Luftzug.','parcel hook');
  hot('lock','Bronzebeschlag',0,0,0,0,0,'Drücken',stoneDoor,()=>`Die Vertiefung hat fünf Finger. Darüber ist ${besieh('tuer','Über der Tür am See')} eingeschlagen. Nur am Handgelenk ist die Bronze heller.`,'hand fixedHand button hook');
-}
-async function rescue(){
- drop('fixedHand');sound('lock');wipe('flash');
- await say('Das Gelenk gibt nach. Und jetzt macht jemand von der anderen Seite mit.','d|Da sind Sie ja.','Das war die längste Sperrstunde seit Wien.','d|Ach, Gott sei Dank. David hat mir die ganze Zeit Angst gemacht, Sie wären inzwischen erwachsen.');
- await montage([clip('ruin',f.traded?'motor':'winch','Die erste Fahrt','Als David aus dem Korb steigt, bekommt Ester zuerst seinen Schuh in die Arme. Dann ihren Vetter.',4300),clip('lake','rope','Die zweite Fahrt','Selma und Irma singen auf dem Weg nach oben. Emil, der mit Else und Dora noch wartet, summt die zweite Stimme mit.',4500),clip('ruin','rope','Die dritte Fahrt','Emil und Else kommen oben an. Hinter den Männern an der Winde taucht Niko auf. Er springt in den leeren Korb.',4100)]);
- place('lake',29,1);dress('d',449,337,.95,-1);dress('n',615,302,1.03,-1);
- await say('n|Wenn du wüsstest, wie viel leichter du als Kind zu finden warst.','Wie hast du die sechs gefunden?','n|Jures Milchwagen steht seit Donnerstag bei mir im Hof. Zwischen den Kannen lag Mamas Kümmelbrot.','Du hast die Treppe gesprengt, Niko.','n|Ich habe gesagt, sie sollen warten, bis alle draußen sind.','d|Das haben Sie. Und gleich darauf haben Sie gesagt, dass der Wagen nicht mehr lange warten kann.');
- await say('n|Das rote Buch, Jakove. Wir haben noch Zeit.',f.traded?'Das Buch ist bei Veit. Seit einer Stunde schon.':'Du wirst dich diesmal an die Zahlen erinnern müssen.','n|Weißt du, was ein Semester in Wien kostet?',f.cow?'Eine Kuh. Ich weiß es seit Dienstag.':'Du hast jede Quittung aufgehoben, nicht wahr?');
- sound('rope');await say('d|Ihre Hand, Herr Soldo!','Niko, das ist mein Seil!','n|Dann bleib, wo du bist.');
- await montage([clip('lake','collapse','Am Felsentor','Die Klinge trennt das Seil. Jakov taumelt durch die Tür. Unter Nikos Schuh bricht der Sims ab. Dora bekommt Jakovs Jacke zu fassen.',4200),clip('vision','camera','Glasplatte Nr. 2','Jenseits der Schwelle eine Hand. Jetzt erkennt Jakov auch den schiefen kleinen Finger.',4000)]);
- place('threshold',50,1);note('Fünf sind oben. Dora hält mich an der Jacke fest. Mein Bruder hängt am Rand der Schwelle.');await say('n|Kleiner?','Zum letzten Mal hat er mich so genannt, als er mich auf den Zug nach Wien gesetzt hat.','n|Ich kann dich nicht sehen.');markers=true;
 }

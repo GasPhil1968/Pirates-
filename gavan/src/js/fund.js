@@ -32,7 +32,12 @@ const andereWege={
  zug:[7,'Der Luftzug im Keller: Flamme oder Feder.',2],
  pfloecke:[7,'Drei Pflöcke, die keiner mehr findet.',1],
  achse:[8,'Der Achsstift: Prüfung oder Motor.',2],
- gelenk:[8,'Das Gelenk: Doras Knopf oder Veits Stift.',2]
+ gelenk:[8,'Das Gelenk: Doras Knopf oder Veits Stift.',2],
+ vorhof:[8,'Die Rückwand: Licht oder eine Stimme.',2],
+ siebte:[8,'Der siebte Platz: Sonne oder Fingerspitzen.',2],
+ kalk:[8,'Unter dem Kalk: Katas Haken oder eine Stimme.',2],
+ letzte:[8,'Die letzte Tür: Davids Hand oder Emils Daumen.',2],
+ korb:[8,'Der Korb: drei Fahrten oder zwei.',2]
 };
 function weg(k,wie){
  const alle=read('wege',{})||{},alt=alle[k]||[];if(alt.includes(wie))return;

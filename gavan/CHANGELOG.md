@@ -1,6 +1,6 @@
 # Gavans letzter Gast · Änderungen
 
-Stand: V5 in Arbeit. Die Phasen 1 bis 4 sind fertig und geprüft. Phase 5 und 6 sind in [DESIGN.md](DESIGN.md) freigegeben und werden jetzt gebaut.
+Stand: V5 in Arbeit. Die Phasen 1 bis 5 sind fertig und geprüft. Es fehlt Phase 6, der Abschluss.
 
 ## Grundlage
 
@@ -135,6 +135,24 @@ Stand in Git: Markierung `gavan-v5-phase4`, siehe [Noch offen](#noch-offen)
 - **Fundpunkte** (`fund.js`): Das Feldbuch zählt auf einer eigenen Seite 21 andere Wege über alle Spielstände hinweg und sagt, wie viele je Kapitel noch offen sind.
 - **Zweite Lösung am See:** Wer mit Veit richtig handelt, bekommt den Gelenkstift zurück. Dann braucht die Hand Doras Knopf nicht.
 - **Kapitelmenü:** Der Auftakt steht als eigener Eintrag vor Kapitel I.
+
+## Phase 5 · Neue Inhalte
+
+Stand in Git: Markierung `gavan-v5-phase5`, siehe [Noch offen](#noch-offen)
+
+- **Acht Kapitel statt sieben.** Neu ist VII „Drei leere Höfe“, der Fußweg über den Zavelim. Der See ist jetzt Kapitel VIII. Spielstände haben das Format 3, ältere öffnen sich am Anfang ihres Kapitels.
+- **Zwei Wege ab dem Bahnhof Sarajevo:** Entweder fahren Jakov und Ester zusammen, oder Ester schlägt vor, allein vorzufahren. Mostar, Split und die Ankunft in Roško Polje spielen sich dann anders. Ab Kapitel VII gehen sie gemeinsam.
+- **Mostar** (`mostar-orte.js`): Nikos Kontor in zwei Zuständen, der Tabakladen, die Brücke mit Sead und Veits Blatt im Schatten. Niko tritt schon hier selbst auf. Was Jakov ihm vorlügt, hält er ihm am See vor.
+- **Split** (`split-orte.js`): das Café an der Riva, die Beschattung über vier Stationen und das gelegte falsche Kuvert. Ob der Durchschlag an Ibro oder an Vuk geht, entscheidet über die Nachtfahrt und darüber, wer am See steht.
+- **Rückblende 1937** (`grabung.js`): das Huhn im Förderkorb, die zwei Finger am Relief und der Korrekturbogen. Den Strich durch Esters Namen zieht der Spieler selbst.
+- **Kapitel VII** (`hoefe.js`): der gedeckte Tisch, das Pferd in der Stube, der Grenzstein. Jeder Hof zeigt ein Zeichen, und die Sage sagt, wohin es weist. Wer sich verläuft, steht am Morgen wieder am selben Hof.
+- **Zwischenspiel im Keller** (`keller.js`): Der Spieler ist David. Fünf Stimmen, ein Zwieback, eine Kerze, ein Luftzug.
+- **Gavans Höfe** (`gavan.js`): Vorhof, Sommerhof, Winterhof und die letzte Tür. Jakov arbeitet innen, draußen hilft Ester, oder Dora, wenn Veits Motor läuft. Jeder Raum hat zwei Lösungen.
+- **Die Rettung** (`rettung.js`): Korb, Waage und sechs Menschen mit verschiedenem Gewicht. Jede falsche Fahrt bekommt einen Widerspruch mit Grund. Mit der alten Winde geht genau eine Reihenfolge, mit den Bergleuten gehen sechs, mit dem Motor zwei.
+- **Niko am See** ist ein Gespräch statt einer Tafel. Jakov fragt ihn, was er hier retten will: das Buch, den Bruder oder sich selbst.
+- **Die Wahl an der Schwelle kostet etwas.** Wer die Hand nimmt, verliert die Bronzehand, und ohne Seads Hilfe auch Doras Buch. Wer den Riegel schiebt, sagt es seiner Mutter selbst. Wer oben hilft, hängt an Berichtigung, Sead, Durchschlag und dem Handel mit Veit.
+- **Drei Szenen mit Tempo** (`eile.js`): Flucht aus dem Fuhrhof, Fahrt ohne Licht, der Korb am Seil. Ein Fehlschlag setzt sofort neu an. In den Einstellungen gibt es dafür den ruhigen Modus ohne Zeitgrenze.
+- **Neue Räume** haben bis zum gemalten Bild einen beschrifteten Platzhalter aus vorhandenem Material.
 
 ## Demo mit Kapitel I
 

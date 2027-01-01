@@ -34,7 +34,7 @@ function male(e,k){
  st.transform=v?.spiegel?'scaleX(-1)':''
 }
 /* Ein Raum kann mehrere Bilder haben. Katas Küche ist am Morgen des 6. April eine andere. */
-const ansicht=r=>r==='saal'?saalBild():r==='kontor'&&f?.warned?'kontor-leer':r==='tischhof'&&f?.abend?'tischhof-abend':r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
+const ansicht=r=>r==='saal'?saalBild():r==='kontor'&&f?.warned?'kontor-leer':r==='tischhof'&&f?.abend?'tischhof-abend':r==='backstube'?'keller-offen':r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
 /* Tauscht nur das gemalte Bild samt den Kulissen davor. Wer im Raum steht, bleibt. */
 function kulisse(k){
  gemalt=k;male($('painting'),k);belebe(k);

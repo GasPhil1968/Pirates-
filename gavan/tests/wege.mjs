@@ -364,6 +364,8 @@ function saeule(z,w){
  const wie=w.pruefung==='abbruch'&&w.geprueft?'glatt':w.pruefung||'glatt';w.geprueft=true;
  return {raum:'ruin',ziel:'Dr. Konrad Veit',ant:[/Fragen an mich/,...pruefungen[wie]]}
 }
+/* Fahrten, denen jemand widersprechen muss: zu schwer, zu wenige, Dora zu früh, Emil zuerst. */
+const verladen=f=>f.traded?[['d','k','s'],['k','s']]:(f.fahrten||[]).length?[['d','x'],['s','x']]:[['k'],['w','x'],['d','k'],['k','w'],['i','s'],['k','s']];
 function see(z,w){
  const f=z.f;
  if(z.room==='kitchen'){
@@ -381,6 +383,29 @@ function see(z,w){
   }
   return {raum:'ruin',ziel:'Ester Altarac'}
  }
+ const g=z.gavan,wand=f.traded?'Dora':'Ester';
+ if(z.room==='vorhof'){
+  if(f.vorhof)return {ziel:'Innere Tür'};
+  if(w.vorhof==='ruf'){if(einmal(w,'vorhofruf'))return {ziel:'Lichtschlitz',ant:[/auch ein Zeichen/]}}
+  else{if(!f.hell)return {ziel:'Lichtschlitz',ant:[/Licht/]};if(einmal(w,'vorhofwand'))return {ziel:'Rückwand'}}
+  return {ziel:'Klopfstein',ant:[w.verklopfen&&einmal(w,'verklopft')?(g.klopf-1)%3:g.klopf-2]}
+ }
+ if(z.room==='sommerhof'){
+  if(f.sommer)return {ziel:'Durchgang'};
+  if(w.siebte!=='finger'&&!f.strahl)return {ziel:'Lichtschlitz',ant:[/loser Stein/]};
+  return {ziel:'Steintisch',mit:w.brotMit?'kante':null,ant:[{mulde:g.siebte,vorher:w.siebte==='finger'?[(g.siebte+1)%7,(g.siebte+6)%7]:[]}]}
+ }
+ if(z.room==='winterhof'){
+  if(!f.winter){
+   if(einmal(w,'kalk'))return w.kalk==='ruf'?{ziel:'Rad hinter dem Gitter',ant:[/über dem Rad/]}:{ziel:'Steinfeld unter Kalk',mit:'hook'};
+   let zug=g.zug;if(w.rueckwaerts&&f.wasser!==1&&einmal(w,'rueck'+(f.wasser||0)))zug=zug==='innen'?'aussen':'innen';
+   return zug==='innen'?{ziel:'Schieber mit Stern'}:{ziel:'Rad hinter dem Gitter',ant:[zug==='beide'?/Auf drei/:/^Dreh/]}
+  }
+  if(!f.david||einmal(w,'letzte'))return {ziel:'Letzte Tür',ant:f.david?[w.letzte==='emil'?/ein Zeichen/:/Wie liegt die Hand/]:[]};
+  return {ziel:'Letzte Tür',mit:'fixedHand',ant:[w.falscheHand&&einmal(w,'falsch2')?{hand:[1,0,0,0,0],gelenk:2,falsch:true}:{hand:g.krumm,gelenk:0}]}
+ }
+ if(z.room==='backstube')return f.stuetze?{ziel:'Steintür'}:{ziel:'David Altarac'};
+ if(z.room==='lake'&&f.draussen)return {ziel:'Förderkorb',ant:g.korb.length>1?[{korb:g.korb[0],vorher:w.verladen&&einmal(w,'verladen'+g.korb.length)?verladen(f):[]}]:[w.niko8??0]};
  if(z.room==='lake'){
   if(!f.anchor)return {raum:'lake',ziel:'Eisenring',mit:'line'};
   if(!f.sign&&!w.brotZuerst)return {raum:'lake',ziel:'Spalt unter der Tür'};

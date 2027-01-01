@@ -75,8 +75,8 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`winterhof`](#winterhof--gavans-winterhof) | Hintergrund | 5 | `winterhof-wasser` | nötig |
 | [`schacht`](#schacht--der-korb-am-seil) | Hintergrund | 5 | `korb` | nötig |
 | [`ruin-motor`](#ruin-motor--veits-motorwinde) | Überlagerung | 3 |  | nötig |
-| [`kopf-sead`](#phase-5-figuren), `kopf-bote`, `kopf-vuksmann`, `kopf-junge`, `kopf-korporal` | Köpfe | 5 |  | nötig |
-| [`figur-sead`](#phase-5-figuren), `figur-bote`, `figur-vuksmann`, `figur-junge`, `figur-korporal`, `figur-bergleute` | Figuren | 5 |  | nötig |
+| [`kopf-sead`](#phase-5-figuren), `kopf-bote`, `kopf-vuksmann`, `kopf-junge`, `kopf-korporal`, `kopf-bergleute` | Köpfe | 5 |  | nötig |
+| [`figur-sead`](#phase-5-figuren), `figur-bote`, `figur-vuksmann`, `figur-junge`, `figur-korporal` | Figuren | 5 |  | nötig |
 | [`figur-selma`](#phase-5-figuren), `figur-irma`, `figur-emil`, `figur-else`, `figur-pferd` | Figuren | 5 |  | nötig |
 | [`hand-jakov`](#hand-jakov-hand-jakov-zu--jakovs-eigene-hand), `hand-jakov-zu` | Einzelbild | 5 |  | schöner mit |
 | [`figur-1937`](#phase-5-figuren) | Figuren | 5 |  | schöner mit |
@@ -508,7 +508,7 @@ DESIGN 4.6.
 - **Palette:** #0f1a2b #23415a #3f6f86 #8aa9b4 #d7dfe0
 - **Begehbar:** beide Seiten der Rinne und die Platte. Umriss (60,530) (100,410) (240,310) (400,256) (590,252) (770,308) (890,420) (930,530). Ausgespart: Rinne hinten (520,256) (560,256) (540,390) (471,390); Rinne vorn (455,434) (534,434) (520,528) (420,528). Eine Figur ist 120 hoch, wenn sie bei y 250 steht, und 262 bei y 530.
 - **Verdeckt:** der Schieber links.
-- **Zustände:** `winterhof` (Rinne trocken) · Überlagerung `winterhof-wasser` (Wasser in der Rinne, bis knapp unter die Platte).
+- **Zustände:** `winterhof` (Rinne trocken) · Überlagerung `winterhof-wasser` (Wasser in der Rinne, bis knapp unter die Platte). Die beiden niedrigeren Wasserstände macht der Code daraus.
 - **Vorlage:** `lake`. **Bis dahin:** gespiegelter Ausschnitt aus `court`, blau.
 
 ### `schacht` · Der Korb am Seil
@@ -522,7 +522,7 @@ Kapitel VIII, die drei Fahrten. DESIGN 4.7 und 4.9.
 - **Palette:** #1d2a4f #2b2848 #543c5b #c57f6b #e79a74
 - **Begehbar:** nichts.
 - **Zustände:** keine.
-- **Dazu `korb`:** geflochtener Förderkorb für zwei Personen, an drei Ketten, darüber eine Hängewaage mit leerem weißem Zifferblatt. 1024 × 1024, durchsichtig. Zeiger und Seil zeichnet der Code.
+- **Dazu `korb`:** geflochtener Förderkorb für zwei Personen, leer, an drei Ketten, die oben in einem Ring zusammenlaufen. 1024 × 1024, durchsichtig, der Ring mittig am oberen Rand, der Boden unten bündig. Dasselbe Bild steht auf dem Sims (rund 94 Pixel breit bei x 196, y 360), hängt am Seil und erscheint im Fenster mit der Waage. Seil und Waage zeichnet der Code.
 - **Vorlage:** `lake`. **Bis dahin:** Ausschnitt daraus, der Korb als Umriss.
 
 ### `ruin-motor` · Veits Motorwinde
@@ -543,7 +543,7 @@ Vorlage für alle: `townSprites` und `npcs`, für die Köpfe `cast`. **Bis dahin
 | `figur-vuksmann`, `kopf-vuksmann` | Vuks Mann, Mitte vierzig | Brauner Anzug, an den Ellbogen blank. Man sieht ihn erst beim zweiten Mal. | sitzt und liest Zeitung · sitzt, die Zeitung gesenkt |
 | `figur-junge`, `kopf-junge` | Der Junge vom zweiten Hof, zehn | Weste vom Vater, bis an die Knie. Kurz geschorenes Haar, Strohhalme am Ärmel. | hält ein Halfter · spricht |
 | `figur-korporal`, `kopf-korporal` | Korporal, um die vierzig | Müde, unrasiert, freundlich. Uniform des jugoslawischen Heeres 1941. Für Farbe und Schnitt habe ich keinen Beleg gefunden, bitte nach einem Foto malen. Abzeichen nur angedeutet. | steht mit Notizbuch · spricht |
-| `figur-bergleute` | Zwei Bergleute, Mitte vierzig und Anfang dreißig | Staubige Jacken, Karbidlampen am Gürtel. Einer hat eine zusammengefaltete Zeitung in der Tasche. | beide stehen · beide kurbeln. Felder hier 640 × 512. |
+| `kopf-bergleute` | Zwei Bergleute, Mitte vierzig und Anfang dreißig | Beide auf einem Bild, der Jüngere halb hinter dem Älteren. Staubige Jacken, Karbidlampen am Helm, einer hält eine gefaltete Zeitung. | keine Figur nötig, sie stehen oben am Schacht und sind nur zu hören |
 | `figur-selma`, `figur-irma` | Die Schwestern Blumau | wie ihre Köpfe, feste Schuhe, jede mit einer Tasche | steht · spricht · sitzt |
 | `figur-emil`, `figur-else` | Das Ehepaar Lichtenau | wie ihre Köpfe. Er hält eine Taschenuhr, sie den Schlüssel. | steht · spricht · sitzt |
 | `figur-pferd` | Das Pferd im zweiten Hof | Kleines, kräftiges Bergpferd, dunkelbraun, Winterfell, Halfter | unruhig, Kopf hoch · ruhig, ein Tuch über den Augen. Felder hier 640 × 512. |

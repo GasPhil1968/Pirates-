@@ -367,6 +367,10 @@ space('tischhof','Erster Hof','wood','Ein leeres Haus. Der Wind sucht die Ritzen
 space('pferdehof','Zweiter Hof','wood','Stroh, ein schwerer Atem, draußen Fliegen.',.08,['air',-5,.8,.3],['insects',-15,.9,-.3],['wind',-13,.8,.2]);
 space('grenzhof','Dritter Hof','rock','Offener Himmel, der Berg kühlt ab.',.2,['wind',-3,.82,.24],['insects',-12,.9,-.3]);
 space('keller','Die alte Backstube','stone','Tief unter dem Stall. Putz rieselt, sonst nichts.',.26,['drip',-10,.84,.4],['air',-9,.7,-.2]);
+space('vorhof','Gavans Vorhof','stone','Hoher Fels. Draußen Wind, drinnen nur der eigene Schritt.',.3,['air',-5,.74,-.3],['wind',-10,.7,-.45]);
+space('sommerhof','Gavans Sommerhof','stone','Warmer Stein. Es ist so still, dass man den Staub hört.',.22,['air',-8,.9,.2],['insects',-17,.9,-.5]);
+space('winterhof','Gavans Winterhof','stone','Kalte Halle. Wasser irgendwo im Fels.',.34,['drip',-3,.8,.35],['air',-7,.66,-.2],['ripples',-13,.7,.1]);
+space('backstube','Die alte Backstube','stone','Die Tür steht offen. Zum ersten Mal bewegt sich die Luft.',.24,['air',-6,.84,.5],['wind',-13,.8,.5],['drip',-14,.84,-.4]);
 space('morgen-still','Katas Küche, Radio stumm','wood','Der Herd ist fast aus. Im Radio rauscht es nicht einmal.',.07,['stove',-12,.7,.32],['wind',-13,.66,.34]);
 
 // Runtime: bounded PCM cache, separate room and foreground buses, soft-knee output.

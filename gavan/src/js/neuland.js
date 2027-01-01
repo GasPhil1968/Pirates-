@@ -100,6 +100,47 @@ neu('grenzhof',['Über Imotski','Dritter Hof, der Grenzstein',0,100,0,0,0],{aus:
   hot:{stein:[497,300,118,176],mauer:[160,215,140,150],tuer:[287,215,74,130],horizont:[790,112,240,60],weg:[715,220,150,90],pflock:[366,258,34,46]},
   cast:()=>[['e',670,420,.95,-1]]
 });
+/* Gavans Höfe. Jakov ist innen. Was die Hand draußen tut, hört man nur. */
+neu('vorhof',['Crveno jezero','Gavans Vorhof',0,100,0,0,0],{aus:'lake',teil:[480,0,480],ton:'#9fb0dc',hell:.85,unscharf:.16,spiegel:true},{
+  sizes:[250,120,530,262],start:[262,372],
+  floor:[[60,530],[110,390],[255,295],[420,252],[600,252],[760,312],[885,425],[930,530]],
+  block:[],layers:[],
+  ding:[['Felstür nach außen',90,110,130,240],['Lichtschlitz',238,90,30,120],['Relief an der Rückwand',455,96,110,80],['Innere Tür mit Mulde',690,90,130,220],['Klopfstein',600,200,52,60]],
+  mark:{tor:[196,356],schlitz:[290,312],relief:[510,272],stein:[574,300],tuer:[742,330]},
+  hot:{tor:[155,230,130,240],schlitz:[253,150,54,130],relief:[510,136,118,88],stein:[626,230,70,80],tuer:[755,200,130,220]},
+  cast:()=>[]
+});
+neu('sommerhof',['Crveno jezero','Gavans Sommerhof',0,100,0,0,0],{aus:'lab',teil:[120,0,620],ton:'#ffd9a0',hell:.8,unscharf:.16,spiegel:true},{
+  sizes:[246,118,530,262],start:[240,420],
+  floor:[[60,530],[100,400],[240,300],[400,250],[600,250],[770,304],[890,415],[930,530]],
+  block:[[[350,382],[420,340],[590,340],[660,382],[590,424],[420,424]]],layers:[],
+  ding:[['Steintisch, sieben Mulden',345,300,320,126],['Lichtschlitz',464,60,30,110],['Durchgang vorher',120,120,100,210],['Durchgang weiter',770,110,110,220],['Relief, drei Zeichen',300,110,96,72]],
+  mark:{zurueck:[216,346],schlitz:[490,286],relief:[372,286],tisch:[330,440],weiter:[778,336]},
+  hot:{zurueck:[170,225,100,210],schlitz:[479,115,56,120],relief:[348,146,104,80],tisch:[505,363,320,126],weiter:[825,220,110,220]},
+  cast:()=>[]
+});
+neu('winterhof',['Crveno jezero','Gavans Winterhof',0,100,0,0,0],{aus:'court',teil:[420,110,540],ton:'#86b4dc',hell:.85,unscharf:.16,spiegel:true},{
+  sizes:[250,120,530,262],start:[252,430],
+  floor:[[60,530],[100,410],[240,310],[400,256],[590,252],[770,308],[890,420],[930,530]],
+  block:[[[520,256],[560,256],[540,390],[471,390]],[[455,434],[534,434],[520,528],[420,528]]],layers:[],
+  ding:[['Schieber, Stern',210,150,90,150],['Wasserrinne',400,256,170,274],['Steg',430,390,110,44],['Rad draußen, hinter Gitter',620,120,96,110],['Durchgang weiter',780,110,110,220],['Relief unter Kalk',430,96,96,72]],
+  mark:{schieber:[280,336],rad:[668,292],relief:[462,284],rinne:[400,450],weiter:[780,344]},
+  hot:{schieber:[255,225,90,150],rad:[668,175,100,114],relief:[478,132,104,80],rinne:[486,455,140,90],weiter:[835,220,110,220]},
+  cast:()=>[]
+});
+/* Die Backstube bei offener Tür. Das Bild dazu heißt keller-offen, siehe ansicht(). */
+rooms.backstube=['Unter dem Hühnerstall','Eine alte Backstube',0,100,0,0,0];
+ersatz['keller-offen']={aus:'kitchen',teil:[440,0,520],ton:'#b9a6a8',hell:1.02,unscharf:.16};
+world.backstube={
+  sizes:[286,140,530,262],start:[790,446],
+  floor:[[80,530],[120,452],[395,410],[425,300],[640,288],[760,400],[900,440],[930,530]],
+  block:[],layers:[],
+  ding:[['Backofen',60,130,320,300],['Gang, verschüttet',384,250,44,130],['Schutt, alter Eingang',440,110,210,180],['Steintür, offen',752,120,140,280],['Decken und Koffer',560,440,180,80]],
+  mark:{ofen:[330,446],gang:[440,400],tuer:[806,430]},
+  hot:{ofen:[225,198,300,136],gang:[406,315,56,140],tuer:[822,260,140,280]},
+  cast:()=>[['s',150,506,.94,1],['i',318,484,.92,1],['w',...(f.stuetze?[624,452]:[500,372]),.98,1],['x',f.stuetze?520:596,366,.93,1],['k',...(f.stuetze?[700,486]:[676,496]),.96,1]]
+};
+ersatz.schacht={aus:'lake',teil:[330,0,560],ton:'#9fb0dc',hell:.9,unscharf:.16};ersatz.korb={};ersatz['winterhof-wasser']={};
 /* Andere Zustände derselben Räume. Der Keller hat keinen Weg, dort sitzt David. */
 ersatz['tischhof-abend']={aus:'kitchen',teil:[0,0,960],ton:'#ffa86a',hell:1.08,unscharf:.16,spiegel:true};ersatz['tischhof-decke']={};ersatz['grenzhof-schein']={};
 ersatz.keller={aus:'kitchen',teil:[440,0,520],ton:'#9a7666',hell:0.8,unscharf:.16};

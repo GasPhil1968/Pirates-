@@ -30,3 +30,16 @@
 @keyframes ruckt{25%{transform:translate(1cqw,-.6cqw)}60%{transform:translate(-.8cqw,.4cqw)}}
 #changes .feld.skizze{border-color:#f3d6a577;background:none}
 #changes .feld.skizze span{top:auto;bottom:0;transform:translate(-50%,0);font-size:.78cqw;opacity:.85}
+/* Der Korb am Seil. --hoch: wie weit er schon ist. */
+.eile-korb .tau{--hoch:0;position:absolute;left:50%;top:-4%;width:0;height:100%;transform-origin:50% 0;will-change:transform}
+.eile-korb .tau:before{content:"";position:absolute;left:-.25cqw;top:0;width:.5cqw;height:calc(72% - var(--hoch)*38%);background:repeating-linear-gradient(160deg,#c9a36b 0 .35cqw,#8a683e .35cqw .7cqw);transition:height .6s ease-out}
+.eile-korb .last{position:absolute;left:-7cqw;top:calc(71% - var(--hoch)*38%);width:14cqw;height:14cqw;background:50%/contain no-repeat;transition:top .6s ease-out}
+.eile-korb .last.form{height:9cqw;border:.16cqw dashed #f3d6a5aa;border-radius:8% 8% 24% 24%;background:#3a2b1dcc}
+.eile-korb .last span{position:absolute;left:0;right:0;top:38%;color:#e9d6b4;font:700 1.1cqw Lato,Arial,sans-serif;text-align:center}
+.eile-korb .boe{position:absolute;inset:-10% -40%;background:repeating-linear-gradient(97deg,transparent 0 3cqw,#dfe8ff14 3.4cqw 3.9cqw,transparent 4.4cqw 7cqw);opacity:0;transition:opacity .3s;will-change:transform,opacity}
+.eile-korb.weht .boe{opacity:1;animation:weht .9s linear infinite}
+@keyframes weht{from{transform:translateX(-14cqw)}to{transform:translateX(14cqw)}}
+.eile-korb #seil{position:absolute;right:6%;bottom:9%;display:grid;place-items:center;width:15cqw;height:15cqw;border:.25cqw solid #fbcc8c88;border-radius:50%;background:#0d0c1ccc;color:#fbe9cb;font:700 1.9cqw/1.15 Lato,Arial,sans-serif;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s}
+.eile-korb.jetzt #seil{border-color:#fbcc8c;background:#5a3a22e6;box-shadow:0 0 1.8cqw #fbcc8c66}
+.eile-korb.weht #seil{opacity:.6}
+#stage[data-reduced=true] .eile-korb.weht .boe{animation:none}
