@@ -44,7 +44,7 @@ neu('cafesplit',['Split','Café an der Riva',0,100,0,0,0],{aus:'quay',teil:[300,
   ding:[['Markise',0,40,420,92],['Cafétür',180,140,76,150],['Schaukasten mit Fotos',300,150,66,96],['Zeitungsständer',88,250,58,130],['Tisch 1',228,340,128,84],['Tisch 2',442,286,100,58],['Laterne',806,84,30,330],['Kai und Dampfer',600,120,340,110]],
   mark:{kai:[880,470],staender:[176,392],kasten:[352,300],platz:[560,362],c:[420,420],y:[190,440],e:[690,470]},
   hot:{kai:[880,300,130,200],staender:[117,315,64,130],kasten:[333,198,74,100],platz:[492,315,110,70]},
-  cast:()=>[...(f.offer&&!f.cafe?[['c',344,392,1,-1,2]]:[]),['y',252,408,1,1],...(f.allein===!f.route||!f.allein?[['e',780,470,.95,-1]]:[])]
+  cast:()=>[...(f.offer&&!f.cafe?[['c',356,400,1,-1,2]]:[]),['y',232,408,.82,1],...(f.allein===!f.route||!f.allein?[['e',780,470,.95,-1]]:[])]
 });
 neu('riva1',['Split','An der Riva',0,100,0,0,0],{aus:'quay',teil:[100,0,860],ton:'#fff2da',hell:1.0,unscharf:.16},{
   sizes:[330,132,530,250],start:[560,470],
