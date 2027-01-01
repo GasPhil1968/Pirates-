@@ -179,24 +179,26 @@ Stand in Git: Markierung `gavan-v5-phase6`, siehe [Noch offen](#noch-offen)
 
 ## Prüfstand
 
-Gefahren am 31. Dezember 2026 auf den fertigen Auslieferungen nach Phase 4. Ganzes Spiel: Fassung `8042c183b4fb`. Demo: `0f5e54e52313`.
+Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel: Fassung `d7019dfbdad4`, Datei für Datei gleich mit dem Inhalt des ZIP. Demo: `5cedc96a2859`.
 
 | Prüfung | Was sie tut | Ergebnis |
 | --- | --- | --- |
-| `durchlauf.mjs` | Vier Reisen durch den Auftakt, alle sieben Kapitel und den Morgen des 6. April, zwei davon mit Touch, auf allen Lösungswegen und zu allen Enden | bestanden, acht verschiedene Schlüsse mit je zehn Tafeln, keine Konsolenfehler |
-| `sackgassen.mjs` | 32 Läufe spielen erst wahllos drauflos und lösen das Kapitel dann aus genau diesem Stand | keine Sackgasse |
-| `musik.mjs` | Rechnet alle drei Stücke, misst Lautstärke und Tonhöhe, prüft den Schalter und die stillen Stellen | bestanden |
-| `altstaende.mjs` | Öffnet echte Spielstände aus V4 | alle 22 Fälle bestanden |
+| `durchlauf.mjs` | Zehn Reisen durch den Auftakt, alle acht Kapitel und den Morgen des 6. April, zu zweit und allein, mit Maus und mit Touch. Jedes Paar großer Entscheidungen kommt mindestens einmal zusammen vor. | bestanden, 141 Paare, zehn verschiedene Schlüsse, keine Konsolenfehler |
+| `durchlauf.mjs --bilder` | Dieselben zehn Reisen mit einem Testbild für jeden Auftrag aus ASSETS_TODO.md | bestanden, alle 82 Bilder werden geholt, kein Platzhalter bleibt übrig |
+| `rettung.mjs` | Rechnet jede Reihenfolge am Korb und jede Fassung der Sage durch und vergleicht sie mit den Lösungen im Feldbuch | bestanden, 18144 Vergleiche |
+| `sackgassen.mjs` | 36 Läufe spielen erst wahllos drauflos und lösen das Kapitel dann aus genau diesem Stand | keine Sackgasse |
+| `musik.mjs` | Rechnet alle drei Stücke, misst Lautstärke und Tonhöhe, prüft den Schalter und die stillen Stellen | bestanden, 39 Prüfungen |
+| `altstaende.mjs` | Öffnet echte Spielstände aus V4 | alle 26 Fälle bestanden |
 | `offline.mjs` | Spielt ohne Netz, auch aus der einzelnen `index.html` | bestanden |
 | `demo.mjs` | Spielt die Demo auf beiden Wegen, mit Maus, mit Touch und im Telefonformat | bestanden |
 | `adresse.mjs` | Legt V4, Demo und ganzes Spiel nacheinander unter dieselbe Adresse | bestanden, alte Stände bleiben erhalten |
 | `statisch.mjs` | Prüft Quelltexte, Gegenstände, Bilder, gesperrte Wörter und die Länge der Dialogzeilen | bestanden |
-| `bedienung.mjs` | Tippt und hält auf Tablet, Telefon und mit der Maus: jede Figur ansprechen und ansehen, Gegenstände benutzen, Erklärung, weggezogener Finger, verspäteter Klick | 1120 Prüfungen, keine Befunde |
-| `reise.mjs` | Jede Reisekarte bewegt und still, Überspringen mit einem Tipp, Lage der Linie auf der Karte | bestanden |
-| `rueckmeldung.mjs` | Aufnehmen, Ablegen und Verbinden bei offener und geschlossener Tasche, mit und ohne Schalter | bestanden |
-| `leben.mjs` | Bewegung in allen Räumen, Atmen, Blinzeln, Sprechen, Reaktion auf Nähe, alle Schalter, Sparsamkeit auf langsamen Geräten | bestanden |
+| `bedienung.mjs` | Tippt und hält auf Tablet, Telefon und mit der Maus: jede Figur ansprechen und ansehen, Gegenstände benutzen, Erklärung, weggezogener Finger, verspäteter Klick | 2060 Prüfungen, keine Befunde |
+| `reise.mjs` | Jede Reisekarte bewegt und still, Überspringen mit einem Tipp, Lage der Linie auf der Karte | bestanden, 175 Prüfungen |
+| `rueckmeldung.mjs` | Aufnehmen, Ablegen und Verbinden bei offener und geschlossener Tasche, mit und ohne Schalter | bestanden, 45 Prüfungen |
+| `leben.mjs` | Bewegung in allen Räumen, Atmen, Blinzeln, Sprechen, Reaktion auf Nähe, alle Schalter, Sparsamkeit auf langsamen Geräten | bestanden, 399 Prüfungen |
 
-Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt.
+Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt. Musik und Geräusche sind gemessen, aber nicht mit dem Ohr abgehört.
 
 ## Noch offen
 
@@ -210,5 +212,7 @@ git tag gavan-v5-phase1 927cff9
 git tag gavan-v5-phase2 7c87911
 git tag gavan-v5-phase3 8b03bc3
 git tag gavan-v5-phase4 05b2a26
-git push origin gavan-v5-phase1 gavan-v5-phase2 gavan-v5-phase3 gavan-v5-phase4
+git tag gavan-v5-phase5 dc18dcc
+git tag gavan-v5-phase6 79c2a8e
+git push origin gavan-v5-phase1 gavan-v5-phase2 gavan-v5-phase3 gavan-v5-phase4 gavan-v5-phase5 gavan-v5-phase6
 ```
