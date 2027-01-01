@@ -134,7 +134,7 @@ FIGUREN, drei Haltungen. Selma vom angehängten Kopfbild, ganze Figur. Blaues Ko
 **Anhängen:** fertiges Bild `kopf-irma`, fertiges Bild `figur-selma`
 
 ```text
-FIGUREN, drei Haltungen. Irma vom angehängten Kopfbild, ganze Figur, gleich groß und im selben Maßstab wie ihre Schwester auf dem zweiten Bild. Weinrotes Kopftuch, keine Brille, grauer Wollmantel, feste Schuhe, eine Reisetasche. 1: Sie steht. 2: Sie spricht, eine Hand offen nach vorn. 3: Sie sitzt am Boden. Hintergrund: reines Grün #00FF00.
+FIGUREN, drei Haltungen. Irma vom angehängten Kopfbild, ganze Figur, gleich groß und im selben Maßstab wie ihre Schwester auf dem zweiten Bild. Weinrotes Kopftuch, keine Brille, grauer Wollmantel, feste Schuhe, eine dunklere und etwas größere Reisetasche als ihre Schwester. 1: Sie steht, die Tasche in der Hand. 2: Sie spricht, die freie Hand offen nach vorn. 3: Sie sitzt am Boden, die Tasche neben sich. Hintergrund: reines Grün #00FF00.
 ```
 
 ### 15 · figur-emil

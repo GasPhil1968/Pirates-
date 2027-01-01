@@ -35,6 +35,16 @@ def freistellen(bild):
     return np.dstack([farbe, a * 255])
 
 
+def abstimmen(p):
+    """Bringt die Figur in das Licht des Spiels. Gemessen an den alten Figurentafeln: dort
+    sind die Schatten violett und die Lichter rötlich, auf grünem Grund gemalte Figuren
+    haben dagegen überall etwas zu viel Grün."""
+    hell = np.clip(p[..., :3] @ [.3, .59, .11] / 170, 0, 1)[..., None]
+    schatten, lichter = np.array([1, .83, 1.14]), np.array([1.05, .92, .9])
+    p[..., :3] = np.clip(p[..., :3] * (schatten * (1 - hell) + lichter * hell), 0, 255)
+    return p
+
+
 def haltungen(da):
     """Zusammenhängende Flächen auf einem groben Raster, von links nach rechts. Loses
     wie ein Schnürsenkel oder ein Schuh daneben gehört zur nächstgelegenen Figur."""
@@ -66,7 +76,7 @@ def haltungen(da):
 
 
 def figuren(bild):
-    p = freistellen(bild)
+    p = abstimmen(freistellen(bild))
     masken, felder, masse = haltungen(p[..., 3] > 20), [], []
     for maske in masken:
         da = maske & (p[..., 3] > 100)

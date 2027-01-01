@@ -138,7 +138,7 @@ world.backstube={
   ding:[['Backofen',60,130,320,300],['Gang, verschüttet',384,250,44,130],['Schutt, alter Eingang',440,110,210,180],['Steintür, offen',752,120,140,280],['Decken und Koffer',560,440,180,80]],
   mark:{ofen:[330,446],gang:[440,400],tuer:[806,430]},
   hot:{ofen:[225,198,300,136],gang:[406,315,56,140],tuer:[822,260,140,280]},
-  cast:()=>[['s',150,506,.94,1],['i',318,484,.92,1],['w',...(f.stuetze?[624,452]:[500,372]),.98,1],['x',f.stuetze?520:596,366,.93,1],['k',...(f.stuetze?[700,486]:[676,496]),.96,1,f.stuetze?0:2]]
+  cast:()=>[['s',150,506,.94,1],['i',300,490,.92,-1],['w',...(f.stuetze?[624,452]:[500,372]),.98,1],['x',f.stuetze?520:596,366,.93,1],['k',...(f.stuetze?[700,486]:[676,496]),.96,1,f.stuetze?0:2]]
 };
 ersatz.schacht={aus:'lake',teil:[330,0,560],ton:'#9fb0dc',hell:.9,unscharf:.16};ersatz.korb={};ersatz['winterhof-wasser']={};
 /* Andere Zustände derselben Räume. Der Keller hat keinen Weg, dort sitzt David. */

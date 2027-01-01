@@ -149,8 +149,8 @@ function rettungQuestion(){
  return ['Wer fährt mit wem?',`Öffne den Förderkorb. Als Nächste fahren ${aufzaehlung(l.map(p=>rufname[p]))}.${schwer?' Emil muss dafür sein Werkzeug hierlassen.':''}`,f.traded?'Dora geht zuletzt. David braucht unten noch Hände, die ihn stützen. Und Emil trägt etwas bei sich, das man auch hierlassen kann.':'Dora geht zuletzt. David braucht unten noch Hände, die ihn stützen. Die Schwestern singen nur von zwei Enden. Und Emil trägt etwas bei sich, das man auch hierlassen kann.']
 }
 /* Wer auf dem Sims wartet: [x, y] auf der Bühne. */
-const simsplatz={d:[330,330],k:[560,476],s:[468,392],i:[420,362],w:[604,352],x:[652,356]};
-const simsLeute=()=>!f.draussen?[]:[...unten().map(p=>[p,...simsplatz[p],.95,'si'.includes(p)?1:-1]),...(f.traded||f.oben?[]:[['e',250,330,.95,1]])];
+const simsplatz={d:[330,330],k:[560,476],s:[488,392],i:[408,374],w:[604,352],x:[652,356]};
+const simsLeute=()=>!f.draussen?[]:[...unten().map(p=>[p,...simsplatz[p],.95,p==='i'?1:-1]),...(f.traded||f.oben?[]:[['e',250,330,.95,1]])];
 raumbild.lake=()=>{if(f.draussen)$('changes').insertAdjacentHTML('beforeend',`<i class="korbhier${gibt('korb')?'':' form'}"${gibt('korb')?` style="background-image:url('${art('korb')}')"`:''}>${gibt('korb')?'':'<span>Korb · Bild fehlt noch</span>'}</i>`)};
 function sims(){
  const da=unten();if(roomActors.k&&!roomActors.k._halt){roomActors.k._halt=2;pose(roomActors.k,2)}
@@ -161,5 +161,5 @@ function sims(){
   w:['w|Einundachtzig Kilo. Ohne Werkzeug.','Und mit?','w|Das hat noch nie jemand gefragt.'],x:['x|Mir ist gleich, wann. Nur nicht allein.']
  };
  if(roomActors.e)npc('e',()=>say('e|Er hat abgenommen.','David?','e|Alle.'),'Sie lässt den Kragen nicht los.');
- for(const p of da)if(roomActors[p])npc(p,()=>say(...wort[p]),{d:'Sie hält die Liste so, dass niemand hineinsehen muss.',k:'Er sitzt auf einem Stein und hält den Schuh auf dem Schoß.',s:'Sie summt schon, ohne Ton.',i:'Beide Taschen stehen neben ihr. Die andere hat sie nicht darum gebeten.',w:'An der Seite beult eine Lederrolle den Mantel aus.',x:'Ihre Hand steckt in der Tasche ihres Mannes.'}[p])
+ for(const p of da)if(roomActors[p])npc(p,()=>say(...wort[p]),{d:'Sie hält die Liste so, dass niemand hineinsehen muss.',k:'Er sitzt auf dem Sims. Den Schuh hat er neben sich gestellt, weit weg von der Kante.',s:'Sie summt schon, ohne Ton.',i:'Ihre Tasche ist schwerer als die andere. Da sind die Noten drin.',w:'An der Seite beult eine Lederrolle den Mantel aus.',x:'Ihre Hand steckt in der Tasche ihres Mannes.'}[p])
 }

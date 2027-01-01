@@ -29,7 +29,7 @@ const daImKeller=id=>ecken.findIndex(e=>e[0]===(id==='i'?'s':id))<(f.stimmen||0)
 const helle=()=>f.kerzelicht?3:(f.stimmen||0)>=4?2:1;
 raumbild.keller=()=>{
  stage.dataset.dunkel=helle();
- for(const [id,,,,,,x,y] of ecken)if(daImKeller(id)&&!roomActors[id]){const setz=(...w)=>{const a=actor(...w);if(stimmen[w[0]]){a._halt=2;pose(a,2)}};setz(id,x,y,41,x<50?1:-1);if(id==='s')setz('i',x-9,y-3,39,1)}
+ for(const [id,,,,,,x,y] of ecken)if(daImKeller(id)&&!roomActors[id]){const setz=(...w)=>{const a=actor(...w);if(stimmen[w[0]]){a._halt=2;pose(a,2)}};setz(id,x,y,41,x<50?1:-1);if(id==='s')setz('i',x-12,y-3,39,1)}
  if(f.drin&&roomActors.d){roomActors.d.remove();delete roomActors.d}
  if(!roomActors.k){const a=actor('k',66,96,40,-1);a._halt=2;pose(a,2)}
  /* Auf der Kiste liegt erst der Zwieback, dann Kerze oder Feder. */

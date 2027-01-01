@@ -188,7 +188,7 @@ function backstube(){
   await say('Kannst du auftreten?','k|Ja.','x|Nein.','k|Auf dem anderen.','w|Ich nehme die linke Seite.','Dann nehme ich die rechte.','k|Ist sie da?',...(f.traded?['Oben. Sie hält den Hebel.']:['Sie steht draußen auf dem Sims.']),'k|Sie sollte zu Hause sein.','0|Er sagt es so leise, dass ich nicht antworten muss.');
   f.stuetze=true;wipe();place(s.room,s.x,s.dir,true)
  },'Siebzehn Jahre, Bartwuchs wie Kreidestaub. Den linken Schuh hat er neben sich gestellt.');
- npc('s',()=>say('s|Wir waren sieben Stunden lang still. Das ist für uns sehr lang.','i|Danach haben wir gesungen, damit der Berg weiß, wo er aufhören muss.'),'Sie hat den platten Hut aufgesetzt. Er steht ihr.');
+ npc('s',()=>say('s|Wir waren sieben Stunden lang still. Das ist für uns sehr lang.','i|Danach haben wir gesungen, damit der Berg weiß, wo er aufhören muss.'),'Den platten Hut hat sie in die Tasche gepackt. Weggeworfen hat sie ihn nicht.');
  npc('i',()=>say('i|Sagen Sie mir bitte, ob es draußen hell ist.','Noch eine halbe Stunde.','i|Das reicht.'),'Sie faltet die Decken. Alle, auch die, die keiner mitnimmt.');
  npc('w',()=>say(f.kerze===1?'w|Die Kerze hat neunundzwanzig Minuten gebrannt. Auf der Schachtel steht dreißig.':'w|Mit der Kerze haben wir den Gang gefunden. Danach brauchte sie keiner mehr auszublasen.','0|Er klappt die Uhr zu und steckt sie dorthin, wo das Herz ist.'),'Er hat die Krawatte neu gebunden. Im Dunkeln, und sie sitzt.');
  npc('x',()=>say('x|Bei uns zu Hause klemmt die Tür auch. Man muss sie ein wenig anheben.','0|Sie zeigt es mir mit der Hand.'),'Der Schlüssel hängt an der Schnur. Sie hat ihn geputzt.');
