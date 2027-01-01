@@ -7,7 +7,7 @@ Object.assign(inventory,{
  proof:[16,'Druckfahne','„Fotografie und Erstdeutung E. Altarac.“ Quer darüber mein kräftiger roter Strich.']
 });
 async function opening(){
- await say('e|Wie viele Menschen waren am Samstag hier im Saal?','Achtzig. Bei der letzten Frage noch zwölf.','e|Und wer stand da oben und hat geredet?','Der einzige Mensch, der auch bei der letzten Frage noch stand. Grüß dich, Ester.');
+ await say('e|Wie viele Menschen waren am Samstag hier im Saal?','Achtzig. Bei der letzten Frage noch fünf.','e|Und wer stand da oben und hat geredet?','Der einzige Mensch, der auch bei der letzten Frage noch stand. Grüß dich, Ester.');
  let a=await ask('e','Sag mir, Jakov. Wie lange braucht man für die Fahrt von hier zum Roten See?',
  'Länger als eine Frage. Warum?','Du warst wieder am See?','Vier Jahre und du fängst mit dem Fahrplan an?');
  f.greeting=a;

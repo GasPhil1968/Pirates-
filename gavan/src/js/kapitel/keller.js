@@ -7,10 +7,10 @@
 rooms.keller=['Unter dem Hühnerstall','Eine alte Backstube',0,100,0,0,0,'k'];
 let rufer=null;
 const ecken=[
- ['s','Links vorn',18,76,20,34,22.5,90],
- ['w','Am Backofen',40,58,17,36,42,74],
- ['x','Beim Schutt',58,52,15,34,58.5,68],
- ['d','Rechts an der Wand',80,62,18,40,79,80]
+ ['s','Links vorn',26,80,24,34,32,93],
+ ['w','Am Backofen',42,58,15,34,42.5,76],
+ ['x','Beim Schutt',58,52,15,34,58.5,70.5],
+ ['d','Rechts an der Wand',81,62,15,44,81.5,80]
 ];
 const antwort={
  s:['einton','0|Zwei Frauen, ein einziger Ton. Er hält, bis beide Luft brauchen.'],
@@ -28,17 +28,17 @@ const daImKeller=id=>ecken.findIndex(e=>e[0]===(id==='i'?'s':id))<(f.stimmen||0)
 /* 1 schwarz · 2 die Augen haben sich gewöhnt · 3 Kerze */
 const helle=()=>f.kerzelicht?3:(f.stimmen||0)>=4?2:1;
 raumbild.keller=()=>{
- stage.dataset.dunkel=helle();
- for(const [id,,,,,,x,y] of ecken)if(daImKeller(id)&&!roomActors[id]){const setz=(...w)=>{const a=actor(...w);if(stimmen[w[0]]){a._halt=2;pose(a,2)}};setz(id,x,y,41,x<50?1:-1);if(id==='s')setz('i',x-12,y-3,39,1)}
+ zustandswechsel();stage.dataset.dunkel=helle();
+ for(const [id,,,,,,x,y] of ecken)if(daImKeller(id)&&!roomActors[id]){const setz=(...w)=>{const a=actor(...w);if(stimmen[w[0]]){a._halt=2;pose(a,2)}};setz(id,x,y,41,x<50?1:-1);if(id==='s')setz('i',x-12,y-1,39,1)}
  if(f.drin&&roomActors.d){roomActors.d.remove();delete roomActors.d}
- if(!roomActors.k){const a=actor('k',66,96,40,-1);a._halt=2;pose(a,2)}
- /* Auf der Kiste liegt erst der Zwieback, dann Kerze oder Feder. */
- const liegt=f.kerze&&!f.satt&&!f.brot?35:f.satt&&!f.gang&&!f.zieht?(f.kerze===2?inventory.kerze[0]:['feder',46,'brightness(.55)']):null;
- if(liegt)$('changes').insertAdjacentHTML('beforeend',`<i class="kiste">${itemPic(liegt)}</i>`);
+ if(!roomActors.k){const a=actor('k',63.8,99.4,40,-1);a._halt=2;pose(a,2)}
+ /* Die Kerze steht gemalt auf der Kiste. Neben ihr liegt erst der Zwieback, und am Boden die Feder. */
+ const liegt=f.kerze&&!f.satt&&!f.brot?35:f.satt&&!f.gang&&!f.zieht?(f.kerze===2?gibt('keller')?null:inventory.kerze[0]:['feder',46,'brightness(.55)']):null;
+ if(liegt)$('changes').insertAdjacentHTML('beforeend',`<i class="kiste${liegt===35?'':' feder'}">${itemPic(liegt)}</i>`);
  if(rufer)$('changes').insertAdjacentHTML('beforeend',`<i class="ruf" data-schlag="${rufer[2]||1}" style="left:${rufer[0]}%;top:${rufer[1]}%;--n:${rufer[2]||1}"></i>`)
 };
 async function kellerStart(){
- f.kellerda=true;mode='film';cleanUI();scenePic('keller');stage.dataset.dunkel=1;sound('collapse');wipe();await wait(settings.fast?300:1700);
+ f.kellerda=true;mode='film';cleanUI();scenePic(ansicht('keller'));stage.dataset.dunkel=1;sound('collapse');wipe();await wait(settings.fast?300:1700);
  place('keller',66,-1);mode='busy';saveGame();
  await say('Ich kann das erklären.','0|Es hat niemand gefragt. Es ist dunkel. Irgendwo rieselt noch Putz.','Nein. Kann ich nicht.','Niko hat gerufen, der Eingang ist frei. Dann war er es nicht mehr.');
  badge()
@@ -109,8 +109,8 @@ async function ofen(){
  await gang()
 }
 async function klopft(n){
- for(let i=0;i<n;i++)setTimeout(()=>sound('klopf',{x:40}),i*420);
- rufer=[40,58,n];applyChanges();await wait(settings.fast?80:n*420+500)
+ for(let i=0;i<n;i++)setTimeout(()=>sound('klopf',{x:37}),i*420);
+ rufer=[37,44,n];applyChanges();await wait(settings.fast?80:n*420+500)
 }
 async function gang(){
  const muster=[3,2,3,4,3];
@@ -134,7 +134,7 @@ async function gang(){
 }
 function keller(){
  const n=f.stimmen||0;
- hot('pfeifen','Zwei Finger im Mund',66,76,13,40,null,'Pfeifen',pfeifen,'Ester kennt das. Sie hat immer das Fenster aufgemacht.');
+ hot('pfeifen','Zwei Finger im Mund',63,79,11,40,null,'Pfeifen',pfeifen,'Ester kennt das. Sie hat immer das Fenster aufgemacht.');
  ecken.forEach(([id,wort,x,y,w,h],i)=>{if(i>=n)hot('ecke'+i,wort,x,y,w,h,null,'Hinhören',()=>horche(i),'Schwarz. Man müsste hören, wer da ist.')});
  if(n<4)return;
  const gibt1=id=>f.brot&&!f.satt&&!(f.hat||[]).includes(id);
@@ -142,12 +142,12 @@ function keller(){
  npc('i',()=>gibt1('s')?gib('s'):say('i|In Graz hatten wir zwei Zimmer und ein Klavier.','s|Das Klavier steht noch dort.','i|Es war verstimmt.','s|Es war sehr schön.'),'Sie hält die Tasche mit beiden Armen. Wenn es rieselt, hält sie die Hand ihrer Schwester.');
  npc('w',()=>gibt1('w')?gib('w'):say('w|Ich hatte elf Uhren im Fenster. Alle auf die Minute.','Und jetzt?','w|Jetzt habe ich eine. Die anderen gehen vermutlich nach.'),'Er hat den Deckel der Taschenuhr offen. Im Dunkeln liest er sie mit dem Daumen.');
  npc('x',()=>gibt1('x')?gib('x'):say(['x|Es ist die Wohnung mit dem Balkon.','x|Die Nachbarin gießt die Blumen. Ich habe ihr Geld dagelassen.','0|Sie schüttelt den Kopf. Das Klirren sagt genug.'][Math.min(2,f.else||0)]).then(()=>{f.else=(f.else||0)+1}),'Ein Wohnungsschlüssel, an einem Band um den Hals.');
- if(!f.drin)npc('d',()=>!f.kerze?stummel():gibt1('d')?gib('d'):f.gang?gang():say('d|Ich habe alle im Buch. Den Hühnern konnte ich keine Rechnung stellen.','Gab es denn noch welche?','d|Eins. Es hat uns nicht verraten.'),'Sie sitzt auf ihrem Koffer, das Notizbuch auf den Knien. Sie schreibt im Dunkeln.');
- if(f.kerze&&!f.satt&&!f.brot)hot('brot','Der letzte Zwieback',52,88,11,12,null,'Teilen',()=>{f.brot=true;sound('bread');return say('Sechs Stücke. Keins ist größer als ein Streichholzheft.','d|Gerade gebrochen?','So gerade es im Dunkeln geht.')},'Von Kata. Er riecht noch nach Kümmel.');
- if(f.satt&&!f.gang&&!f.zieht)hot('luft',f.kerze===2?'Kerzenstummel':'Hühnerfeder',52,88,11,12,null,f.kerze===2?'Anzünden':'Fallen lassen',luftzug,f.kerze===2?'Eine halbe Stunde. Jetzt ist später.':'Braun, ganz leicht. Von der letzten Mieterin.');
+ if(!f.drin)npc('d',()=>!f.kerze?stummel():gibt1('d')?gib('d'):f.gang?gang():say('d|Ich habe alle im Buch. Den Hühnern konnte ich keine Rechnung stellen.','Gab es denn noch welche?','d|Eins. Es hat uns nicht verraten.'),'Sie lehnt neben der Steintür und hält das Notizbuch gegen die Wand. Sie schreibt im Dunkeln.');
+ if(f.kerze&&!f.satt&&!f.brot)hot('brot','Der letzte Zwieback',73.4,78,8.6,13,null,'Teilen',()=>{f.brot=true;sound('bread');return say('Sechs Stücke. Keins ist größer als ein Streichholzheft.','d|Gerade gebrochen?','So gerade es im Dunkeln geht.')},'Von Kata. Er riecht noch nach Kümmel.');
+ if(f.satt&&!f.gang&&!f.zieht)hot('luft',f.kerze===2?'Kerzenstummel':'Hühnerfeder',...(f.kerze===2?[71,76,9,14]:[49.5,92.5,8,14]),null,f.kerze===2?'Anzünden':'Fallen lassen',luftzug,f.kerze===2?'Eine halbe Stunde. Jetzt ist später.':'Braun, ganz leicht. Von der letzten Mieterin.');
  if(f.satt){
-  hot('ofen','Backofen',26,46,16,46,null,f.gang?'Zuhören':'Abtasten',ofen,'Groß genug für zwanzig Laibe. Seit hundert Jahren kalt.');
-  if(!f.gang)hot('schutt','Schutt',56,32,18,26,null,'Abtasten',()=>say('0|Steine bis unter die Decke. Dahinter war vor einer Stunde noch eine Treppe.'),'Hier war der Eingang.');
-  if(!f.gang)hot('wand','Steintür',88,52,12,52,null,'Abtasten',()=>say('0|Eine Mulde für eine Hand. Ich lege meine hinein. Der Stein ist nicht interessiert.'),'Eine Tür ohne Klinke. Sie hat noch keinem von uns geantwortet.')
+  hot('ofen','Backofen',21,42,25,46,null,f.gang?'Zuhören':'Abtasten',ofen,'Groß genug für zwanzig Laibe. Seit hundert Jahren kalt.');
+  if(!f.gang)hot('schutt','Schutt',58,34,24,26,null,'Abtasten',()=>say('0|Steine bis unter die Decke. Dahinter war vor einer Stunde noch eine Treppe.'),'Hier war der Eingang.');
+  if(!f.gang)hot('wand','Steintür',87,42,14,44,null,'Abtasten',()=>say('0|Eine Mulde für eine Hand. Ich lege meine hinein. Der Stein ist nicht interessiert.'),'Eine Tür ohne Klinke. Sie hat noch keinem von uns geantwortet.')
  }
 }

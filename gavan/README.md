@@ -88,6 +88,10 @@ frei und legt das Ergebnis nach `src/assets/`. Es braucht Python mit Pillow und 
 gehört der Name in die Zeile „Schon im Spiel“ in ASSETS_TODO.md. Bei Räumen müssen noch
 `floor`, `mark` und `hot` in `src/js/neuland.js` mit dem Gemälde verglichen werden.
 
+`pflock.py` und `flicken.py` schneiden aus den fertigen Gemälden die Flicken, die das Spiel
+braucht: gezogene Pflöcke, Türen auf und zu, eine Kerze, die nicht brennt. Kommt eines dieser
+Gemälde neu, laufen sie noch einmal. `flicken.py` braucht zusätzlich OpenCV.
+
 ## Kapitel und Spielstände
 
 `beginnings` in `kern.js` legt für jedes Kapitel Raum, Standort und Tasche fest.

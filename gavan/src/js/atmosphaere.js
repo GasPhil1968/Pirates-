@@ -145,6 +145,46 @@
     function kontor() {
       motes(9,31,24,11,24);motes(8,30,54,24,16);
     }
+    function tabak() {
+      motes(8,46,38,22,20);motes(6,62,14,12,26);
+    }
+    // Am Scheitel der Brücke kreisen abends Vögel, unten zieht die Neretva
+    function bruecke() {
+      birds(52,6,44,4,'#4a3a55',.9,23);
+      water(76,58,20,8,9,'rgba(190,240,232,.55)',.7);
+      motes(6,30,60,34,20);
+    }
+    function cafesplit() {
+      birds(62,6,34,3,'#4a5f7d',1,24);
+      water(70,46,28,12,16,'rgba(255,255,255,.75)',.6);
+    }
+    function riva() {
+      birds(58,8,38,3,'#4a5f7d',1,24);
+      water(66,50,30,7,12,'rgba(255,255,255,.75)',.5);
+    }
+    function riva2() {
+      birds(6,8,40,3,'#4a5f7d',1,25);
+      water(1,45,34,8,12,'rgba(255,255,255,.75)',.55);
+    }
+    // Vor dem dritten Hof ziehen die letzten Vögel heim, im Gras steht Staub
+    function grenzhof() {
+      birds(50,9,42,3,'#2f2c4c',.8,26);
+      water(68,52,16,6,7,'rgba(226,190,214,.5)',.5);
+      motes(7,34,58,40,24,'#ffcf9a');
+    }
+    // Gavans Höfe: Staub nur dort, wo Licht hinfällt
+    function gavans() {
+      motes(10,27,24,14,26);motes(6,38,52,26,10);
+    }
+    function sommer() {
+      motes(9,46,30,10,26);motes(6,14,50,14,16);
+    }
+    function winterlich() {
+      motes(7,58,46,16,14,'#e6f1f6');
+    }
+    function backstube() {
+      motes(9,80,34,12,34,'#dcd8ff');
+    }
     // Gavans Nachbarn: Staub im blauen, roten oder weißen Streifen
     function hof() {
       motes(9,31,24,13,24);motes(8,30,52,22,16);
@@ -225,7 +265,7 @@
       water(44.2,29.52,1.43,6.76,6,'rgba(247,217,154,.55)',.61);
       water(49,33.23,1.7,3.8,3,'rgba(244,210,140,.43)',.58);
     }
-    const scenes={saal,'saal-halb':saal,'saal-leer':saal,bank,museum,truck,lake,archive,kontor,'kontor-leer':kontor,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,grabung,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
+    const scenes={saal,'saal-halb':saal,'saal-leer':saal,bank,museum,truck,lake,archive,kontor,'kontor-leer':kontor,tabak,bruecke,cafesplit,grenzhof,'grenzhof-schein':grenzhof,vorhof:gavans,sommerhof:sommer,winterhof:winterlich,'keller-offen-aus':backstube,riva1:riva,riva2,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,grabung,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
     if (Object.prototype.hasOwnProperty.call(scenes,id)) scenes[id]();
     layer.replaceChildren(air);
   };

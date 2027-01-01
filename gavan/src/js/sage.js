@@ -18,8 +18,14 @@ const angabe=(was,wer)=>sage().werte[was][wer];
 function relief(ort){const g=sage();return g.relief[ort]||=mische(Object.keys(fassungen))[0]}
 const reliefWort=ort=>fassungen[relief(ort)][1];
 /* Wer vor dem Relief steht, hat es gesehen. Danach nennt auch das Feldbuch das Zeichen. */
-function besieh(ort,wo){const g=sage(),wer=relief(ort);if(!g.gesehen.some(x=>x[0]===ort)){g.gesehen.push([ort,wo]);s.newNote=true}return reliefWort(ort)}
+function besieh(ort,wo){const g=sage(),wer=relief(ort);if(!g.gesehen.some(x=>x[0]===ort)){g.gesehen.push([ort,wo]);s.newNote=true;applyChanges()}return reliefWort(ort)}
 function erzaehlt(wer){const g=sage();if(!g.da.includes(wer)){g.da.push(wer);s.newNote=true}}
+/* Legt ein Zeichen in ein leeres Steinfeld: Mitte, Breite und Höhe auf der Bühne. */
+function steinzeichen(wer,x,y,w,h,kraft=.8){
+ const bild='relief-'+fassungen[wer][2];
+ $('changes').insertAdjacentHTML('beforeend',`<i class="steinzeichen" style="left:${pcX(x-w/2)}%;top:${pcY(y-h/2)}%;width:${pcX(w)}%;height:${pcY(h)}%;--kraft:${kraft};background-image:url('${art(bild)}')"></i>`)
+}
+const gelesen=ort=>sage().gesehen.some(x=>x[0]===ort);
 /* So steht die Hand richtig: ein krummer Finger, die übrigen gestreckt. */
 const krumm=ort=>[0,1,2,3,4].map(i=>+(i===angabe('finger',relief(ort))));
 

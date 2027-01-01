@@ -27,5 +27,4 @@
 .wegeliste b{font:700 1.2cqw/1.5 Lato,sans-serif;color:#844021}.wegeliste i{opacity:.6}
 .diary .ganz h2{margin:.2cqw 0 1cqw}
 /* Das Relief über der Mulde */
-.zeichen{margin:0 0 .4cqw}.zeichen i{display:inline-grid;place-items:center;font:1.12cqw Lato,sans-serif;color:#d9c6ae;border:1px dashed #a98556;padding:.4cqw .9cqw;background-size:cover}
-.zeichen i[style]{width:7cqw;height:7cqw;border-style:solid;padding:0}
+.zeichen{margin:0 0 .4cqw}.zeichen i{display:block;width:13.4cqw;height:10cqw;background:50%/cover}

@@ -166,7 +166,7 @@ function dress(id,x,y,scale=1,dir=1){
  alignActor(a,x,y,height);return a
 }
 function players(){
- el('people');roomActors={};ground=null;scenery=[];
+ const tief=[...$('people').querySelectorAll('[data-tief]')];el('people');$('people').append(...tief);roomActors={};ground=null;scenery=[];
  if(!world[s.room])return;
  const plan=world[s.room],cast=castForRoom();
  ground=makeGround(plan,cast);makeOccluders(cast);

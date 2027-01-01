@@ -63,7 +63,7 @@ const el2=(q,t)=>{const e=one(q);if(e)e.textContent=t};
    Bö loslässt, dem schwingt der Korb gegen den Fels und rutscht ein Stück zurück. */
 const wind={ruhe:1900,boe:1700};
 function korbAmSeil(stufen,rufe){
- return szeneMitTempo('korb',`<div class="tau"><i class="last${gibt('korb')?'':' form'}"${gibt('korb')?` style="background-image:url('${art('korb')}')"`:''}>${gibt('korb')?'':'<span>Korb · Bild fehlt noch</span>'}</i></div><div class="boe"></div><button id="seil"><b>Seil geben</b></button><div class="ruf" aria-live="polite"></div>`,spiel=>{
+ return szeneMitTempo('korb',`<div class="tau${gibt('schacht')?' gemalt':''}"><i class="last${gibt('korb')?'':' form'}"${gibt('korb')?` style="background-image:url('${art('korb')}')"`:''}>${gibt('korb')?'':'<span>Korb · Bild fehlt noch</span>'}</i></div><div class="boe"></div><button id="seil"><b>Seil geben</b></button><div class="ruf" aria-live="polite"></div>`,spiel=>{
   let hoch=0,boe=false,rest=wind.ruhe*.8,gegeben=false,schwung=0;const e=one('.eile'),tau=one('.eile .tau');
   const wechsle=b=>{boe=b;gegeben=false;rest=b?wind.boe:wind.ruhe;e.classList.toggle('weht',b);if(b)sound('breath');el2('.eile .ruf',b?rufe.halt:rufe.gib)};
   const gib=()=>{
@@ -87,7 +87,7 @@ const fahrt={frist:3000,pause:900};
 function strasseOhneLicht(rufe,wer,flucht){
  return szeneMitTempo('strasse',`<div class="bahn"><div class="hindernis"><b></b></div></div><div class="haube">${gibt('strasse-wagen')?'':'<span>Motorhaube · Bild fehlt noch</span>'}</div><button class="lenke links" data-lenke="-1" aria-label="Nach links"><i>‹</i></button><button class="lenke rechts" data-lenke="1" aria-label="Nach rechts"><i>›</i></button><div class="ruf" aria-live="polite"></div>`,spiel=>{
   let n=0,rest=fahrt.pause,da=false,steht=false;const h=one('.hindernis'),b=one('.bahn'),ruf=t=>el2('.eile .ruf',t?names[wer].split(' ')[0]+': „'+t+'“':'');
-  const wagen='strasse-wagen';if(gibt(wagen))one('.haube').style.backgroundImage=`url("${art(wagen)}")`;
+  const wagen='strasse-wagen';if(gibt(wagen)){const e=one('.haube');e.classList.add('gemalt');e.style.backgroundImage=`url("${art(wagen)}")`}
   const naechstes=()=>{da=false;h.style.opacity=0;ruf('');rest=fahrt.pause};
   const steh=()=>{steht=true;da=false;one('.eile').classList.add('steht');sound('rattle');h.style.opacity=0;ruf('');spiel.fehler();el2('.eile .ruf',flucht());rest=1500};
   const lenke=r=>{

@@ -276,7 +276,7 @@ async function stoneDoor(k){
  if(k!=='fixedHand')return say('Ich lege meine Hand hinein. Der Daumen liegt richtig, alle übrigen Finger sind zu lang. Unten piekst mich ein kleiner Dorn ins Gelenk.');
  /* Fünf Mulden, über der Tür das Relief. Wessen Fassung hier gilt, bestimmt den krummen Finger. */
  const zeichen=besieh('tuer','Über der Tür am See');
- const r=await stelleHand({titel:'Die Mulde im Beschlag',text:`Fünf Finger tief im Metall. Darüber ist ${zeichen} eingeschlagen.`,relief:fassungen[relief('tuer')][2],gelenk:0,
+ const r=await stelleHand({titel:'Die Mulde im Beschlag',mulde:'metall',text:`Fünf Finger tief im Metall. Darüber ist ${zeichen} eingeschlagen.`,relief:fassungen[relief('tuer')][2],gelenk:0,
   pruefe:(finger,gelenk)=>haltlos(krumm('tuer'),finger)||(gelenk===2?'':'Die Finger sitzen. Das Gelenk sträubt sich, als stünde ich auf der falschen Seite.')});
  if(!r)return say('Ich ziehe sie wieder heraus. Unter mir ist sehr viel Luft.');
  await torAuf();

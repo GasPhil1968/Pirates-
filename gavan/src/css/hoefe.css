@@ -10,7 +10,7 @@
 #changes .ruf[data-schlag="1"]{animation:ruf 1.5s ease-in-out infinite alternate}
 @keyframes ruf{from{opacity:0}to{opacity:.62}}
 #stage[data-reduced=true] #changes .ruf[data-schlag="1"]{animation:none;opacity:.5}
-#changes .kiste{position:absolute;left:50%;top:83.5%;width:5.2%;aspect-ratio:1}#changes .kiste .prop{display:block;width:100%;height:100%;background-size:400% 400%}
+#changes .kiste{position:absolute;left:71.6%;top:74.6%;width:3.8%;aspect-ratio:1}#changes .kiste.feder{left:47%;top:88%;width:5%}#changes .kiste .prop{display:block;width:100%;height:100%;background-size:400% 400%}
 #stage[data-dunkel="2"] #changes .kiste{filter:brightness(.55)}
 #changes .stueck{position:absolute;background-repeat:no-repeat}
 /* Die Kerze vor dem Feld über dem Herd. */
@@ -25,8 +25,6 @@
 #changes .pferd:not(.still){animation:scharrt 5.2s ease-in-out infinite}
 @keyframes scharrt{0%,62%,100%{transform:none}68%{transform:translate(.25cqw,-.2cqw)}74%{transform:translateX(-.2cqw)}80%{transform:translate(.15cqw,-.12cqw)}}
 #stage[data-reduced=true] #changes .pferd{animation:none}
-/* Jakovs eigene Hand, bis sie gemalt ist: die Bronze in Hautton. */
-.bronze.haut{filter:saturate(.62) brightness(1.5) sepia(.28)}
 /* Der Korrekturbogen. */
 .fahne{position:relative;width:50%;padding:2.6cqw 3.4cqw 2.4cqw;color:#2a2430;background:linear-gradient(160deg,#f7efdd,#e4d4b4);box-shadow:0 1cqw 3cqw #000a;font-family:Lora,Georgia,serif;transform:rotate(-.7deg)}
 .fahne .x{position:absolute;right:1cqw;top:1cqw}
@@ -42,11 +40,13 @@
 .reliefs s{opacity:.62}
 
 /* Gavans Höfe. Ein Streifen Licht durch den Schlitz. */
-#changes .strahl{position:absolute;background:radial-gradient(closest-side,#ffe7b0aa,#ffd98a33 62%,transparent);mix-blend-mode:screen;animation:strahl .9s ease-out}
-#changes .strahl.lang{background:linear-gradient(100deg,transparent 30%,#ffcf7a66 44%,#ffdf9a99 52%,#ffcf7a66 60%,transparent 74%);clip-path:polygon(44% 0,52% 0,100% 100%,40% 100%)}
+#changes .strahl,#people .strahl{position:absolute;background:radial-gradient(closest-side,#ffe7b0aa,#ffd98a33 62%,transparent);mix-blend-mode:screen;animation:strahl .9s ease-out}
+#people .strahl.lang{inset:0;background:linear-gradient(#ffe7b022 12%,#ffdf9a66 34%,#ffdf9aa6 60%)}
+#people .brotstueck{position:absolute;width:2.9%;aspect-ratio:1}#people .brotstueck .prop{display:block;width:100%;height:100%;background-size:400% 400%}
 @keyframes strahl{from{opacity:0}}
-#stage[data-reduced=true] #changes .strahl{animation:none}
-#changes .wasser .auflage{transition:opacity .6s}#changes .wasser[data-stand="1"] .auflage{opacity:.4;filter:brightness(.6)}#changes .wasser[data-stand="2"] .auflage{opacity:.72;filter:brightness(.8)}
+#stage[data-reduced=true] .strahl{animation:none}
+/* Das Bild zeigt den ganzen Hof mit Wasser. Gebraucht wird nur die Rinne. */
+#changes .wasser .auflage{transition:opacity .6s;clip-path:polygon(52% 47.4%,57.5% 47.4%,59% 60.6%,59.6% 68.7%,62.7% 100%,30.2% 100%,44.2% 68.7%,47% 60.6%)}#changes .wasser[data-stand="1"] .auflage{opacity:.4;filter:brightness(.6)}#changes .wasser[data-stand="2"] .auflage{opacity:.72;filter:brightness(.8)}
 /* Der Steintisch von oben. Sechs Mulden sind glatt, in der siebten hat nie einer gegessen. */
 .steintisch,.korbtisch{position:relative;width:84%;padding:2cqw 2.6cqw;color:var(--ivory);background:linear-gradient(135deg,#252036,#0e1022);border:1px solid #dbad73;outline:1px solid #c69b635f;outline-offset:-.7cqw;box-shadow:0 1cqw 4cqw #000a}
 .steintisch h2,.korbtisch h2{font:700 2.4cqw/1.2 Lora,Georgia,serif;margin:.3cqw 3cqw .8cqw 0}
@@ -85,3 +85,8 @@
 #changes .korbhier{position:absolute;left:15.6%;top:57%;width:9.8%;aspect-ratio:1;background:50%/contain no-repeat}
 #changes .korbhier.form{aspect-ratio:1.1;border:.14cqw dashed #f3d6a577;border-radius:8% 8% 24% 24%;background:#4a382599}
 #changes .korbhier span{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);color:#f3e2c4;font:700 1cqw/1.2 Lato,Arial,sans-serif;text-align:center}
+/* Nikos Wandkalender: der eingekreiste fünfte April */
+#changes .kringel{position:absolute;width:1.5cqw;height:1.15cqw;border:.16cqw solid #a8322c;border-radius:54% 46% 50% 50%;transform:rotate(-12deg);opacity:.85;pointer-events:none}
+/* Die Zeichen in den Steinfeldern. Nur ihre Lichter und Schatten fallen auf den gemalten Stein. */
+#changes .steinzeichen{position:absolute;background:50%/contain no-repeat;mix-blend-mode:hard-light;filter:grayscale(1) brightness(.74) contrast(1.25);opacity:var(--kraft,.8);animation:appear .8s}
+#stage[data-reduced=true] .steinzeichen{animation:none}

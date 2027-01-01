@@ -4,11 +4,15 @@
 .handfeld{position:relative;align-self:center;aspect-ratio:1;background:radial-gradient(circle at 46% 52%,#7d6f6a66,transparent 66%)}
 .bronze{position:absolute;inset:0;transition:transform .34s ease-out,filter .34s}
 .bronze[data-dreh="0"]{transform:scaleX(-1);filter:brightness(.62)}.bronze[data-dreh="1"]{transform:scaleX(.5);filter:brightness(.84)}
-.bronze i{position:absolute;inset:0;background-repeat:no-repeat}
-.bronze .finger{cursor:pointer;transition:transform .24s ease-out,filter .24s;transform:rotate(var(--dreh)) scaleY(1) rotate(calc(var(--dreh)*-1))}
-.bronze .finger.krumm{transform:rotate(var(--dreh)) scaleY(.5) rotate(calc(var(--dreh)*-1));filter:brightness(.72)}
+.bronze i{position:absolute;inset:0;background:50%/100% 100% no-repeat}
+.bronze .finger{cursor:pointer;animation:streckt .2s ease-out}
+.bronze .finger.krumm{z-index:1;animation:beugt .2s ease-out}
+@keyframes streckt{from{transform:scaleY(.72)}}@keyframes beugt{from{transform:scaleY(1.32)}}
+/* Die Mulde liegt genau unter der Hand. Wo ein Finger krumm ist, sieht man seine Rinne. */
+.steinmulde{position:absolute;inset:0;background:50%/102.5% 102.5% no-repeat;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent)}
+.steinmulde.andersherum{transform:scaleX(-1);filter:brightness(.66) saturate(.7)}
+.steinmulde.metall{filter:sepia(.75) saturate(1.5) brightness(.5)}
 .handfeld.nein{animation:handnein .34s}@keyframes handnein{25%{transform:translateX(-.7cqw)}60%{transform:translateX(.5cqw)}}
-.fehltbild{position:absolute;left:0;right:0;bottom:-.4cqw;text-align:center;font:1.15cqw Lato,sans-serif;color:#d9c6ae;opacity:.75}
 .handwerk{display:flex;flex-direction:column;min-height:0}
 .handwerk h2{font:700 2.4cqw/1.2 Lora,Georgia,serif;margin:.4cqw 3cqw .5cqw 0}
 .handwerk .lage{min-height:4.4cqw;margin:0 0 .5cqw;font-size:1.6cqw;line-height:1.35}
@@ -20,5 +24,5 @@
 .gelenkreihe{display:grid;grid-template-columns:repeat(3,1fr);gap:.7cqw;margin-top:.7cqw}
 .gelenkreihe .active{background:#5a3a22;border-color:#fbcc8c}
 .handwerk .actions{margin-top:auto;display:flex;gap:1cqw;justify-content:flex-end}
-#stage[data-reduced=true] .bronze,#stage[data-reduced=true] .finger{transition:none}#stage[data-reduced=true] .handfeld.nein{animation:none}
+#stage[data-reduced=true] .bronze{transition:none}#stage[data-reduced=true] .finger{animation:none!important}#stage[data-reduced=true] .handfeld.nein{animation:none}
 @media(any-pointer:coarse){.fingerreihe button,.gelenkreihe button{min-height:max(6cqw,44px)}}

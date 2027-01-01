@@ -25,7 +25,7 @@ async function kontorArrival(){
   await say('0|Die Schubladen stehen offen. Im Ofen liegt Papier, das einmal Ordner war.',...je(['e|Du hast ihm zehn Minuten angekündigt.','Er hat sie genutzt.'],['Zehn Minuten habe ich ihm angekündigt. Er hat sie genutzt.']));
   note('Niko hat nach meinem Anruf sein Kontor ausgeräumt. Die Ordner sind im Ofen, die Kopierpresse war ihm zu schwer.')
  }else{
-  await say('0|Der Kaffee dampft noch. An der Tür zum Hof schwingt der Haken.',...je(['e|Wie lange ist er weg?','So lange, wie ein Löffel braucht, bis er stillsteht.'],['So lange wie ein Löffel braucht, bis er stillsteht. Länger ist er nicht weg.']));
+  await say('0|Der Kaffee dampft noch. Hinter dem Schreibtisch dreht sich der Stuhl aus.',...je(['e|Wie lange ist er weg?','So lange, wie ein Stuhl braucht, bis er stillsteht.'],['So lange, wie ein Stuhl braucht, bis er stillsteht. Länger ist er nicht weg.']));
   sound('telefon');await say('0|Auf dem Schreibtisch klingelt das Telefon.');
   note('Niko ist eben erst gegangen. Auf seinem Schreibtisch klingelt das Telefon, und der Anrufer gibt nicht auf.')
  }
@@ -63,9 +63,11 @@ async function leseKopie(wie){
  })[wie]);
  return zweiWagen()
 }
+/* Der Kreis um den fünften April. */
+raumbild.kontor=()=>$('changes').insertAdjacentHTML('beforeend',`<i class="kringel" style="left:${pcX(574)}%;top:${pcY(176)}%"></i>`);
 function kontor(){
  hot('exit','Zum Hof',0,0,0,0,0,'Gehen',()=>go('truck',40,1),'Draußen ist Ibro sehr laut mit einer Ölkanne beschäftigt.');
- hot('ofen','Eiserner Ofen',0,0,0,0,0,'Öffnen',()=>say(...f.warned?['Auf einem Rest steht noch „Radnabe“. Mehr hat er mir nicht gelassen.',...je(['e|Er hat das Jahr 1940 verheizt. Und die Radnaben zuletzt.'],[])]:['Kalt. Er spart am eigenen Holz.']),()=>f.warned?'Der Ofen ist noch warm. So viel Papier brennt schnell, aber es wärmt nicht lange.':'Ein kleiner Ofen für einen Mann, der selten im Büro friert.');
+ hot('ofen','Eiserner Ofen',0,0,0,0,0,'Öffnen',()=>say(...f.warned?['Auf einem Rest steht noch „Radnabe“. Mehr hat er mir nicht gelassen.',...je(['e|Er hat das Jahr 1940 verheizt. Und die Radnaben zuletzt.'],[])]:['Drei Scheite, sauber gestapelt. Der unterste hat gerade erst angefangen.']),()=>f.warned?'Der Ofen ist noch warm. So viel Papier brennt schnell, aber es wärmt nicht lange.':'Es brennt noch. Wer so einheizt, will heute wiederkommen.');
  hot('fenster','Fenster zum Hof',0,0,0,0,0,'Hinaussehen',k=>k==='kopie'?leseKopie('fenster'):say('Von hier sieht er jeden, der in den Hof kommt. Und jeden, der darin telefoniert.'),'Die Abendsonne steht genau davor. Der Schreibtisch liegt im Schatten.','kopie');
  hot('presse','Kopierpresse',0,0,0,0,0,'Aufdrehen',async()=>{
   sound('press');
@@ -76,8 +78,8 @@ function kontor(){
  },'Schwarzes Eisen mit einem Handrad. In jedem Kontor steht so eine, und jeder vergisst, dass sie sich alles merkt.');
  hot('regal','Regal mit Ordnern',0,0,0,0,0,'Anfassen',()=>say(...f.warned?['Im Staub sieht man noch, wie breit die Ordner waren. Der für 1941 war der schmalste.']:['Nach Jahren geordnet. Der für 1937 steht auf dem Kopf.',...je(['e|Hat er dich in dem Jahr bezahlt?','Er sagt, er hat mich in jedem Jahr bezahlt.'],['Das war mein letztes Jahr in Wien. Ich will gar nicht wissen, was es gekostet hat.'])]),()=>f.warned?'Leer. Sogar die Schildchen hat er mitgenommen.':'Sehr gerade Rücken. Das hat er von Vater.');
  hot('telefon','Nikos Telefon',0,0,0,0,0,'Abheben',kontorTelefon,()=>f.warned?'Das Kabel hört nach einer Handbreit auf.':f.kontor?'Es schweigt.':'Es klingelt. Wer so lange klingeln lässt, weiß, dass jemand da sein müsste.');
- hot('tasse','Kaffeetasse',0,0,0,0,0,'Anfassen',()=>say(...f.warned?['Ausgespült und umgedreht. Zu Hause hat er das kein einziges Mal gemacht.']:['Noch warm. Zwei Stück Zucker, nicht umgerührt. Er ist schnell gegangen, aber nicht gerannt.']),()=>f.warned?'Sauber. Das Einzige hier, das sauber ist.':'Ein dünner Faden Dampf.');
- hot('kalender','Wandkalender',0,0,0,0,0,'Ansehen',()=>say('Der fünfte April ist eingekreist. Sonst kein einziger Tag.',...je(['e|Auch nicht Ostern?','Ostern bringt nichts ein.'],['Nicht einmal Ostern. Das bringt auch nichts ein.'])),'Ein Werbekalender für Reifen. Der März hat eine Frau, der April nur die Straße.');
+ hot('tasse',f.warned?'Schreibtisch':'Kaffeetasse',0,0,0,0,0,'Anfassen',()=>say(...f.warned?['Das aufgeschlagene Buch hat er liegen lassen. Dann steht nichts darin.']:['Noch warm. Zwei Stück Zucker, nicht umgerührt. Er ist schnell gegangen, aber nicht gerannt.']),()=>f.warned?'Ein Kaffeering auf dem Holz. Die Tasse hat er mitgenommen.':'Ein dünner Faden Dampf.');
+ hot('kalender','Wandkalender',0,0,0,0,0,'Ansehen',()=>say('Der fünfte April ist eingekreist. Sonst kein einziger Tag.',...je(['e|Auch nicht Ostern?','Ostern bringt nichts ein.'],['Nicht einmal Ostern. Das bringt auch nichts ein.'])),'Ein Werbekalender für Reifen. Der März ist schon abgerissen.');
  if(roomActors.e)npc('e',async k=>{
   if(k==='kopie')return leseKopie('ester');
   return say(f.warned?'e|Er hat sogar die Nägel aus der Wand gezogen. Als hätten da Bilder gehangen, die jemand kennt.':'e|Ein Mann, der seinen Kaffee stehen lässt, kommt wieder. Oder er hat noch einen zweiten irgendwo.')
@@ -88,8 +90,8 @@ function kontor(){
 async function brueckeArrival(){
  if(f.yTrust&&schluesselBeiSead()&&!f.mauer){
   /* Ibro setzt sich zu seinem Sohn. Eine Szene ohne Pointe. */
-  f.mauer=true;roomActors.g&&dress('p',258,354,.92,-1);Musik.still();
-  await zuhoeren(['0|Ibro ist vor uns da. Er geht zur Mauer.','p|Rutsch.','0|Sie sitzen nebeneinander. Auf der Brücke wird gesungen.','p|Wie viele Blätter waren es?','g|Zwanzig. Eins war verschmiert. Da musste ich noch eins.','p|Hat er gesagt, wofür?','g|Übung. Er hat gesagt, dann sitzt die Unterschrift.','0|Ibro nimmt die Hand seines Sohnes und dreht sie um.','p|Das Öl geht mit Sand ab.','g|Weiß ich.','0|Er lässt die Hand noch eine Weile liegen. Dann geht er zurück in den Hof.'],[]);
+  f.mauer=true;roomActors.g&&dress('p',214,368,.92,-1);Musik.still();
+  await zuhoeren(['0|Ibro ist vor uns da. Er geht zur Mauer.','p|Rutsch.','0|Sie sitzen nebeneinander. Am anderen Ufer wird gesungen.','p|Wie viele Blätter waren es?','g|Zwanzig. Eins war verschmiert. Da musste ich noch eins.','p|Hat er gesagt, wofür?','g|Übung. Er hat gesagt, dann sitzt die Unterschrift.','0|Ibro nimmt die Hand seines Sohnes und dreht sie um.','p|Das Öl geht mit Sand ab.','g|Weiß ich.','0|Er lässt die Hand noch eine Weile liegen. Dann geht er zurück in den Hof.'],[]);
   wipe();roomActors.p?.remove();delete roomActors.p;
   note('Ibro hat seinem Sohn gesagt, dass er es weiß. Gesagt hat er es nicht.')
  }
@@ -165,8 +167,8 @@ async function blattGelesen(wie,zeile){
  note('Veits Blatt ist eine Bestellung: eine Motorwinde mit 205 Kilo Zuglast für den Roten See, zum 5. April, dazu zwei Wagen der Spedition Soldo.')
 }
 function bruecke(){
- hot('hof','Zum Frachthof',0,0,0,0,0,'Gehen',()=>{f.sonne=false;return go('truck',40,1)},'Die Treppe führt hinunter zu den Wagen.');
- if(f.warned)hot('laden','Tabakladen',0,0,0,0,0,'Gehen',()=>{f.sonne=false;return f.yDriver?go('tabak',60,-1):say('Dort steht er und wartet auf mich. Erst will ich wissen, worüber ich mit ihm rede.')},'Im Schaufenster brennt Licht. Das Schild „Geschlossen“ hängt gerade.');
+ hot('hof','Zum Frachthof',0,0,0,0,0,'Gehen',()=>{f.sonne=false;return go('truck',40,1)},'Hinter mir führt die Treppe hinunter zu den Wagen.');
+ if(f.warned)hot('laden','Zum Tabakladen',0,0,0,0,0,'Gehen',()=>{f.sonne=false;return f.yDriver?go('tabak',60,-1):say('Dort steht er und wartet auf mich. Erst will ich wissen, worüber ich mit ihm rede.')},'Gleich hinter dem Turm. Im Schaufenster brennt Licht, und das Schild „Geschlossen“ hängt gerade.');
  if(f.yDriver&&!f.blatt)hot('licht','Helle Seite',0,0,0,0,0,'Hinstellen',()=>{f.sonne=true;return say('Hier könnte man sogar den Kleindruck auf einer Fahrkarte lesen.',...je(['e|Ich auch. Wenn man ihn mir hinhält.'],['0|Hinter mir stellt jemand einen Eimer ab. Sead hat es nicht weit.']))},'Die Kante des Schattens läuft quer über den Platz. Auf dieser Seite ist noch Tag.');
  hot('turm','Brückenturm',0,0,0,0,0,'Anfassen',()=>say('Kalter Stein. Die Sonne kommt hier seit Mittag nicht mehr hin.'),'Der Turm steht seit Jahrhunderten im Weg. Die Straße hat nachgegeben.');
  hot('fluss','Neretva',0,0,0,0,0,'Hinuntersehen',()=>say('Grün und sehr weit unten.',...je(['e|Springst du?','Ich habe den Anzug noch an.'],['Ich bin hier nie gesprungen. Ich habe nur gewettet.'])),'Von hier oben sieht das Wasser aus wie Glas, in das jemand gehaucht hat.');
@@ -193,7 +195,7 @@ async function tabakArrival(){
  await say('0|Er schiebt einen Umschlag über den Tresen.','n|Ein halbes Jahr Paris. Oben ist ein Bett. Morgen früh geht der erste Zug zurück.','Für zwei?','n|Für dich.');
  const d=await ask('n','Zähl nicht nach. Es stimmt.','Behalt es.','Wofür bezahlst du mich?','Hast du Dora auch einen Umschlag hingelegt?');
  await say(...[['n|Ich hebe es auf. Geld wird nicht schlecht.'],['n|Dafür, dass du morgen im Zug sitzt.','Und wenn nicht?','n|Dann habe ich es wenigstens bezahlt.'],['n|Der hätte ich das Doppelte gegeben.','Und?','n|Sie hat es ausgerechnet und mir gesagt, was noch fehlt.']][d]);
- await say('n|Vater hätte dich an den Ohren in den Zug gesetzt.','Vater hätte mich gefragt, wohin ich will.','0|Er macht die Lampe über dem Tresen aus. Im Dunkeln hört man, wie er den Umschlag zurücknimmt.','n|Ab jetzt kostet es, Kleiner.');
+ await say('n|Vater hätte dich an den Ohren in den Zug gesetzt.','Vater hätte mich gefragt, wohin ich will.','0|Er macht die Lampe auf dem Tresen aus. Im Dunkeln hört man, wie er den Umschlag zurücknimmt.','n|Ab jetzt kostet es, Kleiner.');
  f.tabak=true;
  note('Niko wollte mich mit einem halben Jahr Paris nach Hause schicken. Nur mich. Gefragt hat er nach Ester, nach dem Buch und nach Ibro, in dieser Reihenfolge.'+(luegen.length?' Ich habe ihn angelogen. Er hat es gemerkt.':''));
  sound('bell');place('bruecke',50,1);await brueckeArrival();

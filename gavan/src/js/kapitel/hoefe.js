@@ -76,6 +76,7 @@ raumbild.tischhof=()=>{
  if(f.zu)stage.dataset.dunkel=3;else delete stage.dataset.dunkel;
  if(f.zu&&!gibt('tischhof-decke'))c.insertAdjacentHTML('beforeend',auflage('tischhof-decke','Decke am Fenster',203,92,108,110));
  if(got('decke')&&gibt('tischhof-decke'))c.insertAdjacentHTML('beforeend',stueck('tischhof-decke',18,278,204,150));
+ if(gelesen('hof1'))steinzeichen(relief('hof1'),787,139,88,66,f.zu?.3:.7);
  if(f.flach&&f.zu)c.insertAdjacentHTML('beforeend','<i class="kerzenschein"></i>');
  loch()
 };
@@ -144,7 +145,7 @@ function tischhof(){
 
 /* Hof 2. Donnerstag. Ein Pferd in der Stube und ein Korporal vor der Tür. */
 raumbild.pferdehof=()=>{
- loch();if(f.pferdweg)return;const n=f.tuch?1:0,bild='figur-pferd',da=gibt(bild);
+ loch();steinzeichen(relief('hof2'),467,122,62,46);if(f.pferdweg)return;const n=f.tuch?1:0,bild='figur-pferd',da=gibt(bild);
  $('changes').insertAdjacentHTML('beforeend',`<div class="pferd${da?'':' feld skizze'}${f.tuch?' still':''}" style="left:${pcX(540)}%;top:${pcY(150)}%;width:${pcX(300)}%;height:${pcY(240)}%${da?`;background-image:url('${art(bild)}');background-size:200% 100%;background-position:${n*100}% 0`:''}">${da?'':`<span>Pferd${f.tuch?', Tuch über den Augen':''}<br>Bild fehlt noch</span>`}</div>`)
 };
 async function hof2Start(){
@@ -269,7 +270,7 @@ function pferdehof(){
 }
 
 /* Hof 3. Freitag, Abend. Der Stein vor dem Haus nimmt eine Hand. */
-raumbild.grenzhof=()=>{if(f.schein)$('changes').insertAdjacentHTML('beforeend',auflage('grenzhof-schein','Staub und Feuerschein',620,60,300,90))};
+raumbild.grenzhof=()=>{zustandswechsel();if(f.schein&&!gibt('grenzhof-schein'))$('changes').insertAdjacentHTML('beforeend',auflage('grenzhof-schein','Staub und Feuerschein',620,60,300,90));loch()};
 async function hof3Start(){
  note('4. April, abends. Der dritte Hof hat kein Dach mehr. Davor steht ein Stein mit einer Mulde für eine Hand.');
  await say('Kein Dach. Nur der Stein davor steht noch gerade.','e|Hier hat schon lange keiner mehr einen Schlüssel.','0|Wir haben den Tag hinter der Mauer verschlafen. Jetzt geht die Sonne unter.')
@@ -282,7 +283,7 @@ async function grenzstein(k){
  }
  if(k!=='hand')return say('Ich lege meine Hand hinein. Zu groß an allen Seiten. Der Stein ist anderes gewohnt.');
  const wort=besieh('hof3','Am dritten Hof, im Grenzstein');
- const r=await stelleHand({titel:'Die Mulde im Grenzstein',text:`Fünf Finger tief im Stein. Darüber ist ${wort} eingeschlagen.`,relief:fassungen[relief('hof3')][2],pruefe:finger=>haltlos(krumm('hof3'),finger)});
+ const r=await stelleHand({titel:'Die Mulde im Grenzstein',mulde:'stein',text:`Fünf Finger tief im Stein. Darüber ist ${wort} eingeschlagen.`,relief:fassungen[relief('hof3')][2],pruefe:finger=>haltlos(krumm('hof3'),finger)});
  if(!r)return say('Ich nehme sie wieder heraus. Der Stein hat Zeit.');
  f.rinne=true;weg('mulde',f.mulde?'papier':'sage');sound('stone');
  await say('0|Der Stein gibt nach. Er dreht sich um eine Handbreit und bleibt stehen.','Darunter läuft eine Rinne. Schnurgerade hangabwärts.','e|Und die hat in vier Wochen keiner von uns gefunden.','Wir haben oben gesucht.');
@@ -296,15 +297,15 @@ async function derSchlag(){
  await kellerStart()
 }
 function grenzhof(){
- hot('stein','Grenzstein',0,0,0,0,0,'Anfassen',grenzstein,()=>f.rinne?'Die Rinne darunter ist älter als der Hof.':`Schulterhoch. Eine Mulde für fünf Finger, darüber ${besieh('hof3','Am dritten Hof, im Grenzstein')}.`,'hand bleistift kohle abreibung fixedHand');
+ hot('stein','Grenzstein',0,0,0,0,0,'Anfassen',grenzstein,()=>f.rinne?'Die Rinne darunter ist älter als der Hof.':`Fast so hoch wie ich. Eine Mulde für fünf Finger, darüber ${besieh('hof3','Am dritten Hof, im Grenzstein')}.`,'hand bleistift kohle abreibung fixedHand');
  hot('mauer','Mauerreste',0,0,0,0,0,'Anfassen',()=>say('Die Steine sind noch warm. Mehr hat das Haus nicht behalten.'),'In den Fugen wächst Salbei.');
  hot('tuer','Türloch',0,0,0,0,0,'Hindurchgehen',()=>say('Ich gehe hindurch und stehe wieder draußen.','e|Du hättest trotzdem klopfen können.'),'Eine Schwelle, zwei Pfosten, dahinter Himmel.');
  hot('horizont','Rand des Kessels',0,0,0,0,0,'Hinübersehen',()=>say('Dahinter hört der Berg auf. Unten liegt der See, und davor ein Hühnerstall mit sechs Leuten darunter.','e|Fünf und David.'),'Das letzte Rot. Darüber ist es schon blau.');
- hot('weg','Weg zum See',0,0,0,0,0,'Aufbrechen',()=>f.rinne?derSchlag():say('Drei Ziegenpfade. Alle drei enden am Rand. Einer davon erst unten.','e|Dann fragen wir lieber den Stein.'),()=>f.rinne?'Die Rinne zeigt genau zwischen zwei Felsen hindurch.':'Vor lauter Pfaden sieht man keinen Weg.');
+ hot('weg','Weg zum See',0,0,0,0,0,'Aufbrechen',()=>f.rinne?derSchlag():say('Hinter der Biegung teilt er sich in drei Ziegenpfade. Alle drei enden am Rand. Einer davon erst unten.','e|Dann fragen wir lieber den Stein.'),()=>f.rinne?'Die Rinne zeigt genau zwischen zwei Felsen hindurch.':'Ein Weg, der so tut, als wäre er der einzige.');
  pflockDa();
  npc('e',()=>talk('e','hof3.e','Drei Tage geschlafen, drei Nächte gelaufen. Meine Füße haben dem nie zugestimmt.',()=>[
   ['bild','Fotografierst du das?',()=>say('e|Drei Platten habe ich noch. Die hier behalte ich im Kopf.','Wofür sind die drei?','e|Eine für jeden, der fragt, ob es wahr ist.')],
   ['ich','Ich hätte den Stein allein nicht gefunden.',()=>say('e|Ich weiß.','Ich wollte es einmal gesagt haben, bevor es gedruckt wird.','e|Dann gewöhn dich nicht daran. Sag es noch ein paarmal.')],
   ['hof','Was würdest du hier suchen?',()=>say('e|Den Lohn von zwei Hirten. In einem Hafersack.','Der Balken ist weg.','e|Dann haben sie ihn geholt. Das freut mich.')]
- ]),'Sie sitzt auf der Schwelle, den Rücken zum Haus.')
+ ]),'Auf ihren Schuhen liegt der Staub von drei Tagen. Sie sieht nicht hinunter.')
 }

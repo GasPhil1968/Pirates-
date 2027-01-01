@@ -26,14 +26,16 @@ async function torAuf(){
   await say('0|Hinter uns setzt der Korb auf.','e|Ich habe das Seil zweimal geprüft. Dann bin ich selbst eingestiegen.','Und wer kurbelt?','e|Zwei Männer, die seit einer Stunde keinen Chef mehr haben.','d|Frau Altarac.','e|Frau Winter.','0|Sie geben sich die Hand. Es dauert länger, als man dafür braucht.','e|Geh hinein. Ich bleibe an der Wand. Wenn du etwas brauchst, klopf.')
  }
  note('Dora ist draußen. Die fünf anderen sitzen hinter Gavans Höfen. Jede Tür dort will zwei Hände, eine innen und eine außen. Innen bin ich.');
- sound('stone');place('vorhof',pcX(230),1);saveGame();
- await say('0|Hinter mir fällt der Stein zu. Er tut es langsam, wie einer, der nur kurz die Augen schließt.',durch('Jakov?','Herr Soldo?'),'Ich bin drin.',durch('Wie ist es?','Und? Ist es bewohnbar?'),'Hoch. Und gefegt.')
+ sound('stone');f.torauf=true;place('vorhof',pcX(230),1);f.torauf=false;saveGame();
+ await say('0|Hinter mir fällt der Stein zu. Er tut es langsam, wie einer, der nur kurz die Augen schließt.');
+ sound('stone');applyChanges();
+ await say(durch('Jakov?','Herr Soldo?'),'Ich bin drin.',durch('Wie ist es?','Und? Ist es bewohnbar?'),'Hoch. Und gefegt.')
 }
 
 /* Vorhof */
 async function klopfen(){
  if(f.vorhof)return say('Er hat gesagt, was er zu sagen hatte.');
- const a=await ask('0','Ein kniehoher Stein, oben blank geklopft. Daneben die Tür.','Zweimal klopfen.','Dreimal klopfen.','Viermal klopfen.','Noch nicht.');
+ const a=await ask('0','Ein brusthoher Stein, oben blank geklopft. Daneben die Tür.','Zweimal klopfen.','Dreimal klopfen.','Viermal klopfen.','Noch nicht.');
  if(a===3)return;
  const n=a+2,reihe=x=>{for(let i=0;i<n;i++)setTimeout(()=>sound('klopf',{x}),i*380);return wait(settings.fast?120:n*380+260)};
  await reihe(62);await reihe(14);
@@ -42,7 +44,7 @@ async function klopfen(){
   return say(f.verklopft%2?'0|Draußen klopft es genauso oft. Von der Decke rieselt Staub. Sonst kommt niemand.':'0|Zweimal dieselbe Zahl, innen und außen. Der Stein wartet weiter auf eine andere.',durch('Hat es geholfen?','Habe ich mich verzählt?'),'Nein. Ich.')
  }
  f.vorhof=true;sound('stone');applyChanges();
- await say('0|Beim letzten Schlag rutscht im Fels etwas Schweres zur Seite. In der Tür springt eine Mulde auf.',durch('Hier auch. Genau vor meiner Nase.','Hier draußen ebenfalls. Ich nehme an, das ist für mich.'),'Hand hinein. Auf drei.','0|Sie klopft dreimal. Die Tür geht auf.');
+ await say('0|Beim letzten Schlag rutscht im Fels etwas Schweres zur Seite. Die Mulde in der Tür gibt einen Finger breit nach.',durch('Hier ist gerade auch eine aufgesprungen. Genau vor meiner Nase.','Hier draußen ist auch eine aufgesprungen. Ich nehme an, das ist für mich.'),'Hand hinein. Auf drei.','0|Sie klopft dreimal. Die Tür geht auf.');
  note('Im Vorhof haben wir geklopft, innen und außen gleich oft. So oft, wie es die Fassung über dem Zeichen will.')
 }
 function vorhof(){
@@ -64,7 +66,7 @@ function vorhof(){
  },()=>f.hell?gross(reliefWort('vorhof'))+', so groß wie ein Brotlaib.':'Zu dunkel. Der Schlitz wirft sein Licht auf den Boden, nicht an die Wand.');
  hot('stein','Klopfstein',0,0,0,0,0,'Klopfen',klopfen,'Oben eine Delle, so tief wie ein Löffel. Hier haben viele gewartet.');
  hot('tuer','Innere Tür',0,0,0,0,0,f.vorhof?'Gehen':'Drücken',async()=>{
-  if(!f.vorhof)return say('Keine Klinke, keine Mulde. Nur ein Spalt, durch den es nach warmem Stein riecht.');
+  if(!f.vorhof)return say('Keine Klinke, nur eine Mulde. Ich lege die Hand hinein, und nichts geschieht. Durch den Spalt riecht es nach warmem Stein.');
   sound('step');place('sommerhof',pcX(250),1);saveGame();
   await say('Hier ist es warm.',durch('Bei mir nicht.','Dann hat Frau Lichtenau recht behalten. Sie hat Südseite gesagt.'),'Ein Tisch aus Stein. Sieben Mulden, jede so groß wie ein Teller.');
  },()=>f.vorhof?'Offen. Dahinter ist das Licht gelber.':'Sie sitzt so genau im Fels, dass kein Messer dazwischenpasst.')
@@ -95,7 +97,7 @@ function steintisch(){
  })
 }
 function sommerhof(){
- hot('zurueck','Durchgang zum Vorhof',0,0,0,0,0,'Ansehen',()=>say('Zugefallen. In diesem Haus geht man nur in eine Richtung.'),'Der Stein sitzt schon wieder in seiner Fuge.');
+ hot('zurueck','Durchgang zum Vorhof',0,0,0,0,0,'Ansehen',()=>say('Dahinter liegt der Vorhof, und der ist nach draußen zu. In diesem Haus geht man nur in eine Richtung.'),'Der Durchgang steht noch offen. Auf den Steinen darin liegt Abendlicht.');
  hot('schlitz','Lichtschlitz',0,0,0,0,0,'Rufen',()=>talk(wand(),'sommer.w',f.traded?'Ich bin eine Tür weiter, Herr Soldo.':'Ich bin eine Tür weiter.',()=>[
   !f.strahl&&!f.sommer&&['stein',f.traded?'Ist bei Ihnen ein loser Stein?':'Ist bei dir ein loser Stein?',async()=>{
    await say(...(f.traded?['d|Einer wackelt. Ich wollte nichts sagen.','Ziehen Sie ihn heraus.']:['e|Einer wackelt. Dahinter pfeift es.','Zieh ihn heraus.']));
@@ -113,10 +115,10 @@ function sommerhof(){
   note('An Gavans Tisch sind sieben Plätze. Sechs sind abgewetzt. Auf dem siebten liegt jetzt Katas Brot.')
  },'In der Platte sieben Mulden. Keine Bank, keine Messerspuren.','kante');
  hot('weiter','Durchgang',0,0,0,0,0,f.sommer?'Gehen':'Drücken',async()=>{
-  if(!f.sommer)return say('Ein Stein, rund wie ein Mühlrad. Er rollt, wenn er will. Noch will er nicht.');
+  if(!f.sommer)return say('Eine Steinplatte, dicker als mein Arm. Sie rollt, wenn sie will. Noch will sie nicht.');
   sound('step');place('winterhof',pcX(300),1);saveGame();
   await say('Und hier ist es kalt.','0|Eine Rinne läuft durch den Boden. Sie ist trocken, aber an den Wänden steht, wie hoch das Wasser einmal war.',durch('Ich stehe vor einem Rad. Es hat ein Gitter und keine Gebrauchsanweisung.','Ich stehe vor einem Rad mit Speichen. Muss ich das quittieren?'))
- },()=>f.sommer?'Offen. Von drüben zieht es kalt.':'Ein runder Stein in einer Schiene.')
+ },()=>f.sommer?'Offen. Von drüben zieht es kalt.':'Ein glatter Stein in einer Schiene. Keine Mulde, keine Klinke.')
 }
 
 /* Winterhof. Innen der Schieber mit dem Stern, außen das Rad mit der Ähre. */
@@ -135,12 +137,21 @@ async function zug(wer){
  await say('0|Die Rinne ist voll. Am anderen Ende hebt sich ein Stein, so langsam wie ein alter Mann vom Stuhl.',durch('Hier läuft nichts mehr. Was ist bei dir?','Hier hat es aufgehört. Darf ich loslassen?'),'Eine Tür.');
  note('Erst der eine Hof, dann der andere, so wie es über der Rinne steht. Das Wasser hat die letzte Tür freigegeben.')
 }
+/* Türblätter, die tools/flicken.py aus den Gemälden schneidet. Ohne Gemälde gibt es auch keine Flicken. */
+const tuerblatt=k=>{if(gibt(k)&&gibt(gemalt))$('changes').insertAdjacentHTML('beforeend',auflage(k))};
 /* Ein Bild für drei Wasserstände: Solange die Rinne nicht voll ist, liegt das Wasser tiefer und dunkler. */
-raumbild.winterhof=()=>{if(f.wasser)$('changes').insertAdjacentHTML('beforeend',`<div class="wasser" data-stand="${f.wasser}">${auflage('winterhof-wasser',f.wasser<3?`Wasser, ${f.wasser===1?'erster':'zweiter'} Strich`:'Wasser bis zum Rand',400,256,170,274)}</div>`)};
-raumbild.vorhof=()=>{if(f.hell)$('changes').insertAdjacentHTML('beforeend','<i class="strahl" style="left:47%;top:17%;width:13%;height:17%"></i>')};
-raumbild.sommerhof=()=>{if(f.strahl)$('changes').insertAdjacentHTML('beforeend','<i class="strahl lang" style="left:42%;top:12%;width:16%;height:62%"></i>')};
+raumbild.winterhof=()=>{if(f.wasser)$('changes').insertAdjacentHTML('beforeend',`<div class="wasser" data-stand="${f.wasser}">${auflage('winterhof-wasser',f.wasser<3?`Wasser, ${f.wasser===1?'erster':'zweiter'} Strich`:'Wasser bis zum Rand',400,256,170,274)}</div>`);tuerblatt(f.winter?'winterhof-tuer':'winterhof-zu');if(gelesen('winterhof'))steinzeichen(relief('winterhof'),479,132,92,69,.6)};
+raumbild.vorhof=()=>{if(!f.torauf)tuerblatt('vorhof-zu');if(f.vorhof)tuerblatt('vorhof-offen');if(f.hell||gelesen('vorhof'))steinzeichen(relief('vorhof'),510,136,92,69);if(f.hell)$('changes').insertAdjacentHTML('beforeend','<i class="strahl" style="left:45.5%;top:14%;width:15%;height:22%"></i>')};
+raumbild.sommerhof=()=>{
+ if(!f.sommer)tuerblatt('sommerhof-zu');
+ ['kata','gross','ester'].forEach((w,i)=>steinzeichen(w,317+32*i,142,34,26));
+ /* Die sieben Mulden liegen in einer Reihe, die erste bei 346, jede weitere 44,4 Punkte rechts davon. */
+ const x=346+44.4*siebte();
+ if(f.strahl)$('changes').insertAdjacentHTML('beforeend',`<i class="strahl lang" data-tief="419.5" style="clip-path:polygon(${pcX(471)}% ${pcY(70)}%,${pcX(489)}% ${pcY(70)}%,${pcX(x+18)}% ${pcY(329)}%,${pcX(x)}% ${pcY(334)}%,${pcX(x-18)}% ${pcY(329)}%)"></i>`);
+ if(f.sommer)$('changes').insertAdjacentHTML('beforeend',`<i class="brotstueck" data-tief="419.5" style="left:${pcX(x-14)}%;top:${pcY(305)}%">${itemPic(inventory.kante[0])}</i>`)
+};
 function winterhof(){
- hot('schieber','Schieber mit Stern',0,0,0,0,0,'Ziehen',()=>zug('innen'),'Holz und Eisen, so schwer wie ein Kirchentor. Ins Holz ist ein sechszackiger Stern geritzt. Oder eine Schneeflocke.');
+ hot('schieber','Schieber mit Stern',0,0,0,0,0,'Ziehen',()=>zug('innen'),'Holz und Eisen, so schwer wie ein Kirchentor. In den Querbalken ist klein ein sechszackiger Stern geritzt. Oder eine Schneeflocke.');
  hot('rad','Rad hinter dem Gitter',0,0,0,0,0,'Rufen',()=>talk(wand(),'winter.w',f.winter?(f.traded?'Mir ist jetzt sehr kalt, Herr Soldo. Nur für das Protokoll.':'Meine Hände sind blau. Vielleicht auch nur das Licht.'):f.traded?'Ich halte das Rad, Herr Soldo. Es hält auch mich.':'Ich habe beide Hände am Rad.',()=>[
   !f.winter&&['dreh',f.traded?'Drehen Sie.':'Dreh.',async()=>{await zug('aussen');return ENDE}],
   !f.winter&&['zugleich','Wir ziehen zugleich. Auf drei.',async()=>{await zug('beide');return ENDE}],
@@ -164,7 +175,7 @@ async function letzteTuer(k){
   if(!k)return
  }
  if(k==='fixedHand'){
-  const r=await stelleHand({titel:'Die letzte Tür',text:'Die Mulde ist vom Wasser rund gewaschen. Wie tief die Finger sitzen, weiß nur, wer auf der anderen Seite steht.',gelenk:2,
+  const r=await stelleHand({titel:'Die letzte Tür',mulde:'andersherum',text:'Die Mulde ist vom Wasser rund gewaschen. Wie tief die Finger sitzen, weiß nur, wer auf der anderen Seite steht.',gelenk:2,
    pruefe:(finger,gelenk)=>haltlos(krumm('back'),finger)||(gelenk===0?'':'Die Finger sitzen. Das Gelenk sträubt sich. Auf dieser Seite der Tür ist alles andersherum.')});
   if(!r)return say('Ich ziehe sie wieder heraus.','k|War das alles?');
   return hinein()

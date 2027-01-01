@@ -6,6 +6,8 @@
 @keyframes ruft{50%{color:#fff2cf;box-shadow:0 0 1.6cqw #fbcc8caa}}
 .eile .ruf{position:absolute;left:50%;top:7%;transform:translateX(-50%);max-width:66cqw;padding:.7cqw 1.6cqw;border-radius:.5cqw;background:#0d0c1cd9;color:#fbe9cb;font:600 2.1cqw/1.3 Georgia,serif;text-align:center}
 .eile .ruf:empty{display:none}
+/* Im gemalten Schacht steht oben in der Mitte die Winde. */
+.eile-korb:has(.tau.gemalt) .ruf{left:24%;max-width:38cqw}
 .eile-hof .nacht{position:absolute;inset:0;background:#070a20;opacity:.62}
 .eile-hof .schein{position:absolute;left:calc(50% - 21cqw);top:6%;width:42cqw;height:96%;background:radial-gradient(closest-side,#ffdf9a 0,#ffc66c88 34%,#ff9c3c22 66%,transparent);mix-blend-mode:soft-light;will-change:transform}
 .eile-hof .schein::after{content:'';position:absolute;inset:12% 26%;background:radial-gradient(closest-side,#ffe9b866,transparent)}
@@ -20,6 +22,9 @@
 .eile-strasse .form{border-radius:18% 22% 6% 6%;background:#02030a;box-shadow:inset .5cqw .4cqw 0 #5d6fae66}
 .eile-strasse .hindernis b{position:absolute;inset:40% 0 auto;color:#8a8f9e;font:700 3.4cqw Lato,Arial,sans-serif;text-align:center}
 .eile-strasse .haube{position:absolute;left:11.5%;right:11.5%;bottom:0;height:22%;border-radius:50% 50% 0 0/34% 34% 0 0;background:#05070f 50%/100% 100% no-repeat}
+/* Gemalt ist es das ganze Führerhaus. Die Straße fährt hinter der Scheibe. */
+.eile-strasse:has(.gemalt) .hindernis{top:42%}
+.eile-strasse .haube.gemalt{inset:0;height:auto;border-radius:0;background-color:transparent}
 .eile-strasse .haube span{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);color:#8a8f9e;font:700 1cqw Lato,Arial,sans-serif;white-space:nowrap}
 .eile-strasse .lenke{position:absolute;top:18%;bottom:0;width:50%;border:0;background:transparent;color:#fbe9cb;cursor:pointer}
 .eile-strasse .links{left:0}.eile-strasse .rechts{right:0}
@@ -34,8 +39,14 @@
 .eile-korb .tau{--hoch:0;position:absolute;left:50%;top:-4%;width:0;height:100%;transform-origin:50% 0;will-change:transform}
 .eile-korb .tau:before{content:"";position:absolute;left:-.25cqw;top:0;width:.5cqw;height:calc(72% - var(--hoch)*38%);background:repeating-linear-gradient(160deg,#c9a36b 0 .35cqw,#8a683e .35cqw .7cqw);transition:height .6s ease-out}
 .eile-korb .last{position:absolute;left:-7cqw;top:calc(71% - var(--hoch)*38%);width:14cqw;height:14cqw;background:50%/contain no-repeat;transition:top .6s ease-out}
+.eile-korb .tau.gemalt{left:52.5%;top:20.4%}
+.eile-korb .tau.gemalt:before{left:-.12cqw;width:.25cqw;height:calc(48% - var(--hoch)*44%)}
+/* Das Stück Seil von der Winde bis zur Kante */
+.eile-korb .tau.gemalt:after{content:"";position:absolute;right:-.1cqw;bottom:100%;width:3.9cqw;height:.25cqw;background:#a5804f;transform-origin:100% 100%;transform:rotate(49deg)}
+.eile-korb .tau.gemalt .last{left:-3.6cqw;top:calc(47% - var(--hoch)*44%);width:7.2cqw;height:7.2cqw}
 .eile-korb .last.form{height:9cqw;border:.16cqw dashed #f3d6a5aa;border-radius:8% 8% 24% 24%;background:#3a2b1dcc}
 .eile-korb .last span{position:absolute;left:0;right:0;top:38%;color:#e9d6b4;font:700 1.1cqw Lato,Arial,sans-serif;text-align:center}
+.eile-korb .tau.gemalt .last.form{height:6cqw}.eile-korb .tau.gemalt .last span{font-size:.9cqw;top:18%}
 .eile-korb .boe{position:absolute;inset:-10% -40%;background:repeating-linear-gradient(97deg,transparent 0 3cqw,#dfe8ff14 3.4cqw 3.9cqw,transparent 4.4cqw 7cqw);opacity:0;transition:opacity .3s;will-change:transform,opacity}
 .eile-korb.weht .boe{opacity:1;animation:weht .9s linear infinite}
 @keyframes weht{from{transform:translateX(-14cqw)}to{transform:translateX(14cqw)}}

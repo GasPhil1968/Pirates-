@@ -7,22 +7,36 @@ kopf-*   quadratisch, 512 × 512
 figur-*  grüner oder magentafarbener Grund wird entfernt, jede Haltung bekommt ein Feld
          von 384 × 512, Scheitel der ersten Haltung bei 10, Sohlen bei 500
          (figur-pferd: Felder von 640 × 512, beide Haltungen an den Hufen ausgerichtet)
+strasse-* grüner Grund wird entfernt. Der Wagen bleibt so groß wie ein Raum, die Hindernisse
+         werden 512 × 512
+lab-buecher, truck-apparat, inn-laken, ruin-motor
+         sind in das vorhandene Raumbild hineingemalt. Behalten wird nur, was sich vom Raum
+         unterscheidet, durchsichtig in voller Bühnengröße
+hand-*, korb
+         einfarbiger Grund wird entfernt, das Feld bleibt, wie es ist: 1024 × 1024, Korb 768 × 768
+ding-*   einfarbiger Grund wird entfernt, der Gegenstand füllt ein Feld von 384 × 384
+relief-* 768 × 576, der Rand läuft ins Durchsichtige
+mulde    die quadratische Mitte, 1024 × 1024
 karte    2576 × 1449, denn die Reisekarte zeigt in den Nächten nur ein Viertel davon
 sonst    Raum, 1672 × 941
 Das Ergebnis liegt danach in src/assets/<Name>.webp. Braucht Pillow und NumPy."""
 import sys
 from pathlib import Path
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
 
 ZIEL = Path(__file__).resolve().parent.parent / 'src' / 'assets'
+NACHTRAG = {'lab-buecher': 'lab', 'truck-apparat': 'truck', 'inn-laken': 'inn', 'ruin-motor': 'ruin'}
 
 
-def freistellen(bild):
+def freistellen(bild, rahmen=False):
     """Löst die Figur vom einfarbigen Grund. Die Randpunkte sind Mischungen aus beiden:
     der Farbstich sagt, wie viel Grund darin steckt, und dieser Anteil wird herausgerechnet."""
     p = np.asarray(bild.convert('RGB')).astype(float)
     ecke = np.concatenate([p[:30, :30].reshape(-1, 3), p[:30, -30:].reshape(-1, 3)])
+    if rahmen:
+        # Der Grund liegt in der Mitte und nicht am Rand: alles nehmen, was sehr grün ist.
+        ecke = p[(p[..., 1] > 200) & (p[..., 0] < 60) & (p[..., 2] < 60)]
     grund = np.median(ecke, axis=0)
     r, g, b = p[..., 0], p[..., 1], p[..., 2]
     gruen = grund[1] > grund[0]
@@ -109,6 +123,44 @@ def figuren(bild, feld=384, tier=False):
     return blatt
 
 
+def ausschnitt(bild, masse, rahmen=False):
+    """Ein Gegenstand ohne Grund. Verkleinert wird mit eingerechneter Deckung, damit kein
+    Grün in die Kanten läuft."""
+    p = freistellen(bild, rahmen)
+    p[..., :3] *= p[..., 3:] / 255
+    q = np.dstack([np.asarray(Image.fromarray(p[..., k].astype(np.float32)).resize(masse, Image.LANCZOS)) for k in range(4)])
+    a = np.clip(q[..., 3:], 0, 255)
+    return Image.fromarray(np.dstack([np.clip(q[..., :3] / np.maximum(a / 255, .02), 0, 255), a]).round().astype(np.uint8), 'RGBA')
+
+
+def nachtrag(bild, raum):
+    """Was in dem neuen Bild anders ist als im Raum. Das Rauschen der Übermalung liegt unter 25,
+    ein neuer Gegenstand weit darüber."""
+    alt = Image.open(ZIEL / f'{raum}.webp').convert('RGB')
+    neu = bild.convert('RGB').resize(alt.size, Image.LANCZOS)
+    weich = lambda b, r: b.filter(ImageFilter.GaussianBlur(r))
+    d = np.abs(np.asarray(weich(alt, 2)).astype(int) - np.asarray(weich(neu, 2))).max(2)
+    kern = Image.fromarray((d > 34).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(13))
+    # Vom größten Unterschied aus: was weiter als 70 Punkte davon entfernt liegt, ist Rauschen.
+    y, x = np.unravel_index(d.argmax(), d.shape)
+    probe = kern.copy()
+    ImageDraw.floodfill(probe, (int(x), int(y)), 128)
+    y, x = np.nonzero(np.asarray(probe) == 128)
+    feld = np.zeros(d.shape, bool)
+    feld[max(0, y.min() - 70):y.max() + 70, max(0, x.min() - 70):x.max() + 70] = True
+    kern = Image.fromarray((feld & (np.asarray(kern) > 0)).astype(np.uint8) * 255)
+    # Löcher schließen: alles, was vom Rand aus nicht zu erreichen ist, gehört dazu.
+    rand = ImageOps.expand(kern, 1, 0)
+    ImageDraw.floodfill(rand, (0, 0), 128)
+    kern = Image.fromarray((np.asarray(rand)[1:-1, 1:-1] != 128).astype(np.uint8) * 255)
+    deckung = weich(kern.filter(ImageFilter.MinFilter(5)), 1.6)
+    p = np.where(np.asarray(deckung)[..., None] > 0, np.asarray(neu), 0).astype(np.uint8)
+    fertig = Image.fromarray(p).convert('RGBA')
+    fertig.putalpha(deckung)
+    print('Ausschnitt:', deckung.getbbox(), 'von', alt.size)
+    return fertig
+
+
 def main():
     name, datei = sys.argv[1:3]
     bild = ImageOps.exif_transpose(Image.open(datei))
@@ -119,6 +171,39 @@ def main():
     elif name.startswith('kopf-'):
         # Ein Hundertstel rundum fällt weg: dort malt der Generator manchmal eine dunkle Leiste.
         neu = ImageOps.fit(bild.convert('RGB'), (512, 512), Image.LANCZOS, bleed=.01)
+    elif name in NACHTRAG:
+        neu = nachtrag(bild, NACHTRAG[name])
+    elif name == 'strasse-wagen':
+        neu = ausschnitt(bild, (1672, 941), True)
+    elif name.startswith('strasse-'):
+        neu = ausschnitt(bild, (512, 512))
+    elif name == 'strasse':
+        # Ausschnitt unten: Die Straße muss durch die Frontscheibe zu sehen sein, über der Motorhaube.
+        b, h = bild.size
+        neu = bild.convert('RGB').crop((round(b * .2), round(h * .28), round(b * .92), h)).resize((1672, 941), Image.LANCZOS)
+    elif name.startswith('hand-') or name == 'korb':
+        neu = ausschnitt(bild, (768, 768) if name == 'korb' else (1024, 1024))
+    elif name.startswith('ding-'):
+        da = freistellen(bild)[..., 3] > 60
+        x, y = np.flatnonzero(da.mean(0) > .002), np.flatnonzero(da.mean(1) > .002)
+        halb = max(x[-1] - x[0], y[-1] - y[0]) * .53
+        mx, my = (x[0] + x[-1]) / 2, (y[0] + y[-1]) / 2
+        grund = bild.convert('RGB').getpixel((8, 8))
+        gross = ImageOps.expand(bild.convert('RGB'), 400, grund)
+        neu = ausschnitt(gross.crop(tuple(round(v + 400) for v in (mx - halb, my - halb, mx + halb, my + halb))), (384, 384))
+        if name == 'ding-feder':
+            # Im feinen Flaum steckt noch Grün vom Grund
+            p = np.asarray(neu).astype(float)
+            p[..., 1] = np.minimum(p[..., 1], .62 * p[..., 0] + .38 * p[..., 2])
+            neu = Image.fromarray(p.round().astype(np.uint8), 'RGBA')
+    elif name.startswith('relief-'):
+        neu = ImageOps.fit(bild.convert('RGB'), (768, 576), Image.LANCZOS, bleed=.02).convert('RGBA')
+        gy, gx = np.mgrid[:576, :768]
+        rand = np.minimum(np.minimum(gx, 767 - gx) / 84, np.minimum(gy, 575 - gy) / 64)
+        rand = np.clip(rand, 0, 1)
+        neu.putalpha(Image.fromarray((rand * rand * (3 - 2 * rand) * 255).round().astype(np.uint8)))
+    elif name == 'mulde':
+        neu = ImageOps.fit(bild.convert('RGB'), (1024, 1024), Image.LANCZOS)
     else:
         neu = ImageOps.fit(bild.convert('RGB'), (2576, 1449) if name == 'karte' else (1672, 941), Image.LANCZOS)
     ziel = ZIEL / f'{name}.webp'

@@ -84,7 +84,9 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`ding-gelenkstift`](#gegenstände) | Gegenstände | 4 |  | nötig |
 | [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kohle` | Gegenstände | 5 |  | schöner mit |
 
-Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selma`, `kopf-irma`, `figur-irma`, `kopf-emil`, `figur-emil`, `kopf-else`, `figur-else`, `kopf-sead`, `figur-sead`, `kopf-bote`, `figur-bote`, `kopf-vuksmann`, `figur-vuksmann`, `kopf-junge`, `figur-junge`, `kopf-korporal`, `figur-korporal`, `kopf-bergleute`, `figur-pferd`, `figur-1937`, `tischhof`, `tischhof-abend`, `tischhof-decke`, `pferdehof`, `pferdehof-offen`, `saal`, `saal-leer`, `bank`, `bank-ester`, `kitchen-morgen`, `huelle`, `grabung`, `karte`, `karte-sarajevo`.
+Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selma`, `kopf-irma`, `figur-irma`, `kopf-emil`, `figur-emil`, `kopf-else`, `figur-else`, `kopf-sead`, `figur-sead`, `kopf-bote`, `figur-bote`, `kopf-vuksmann`, `figur-vuksmann`, `kopf-junge`, `figur-junge`, `kopf-korporal`, `figur-korporal`, `kopf-bergleute`, `figur-pferd`, `figur-1937`, `tischhof`, `tischhof-abend`, `tischhof-decke`, `pferdehof`, `pferdehof-offen`, `saal`, `saal-leer`, `bank`, `bank-ester`, `kitchen-morgen`, `huelle`, `grabung`, `karte`, `karte-sarajevo`, `saal-halb`, `kitchen-offen`, `kontor-leer`, `tabak`, `bruecke`, `cafesplit`, `riva1`, `riva2`, `strasse`, `strasse-wagen`, `strasse-karren`, `strasse-steine`, `grenzhof`, `grenzhof-schein`, `keller`, `keller-offen`, `vorhof`, `sommerhof`, `winterhof`, `winterhof-wasser`, `schacht`, `lab-buecher`, `truck-apparat`, `inn-laken`, `ruin-motor`, `hand-offen`, `hand-zu`, `hand-jakov`, `hand-jakov-zu`, `mulde`, `relief-schuh`, `relief-kohl`, `relief-hand`, `korb`, `ding-huelle`, `ding-platte`, `ding-gelenkstift`, `ding-kopierblatt`, `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kohle`.
+
+Aus den Gemälden selbst geschnitten, also keine eigenen Aufträge: `tools/pflock.py` nimmt in den drei Höfen den herausgezogenen Pflock aus dem Bild. `tools/flicken.py` macht daraus die geschlossenen und offenen Türen in Gavans Höfen, die Kerze, die noch nicht brennt, und Veits leeren Stuhl im Saal. Kommt eines dieser Gemälde neu, laufen die beiden Werkzeuge noch einmal.
 
 Zusammen sind das 83 Dateien: 24 Hintergründe, 8 Zustände, 12 Überlagerungen und lose Bildteile, 7 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 
@@ -266,7 +268,7 @@ Auftakt, 18 Uhr. DESIGN 3.2. Die ersten Minuten des Spiels.
 - **Palette:** #251c2c #464161 #6e5a86 #844435 #c78f64
 - **Begehbar:** der Streifen vor der Leinwand und der Gang links bis zur Tür. Umriss (126,214) (136,148) (196,148) (197,185) (612,194) (745,290) (700,330) (270,330) (200,527) (60,527) (39,420) (32,278). Eine Figur ist 71 hoch, wenn sie bei y 145 steht, und 267 bei y 530.
 - **Verdeckt:** die Stuhlreihen vorn verdecken Beine, der Projektor verdeckt, wer dahinter steht.
-- **Zustände:** `saal` (alle achtzig Stühle besetzt) · `saal-halb` (gut die Hälfte ist gegangen, die zwölf aus `saal-leer` sitzen an denselben Plätzen) · `saal-leer` (zwölf Leute. Der Stuhl des blonden Mannes ist leer, denn er steht in dieser Szene auf. Bis dahin legt der Code ihn aus `saal` darüber).
+- **Zustände:** `saal` (alle achtzig Stühle besetzt) · `saal-halb` (zwölf Leute) · `saal-leer` (die letzten fünf, darunter der blonde Mann ganz rechts). Steht er auf, liegt ein Flicken mit dem leeren Stuhl darüber (`saal-platz`, aus `tools/flicken.py`).
 - **Vorlage:** `museum`. **Bis dahin:** `museum`, das Publikum hört man nur.
 
 ### `hand-offen`, `hand-zu` · Die Bronzehand aus der Nähe

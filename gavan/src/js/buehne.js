@@ -79,10 +79,17 @@ function applyChanges(){
  if(r==='inn'&&f.sheet)$('changes').insertAdjacentHTML('beforeend',auflage('inn-laken','Laken',286,58,128,118));
  if(r==='kitchen'&&f.epi===1&&!got('huelle'))$('changes').insertAdjacentHTML('beforeend','<div class="traceItem" style="left:33%;top:39.8%;width:4cqw;z-index:640;--angle:-14deg">'+itemPic(inventory.huelle[0])+'</div>');
  if(r==='kitchen'&&f.epi>1&&!gibt('kitchen-offen'))$('changes').insertAdjacentHTML('beforeend','<div class="feld hell" style="left:49.8%;top:4.2%;width:9.4%;height:22%"><span>Tür offen<br>Bild fehlt noch</span></div>');
- if(r==='ruin'&&(!f.rig||f.traded))$('changes').insertAdjacentHTML('beforeend',auflage('ruin-motor','Motorwinde',650,225,90,75));
+ if(r==='ruin'&&(!f.rig||f.traded)){$('changes').insertAdjacentHTML('beforeend',auflage('ruin-motor','Motorwinde',650,225,90,75));if(motorDa())$('changes').lastElementChild.dataset.tief=345}
  if(r==='truck')$('changes').insertAdjacentHTML('beforeend',auflage('truck-apparat','Wandapparat',114,128,34,50));
  if(r==='court'&&f.flow&&!f.disc)$('changes').insertAdjacentHTML('beforeend','<div class="traceItem" style="left:74%;top:66%;width:4cqw;--angle:-20deg">'+itemPic(18)+'</div>');
- if(r==='threshold')$('changes').innerHTML='<div class="danger"></div>'
+ if(r==='threshold')$('changes').innerHTML='<div class="danger"></div>';
+ zwischenLeute()
+}
+/* data-tief="y" stellt etwas aus dem Raumbild zwischen die Figuren: Wer weiter vorn steht
+   als y, steht davor. */
+function zwischenLeute(){
+ $('people').querySelectorAll('[data-tief]').forEach(e=>e.remove());
+ $('changes').querySelectorAll('[data-tief]').forEach(e=>{e.style.zIndex=Math.round(e.dataset.tief*2);$('people').append(e)})
 }
 function hot(id,title,x,y,w,h,near,verb,fn,look='',item=''){
  const conf=ground?.plan.hot[id];if(conf){x=pcX(conf[0]);y=pcY(conf[1]);w=pcX(conf[2]);h=pcY(conf[3])}

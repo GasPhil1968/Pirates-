@@ -715,7 +715,7 @@ Vortragssaal, 22. März, 18 Uhr. Rund fünf Minuten, vor dem ersten Gespräch mi
 > ▸ [Das steht nicht dabei.]  
 > **Veit** Sehen Sie. So lernt man es bei mir.
 
-Warum er nur den Stift nimmt: Eine Bronzehand aus Museumsbesitz steckt niemand vor zwölf Zeugen ein. Ohne Stift öffnet sie aber keinem anderen etwas.
+Warum er nur den Stift nimmt: Eine Bronzehand aus Museumsbesitz steckt niemand vor Zeugen ein. Ohne Stift öffnet sie aber keinem anderen etwas.
 
 ### 3.3 Die Sage als Leitdokument
 
