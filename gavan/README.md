@@ -27,7 +27,8 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 | `src/js/mimik.js` | Kopf, Atem, Nähe, Sprechen und Blinzeln der Figuren, je Figur eine Zeile |
 | `src/js/rueckmeldung.js` | Schild, Leuchten und Ton der Tasche |
 | `src/js/reise.js` | Reisekarte zwischen den Kapiteln: Stationen, Wege, Sätze |
-| `src/js/ortskarte.js`, `src/css/ortskarte.css` | Ortskarte von Sarajevo: Stadtplan, Lageplan des Museums, Wege mit Rotstift |
+| `src/js/ortskarte.js`, `src/css/ortskarte.css` | Ortskarte: Stadtplan von Sarajevo, Lageplan des Museums, Wege mit Rotstift |
+| `src/js/ortsblaetter.js` | Die Blätter ab Kapitel IV: Mostar, Split, Wanderskizze, Gavans Höfe |
 | `src/js/ersatz.js` | welcher Ausschnitt ein fehlendes Bild vertritt |
 | `src/js/ablauf.js`, `wechsel.js`, `menue.js` | Abschnitte, Raumwechsel, Menüs, Spielstände, Tasten |
 | `src/js/titelbild.js`, `vorspiel.js`, `src/css/menue.css`, `vorspiel.css` | Szene des Hauptmenüs, Intro, Aussehen von Menü und Tafeln |
@@ -65,7 +66,7 @@ node tests/leben.mjs          Bewegung in Räumen und Figuren, Nähe, Sprechen, 
 node tests/menue.mjs          Hauptmenü, Tafeln und Intro auf allen Formaten
 node tests/raetsel.mjs        Hand, Steintisch und Korb aus der Nähe auf fünf Bildschirmen
 node tests/reise.mjs          Reisekarte: Linie, Überspringen, Beschriftung auf jedem Format
-node tests/ortskarte.mjs      Ortskarte von Sarajevo: Orte, Wege, Schließen auf fünf Bildschirmen
+node tests/ortskarte.mjs      Ortskarte in allen Kapiteln: Orte, Sperren, Wege, Schließen auf fünf Bildschirmen
 node tests/rueckmeldung.mjs   Tasche: Aufnehmen, Abgeben, Kombinieren
 node tests/rettung.mjs        jede Reihenfolge am Korb und jede Fassung der Sage durchrechnen
 node tests/statisch.mjs       Texte, Gegenstände, Entscheidungen und Bilder in den Quellen

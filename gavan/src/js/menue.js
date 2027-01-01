@@ -66,7 +66,7 @@ function menu(){
  }
  /* Der Knopf im Titelbild meint alles, was klingt. In den Einstellungen geht es einzeln. */
  $on('sound',()=>{settings.mute=!settings.mute;if(settings.mute){settings.musikWar=settings.musik!==false;settings.musik=false}else settings.musik=settings.musikWar!==false;prefs();Musik.schalte();$('sound').innerHTML=icon(settings.mute?'off':'on');sound('click')});
- $on('screen',full);$on('again',intro);$on('new',()=>can?confirmIt('Neue Reise beginnen?','Der automatische Spielstand wird ersetzt. Manuelle Spielstände und freigeschaltete Kapitel bleiben erhalten.',()=>fresh(),menu):fresh());$on('resume',()=>loadGame(can));
+ $on('screen',full);$on('again',intro);$on('new',()=>can?confirmIt('Neue Reise beginnen?','Der automatische Spielstand wird ersetzt. Manuelle Spielstände bleiben erhalten.',()=>fresh(),menu):fresh());$on('resume',()=>loadGame(can));
  $on('chapters',chapters);$on('slots',()=>slots(false,menu));$on('config',()=>config(menu));
  one('.titles').addEventListener('click',e=>{menuPunkt=e.target.closest('button')?.id||''},true)
 }
@@ -88,9 +88,9 @@ function loadGame(data){
  place(s.room,s.x,s.dir,true);idle();badge()
 }
 function chapters(){
- tell('Kapitel',`<div class="list">${chapterNames.map((name,i)=>{const zu=i>1&&!read('start'+i);return `<button class="orn" data-ch="${i}" ${zu?'disabled':''}><b>${roman[i]}</b><span>${zu?'Noch nicht erreicht':name}</span></button>`}).join('')}</div><p>Die Reise schaltet jedes Kapitel mit deinen bisherigen Entscheidungen frei.</p>`,menu,'Gavans letzter Gast');
+ tell('Kapitel',`<div class="list">${chapterNames.map((name,i)=>`<button class="orn" data-ch="${i}"><b>${roman[i]}</b><span>${name}</span></button>`).join('')}</div><p>${chapterNames.length>2?'Alle Kapitel stehen offen. Wo du schon warst, gelten deine Entscheidungen von damals.':'Beide Teile stehen offen.'}</p>`,menu,'Gavans letzter Gast');
  all('[data-ch]').forEach(b=>b.onclick=()=>{
- const n=+b.dataset.ch;let run=async()=>{if(n<=1)return fresh(n);let data=read('start'+n);s=copy(data);f=s.flags;await startChapter(n);idle()};
+ const n=+b.dataset.ch;let run=async()=>{if(n<=1)return fresh(n);s=copy(kapitelAnfang(n));f=s.flags;await startChapter(n);idle()};
  if(read('auto'))confirmIt('Kapitel neu beginnen?','Das ersetzt den automatischen Spielstand.',run,chapters);else run()})
 }
 function slots(saving,back){
@@ -156,7 +156,7 @@ document.addEventListener('keydown',e=>{
  if(mode==='dlg'){
  if(advancer&&[' ','enter'].includes(key)){e.preventDefault();advancer()}else if(/^[1-9]$/.test(key))(one(`[data-ans="${+key-1}"]`)||key==='1'&&$('zwischen'))?.click?.();return}
  if(!['room','moveFree'].includes(mode))return;
- if(key==='m'&&inSarajevo())travel();if(key==='i')$('bag')?.click();if(key==='f')journal();if(key==='h')$('eye')?.click();
+ if(key==='m')travel();if(key==='i')$('bag')?.click();if(key==='f')journal();if(key==='h')$('eye')?.click();
  if(key==='a'){const z=active.find(z=>z.knopf===document.activeElement);if(z)press(z,true)}
 });
 function unlock(){S.init();soundUnlocked=true;let b=$('introSound');if(b)b.style.visibility='hidden'}

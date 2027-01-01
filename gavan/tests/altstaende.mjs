@@ -45,13 +45,15 @@ for(const [name,stand] of Object.entries(alt)){
  },speicher:{'gavan41-v4-auto':text(stand),'gavan41-v4-2':text(stand),'gavan41-v4-prefs':text(alt.prefs)}})
 }
 
-/* Das Kapitelmenü schaltet frei, was in V4 erreicht war. */
+/* Das Kapitelmenü steht ganz offen. Was in V4 erreicht war, beginnt mit den alten Entscheidungen. */
 for(const [bis,frei] of [[1,1],[2,4],[3,5],[4,6],[5,8]])jobs.push({name:`Kapitelmenü nach V4-Kapitel ${bis}`,async lauf(sp,meldet){
  await sp.treffe('#chapters','Kapitel');
  const offen=await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].filter(b=>!b.disabled).length);
- if(offen!==frei+1)meldet(`${offen} Einträge offen statt ${frei+1} mit dem Auftakt`);
+ if(offen!==9)meldet(`${offen} Einträge offen statt 9`);
+ const soll=await sp.page.evaluate(n=>carried(read('start'+n).flags,n),frei);
  await sp.treffe(`[data-ch="${frei}"]`,'Kapitel '+frei);
- const z=await sp.weiter();if(z.ch!==frei||z.room!==anfaenge[frei])meldet(`Start in Kapitel ${z.ch}, ${z.room}`)
+ const z=await sp.weiter();if(z.ch!==frei||z.room!==anfaenge[frei])meldet(`Start in Kapitel ${z.ch}, ${z.room}`);
+ for(const [k,v] of Object.entries(soll))if(text(z.f[k])!==text(v))meldet(`Entscheidung ${k}: ${text(z.f[k])} statt ${text(v)}`)
 },speicher:Object.fromEntries(Array.from({length:bis},(_,i)=>['gavan41-v4-start'+(i+1),text(alt['start'+(i+1)])]))});
 
 /* Stände aus V5 in Arbeit, Format 2: Der See war dort Kapitel VII. */
@@ -63,9 +65,19 @@ for(const [ch,soll] of [[2,2],[6,6],[7,8]])jobs.push({name:`Format 2, Kapitel ${
 },speicher:{'gavan41-v5-1':text({v:2,ch,room:ch===7?'lake':'kitchen',x:40,dir:1,flags:{cow:true,rig:true,apology:'ester'},notes:[],asked:{},bag:['hand'],sage:{werte:{klopf:{kata:4,gross:2,ester:3},finger:{kata:1,gross:2,ester:3},hof:{kata:'winter',gross:'sommer',ester:'beide'}},relief:{},da:[],gesehen:[]},stamp:1})}});
 jobs.push({name:'Format 2, Kapitelmenü',async lauf(sp,meldet){
  await sp.treffe('#chapters','Kapitel');const offen=await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].filter(b=>!b.disabled).map(b=>+b.dataset.ch).join());
- if(offen!=='0,1,7,8')meldet('Offen sind '+offen);
+ if(offen!=='0,1,2,3,4,5,6,7,8')meldet('Offen sind '+offen);
  await sp.treffe('[data-ch="7"]','Kapitel 7');const z=await sp.weiter();if(z.ch!==7||z.room!=='tischhof'||!z.bag.includes('wehrpass'))meldet(`Start in ${z.ch}, ${z.room}`)
 },speicher:{'gavan41-v5-start7':text({v:2,ch:7,room:'ruin',x:40,dir:1,flags:{cow:true},notes:[],asked:{},bag:[],stamp:1})}});
+
+/* Ohne jeden Stand: Jedes Kapitel lässt sich aufschlagen und steht mit Tasche, Entscheidungen und Hilfe da. */
+for(let n=0;n<9;n++)jobs.push({name:`Kapitel ${n} ohne Vorgeschichte`,async lauf(sp,meldet){
+ await sp.treffe('#chapters','Kapitel');const offen=await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].map(b=>b.disabled?'zu':b.textContent));
+ if(offen.length!==9||offen.some(t=>t==='zu'||/nicht erreicht/.test(t)))meldet('Nicht alles offen: '+offen);
+ await sp.treffe(`[data-ch="${n}"]`,'Kapitel '+n);const z=await sp.weiter(),[raum,,,tasche]=await sp.page.evaluate(n=>beginnings[n],n);
+ if(z.ch!==n||z.room!==raum||tasche.some(k=>!z.bag.includes(k)))meldet(`Start in ${z.ch}, ${z.room} mit ${z.bag}`);
+ const fehlt=n<2?[]:await sp.page.evaluate(n=>Object.keys(geraderWeg).filter(k=>decisions[k]<n&&!Object.hasOwn(f,k)),n);if(fehlt.length)meldet('Ohne Entscheidung: '+fehlt);
+ if(n){const h=await sp.nachschlagen();if(!h.frage||!h.anstoss)meldet('Das Feldbuch hilft nicht weiter')}
+},speicher:{}});
 
 /* Beschädigte oder fremde Einträge dürfen den Start nicht verhindern. */
 jobs.push({name:'Beschädigte Einträge',async lauf(sp,meldet){

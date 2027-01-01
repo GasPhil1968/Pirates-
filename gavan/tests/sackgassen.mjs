@@ -38,7 +38,7 @@ async function lauf(browser,ch,saat){
   const wahllos=async(zuege,weiter=()=>true)=>{for(let n=0;n<zuege&&z.mode==='room'&&!['threshold','prologue'].includes(z.room)&&abschnitt(z)===wo&&weiter();n++){
    zahl++;const x=r();
    if(x<.16&&z.bag.length>1){const a=eins(z.bag),b=eins(z.bag.filter(k=>k!==a));z=await sp.kombiniere(a,b,antwort);continue}
-   if(x<.3&&z.ch&&z.ch<=3&&z.room!=='grabung'){const orte=await sp.page.evaluate(()=>routeSet[s.ch].filter(k=>!lockedPlace(k)));z=await sp.reise(eins(orte));continue}
+   if(x<.3){const orte=await sp.page.evaluate(()=>{const k=kartenblatt();return k?k.zeigt.filter(o=>!k.zu(o)):[]});if(orte.length){z=await sp.reise(eins(orte),antwort);continue}}
    const ziele=await sp.page.evaluate(()=>active.map(a=>[a.title,!!a.look])),[name,hatText]=eins(ziele);
    const mit=x>.72&&z.bag.length?eins(z.bag):null;
    z=await sp.ziel(name,{mit,ansehen:hatText&&!mit&&r()<.35,ant:antwort})

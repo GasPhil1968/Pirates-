@@ -212,6 +212,26 @@ Am Anfang war zu leise, warum ihn die Sache betrifft. Keine neuen Rätsel und Sz
 - **Brunnen:** Lejla sagt, wohin das Wasser etwas mitnimmt. Nachsehen muss man selbst. Zum leeren Handrad gibt es eine Notiz, die auf den Laufzettel im Archiv verweist.
 - **Offene Fragen:** zwei nach dem Vortrag, je nachdem, ob man den Stift schon vermisst, und eine neue am Morgen.
 
+## Nach V5 · Karten im ganzen Spiel, alle Kapitel offen
+
+**Karten**
+
+- **Mostar und Split** haben jetzt eine Ortskarte wie Sarajevo. Es sind Jakovs eigene Skizzen auf dem alten Papier, darunter liegt die Landkarte mit einem roten Ring um die Stadt. Vier Orte je Stadt, mit Lampe, Rotstift und Weg. Die Türen im Bild funktionieren weiter.
+- **Schlösser gelten auch auf der Karte:** Nikos Kontor steht auf „Eintritt nach Anruf“, dann auf „Abgeschlossen“, und mit dem Schlüssel in der Tasche schließt Jakov auf. Der Tabakladen und der Weg dem Boten nach erscheinen erst, wenn es sie gibt.
+- **Ab Roško Polje** zeichnet er mit: das Dorf, die drei Höfe, den See, jede Nacht ein Stück. Was noch kommt, steht nicht darauf. Wählen kann man hier nichts, denn zurück geht es nicht.
+- **Gavans Höfe** haben einen Plan, der Raum für Raum entsteht. Draußen auf dem Sims geht ein roter Punkt mit.
+- **Keine Karte** gibt es im Auftakt, in der Rückblende, bei David, an der Schwelle und im Epilog.
+- Neu: `src/js/ortsblaetter.js`, zwei Aufträge, die es nur schöner machen (`plan-mostar`, `plan-split`). `tests/ortskarte.mjs` prüft 18 Lagen auf fünf Bildschirmen. Im Durchlauf gehen fünf der zehn Reisen in Mostar und Split über die Karte, und die Suche nach Sackgassen springt auch dort von Ort zu Ort.
+
+**Kapitel**
+
+- Im Hauptmenü stehen alle Kapitel offen. Wo man schon war, gelten die Entscheidungen von damals. Wer weiter vorn einsteigt, bekommt den geraden Weg dorthin: Ester begleitet Jakov, sie hat die Berichtigung, der Beweis ging mit der Post. Tasche, Feldbuch und Sage sind vollständig.
+- `tests/altstaende.mjs` schlägt jedes Kapitel ohne Spielstand auf und sieht nach, ob nichts fehlt.
+
+**Rätsel**
+
+- Hand, Steintisch, Korb und Korrekturbogen aus der Nähe waren schon überall eingebaut, vom Auftakt bis an die letzte Tür. Daran hat sich nichts geändert.
+
 ## Nach V5 · Die Ortskarte von Sarajevo
 
 - **Kein Fenster mehr mit Bild und Kacheln:** Wer in Sarajevo „Orte“ öffnet, sieht Jakovs Stadtplan. Er füllt den ganzen Bildschirm und klappt beim Öffnen am gemalten Falz auf.
@@ -267,7 +287,7 @@ Am Anfang war zu leise, warum ihn die Sache betrifft. Keine neuen Rätsel und Sz
 
 ## Noch offen
 
-- 2 von 84 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md). Der gemalte Lageplan des Museums (`plan-museum`) ist nur schöner, nicht nötig: Papier und Plan liegen schon im Spiel, die Zeichnung darauf kommt aus dem Code. Das zweite ist das Archiv im Morgengrauen. Bis dahin steht dort der alte Nachtraum, mit `tools/morgen.py` auf sechs Uhr früh gestellt: heller Streifen über den Dächern, graues Licht im Gang.
+- 4 von 86 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md). Drei sind nur schöner, nicht nötig: die gemalten Pläne von Museum, Mostar und Split (`plan-museum`, `plan-mostar`, `plan-split`). Papier und Plan liegen schon im Spiel, die Zeichnung darauf kommt aus dem Code. Das vierte ist das Archiv im Morgengrauen. Bis dahin steht dort der alte Nachtraum, mit `tools/morgen.py` auf sechs Uhr früh gestellt: heller Streifen über den Dächern, graues Licht im Gang.
 - Eine Fachperson liest einmal die vier spaniolischen Sätze, bevor das Spiel veröffentlicht wird. Sie stehen in [DESIGN 7.4](DESIGN.md#74-die-spaniolischen-sätze).
 - Ein Probelauf auf einem echten Tablet und bei Netlify.
 - Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:

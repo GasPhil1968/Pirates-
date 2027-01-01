@@ -42,7 +42,7 @@ for(const [n,o] of ordner.entries()){
  if(n)pruefe(Object.entries(vorher.speicher).every(([k,v])=>z.speicher[k]===v),'Alle früheren Stände liegen unverändert da');
  pruefe(z.weiter===!demo,demo?'Die Demo bietet keinen fremden Stand an':'Der Stand aus V4 lässt sich fortsetzen');
  if(demo){
-  await sp.treffe('#chapters','Kapitel');pruefe(await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].map((b,i)=>b.disabled===i>1).every(Boolean)),'Im Kapitelmenü sind nur der Auftakt und Kapitel I offen');
+  await sp.treffe('#chapters','Kapitel');pruefe(await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].every(b=>!b.disabled)),'Im Kapitelmenü steht alles offen');
   await sp.treffe('#panel .x','Schließen');await sp.treffe('#slots','Spielstände');pruefe(await sp.page.evaluate(()=>[...document.querySelectorAll('[data-slot]')].every(b=>b.disabled)),'Alle Plätze sind leer');
   await sp.treffe('#panel .x','Schließen')
  }

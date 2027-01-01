@@ -19,7 +19,7 @@ function townPose(a,id,n){
 }
 const routeSet={1:['museum','archive','court','lab'],2:['cafe','bazaar','studio'],3:['print','post','station']};
 const coordinates={museum:[43,1],archive:[81,-1],lab:[43,1],court:[41,1],cafe:[47,1],bazaar:[40,1],studio:[41,1],print:[59,-1],post:[40,1],station:[50,1]};
-function travelButton(){return `<button id="town" class="sq" aria-label="Orte in Sarajevo"><svg viewBox="0 0 36 32"><path d="M2 6 13 2l10 4 11-4v24l-11 4-10-4-11 4z" fill="#b68e59" stroke="#fddc97"/><path d="M13 2v24l10 4V6" fill="#735134"/><path d="M6 22Q7 7 15 16T30 10" stroke="#482127" stroke-width="1.8" stroke-dasharray="3,2" fill="none"/><circle cx="29" cy="10" r="3" fill="#b72921" stroke="#ffdfaa"/></svg><span>Orte</span></button>`}
+function travelButton(){return `<button id="town" class="sq" aria-label="Orte und Karte"><svg viewBox="0 0 36 32"><path d="M2 6 13 2l10 4 11-4v24l-11 4-10-4-11 4z" fill="#b68e59" stroke="#fddc97"/><path d="M13 2v24l10 4V6" fill="#735134"/><path d="M6 22Q7 7 15 16T30 10" stroke="#482127" stroke-width="1.8" stroke-dasharray="3,2" fill="none"/><circle cx="29" cy="10" r="3" fill="#b72921" stroke="#ffdfaa"/></svg><span>Orte</span></button>`}
 function lockedPlace(k){return k==='post'&&!f.carbon?'Später am Abend':k==='station'&&!f.green?'Öffnet um fünf Uhr':''}
 function travelLabel(k){const unten=esterInLab()&&f.eBook;return lockedPlace(k)||{museum:unten?'Leuchttisch':'Ester · Leuchttisch',archive:'Fundkartei · Schrank C',court:'Brunnen · Wasserlauf',lab:unten?'Lejla · Ester':'Lejla · Werkbank',cafe:'Rahela',bazaar:'Hamdija',studio:'Ester',print:'Vito',post:'Anka',station:'Branko · Ester'}[k]}
 function localRoom(){

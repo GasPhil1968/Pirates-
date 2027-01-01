@@ -1,6 +1,6 @@
 # Gavans letzter Gast V5 · Prompts für Gemini
 
-Ein Startprompt und 84 Aufträge, einer für jedes Bild aus [ASSETS_TODO.md](ASSETS_TODO.md).
+Ein Startprompt und 86 Aufträge, einer für jedes Bild aus [ASSETS_TODO.md](ASSETS_TODO.md).
 
 1. Öffne für jede Gruppe einen neuen Chat in Gemini.
 2. Hänge die Stilbilder der Gruppe an und schick sie mit dem Startprompt ab.
@@ -65,9 +65,39 @@ Die Terrassen, die die Häuser an den Ecken verbinden, und die Straße mit der T
 Papier, Falz, Flecken, die eingerissenen Ränder, die Eselsohren und der einfarbige dunkle Grund rundherum bleiben genau, wie sie sind. Keine Schrift, keine Buchstaben, keine Zahlen, kein Nordpfeil, kein Maßstab.
 ```
 
+### 85 · plan-mostar
+
+**Anhängen:** [`plan-mostar` (Vorlage)](entwurf/skizzen/plan-mostar.png), dazu als Stilbild [`karte-sarajevo`](src/assets/karte-sarajevo.webp)
+
+```text
+ÄNDERUNG am angehängten alten Blatt Papier. Darauf ist ein Stadtviertel an einem Fluss mit einfachen Strichen skizziert. Zeichne dieselbe Skizze schöner, mit Feder und Wasserfarbe von Hand, in derselben Hand wie der angehängte Stadtplan. Alles bleibt genau an seiner Stelle und genau so groß, denn darüber werden später Wörter gelegt.
+FLUSS: links ein Band in klarem Blaugrün, das von oben nach unten läuft, zu beiden Seiten eine felsige Böschung aus kurzen Federstrichen.
+BRÜCKE: eine schlanke steinerne Bogenbrücke mit hohem Buckel, an jedem Ende ein gedrungener Steinturm mit Zeltdach. Brücke und Türme sieht man von vorn.
+HÄUSER: kleine Häuser von oben mit Steinplatten- und Ziegeldächern in gedämpftem Rot und Grau, locker an den Gassen entlang. Am linken Ufer zwei schlanke Minarette mit je einer Kuppel, von vorn gesehen.
+TREPPE: von der Brücke führt eine steile Steintreppe nach rechts unten.
+FRACHTHOF: rechts unten ein ummauerter Hof, von oben gesehen. An der oberen Mauer ein langes Ziegeldach auf Pfosten, rechts drei Lastwagen der dreißiger Jahre mit Planen nebeneinander, links oben ein Stapel Kisten. Am Flussufer daneben ein kleiner Kahn an einem Poller.
+Die leeren Flächen zwischen Brücke und Hof, über dem Dach des Hofs und in der Mitte des Hofs bleiben leer.
+Papier, Falz, Flecken, die eingerissenen Ränder, die Eselsohren und der einfarbige dunkle Grund rundherum bleiben genau, wie sie sind. Keine Schrift, keine Buchstaben, keine Zahlen, kein Nordpfeil, kein Maßstab, keine Fahnen.
+```
+
+### 86 · plan-split
+
+**Anhängen:** [`plan-split` (Vorlage)](entwurf/skizzen/plan-split.png), dazu als Stilbild [`karte-sarajevo`](src/assets/karte-sarajevo.webp)
+
+```text
+ÄNDERUNG am angehängten alten Blatt Papier. Darauf ist eine Hafenstadt mit einfachen Strichen skizziert. Zeichne dieselbe Skizze schöner, mit Feder und Wasserfarbe von Hand, in derselben Hand wie der angehängte Stadtplan. Alles bleibt genau an seiner Stelle und genau so groß, denn darüber werden später Wörter gelegt.
+MEER: unten über die ganze Breite eine Lasur in Blaugrün mit wenigen feinen Wellenstrichen, am oberen Rand eine gerade Kaimauer aus hellem Stein.
+UFERSTRASSE: eine Reihe Palmen mit dünnen Stämmen, von vorn gesehen, in denselben Abständen wie auf der Vorlage.
+STEG UND DAMPFER: ein steinerner Steg von oben, daneben ein kleiner Küstendampfer der dreißiger Jahre von der Seite, ein Schornstein, dünner Rauch.
+ALTE MAUERN: in der Mitte oben ein großes Viereck aus dicken alten Steinmauern mit vier quadratischen Ecktürmen und drei Toren. Innen zwei gekreuzte Gassen und viele kleine Ziegeldächer, rechts unten davon ein achteckiger Kuppelbau von oben.
+HÄUSER: links und rechts kleine Häuser von oben mit Ziegeldächern in gedämpftem Rot, locker an den Gassen entlang. Rechts außen eine helle Kirche mit schlankem Glockenturm, von vorn gesehen.
+Der Streifen zwischen den Häusern und den Palmen bleibt leer, ebenso das Wasser links neben dem Steg.
+Papier, Falz, Flecken, die eingerissenen Ränder, die Eselsohren und der einfarbige dunkle Grund rundherum bleiben genau, wie sie sind. Keine Schrift, keine Buchstaben, keine Zahlen, kein Nordpfeil, kein Maßstab, keine Fahnen.
+```
+
 ## Erledigt
 
-82 von 84 Bildern sind gemalt und eingebaut.
+82 von 86 Bildern sind gemalt und eingebaut.
 
 **A · Köpfe:** `kopf-david`, `kopf-selma`, `kopf-irma`, `kopf-emil`, `kopf-else`, `kopf-sead`, `kopf-bote`, `kopf-vuksmann`, `kopf-junge`, `kopf-korporal`, `kopf-bergleute`
 

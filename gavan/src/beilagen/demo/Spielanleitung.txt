@@ -64,7 +64,7 @@ In den Einstellungen lassen sich Geräusche und Bewegung abschalten.
 
 TASTEN
 
-M                 Orte in Sarajevo
+M                 Orte und Karte
 I                 Tasche
 F                 Feldbuch
 H                 Ziele ein- und ausblenden

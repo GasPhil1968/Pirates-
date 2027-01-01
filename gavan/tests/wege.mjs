@@ -418,13 +418,14 @@ function see(z,w){
 export const wegweiser={auftakt,museum,basar,nacht,mostar,split,polje,hoefe,see};
 
 /* Wie man innerhalb eines Abschnitts den Raum wechselt. */
-export async function geheNach(sp,z,raum,unterwegs){
+/* w.ortskarte: in Mostar und Split über die Karte statt durch die Türen. */
+export async function geheNach(sp,z,raum,unterwegs,w={}){
  if(!raum||z.room===raum)return z;
- if(z.ch<=3)return sp.reise(raum,unterwegs);
+ if(z.ch<=3||w.ortskarte&&z.ch<=5&&!(z.ch===4&&raum==='kontor'&&!z.f.kontorAuf))return sp.reise(raum==='riva2'?'riva1':raum,unterwegs);
  if(z.ch===4){
   if(z.room==='truck')return sp.ziel(raum==='kontor'?'Tür zum Kontor':'Treppe zur Brücke');
   z=await sp.ziel(z.room==='bruecke'?'Zum Frachthof':z.room==='kontor'?'Zum Hof':'Zur Brücke');
-  return z.ch===4?geheNach(sp,z,raum):z
+  return z.ch===4?geheNach(sp,z,raum,unterwegs,w):z
  }
  if(z.ch===5){
   if(z.room!=='quay')z=await sp.ziel({inn:'Zur Riva',cafesplit:'Zurück zum Kai'}[z.room]||'Zurück zur Pension');
@@ -436,7 +437,7 @@ export async function geheNach(sp,z,raum,unterwegs){
 }
 export async function schritt(sp,z,w){
  const x=wegweiser[abschnitt(z)](z,w);
- const ch=z.ch;z=await geheNach(sp,z,x.raum,x.unterwegs);if(z.ch!==ch)return z;   // Manchmal endet ein Kapitel auf dem Weg
+ const ch=z.ch;z=await geheNach(sp,z,x.raum,x.unterwegs,w);if(z.ch!==ch)return z;   // Manchmal endet ein Kapitel auf dem Weg
  return x.kombi?sp.kombiniere(...x.kombi,x.ant):sp.ziel(x.ziel,{mit:x.mit,ansehen:x.ansehen,ant:x.ant})
 }
 /* Folgt dem Wegweiser, bis der Abschnitt wechselt, das Spiel endet oder bis() zutrifft. */

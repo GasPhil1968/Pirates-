@@ -102,7 +102,7 @@ function npc(id,fn,look='',item=''){
 function hideTips(){el('hover');el('badge');el('msg')}
 
 function toolbars(){
- el('hud',`<div class="dock">${ich()==='j'?`<button id="bag" aria-label="Tasche" class="sq ${s.newBag?'new':''}">${itemPic(0)}</button>`:''}<button id="journal" aria-label="Feldbuch" class="sq ${s.newNote?'new':''}">${itemPic(1)}</button>${inSarajevo()?travelButton():''}</div><div class="quick"><button id="eye" aria-label="Hotspots" class="sq ${markers?'on':''}">${icon('eye')}</button><button id="pause" aria-label="Pause" class="sq">${icon('menu')}</button></div>`);
+ el('hud',`<div class="dock">${ich()==='j'?`<button id="bag" aria-label="Tasche" class="sq ${s.newBag?'new':''}">${itemPic(0)}</button>`:''}<button id="journal" aria-label="Feldbuch" class="sq ${s.newNote?'new':''}">${itemPic(1)}</button>${kartenblatt()?travelButton():''}</div><div class="quick"><button id="eye" aria-label="Hotspots" class="sq ${markers?'on':''}">${icon('eye')}</button><button id="pause" aria-label="Pause" class="sq">${icon('menu')}</button></div>`);
  if($('town'))$('town').onclick=travel;if($('bag'))$('bag').onclick=bag;$('journal').onclick=()=>journal();$('pause').onclick=pause;
  $('eye').onclick=()=>{markers=!markers;$('zones').classList.toggle('show',markers);$('eye').classList.toggle('on',markers);sound('click')};
  if(selected){

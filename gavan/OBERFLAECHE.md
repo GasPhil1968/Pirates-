@@ -8,7 +8,7 @@ Ein Gedanke gilt überall: **Das Licht kommt aus dem Bild.** Im Hauptmenü kommt
 | --- | --- | --- |
 | Hauptmenü, Tafeln, Einstellungen | `menu()`, `config()` in `src/js/menue.js`, Ebenen in `src/js/titelbild.js` | `src/css/menue.css` |
 | Intro | `src/js/vorspiel.js` | `src/css/vorspiel.css` |
-| Ortskarte von Sarajevo | `travel()` in `src/js/ortskarte.js`, Orte je Kapitel in `src/js/kapitel/sarajevo.js` | `src/css/ortskarte.css` |
+| Ortskarte | `travel()` in `src/js/ortskarte.js`, Orte in Sarajevo in `src/js/kapitel/sarajevo.js`, alles ab Mostar in `src/js/ortsblaetter.js` | `src/css/ortskarte.css` |
 | Hand | `stelleHand()` in `src/js/hand.js` | `src/css/hand.css` |
 | Steintisch | `steintisch()` in `src/js/kapitel/gavan.js` | `src/css/raetsel.css` |
 | Korb mit Waage | `korbtisch()` in `src/js/kapitel/rettung.js` | `src/css/raetsel.css` |
@@ -113,7 +113,7 @@ Für Metall wird nur der Verlauf messingfarben. Eine zweite Textur ist nicht nö
 - Schatten und Masken werden einmal gezeichnet und bleiben stehen, solange sich nichts ändert.
 - Ist „Atmosphäre und Animationen“ ausgeschaltet, entfallen alle Bewegungen.
 
-## Ortskarte von Sarajevo
+## Ortskarte
 
 ### Warum es nach Dashboard aussah
 
@@ -131,9 +131,19 @@ Jakovs Stadtplan liegt unter der Lampe, und er arbeitet darauf mit Rotstift.
 4. Die Lampe wandert zum gezeigten Ort, der Rotstift zieht den Weg dorthin.
 5. Kapitel, Datum und Wetter stehen links im Schatten, ohne Kasten.
 
+Ab Kapitel IV hat Jakov keinen gedruckten Plan mehr. Er zeichnet selbst, auf dasselbe Papier, und darunter liegt die Landkarte mit einem roten Ring um die Gegend.
+
+| Blatt | Was man darauf tut |
+| --- | --- |
+| Mostar, Split | Ort antippen, Jakov geht hin. Schlösser gelten wie an der Tür: Der Kontorschlüssel schließt auch von der Karte aus auf, dem Boten folgt man erst mit dem Umschlag. |
+| Wanderskizze (VI bis VIII) | Ansehen. Jede Nacht kommt ein Stück Weg, ein Hof, ein Berg dazu. Zurück geht es nicht, deshalb ist nichts zu wählen. |
+| Gavans Höfe | Ansehen. Jeder Raum wird erst gezeichnet, wenn man ihn betreten hat. Der rote Punkt vor der Mauer ist, wer draußen mitgeht. |
+
+Im Auftakt, in der Rückblende, bei David, an der Schwelle und im Epilog gibt es keine Karte.
+
 ### Der Aufbau
 
-Alles, was man verschieben möchte, steht in zwei Tabellen am Anfang von `ortskarte.js`:
+`kartenblatt()` sagt, welches Blatt aufliegt, wo Jakov ist und was offen steht. `travel()` zeichnet nur noch, was es dort bekommt. Alles, was man verschieben möchte, steht in Tabellen: für Sarajevo am Anfang von `ortskarte.js`, für den Rest in `ortsblaetter.js`.
 
 ```js
 // Stadtplan, Maße auf dem Gemälde von 960 × 540
@@ -142,8 +152,8 @@ cafe:{at:[590,337],weg:[[590,337],[587,305],[581,278],[578,254]],wort:'unten',bi
 lab:{raum:[700,275,252,245],weg:[[730,336],[648,339]]}
 ```
 
-- `weg` führt von der Tür bis auf die Hauptgasse oder in den Garten. `ortsweg(a,b)` setzt daraus jeden Weg zusammen, einzeln gezeichnet ist keiner.
-- Ein neuer Ort braucht eine Zeile hier und einen Eintrag in `routeSet` und `coordinates`.
+- `weg` führt von der Tür bis auf die Hauptgasse oder in den Garten. `gassenweg()`, `gartenweg()` und `astweg()` setzen daraus jeden Weg zusammen, einzeln gezeichnet ist keiner.
+- Ein neuer Ort braucht eine Zeile hier, in Sarajevo dazu einen Eintrag in `routeSet` und `coordinates`, sonst einen in `geh`.
 - Orte in der Stadt liegen zwischen x 130 und 830, y 60 und 480. Nur dieser Teil ist auf jedem Bildschirm zu sehen.
 
 ### Die Handgriffe im CSS
@@ -161,7 +171,9 @@ Die Farben je Tageszeit stehen als vier Variablen in `.nachmittag` und `.nacht`.
 
 ### Was gemalt ist und was nicht
 
-Gemalt sind der Stadtplan und das leere Blatt. Mauern, Stühle, Bäume, Zeichen und der Rotstift sind Striche aus dem Code. Für die Zeichnung auf dem Lageplan gibt es einen Auftrag ([`plan-museum`](ASSETS_TODO.md#plan-museum--lageplan-des-landesmuseums)). Liegt das Bild da, ersetzt es die Striche von selbst, Namen und rote Linien bleiben.
+Gemalt sind der Stadtplan, die Landkarte und das leere Blatt. Mauern, Dächer, Fluss, Berge, Zeichen und der Rotstift sind Striche aus dem Code. Für drei Blätter gibt es Aufträge: [`plan-museum`](ASSETS_TODO.md#plan-museum--lageplan-des-landesmuseums), [`plan-mostar` und `plan-split`](ASSETS_TODO.md#plan-mostar--jakovs-skizze-von-mostar). Die Wanderskizze und Gavans Höfe wachsen mit dem Spielstand und bleiben deshalb Striche. Liegt ein Bild da, ersetzt es die Striche von selbst, Namen und rote Linien bleiben.
+
+`feder(zahl)` zeichnet von Hand, aber immer gleich: Die Zahl bestimmt das Zittern. Wer eine andere Hand möchte, ändert sie.
 
 ## Hauptmenü
 
@@ -171,6 +183,7 @@ Gemalt sind der Stadtplan und das leere Blatt. Mauern, Stühle, Bäume, Zeichen 
 - **Drei Ebenen.** Gemälde, Fels vorn und Jakov bewegen sich verschieden weit mit der Maus. Der Fels ist aus demselben Gemälde geschnitten.
 - **Dämmerung** wird multipliziert statt darübergelegt. Fels und See behalten ihre Struktur.
 - **Rangfolge.** „Fortsetzen“ und „Neues Spiel“ sind groß, der Rest steht kleiner darunter.
+- **Kapitel:** Alle stehen offen. Wo man schon war, gelten die eigenen Entscheidungen. Sonst beginnt das Kapitel mit `geraderWeg` aus `src/js/kern.js`: Was die Geschichte verlangt, ist entschieden, was man übersehen kann, fehlt.
 - **Fußzeile** mit Versionsnummer und „© by FG“, gebaut in `menu()`.
 - **Einstellungen** zeigen beide Möglichkeiten nebeneinander. Die geltende ist angeleuchtet. Der Lautstärkeregler ist ein Licht auf einer Leine.
 
@@ -198,5 +211,5 @@ Beide neuen Schriften stehen unter der SIL Open Font License und liegen im Spiel
 ```
 node tests/menue.mjs      Hauptmenü, Tafeln, Intro
 node tests/raetsel.mjs    Hand, Steintisch, Korb
-node tests/ortskarte.mjs  Ortskarte in Kapitel I bis III
+node tests/ortskarte.mjs  Ortskarte in allen Kapiteln
 ```

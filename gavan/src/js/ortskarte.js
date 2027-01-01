@@ -1,18 +1,20 @@
-/* Ortskarte für Sarajevo (Kapitel I bis III). Jakovs Stadtplan liegt unter der Lampe, und er
-   arbeitet darauf mit Rotstift.
+/* Ortskarte für das ganze Spiel. Jakovs Karte liegt unter der Lampe, und er arbeitet darauf mit
+   Rotstift. Welches Blatt aufliegt, sagt kartenblatt():
 
-   Kapitel I spielt ganz im Landesmuseum. Darum liegt auf dem Stadtplan ein zweites Blatt, der
-   Lageplan: vier Häuser um den botanischen Garten. Man tippt in den Raum, in den man will.
-   In Kapitel II und III stehen die Orte als Zeichen in den Gassen der Stadt.
+   Kapitel I        Lageplan des Landesmuseums auf dem Stadtplan. Man tippt in den Raum.
+   Kapitel II, III  der Stadtplan selbst, die Orte stehen als Zeichen in den Gassen
+   Kapitel IV, V    Jakovs Skizzen von Mostar und Split         ┐
+   Kapitel VI–VIII  die Wanderskizze, die mit jeder Nacht wächst ├ ortsblaetter.js
+   Gavans Höfe      der Plan, den er drinnen zeichnet           ┘
 
    Zeigt man auf einen Ort, wandert das Licht dorthin, und ein roter Strich wächst von „Hier
-   bist du“ bis zur Tür. Gemalt sind der Stadtplan (karte-sarajevo) und das Papier (plan-blatt).
-   Tintenstriche, Zeichen und Rotstift sind SVG, damit sie zum Spielstand passen. Kein Canvas.
-   Gibt es einmal einen gemalten Lageplan (assets/plan-museum.webp), ersetzt er die Striche, die
-   Schrift bleibt.
+   bist du“ bis zur Tür. Gemalt sind die Landkarte (karte), der Stadtplan (karte-sarajevo) und das
+   Papier (plan-blatt). Tintenstriche, Zeichen und Rotstift sind SVG, damit sie zum Spielstand
+   passen. Kein Canvas. Gibt es zu einem Blatt ein gemaltes Bild (plan-museum, plan-mostar,
+   plan-split), ersetzt es die Striche, die Schrift bleibt.
 
-   travel() öffnet die Karte, routeSet, coordinates, lockedPlace und travelLabel stehen wie
-   bisher in kapitel/sarajevo.js. Das Aussehen steht in css/ortskarte.css. */
+   travel() öffnet die Karte. routeSet, coordinates, lockedPlace und travelLabel für Sarajevo
+   stehen wie bisher in kapitel/sarajevo.js. Das Aussehen steht in css/ortskarte.css. */
 
 /* ── Der Stadtplan, Maße auf dem Gemälde von 960 × 540 ─────────────────────────────────────
    strasse: die lange Gasse über dem Fluss, auf ihr laufen alle Wege zusammen.
@@ -47,22 +49,34 @@ const ortsname=k=>k==='museum'?'Vortragssaal':k==='archive'?'Fotoarchiv':rooms[k
 
 /* Weg von a nach b als Liste von Punkten. In der Stadt geht es über die Gasse, im Museum durch
    den Garten. Wer von Haus zu Haus quer hindurchgeht, macht einen Bogen um den Brunnen. */
-function ortsweg(a,b){
- if(s.ch===1){
-  const [p,q]=[a,b].map(k=>lageplan.orte[k].weg),quer=![a,b].includes('museum')&&![a,b].includes('court');
-  return [...p,...(quer?[[500,300]]:[]),...[...q].reverse()]
- }
- const [p,q]=[a,b].map(k=>stadtplan.orte[k].weg),[x,y]=[p.at(-1)[0],q.at(-1)[0]];
- const dazwischen=stadtplan.strasse.filter(([m])=>m>Math.min(x,y)+6&&m<Math.max(x,y)-6);
+function gassenweg(blatt,a,b){
+ const [p,q]=[a,b].map(k=>blatt.orte[k].weg),[x,y]=[p.at(-1)[0],q.at(-1)[0]];
+ const dazwischen=blatt.strasse.filter(([m])=>m>Math.min(x,y)+6&&m<Math.max(x,y)-6);
  return [...p,...(x<y?dazwischen:dazwischen.reverse()),...[...q].reverse()]
+}
+function gartenweg(a,b){
+ const [p,q]=[a,b].map(k=>lageplan.orte[k].weg),quer=![a,b].includes('museum')&&![a,b].includes('court');
+ return [...p,...(quer?[[500,300]]:[]),...[...q].reverse()]
+}
+/* Welche Karte gehört hierher? Nichts im Auftakt, in der Rückblende, bei David und im Epilog.
+   orte: alles, was auf dem Blatt stehen kann · zeigt: was heute darauf steht · hier: wo Jakov ist
+   zeile, zu: Unterzeile und Sperre eines Orts · weg: Punkte von a nach b · geh: wie man hinkommt
+   blatt: das Papier obenauf, grund: was darunterliegt · ring: wo die Gegend darauf liegt */
+function kartenblatt(){
+ if(!s||f.epi||ich()!=='j')return null;
+ if(!inSarajevo())return ortsblatt();
+ const haus=s.ch===1,plan=haus?lageplan:stadtplan;
+ return {ort:'Sarajevo',kopf:kopfzeile[s.ch],licht:['','mittag','nachmittag','nacht'][s.ch],orte:plan.orte,zeigt:routeSet[s.ch],hier:s.room,
+  name:ortsname,zeile:travelLabel,zu:lockedPlace,weg:haus?gartenweg:(a,b)=>gassenweg(stadtplan,a,b),geh:k=>go(k,...coordinates[k]),
+  ...(haus?{blatt:{bild:'plan-museum',zeichne:zeichneLageplan,sonne:true},wolken:true,ring:[187,340,32,19]}:{
+   // Der Weg aus den Kapiteln davor liegt noch als Punktlinie auf dem Blatt (reise.js).
+   frueher:[[],['kai'],['kai','gasse']][s.ch-1].flatMap(w=>wege[w].map(t=>geschwungen(t.map(p=>blaetter.stadt.ort(typeof p==='string'?stationen[p].slice(1):p)))))})}
 }
 
 /* Der Lageplan in Tinte. Jeder Strich ist ein wenig schief, aber immer gleich: Der Würfel hat
    eine feste Zahl, sonst zitterte der Plan bei jedem Öffnen anders. */
-let lageplanTinte='';
-function zeichneLageplan(nurSchrift){
- if(lageplanTinte)return nurSchrift?lageplanTinte.slice(lageplanTinte.lastIndexOf('<g class="tinte">')):lageplanTinte;
- let n=41;const zufall=m=>((n=n*16807%2147483647)/2147483647-.5)*2*m,z=v=>v.toFixed(1);
+function feder(n){
+ const zufall=m=>((n=n*16807%2147483647)/2147483647-.5)*2*m,z=v=>v.toFixed(1);
  const strich=(x,y,u,v,w=1)=>`M${z(x+zufall(w))} ${z(y+zufall(w))}Q${z((x+u)/2+zufall(w*1.6))} ${z((y+v)/2+zufall(w*1.6))} ${z(u+zufall(w))} ${z(v+zufall(w))}`;
  const kasten=(x,y,b,h,w=.8)=>strich(x,y,x+b,y,w)+strich(x+b,y,x+b,y+h,w)+strich(x+b,y+h,x,y+h,w)+strich(x,y+h,x,y,w);
  /* Mauern: ein Haus mit einer Lücke, wo die Tür ist. tuer: [Seite, von, bis] */
@@ -70,6 +84,13 @@ function zeichneLageplan(nurSchrift){
   const [wo,von,bis]=tuer;if(seite!==wo)return strich(a-2,c,d+2,e);
   return 'ou'.includes(seite)?strich(a-2,c,von,c)+strich(bis,c,d+2,c):strich(a,c-2,a,von)+strich(a,bis,a,e+2)}).join('');
  const baum=(x,y,r)=>{let d='';for(let i=0;i<9;i++){const w=i/9*6.283,v=(i+1)/9*6.283;d+=`${i?'':`M${z(x+r*Math.cos(w))} ${z(y+r*Math.sin(w))}`}A${z(r*.42)} ${z(r*.42)} 0 0 1 ${z(x+r*Math.cos(v)+zufall(1))} ${z(y+r*Math.sin(v)+zufall(1))}`}return d+`M${x-2} ${y}l4 0`};
+ return {zufall,z,strich,kasten,haus,baum}
+}
+/* Jedes Blatt wird einmal gezeichnet und dann behalten. Die letzte Gruppe ist die Schrift, sie
+   bleibt auch dann stehen, wenn das Blatt einmal gemalt ist. */
+const gezeichnet={},tusche=(name,bau)=>nurSchrift=>{const d=gezeichnet[name]??=bau();return nurSchrift?d.slice(d.lastIndexOf('<g class="tinte">')):d};
+const zeichneLageplan=tusche('museum',()=>{
+ const {zufall,z,strich,kasten,haus,baum}=feder(41);
  // Achtzig Klappstühle, zehn in der Reihe. Vorn steht die Leinwand.
  let stuehle='';for(let r=0;r<8;r++)for(let p=0;p<10;p++)stuehle+=`M${z(306+p*14.4+zufall(.9))} ${z(126+r*14+zufall(.9))}v7.6h-5.4`;
  // Karteischränke mit Buchstaben, links im Archiv.
@@ -87,43 +108,47 @@ function zeichneLageplan(nurSchrift){
  // Schraffur: Dieses Haus bleibt heute zu.
  let zu='';for(let i=0;i<25;i++)zu+=strich(300+i*16,622,314+i*16,560,.8);
  const strasse=strich(40,48,962,44)+strich(40,70,440,68)+strich(560,67,962,66)+strich(452,69,452,104)+strich(548,68,548,104)+[0,1,2].map(i=>strich(460,80+i*8,540,80+i*8,.5)).join('');
- lageplanTinte=`<g class="tinte"><path class="duenn" d="${strasse+terrassen+wege+beete+zu}"/><path class="duenn" d="${stuehle+schraenke+werkbank}"/>
+ return `<g class="tinte"><path class="duenn" d="${strasse+terrassen+wege+beete+zu}"/><path class="duenn" d="${stuehle+schraenke+werkbank}"/>
   <path class="mittel" d="${strich(272,122,272,230)}${[[358,302,18],[642,302,17],[351,496,16],[649,496,16]].map(b=>baum(...b)).join('')}"/>
   <path class="mauer" d="${haus(250,105,500,140,['u',482,518])}${haus(48,275,252,245,['r',318,354])}${haus(700,275,252,245,['l',318,354])}${haus(290,552,420,78)}"/>
   <path class="wasser" d="M526 362C556 388 584 372 612 388S650 398 676 392"/><g class="brunnen"><circle cx="500" cy="345" r="33"/><circle cx="500" cy="345" r="24"/><circle cx="500" cy="345" r="6"/></g></g>
   <g class="tinte"><path class="duenn" d="${kasten(770,617,26,17)}${[0,1,2].map(i=>strich(772+i*8,633,779+i*8,618,.6)).join('')}"/><g class="buchstaben">${buchstaben}</g><text class="legende" x="806" y="631">geschlossen</text>
-  <text class="blattname" x="62" y="592">Landes-</text><text class="blattname" x="62" y="627">museum</text></g>`;
- return zeichneLageplan(nurSchrift)
-}
+  <text class="blattname" x="62" y="592">Landes-</text><text class="blattname" x="62" y="627">museum</text></g>`
+});
 
 /* Jakovs Kreis um einen Ort: zweimal herum und nicht ganz rund. */
 const kringel=(x,y,a,b)=>`M${x-a} ${y+b*.2}C${x-a*1.06} ${y-b*.9} ${x-a*.3} ${y-b*1.12} ${x+a*.3} ${y-b}S${x+a*1.1} ${y-b*.2} ${x+a*.96} ${y+b*.3}S${x+a*.1} ${y+b*1.1} ${x-a*.5} ${y+b*.92}S${x-a*1.14} ${y+b*.1} ${x-a*.86} ${y-b*.5}S${x+a*.1} ${y-b*1.16} ${x+a*.72} ${y-b*.74}`;
 
 function travel(){
- if(!inSarajevo())return;
- const orteHier=routeSet[s.ch],haus=s.ch===1,hier=s.room,still=!settings.motion,gemalterPlan=gibt('plan-museum'),plan=haus?lageplan.orte:stadtplan.orte;
+ const auf=kartenblatt();if(!auf)return;
+ const {orte:plan,hier,blatt:bogen}=auf,still=!settings.motion,gemalt=bogen&&gibt(bogen.bild),land=auf.grund&&blaetter.land;
  lock();mode='panel';panelClose=idle;sound('map');selected='';
- const masse=haus?[1000,678]:[960,540],pz=(v,i)=>(v/masse[i]*100).toFixed(2)+'%';
+ const masse=bogen?[1000,678]:[960,540],pz=(v,i)=>(v/masse[i]*100).toFixed(2)+'%';
  const knopf=k=>{
-  const zu=lockedPlace(k),da=k===hier,o=plan[k];
-  const stelle=haus?`left:${pz(o.raum[0],0)};top:${pz(o.raum[1],1)};width:${pz(o.raum[2],0)};height:${pz(o.raum[3],1)}`:`left:${pz(o.at[0],0)};top:${pz(o.at[1],1)}`;
-  return `<button data-to="${k}" class="ort ${haus?'raum':'zeichen '+o.wort}${da?' hier':''}" style="${stelle}"${zu?' disabled':''}${da?' aria-current="location"':''}>${haus?'':`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${o.bild}"/></svg>`}<span><b>${ortsname(k)}</b><small>${da?'Hier bist du':travelLabel(k).replace(' ·','\u00a0·')}</small></span></button>`
+  const zu=auf.zu(k),da=k===hier,o=plan[k],r=o.raum;
+  const stelle=r?`left:${pz(r[0],0)};top:${pz(r[1],1)};width:${pz(r[2],0)};height:${pz(r[3],1)}`:`left:${pz(o.at[0],0)};top:${pz(o.at[1],1)}`;
+  return `<button data-to="${k}" class="ort ${r?'raum':'zeichen '+o.wort}${da?' hier':''}${!da&&auf.war?.(k)?' war':''}" style="${stelle}"${zu&&!da?' disabled':''}${da?' aria-current="location"':''}>${r?'':`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${o.bild}"/></svg>`}<span><b>${auf.name(k)}</b><small>${da?'Hier bist du':(zu||auf.zeile(k)).replace(' ·','\u00a0·')}</small></span></button>`
  };
  /* Rotstift: der Weg zum gewählten Ort und der Punkt, an dem Jakov steht. */
- const stand=plan[hier]?.weg[0],rot=`<g class="rotstift"><g class="gang"></g>${stand?`<circle cx="${stand[0]}" cy="${stand[1]}" r="${haus?8:5}"/><path d="${kringel(stand[0],stand[1],...(haus?[20,15]:[27,21]))}"/>`:''}</g>`;
- // Der Weg aus den Kapiteln davor liegt noch als Punktlinie auf dem Blatt (reise.js).
- const alt={2:['kai'],3:['kai','gasse']}[s.ch]||[],frueher=alt.map(w=>wege[w].map(t=>`<path class="frueher" d="${geschwungen(t.map(p=>blaetter.stadt.ort(typeof p==='string'?stationen[p].slice(1):p)))}"/>`).join('')).join('');
- el('panel',`<section class="ortskarte ${['','mittag','nachmittag','nacht'][s.ch]}${haus?' haus':''}" tabindex="-1" role="dialog" aria-label="Orte in Sarajevo">
-  <div class="stadtblatt"><i class="haelfte links"></i><i class="haelfte rechts"></i>
-   <svg viewBox="0 0 960 540" aria-hidden="true">${frueher}${haus?'':rot}</svg>${haus?'<i class="wolken"></i>':''}</div>
-  <i class="lampe"></i>${haus?`<div class="stadtblatt"><svg viewBox="0 0 960 540" aria-hidden="true"><g class="rotstift"><path d="${kringel(187,340,32,19)}"/><path d="M218 330C262 316 340 314 470 326"/></g></svg></div>`:''}
-  ${haus?`<div class="lageplan"><i class="papier"></i><svg viewBox="0 0 1000 678" aria-hidden="true"><defs><radialGradient id="gartensonne"><stop offset="0" stop-color="#ffd978" stop-opacity=".62"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient></defs><ellipse cx="500" cy="396" rx="250" ry="150" fill="url(#gartensonne)"/>${zeichneLageplan(gemalterPlan)}${rot}</svg>${orteHier.map(knopf).join('')}</div>`:`<div class="stadtblatt orte">${orteHier.map(knopf).join('')}</div>`}
-  <header><p>Sarajevo · Kapitel ${roman[s.ch]}</p><h2>${chapterNames[s.ch]}</h2></header>
-  <footer><b>${kopfzeile[s.ch][0]}</b><span>${kopfzeile[s.ch][1]}</span></footer>
+ const stand=plan[hier]?.weg[0],raeume=!!plan[hier]?.raum,rot=`<g class="rotstift"><g class="gang"></g>${stand?`<circle cx="${stand[0]}" cy="${stand[1]}" r="${raeume?8:5}"/><path d="${kringel(stand[0],stand[1],...(raeume?[20,15]:bogen?[41,32]:[27,21]))}"/>`:''}</g>`;
+ const frueher=(auf.frueher||[]).map(d=>`<path class="frueher" d="${d}"/>`).join(''),[rx,ry,ra,rb]=auf.ring||[];
+ const knoten=auf.zeigt.map(knopf).join('');
+ el('panel',`<section class="ortskarte ${auf.licht}" tabindex="-1" role="dialog" aria-label="Orte: ${auf.ort}">
+  <div class="stadtblatt">${land?'<i class="landkarte"></i>':'<i class="haelfte links"></i><i class="haelfte rechts"></i>'}
+   <svg viewBox="0 0 960 540" aria-hidden="true">${bogen?'':frueher+rot}</svg>${auf.wolken?'<i class="wolken"></i>':''}</div>
+  <i class="lampe"></i>${rx?`<div class="stadtblatt"><svg viewBox="0 0 960 540" aria-hidden="true"><g class="rotstift"><path d="${kringel(rx,ry,ra,rb)}"/><path d="M${rx+ra} ${ry-rb*.55}C${rx+75} ${ry-24} ${rx+153} ${ry-26} 470 ${ry-14}"/></g></svg></div>`:''}
+  ${bogen?`<div class="lageplan"><i class="papier"></i><svg viewBox="0 0 1000 678" aria-hidden="true">${bogen.sonne?'<defs><radialGradient id="gartensonne"><stop offset="0" stop-color="#ffd978" stop-opacity=".62"/><stop offset="1" stop-color="#ffd978" stop-opacity="0"/></radialGradient></defs><ellipse cx="500" cy="396" rx="250" ry="150" fill="url(#gartensonne)"/>':''}${bogen.zeichne(gemalt)}${frueher}${rot}</svg>${knoten}</div>`:`<div class="stadtblatt orte">${knoten}</div>`}
+  <header><p>${auf.ort} · Kapitel ${roman[s.ch]}</p><h2>${chapterNames[s.ch]}</h2></header>
+  <footer><b>${auf.kopf[0]}</b><span>${auf.kopf[1]}</span></footer>
   <button class="x" aria-label="Schließen">×</button></section>`);
  const karte=one('.ortskarte'),lampe=one('.lampe'),gang=one('.gang'),knoepfe=all('.ort');
  for(const h of all('.haelfte'))h.style.backgroundImage=`url("${art('karte-sarajevo')}")`;
- if(haus)one('.lageplan .papier').style.backgroundImage=`url("${art(gemalterPlan?'plan-museum':'plan-blatt')}")`;
+ if(land){
+  // Die Landkarte liegt so, dass der Ort genau im roten Ring steht.
+  const [mx,my]=land.ort(auf.grund.mitte),k=auf.grund.zoom,l=one('.landkarte').style,lage=(m,r,voll)=>lim((m-r/k)/(voll*(1-1/k))*100,0,100).toFixed(2)+'%';
+  l.backgroundImage=`url("${art('karte')}")`;l.backgroundSize=k*100+'% '+k*100+'%';l.backgroundPosition=`${lage(mx,rx,960)} ${lage(my,ry,540)}`
+ }
+ if(bogen)one('.lageplan .papier').style.backgroundImage=`url("${art(gemalt?bogen.bild:'plan-blatt')}")`;
 
  /* Die Lampe ist ein einziger großer Verlauf. Verschoben wird nur er, nicht neu gezeichnet. */
  const leuchte=k=>{const b=knoepfe.find(b=>b.dataset.to===k)||knoepfe[0],r=b.getBoundingClientRect(),g=karte.getBoundingClientRect();
@@ -133,7 +158,7 @@ function travel(){
   if(ziel===k||karte.classList.contains('geht'))return;ziel=k;leuchte(k||hier);
   knoepfe.forEach(b=>b.classList.toggle('nah',b.dataset.to===k));
   // Ein Strich, der vorn und hinten ausläuft, und einer darunter, der ihm etwas Breite gibt.
-  const d=k&&k!==hier&&plan[hier]?geschwungen(ortsweg(hier,k)):'';
+  const d=k&&k!==hier&&plan[hier]?geschwungen(auf.weg(hier,k)):'';
   gang.innerHTML=d&&`<path class="breit" pathLength="1" d="${d}"/><path pathLength="1" d="${d}"/>`
  };
  knoepfe.forEach(b=>{
@@ -145,7 +170,7 @@ function travel(){
    /* Mit dem Finger gibt es kein Zeigen: Der Strich wächst erst beim Tippen, dann geht Jakov los. */
    const schon=ziel===k;zeige(k);mode='busy';panelClose=null;karte.classList.add('geht');b.classList.add('gewaehlt');
    await new Promise(r=>setTimeout(r,still?0:schon?260:560));
-   lock();await go(k,...coordinates[k]);idle()
+   lock();await auf.geh(k);idle()
   }
  });
  one('.ortskarte .x').onclick=()=>panelClose?.();

@@ -1,5 +1,5 @@
-/* ── Ortskarte für Sarajevo (js/ortskarte.js) ─────────────────────────────────────────────
-   Kein Fenster: Der gemalte Stadtplan liegt auf dem ganzen Bildschirm, die Lampe zeigt, worum es
+/* ── Ortskarte (js/ortskarte.js, js/ortsblaetter.js) ─────────────────────────────────────────────
+   Kein Fenster: Der gemalte Plan liegt auf dem ganzen Bildschirm, die Lampe zeigt, worum es
    geht. Was auf dem Papier steht, ist Tinte, alles Rote hat Jakov gezeichnet. Titel und Datum
    stehen im Dunkeln am Rand und sehen aus wie in den Rätseln (raetsel.css).
    Bewegt werden nur transform, opacity und stroke-dashoffset. */
@@ -16,6 +16,8 @@
 /* Zwei Hälften am gemalten Falz. Beim Öffnen klappt die rechte auf. */
 .haelfte{position:absolute;top:0;bottom:0;width:50.05%;background-size:200% 100%}
 .haelfte.links{left:0;background-position:0 0}.haelfte.rechts{right:0;background-position:100% 0;transform-origin:0 50%;animation:aufklappen .5s cubic-bezier(.2,.75,.3,1) both}
+/* Ab Mostar liegt die Landkarte darunter, nah herangeholt. */
+.landkarte{position:absolute;inset:0;animation:appear .35s}
 @keyframes aufklappen{from{transform:rotateY(-84deg);opacity:.5}}
 
 /* Die Lampe: ein Verlauf, doppelt so groß wie der Bildschirm, in der Mitte offen. */
@@ -30,7 +32,7 @@
 .wolken{position:absolute;left:-60%;top:-10%;width:36.7%;height:20%;transform-origin:0 0;will-change:transform;pointer-events:none;background:radial-gradient(ellipse 22% 46% at 30% 34%,#1a153cb8,transparent 72%),radial-gradient(ellipse 26% 50% at 52% 62%,#1a153ca6,transparent 72%),radial-gradient(ellipse 20% 42% at 72% 28%,#1a153c94,transparent 72%);transform:translateX(-50%) scale(6);animation:wolkenzug 46s .7s ease-in-out infinite alternate,appear 1.6s .7s backwards}
 @keyframes wolkenzug{from{transform:translateX(-50%) scale(6)}to{transform:translateX(70%) scale(6)}}
 
-/* ── Der Lageplan des Museums ── */
+/* ── Das Blatt obenauf: der Lageplan des Museums und Jakovs Skizzen ── */
 .lageplan{position:absolute;left:calc(50% + 13.6cqw);top:50%;translate:-50% -50%;rotate:-.7deg;width:64.5cqw;aspect-ratio:1000/678}
 .lageplan .papier{position:absolute;inset:0;background-size:100% 100%;animation:hinlegen .42s .1s cubic-bezier(.2,.75,.3,1) backwards}
 /* Der Schatten ist ein einfaches Rechteck unter dem Blatt. Ein Filter um den Papierrand kostete die halbe Bildrate. */
@@ -42,8 +44,14 @@
 .tinte .duenn{stroke-width:1.7;opacity:.72}.tinte .mittel{stroke-width:2.6;opacity:.85}
 .tinte .mauer{stroke:#3c2417;stroke-width:7.5;stroke-linecap:butt}
 .tinte .wasser{stroke:#3f6f86;stroke-width:5;opacity:.8}.brunnen circle{stroke:#3c2417;stroke-width:2.4;fill:#7fa6ad40}
+/* Lasuren auf den Skizzen: Dächer, Wasser, Mauerwerk. */
+.tinte .dach{fill:#b2623a4d;stroke-width:1.7}.tinte .stein{fill:#e0c48f;stroke:#3c2417;stroke-width:2.4}.tinte .berg{fill:#8a6a4222;stroke-width:2;opacity:.8}
+.tinte .band{fill:#5d8f9c8c;stroke:none}.tinte .ufer{stroke:#3c5f6e;stroke-width:3}.tinte .welle{stroke:#3f6f86;stroke-width:1.8;opacity:.6}
+.tinte .mauer.fein{stroke-width:4.6}.tinte .draussen{fill:var(--rot)}
 .tinte text{fill:#4a2f1f;font:700 15px Lora,Georgia,serif;text-anchor:middle}
-.tinte .blattname{font:700 35px var(--zier,Almendra,Georgia,serif);text-anchor:start;fill:var(--tinte)}.tinte .legende{text-anchor:start;font-size:18px}
+.tinte .blattname{font:700 35px var(--zier,Almendra,Georgia,serif);text-anchor:start;fill:var(--tinte)}.tinte .schrift{font:italic 600 27px 'Lora Text',Lora,Georgia,serif;fill:#284f60;letter-spacing:.06em}
+.tinte .braun{fill:#5d3f29}.tinte .klein{font-size:20px;letter-spacing:.02em}.tinte .links,.tinte .rot{text-anchor:start}.tinte .rot{fill:#92200f;font-size:23px;letter-spacing:0}
+.tinte .legende{text-anchor:start;font-size:18px}
 
 /* ── Orte ── */
 .ortskarte .ort{position:absolute;padding:0;color:var(--tinte);background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:center}
@@ -62,6 +70,8 @@
 .raum{display:grid;place-items:center}.raum>span{display:block}
 .raum b{font-size:2.3cqw}
 .raum[data-to=museum]>span{margin:0 0 1cqw 11cqw}.raum[data-to=court]>span{margin-top:7.4cqw}.raum:is([data-to=archive],[data-to=lab])>span{margin-top:2.4cqw}
+/* Wo man schon war, steht es wie gedruckt da. Zurück geht es nicht. */
+.ort.war:disabled{cursor:default}.ort.war:disabled :is(b,small){color:var(--tinte);opacity:.8}
 /* In der Stadt steht ein Zeichen am Haus und der Name daneben. */
 .zeichen{width:max(4.2cqw,44px);height:max(4.2cqw,44px);translate:-50% -50%}
 .zeichen>svg{position:absolute;left:50%;top:50%;width:3.7cqw;height:3.7cqw;min-width:30px;min-height:30px;translate:-50% -50%;padding:.55cqw;border-radius:47% 53% 51% 49%/53% 48% 52% 47%;rotate:-4deg;background:#f0dbad;border:.2cqw solid #3c2417;box-shadow:0 0 0 .22cqw #f0dbad,0 .25cqw .6cqw .2cqw #1a0c2466;transition:background .25s,border-color .25s,scale .35s cubic-bezier(.3,1.7,.5,1)}
@@ -74,6 +84,7 @@
 .zeichen.hier>svg{border-color:var(--rot)}.zeichen.hier:not(.nah) path{stroke:var(--rot)}
 .zeichen:is(.nah,.gewaehlt)>svg{scale:1.16}
 .zeichen:disabled>svg{border-style:dashed;background:#cdb78c}.zeichen:disabled path{stroke:#6a5140}
+.zeichen.war:disabled>svg{border-style:solid;background:#e6cf9f}.zeichen.war:disabled path{stroke:#3c2417}
 
 /* ── Rotstift ── */
 .rotstift{pointer-events:none}.rotstift path{fill:none;stroke:var(--rot);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.88}.rotstift circle{fill:var(--rot)}
@@ -96,5 +107,5 @@
 .ortskarte .x:is(:hover,:focus-visible){color:#fff3cf;rotate:90deg}
 
 /* Ohne Bewegung liegt die Karte einfach da, und der Strich ist sofort fertig. */
-#stage[data-reduced=true] .ortskarte :is(.haelfte,.papier,svg,.ort,.wolken,.gang path),#stage[data-reduced=true] .lageplan::before{animation:none}
+#stage[data-reduced=true] .ortskarte :is(.haelfte,.landkarte,.papier,svg,.ort,.wolken,.gang path),#stage[data-reduced=true] .lageplan::before{animation:none}
 #stage[data-reduced=true] .ortskarte :is(.lampe,.ort *,.ort::before,.ort b::after,.x){transition:none}

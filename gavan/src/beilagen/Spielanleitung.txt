@@ -81,8 +81,9 @@ Themenliste zurück, bis du dich verabschiedest. Was du schon gefragt
 hast, ist abgedunkelt. Auch Zwischentafeln blättern beim Antippen weiter.
 
 Das Spiel hat einen Auftakt, acht Kapitel, eine Rückblende, ein
-Zwischenspiel und einen Epilog. Die ersten drei Kapitel spielen in
-Sarajevo. Dort öffnet „Orte“ die Karte mit den Schauplätzen des Kapitels.
+Zwischenspiel und einen Epilog. In Sarajevo, Mostar und Split öffnet
+„Orte“ die Karte mit den Schauplätzen: Ort antippen, und Jakov geht hin.
+Ab Roško Polje zeichnet er den Weg nur noch mit, zurück geht es nicht.
 Ab dem Bahnhof gibt es zwei Wege: zu zweit oder allein. Zwischen den
 Kapiteln zeigt eine Reisekarte den bisherigen und den nächsten Weg. Das
 erste Tippen zieht die Linie zu Ende, das zweite führt weiter.
@@ -98,7 +99,7 @@ das Spiel die Bewegung in den Gemälden von selbst ein.
 
 TASTEN
 
-M                 Orte in Sarajevo
+M                 Orte und Karte
 I                 Tasche
 F                 Feldbuch
 H                 Ziele ein- und ausblenden
@@ -115,8 +116,8 @@ SPIELSTÄNDE
 Das Spiel sichert nach abgeschlossenen Aktionen automatisch. Im
 Pausenmenü oben rechts gibt es zusätzlich drei manuelle Plätze. Beim
 Neustart eines Kapitels wird der automatische Stand ersetzt. Die
-manuellen Plätze bleiben bestehen. Bereits freigespielte Kapitel sind
-im Hauptmenü anwählbar. Nach dem Ende kannst du die letzte Entscheidung
+manuellen Plätze bleiben bestehen. Im Hauptmenü sind alle Kapitel
+anwählbar. Wo du schon warst, gelten deine Entscheidungen von damals. Nach dem Ende kannst du die letzte Entscheidung
 erneut treffen.
 
 Diese Fassung speichert getrennt von älteren Ständen. Wenn im selben

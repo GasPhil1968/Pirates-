@@ -53,6 +53,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`karte`](#karte--reisekarte) | Hintergrund | 3 und 4 |  | nötig |
 | [`karte-sarajevo`](#karte-sarajevo--stadtplan) | Hintergrund | 4 |  | schöner mit |
 | [`plan-museum`](#plan-museum--lageplan-des-landesmuseums) | Einzelbild | 1 |  | schöner mit |
+| [`plan-mostar`](#plan-mostar--jakovs-skizze-von-mostar), `plan-split` | Einzelbild | nach V5 |  | schöner mit |
 | [`truck-apparat`](#truck-apparat--wandapparat-im-fuhrhof) | Überlagerung | 3 |  | nötig |
 | [`inn-laken`](#inn-laken--laken-vor-dem-schlüsselbrett) | Überlagerung | 3 |  | nötig |
 | [`saal`](#saal--vortragssaal-am-22-märz) | Hintergrund | 4 | `saal-halb`, `saal-leer` | nötig |
@@ -89,7 +90,7 @@ Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selm
 
 Aus den Gemälden selbst geschnitten, also keine eigenen Aufträge: `tools/pflock.py` nimmt in den drei Höfen den herausgezogenen Pflock aus dem Bild. `tools/flicken.py` macht daraus die geschlossenen und offenen Türen in Gavans Höfen, die Kerze, die noch nicht brennt, und Veits leeren Stuhl im Saal. Kommt eines dieser Gemälde neu, laufen die beiden Werkzeuge noch einmal.
 
-Zusammen sind das 84 Dateien: 24 Hintergründe, 8 Zustände, 12 Überlagerungen und lose Bildteile, 8 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
+Zusammen sind das 86 Dateien: 24 Hintergründe, 8 Zustände, 12 Überlagerungen und lose Bildteile, 10 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 
 ## Vorgaben für alle Bilder
 
@@ -122,7 +123,7 @@ Zusammen sind das 84 Dateien: 24 Hintergründe, 8 Zustände, 12 Überlagerungen 
 
 **Skizzen** zeigen nur die Lage. Grün ist begehbar, braun sind Möbel im Boden, blau gestrichelt ist die Bedienung, die Figuren stehen in richtiger Größe. Die Zahlen dazu liegen in [entwurf/raeume.json](entwurf/raeume.json).
 
-**Mit einem Bildgenerator:** Fertige Prompts für alle 84 Bilder stehen in [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md). `tools/bild.py` bringt Köpfe, Figuren und Räume daraus auf Maß. Wer eigene Prompts schreibt: Skizze und genannte Vorlage als Bilder mitgeben, dazu Stilblock, Motiv, Licht und Palette kopieren. Die Koordinaten braucht er nicht. Bei `bank`, `huelle`, `karte`, `mulde`, `strasse` und `schacht` entfällt der Satz über den freien Boden.
+**Mit einem Bildgenerator:** Fertige Prompts für alle 86 Bilder stehen in [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md). `tools/bild.py` bringt Köpfe, Figuren und Räume daraus auf Maß. Wer eigene Prompts schreibt: Skizze und genannte Vorlage als Bilder mitgeben, dazu Stilblock, Motiv, Licht und Palette kopieren. Die Koordinaten braucht er nicht. Bei `bank`, `huelle`, `karte`, `mulde`, `strasse` und `schacht` entfällt der Satz über den freien Boden.
 
 **Für jedes Bild gilt**
 
@@ -251,6 +252,30 @@ Für die Ortskarte in Kapitel I. Das Blatt liegt auf `karte-sarajevo`, man wähl
 - **Maß:** 1169 × 793. Zuschnitt und Umriss übernimmt `tools/bild.py` vom leeren Blatt (`plan-blatt.webp`).
 - **Zustände:** keine. Sonne im Garten, roter Strich und Schrift kommen aus dem Code.
 - **Bis dahin:** Tintenstriche als SVG auf dem gemalten Papier (`src/js/ortskarte.js`).
+
+### `plan-mostar` · Jakovs Skizze von Mostar
+
+Für die Ortskarte in Kapitel IV. Wie beim Museum ist das Papier schon gemalt, nur die Zeichnung darauf kommt noch aus dem Code.
+
+![Vorlage Mostar](entwurf/skizzen/plan-mostar.png)
+
+- **Motiv:** Handskizze in Feder und Wasserfarbe. Links der Fluss mit der alten Bogenbrücke und ihren beiden Türmen, am anderen Ufer zwei Minarette, rechts unten der Frachthof mit Mauer, Dach und drei Lastwagen, dazwischen Gassen.
+- **Lage:** genau wie auf der Vorlage. Die leeren Stellen bleiben leer, dort stehen Namen und Zeichen.
+- **Blick:** Häuser von oben, Brücke, Türme und Minarette von vorn, wie auf alten Stadtplänen. **Licht:** wie `karte-sarajevo`.
+- **Palette:** #3c2417 #b2623a #e6cf9f #5d8f9c #7d8a55
+- **Maß:** 1169 × 793, Zuschnitt wie bei `plan-museum`.
+- **Bis dahin:** Tintenstriche als SVG (`src/js/ortsblaetter.js`).
+
+### `plan-split` · Jakovs Skizze von Split
+
+Für die Ortskarte in Kapitel V, gleiche Hand und gleiches Papier.
+
+![Vorlage Split](entwurf/skizzen/plan-split.png)
+
+- **Motiv:** Unten das Meer, davor die Uferstraße mit Palmen, ein Steg und ein Dampfer. Dahinter das Viereck der alten Palastmauern mit vier Ecktürmen, voll kleiner Dächer, rechts eine Kirche mit Glockenturm.
+- **Lage:** genau wie auf der Vorlage, frei bleibt der Streifen zwischen Häusern und Palmen.
+- **Blick, Licht, Palette, Maß:** wie `plan-mostar`.
+- **Bis dahin:** Tintenstriche als SVG (`src/js/ortsblaetter.js`).
 
 ### `truck-apparat` · Wandapparat im Fuhrhof
 
