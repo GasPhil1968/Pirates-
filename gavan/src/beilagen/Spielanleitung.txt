@@ -53,10 +53,12 @@ Kommt etwas in die Tasche oder geht etwas hinaus, leuchtet sie kurz auf
 und ein kleines Schild nennt das Stück.
 
 Die meisten Aufgaben löst du in den Schauplätzen, mit der Tasche und im
-Gespräch. Für einige öffnet sich ein eigenes Fenster: die Bronzehand mit
-ihren Fingern, Gavans Steintisch und die Waage am Korb. Fast alles lässt
-sich auf mehrere Arten lösen. Ein Fehlgriff kostet höchstens einen neuen
-Anlauf, stecken bleiben kannst du nicht.
+Gespräch. Einige siehst du aus der Nähe: die Bronzehand, Gavans
+Steintisch und die Waage am Korb. Tippe einen Finger der Hand an, dann
+krümmt oder streckt er sich. Der Name daneben tut dasselbe, und am
+Rechner gehen die Tasten 1 bis 5. Fast alles lässt sich auf mehrere
+Arten lösen. Ein Fehlgriff kostet höchstens einen neuen Anlauf, stecken
+bleiben kannst du nicht.
 
 Drei kurze Szenen laufen in Echtzeit: der Weg aus dem Fuhrhof, die Fahrt
 ohne Licht und der Korb am Seil. Wer danebengreift, fängt sofort neu an.

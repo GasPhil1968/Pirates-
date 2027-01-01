@@ -1,6 +1,6 @@
 # Gavans letzter Gast · Änderungen
 
-Stand: V5. Alle sechs Phasen sind gebaut und geprüft. Was noch fehlt, steht unter [Noch offen](#noch-offen), vor allem die gemalten Bilder.
+Stand: V5. Alle sechs Phasen sind gebaut und geprüft. Was noch fehlt, steht unter [Noch offen](#noch-offen).
 
 ## Grundlage
 
@@ -211,7 +211,20 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 - **Intro:** statt eines Standbilds eine Kamerafahrt von 34 Sekunden durch das Titelbild, ohne Schnitt. Sie beginnt im Dunkeln am Türspalt, zeigt den See und endet dort, wo das Menü steht. Sie läuft beim ersten Öffnen von selbst, danach über „Intro ansehen“. Tippen blättert weiter, „Überspringen“ und Escape führen sofort ins Menü.
 - **Tempo:** Ohne Grafikkarte gemessen schafft das neue Menü 52 Bilder in der Sekunde, das alte schaffte 60.
 
-## Nach V5 · Die ersten gemalten Bilder
+## Nach V5 · Rätsel aus der Nähe
+
+- **Kein Fenster mehr:** Hand, Steintisch und Korbwaage stehen ohne Kasten und ohne Rahmen im Bild. Überschrift, Knöpfe und Lichtfleck sind dieselben wie im Hauptmenü.
+- **Die Hand** sitzt in einer gemalten Steinwand. Der Lichtfleck darum ist derselbe Stein, nur heller. Man tippt die Finger selbst an. Ihre Namen stehen um die Hand herum und sind mit feinen Linien verbunden. Ein krummer Finger hat Licht hinter dem Namen, und die Linie knickt mit ihm ein. Die fünf Formularknöpfe sind weg.
+- **Je nach Ort eine andere Wand:** heller Stein am See, Metall am Beschlag, Projektorlicht im Saal, Himmel bei der Grabung.
+- **Der Steintisch** ist der gemalte Tisch aus Gavans Sommerhof, nah herangeholt (`sommerhof-tisch.webp`). Die Mulden im Bild sind die Knöpfe.
+- **Die Waage** hängt am Seil, die sechs Leute stehen daneben ohne Kästen.
+- **Sitzt die Hand,** sinkt sie in den Stein, bevor es weitergeht. Ein Fehlversuch ruckt kurz. Mit „Ruhige Bilder“ entfällt beides.
+- **Lesetext** in Lora (SIL Open Font License, zwei Dateien, 33 KB).
+- Behoben: „Werkzeug hierlassen“ stand am Korb schon da, bevor es etwas bewirkte.
+- Neu: `tests/raetsel.mjs` prüft Trefferflächen, Überdeckungen, Tastatur und alle Ausgänge auf fünf Bildschirmen.
+- Behoben in den Prüfungen: Der Ausgang zum Tabakladen heißt im Spiel „Zum Tabakladen“, die Testspielerin suchte noch den alten Namen. `tests/statisch.mjs` gleicht jetzt alle Namen ab.
+
+## Nach V5 · Die gemalten Bilder
 
 - Nikos Kontor ist da. David, Selma, Irma, Emil und Else haben jeweils ein Gesicht und drei Haltungen. Damit sind alle sechs aus dem Keller gemalt. Sead sitzt an der Brücke auf der Mauer. Der Hut des Boten ist nicht mehr zu eng, sondern zu schön, und der Umschlag steckt in seinem Mantel. Vuks Mann sitzt ihm im Café mit der Zeitung gegenüber. Der Junge am zweiten Hof hat das Halfter in der Hand. An der Tür steht Jakov jetzt neben dem Korporal statt vor ihm. Ob dessen Uniform stimmt, ist nicht belegt, siehe ASSETS_TODO.md. Auch die Bergleute, das Pferd in der Stube und Ester im Sommer 1937 sind da. Das Pferd schaut im Spiel nach links, zur Haustür. Die ersten drei gemalten Räume sind der Vortragssaal, der gedeckte Tisch in drei Zuständen und die Stube mit dem Pferd. Böden, Wege und Trefferflächen sind nach den Gemälden neu vermessen. Im Saal liegt die Bronzehand jetzt auf dem Pult, Veits Bleistift auf dem Tuch. Im ersten Hof verschwindet die Decke von der Truhe, hängt dann vor dem Fenster, und die Kerze wirft Licht auf das Feld über dem Herd. Veits Pflöcke sind mitgemalt. Wer sie herauszieht, sieht einen Flicken aus dem Gemälde selbst (`tools/pflock.py`). Ein Auftrag kam dazu: `pferdehof-offen`, die offene Tür, in der der Korporal steht. Gemalt sind außerdem der fast leere Saal, die Nacht auf der Bank in beiden Haltungen und Katas Küche am Morgen des 6. April. Veit sitzt im fast leeren Saal noch auf seinem Platz und verschwindet von dort, sobald er aufsteht. Irma hat eine eigene Haltung und eine eigene Tasche. Neu dazu: die Grabung im Sommer 1937, die Landkarte, der Stadtplan von Sarajevo und die graue Passhülle. Wege und Orte liegen auf den gemalten Karten dort, wo Küste, Flüsse und Brücken gemalt sind, Esters Dampfer fährt zwischen den Inseln durch. Die letzte Aufschrift des Spiels steht auf dem gemalten Etikett. Das Huhn bleibt nach der ersten Fahrt im Korb sitzen. Wege, Tippflächen und Licht im Kontor folgen dem Gemälde.
 - **Mostar, Split und die Nachtfahrt** sind gemalt: das ausgeräumte Kontor, der Tabakladen, die Brücke, das Café, beide Stellen an der Riva und die Straße mit Wagen, Karren, Steinen und Schranke. Wer fährt, sieht die Straße jetzt über der Motorhaube.
@@ -231,7 +244,7 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 
 ## Noch offen
 
-- 1 von 83 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md): das Archiv im Morgengrauen. Bis dahin steht dort der alte Nachtraum.
+- 1 von 83 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md): das Archiv im Morgengrauen. Bis dahin steht dort der alte Nachtraum, mit `tools/morgen.py` auf sechs Uhr früh gestellt: heller Streifen über den Dächern, graues Licht im Gang.
 - Eine Fachperson liest einmal die vier spaniolischen Sätze, bevor das Spiel veröffentlicht wird. Sie stehen in [DESIGN 7.4](DESIGN.md#74-die-spaniolischen-sätze).
 - Ein Probelauf auf einem echten Tablet und bei Netlify.
 - Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:

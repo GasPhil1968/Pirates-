@@ -60,6 +60,7 @@ node tests/offline.mjs        Service Worker, neue Fassung, einzelne Datei ohne 
 node tests/bedienung.mjs      Tippen, Halten, Maus, Tasten und Größe aller Ziele auf vier Formaten
 node tests/leben.mjs          Bewegung in Räumen und Figuren, Nähe, Sprechen, Schalter
 node tests/menue.mjs          Hauptmenü, Tafeln und Intro auf allen Formaten
+node tests/raetsel.mjs        Hand, Steintisch und Korb aus der Nähe auf fünf Bildschirmen
 node tests/reise.mjs          Reisekarte: Linie, Überspringen, Beschriftung auf jedem Format
 node tests/rueckmeldung.mjs   Tasche: Aufnehmen, Abgeben, Kombinieren
 node tests/rettung.mjs        jede Reihenfolge am Korb und jede Fassung der Sage durchrechnen

@@ -46,7 +46,7 @@ Bestätige in einem Satz, dass du bereit bist. Male noch nichts.
 **Anhängen:** [`archive`](src/assets/archive.webp)
 
 ```text
-ÄNDERUNG am angehängten Archivraum. Statt der Regennacht ist es jetzt sechs Uhr früh im März. Hinter den nassen Scheiben liegt graublaue Dämmerung mit einem hellen Streifen über den Dächern. Kein Mond. Die Schreibtischlampe brennt noch. Auch der Gang rechts hinter der Tür wird etwas heller. Alle Möbel bleiben genau an ihrer Stelle.
+ÄNDERUNG am angehängten Archivraum. Male denselben Raum zu einer anderen Tageszeit: Es wird gerade Tag. Das ist die einzige Aufgabe, und man muss sie auf den ersten Blick sehen. Der Himmel im großen Fenster ist hell: oben taubengrau, zum Horizont hin immer heller, direkt über den Bergen und Dächern ein breiter blassgelber Streifen. Die Stadt dahinter liegt im Morgendunst, in zwei oder drei Häusern brennt noch Licht. Kein Mond, keine Sterne, kein Nachtblau. Es nieselt nur noch, die Scheiben sind nass. Durch das Fenster fällt kühles, blasses Tageslicht auf den Boden und die Wand, die Fensterkreuze zeichnen sich darin ab. Der Raum ist insgesamt deutlich heller als auf der Vorlage. Die Schreibtischlampe brennt noch, wirkt gegen das Tageslicht aber schwach. Der Gang rechts hinter der offenen Tür ist hell und grau. Alle Möbel, das Bild an der Wand, die Tür und der Bildausschnitt bleiben genau an ihrer Stelle.
 ```
 
 ## Erledigt

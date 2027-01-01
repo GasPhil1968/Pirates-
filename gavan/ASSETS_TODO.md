@@ -133,7 +133,7 @@ Zusammen sind das 83 Dateien: 24 Hintergründe, 8 Zustände, 12 Überlagerungen 
 
 ### `archive` · Archiv am frühen Morgen
 
-Ersetzt das vorhandene Bild. Das Spiel beginnt am 25. März um sechs Uhr früh, das Bild zeigt eine Regennacht. Den Mond habe ich herausretuschiert, weil am 27. März Neumond war. Der Himmel ist immer noch zu dunkel.
+Ersetzt das vorhandene Bild. Das Spiel beginnt am 25. März um sechs Uhr früh, das Bild war als Regennacht gemalt. Den Mond habe ich herausretuschiert, weil am 27. März Neumond war. `tools/morgen.py` hat den Himmel aufgehellt und das Licht im Raum kühler gestellt. Man sieht dem Bild trotzdem an, dass es nachts gemalt wurde.
 
 - **Motiv:** dasselbe Archiv, derselbe Ausschnitt. Schreibtisch, Schrank, Bogentür und Bücherstapel bleiben punktgenau stehen, weil Laufflächen und Ziele darauf liegen.
 - **Licht:** hinter den nassen Scheiben graublaue Dämmerung mit einem hellen Streifen über den Dächern. Die Schreibtischlampe brennt noch.
@@ -294,7 +294,7 @@ Nur für die Rückblende 1937. Er legt sie als Maßstab auf das Relief, Ester fo
 
 - **Motiv:** Kalksteinplatte, bildfüllend. In der Mitte eine flache Mulde, in die eine Hand passt: Ballen, fünf Rinnen, unten ein rundes Loch für das Gelenk. Die Ränder sind von vielen Händen glatt.
 - **Licht:** Streiflicht von links. **Palette:** #4a4346 #7d6f6a #b3a08f #d9c6ae #8fa3b8
-- **Bis dahin:** ein matter Lichthof hinter der Hand. Gezeigt wird die quadratische Mitte des Bildes.
+- **Im Spiel:** Das ganze Bild ist die Wand hinter der Hand, fast ohne Licht. Dieselbe Platte liegt darüber ein zweites Mal als heller Fleck.
 
 ### `relief-schuh`, `relief-kohl`, `relief-hand` · Drei Zeichen
 
