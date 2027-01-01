@@ -23,6 +23,14 @@ const leben={
  saal:[
   ['licht',800,128,90,64,{k:1.5,von:.1,bis:.7,t:7}],
   ['licht',128,62,90,150,{k:1.35,bis:.6,t:14.4,rand:'e'}]],
+ kontor:[
+  ['licht',250,300,400,200,{k:1.3,bis:.7,t:15}],
+  ['licht',180,36,110,190,{k:1.25,bis:.6,t:15,rand:'e'}],
+  ['zug',782,238,34,38,{d:2,h:-4,t:3.6}],
+  ['lampe',800,210,100,104,{k:1.3,von:.15,bis:.6,t:5}]],
+ 'kontor-leer':[
+  ['licht',250,300,400,200,{k:1.3,bis:.7,t:15}],
+  ['licht',180,36,110,190,{k:1.25,bis:.6,t:15,rand:'e'}]],
  archive:[
   ['licht',330,196,250,78,{k:1.45,bis:.75,t:14.4}],
   ['licht',30,270,130,170,{k:1.35,bis:.6,t:14.4}],
@@ -193,7 +201,7 @@ const ausschnitt=(B,H,x,y,b,h)=>`background-size:${B/b*100}% ${H/h*100}%;backgro
 /* Legt die bewegten Ausschnitte auf das Gemälde k. Ein Platzhalter bekommt sie nur,
    wenn er das ganze Vorbild zeigt, ein Bild ohne Eintrag gar nicht. */
 function belebe(k){
- const flaeche=$('painting'),v=gibt(k)?null:ersatz[k];
+ const flaeche=$('painting'),v=vertreter(k);
  flaeche.innerHTML=v?.teil?'':(leben[k]||[]).map(([art,x,y,b,h,o={}],i)=>{
   // Was über den Bildrand ragt, wird dort abgeschnitten: Der Hintergrund kennt nur die Bühne.
   const l=Math.max(0,x),t=Math.max(0,y),r=Math.min(960,x+b),u=Math.min(540,y+h),w=r-l,g=u-t;

@@ -59,7 +59,7 @@ function morning(){
  npc('u',()=>say('u|Zehn Minuten, Herr Soldo. Danach fahre ich, ohne nachzusehen, wer hinten sitzt.'),'Den Mantel hat er schon an. Die Uhr mit dem Sprung geht noch.');
  npc('d',()=>say('d|Bezahlt bis Ende April. Mehr kann ich ihr nicht anbieten.'),'Sie sitzt so gerade wie hinter ihrem Pult. Unter den Fingernägeln hat sie noch Erde.');
  npc('m',()=>say('m|Frisch bezogen. Ich habe die gute Decke genommen.'),'Sie hat für alle gedeckt. Auch für die, die nicht bleiben.');
- npc('k',()=>say('k|Er war unter der Bank. Ich habe ihn jetzt an.'),'Der Knöchel ist blau. Den Schuh hat er trotzdem zugebunden.');
+ npc('k',()=>say('k|Er war unter der Bank. Hinein komme ich noch nicht.'),'Der Knöchel ist blau. Den Schuh hält er fest, als würde er gleich gebraucht.');
  if(f.gerettet)npc('n',()=>say('n|Ich kann rutschen.'),'Auf dem Handrücken hat er noch Kalk vom Felsen.')
 }
 async function farewell(){

@@ -141,7 +141,7 @@ function makeOccluders(cast){
  const root=$('people');scenery=[];
  for(const [depth,shape] of ground.plan.layers){
   const cut=document.createElement('div'),edge=frontEdge(shape,depth);cut.className='sceneryCut';
-  male(cut,gemalt);cut.style.clipPath=screenPoly(ersatz[gemalt]?.spiegel&&!gibt(gemalt)?shape.map(([x,y])=>[960-x,y]):shape);
+  male(cut,gemalt);cut.style.clipPath=screenPoly(vertreter(gemalt)?.spiegel?shape.map(([x,y])=>[960-x,y]):shape);
   const base=Math.min(depth*2,...cast.filter(([,x,y])=>before(edge,x,y)).map(([,,y])=>y*2-1));
   scenery.push({cut,edge,base});root.appendChild(cut)
  }

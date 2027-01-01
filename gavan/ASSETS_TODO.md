@@ -84,6 +84,8 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`ding-gelenkstift`](#gegenstände) | Gegenstände | 4 |  | nötig |
 | [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kohle` | Gegenstände | 5 |  | schöner mit |
 
+Schon im Spiel: `kontor`, `kopf-david`, `figur-david`.
+
 Zusammen sind das 82 Dateien: 24 Hintergründe, 7 Zustände, 12 Überlagerungen und lose Bildteile, 7 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 
 ## Vorgaben für alle Bilder
@@ -117,7 +119,7 @@ Zusammen sind das 82 Dateien: 24 Hintergründe, 7 Zustände, 12 Überlagerungen 
 
 **Skizzen** zeigen nur die Lage. Grün ist begehbar, braun sind Möbel im Boden, blau gestrichelt ist die Bedienung, die Figuren stehen in richtiger Größe. Die Zahlen dazu liegen in [entwurf/raeume.json](entwurf/raeume.json).
 
-**Mit einem Bildgenerator:** Fertige Prompts für alle 82 Bilder stehen in [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md). Wer eigene schreibt: Skizze und genannte Vorlage als Bilder mitgeben, dazu Stilblock, Motiv, Licht und Palette kopieren. Die Koordinaten braucht er nicht. Bei `bank`, `huelle`, `karte`, `mulde`, `strasse` und `schacht` entfällt der Satz über den freien Boden.
+**Mit einem Bildgenerator:** Fertige Prompts für alle 82 Bilder stehen in [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md). `tools/bild.py` bringt Köpfe, Figuren und Räume daraus auf Maß. Wer eigene Prompts schreibt: Skizze und genannte Vorlage als Bilder mitgeben, dazu Stilblock, Motiv, Licht und Palette kopieren. Die Koordinaten braucht er nicht. Bei `bank`, `huelle`, `karte`, `mulde`, `strasse` und `schacht` entfällt der Satz über den freien Boden.
 
 **Für jedes Bild gilt**
 

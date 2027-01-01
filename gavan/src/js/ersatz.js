@@ -22,10 +22,17 @@ const ersatz={
 const stimmen={k:'david',s:'selma',i:'irma',w:'emil',x:'else',z:'vermittlung',g:'sead',c:'bote',y:'vuksmann',q:'junge',o:'korporal',f:'bergleute'};
 const haltungen={david:3,bote:3,selma:3,irma:3,emil:3,else:3},frueher='figur-1937';
 const gibt=k=>Object.hasOwn(files,k);
+/* Manche Bilder zeigen denselben Raum in einem anderen Zustand. Ist der Raum schon gemalt
+   und der Zustand noch nicht, vertritt ihn der Raum: [gemalter Raum, ton, hell]. */
+const zustand={'kontor-leer':['kontor','#c9c4d6',.9],'tischhof-abend':['tischhof','#ffb27c',.95],'bank-ester':['bank'],'kitchen-offen':['kitchen-morgen']};
+function vertreter(k){
+ if(gibt(k))return null;
+ const [aus,ton,hell]=zustand[k]||[];return aus&&gibt(aus)?{aus,ton,hell}:ersatz[k]
+}
 let gemalt='';
 /* Malt ein Bild auf ein Element der Bühne, notfalls seinen Vertreter. */
 function male(e,k){
- const v=gibt(k)?null:ersatz[k],st=e.style,[x,y,b]=v?.teil||[0,0,960];
+ const v=vertreter(k),st=e.style,[x,y,b]=v?.teil||[0,0,960];
  st.backgroundImage=v&&!v.aus?'none':`url("${art(v?.aus||k)}")`;
  st.backgroundSize=v?.teil?`${96000/b}% ${96000/b}%`:'';
  st.backgroundPosition=v?.teil?`${b<960?x/(960-b)*100:0}% ${b<960?y/(540-b*.5625)*100:0}%`:'';

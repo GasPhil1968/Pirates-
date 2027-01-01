@@ -74,6 +74,18 @@ Playwright und lesen `dist/`. Während sie laufen, nicht neu bauen, oder mit
 jedem Spielstand den nächsten Schritt. Kommt ein neuer Schritt ins Spiel, gehört er
 dort hinein. `statisch.mjs` braucht nur Node.
 
+## Ein neues Bild einsetzen
+
+```
+python3 -I tools/bild.py figur-david ~/Downloads/david.jpg
+node tools/build.mjs
+```
+
+`bild.py` schneidet Räume und Köpfe zu, stellt Figuren von grünem oder magentafarbenem Grund
+frei und legt das Ergebnis nach `src/assets/`. Es braucht Python mit Pillow und NumPy. Danach
+gehört der Name in die Zeile „Schon im Spiel“ in ASSETS_TODO.md. Bei Räumen müssen noch
+`floor`, `mark` und `hot` in `src/js/neuland.js` mit dem Gemälde verglichen werden.
+
 ## Kapitel und Spielstände
 
 `beginnings` in `kern.js` legt für jedes Kapitel Raum, Standort und Tasche fest.

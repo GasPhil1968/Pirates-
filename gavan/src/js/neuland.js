@@ -7,17 +7,17 @@
    hot nennt wie dort die Mitte. */
 function neu(id,raum,vertreter,plan){rooms[id]=raum;ersatz[id]=vertreter;if(plan)world[id]=plan}
 function platzhalterFelder(k){
- const plan=world[s.room];if(!plan?.ding||gibt(k))return '';
+ const plan=world[s.room];if(!plan?.ding||gibt(k)||gibt(zustand[k]?.[0]))return '';
  return plan.ding.map(([t,x,y,w,h])=>`<div class="feld skizze" style="left:${pcX(x)}%;top:${pcY(y)}%;width:${pcX(w)}%;height:${pcY(h)}%"><span>${t}</span></div>`).join('')
 }
 neu('kontor',['Mostar','Nikos Kontor',0,100,0,0,0],{aus:'archive',teil:[60,40,620],ton:'#e6c79c',hell:1.05,unscharf:.16,spiegel:true},{
-  sizes:[262,130,530,268],start:[610,318],
-  floor:[[60,530],[95,410],[175,310],[330,264],[560,264],[640,330],[770,440],[890,530]],
+  sizes:[288,138,530,262],start:[612,318],
+  floor:[[20,530],[70,410],[206,388],[226,350],[330,304],[640,300],[640,500],[650,530]],
   block:[],layers:[],
-  ding:[['Ofen',62,180,92,185],['Fenster zum Hof',180,84,140,140],['Kopierpresse auf Tisch',345,172,112,96],['Regal mit Ordnern',470,56,126,206],['Tür',610,84,84,196],['Schreibtisch',650,290,280,190],['Telefon',690,246,62,50],['Kaffeetasse',800,266,30,26],['Kalender',718,110,46,62]],
-  mark:{exit:[628,316],ofen:[176,346],fenster:[268,312],presse:[404,296],regal:[530,294],telefon:[660,378],tasse:[748,452],kalender:[640,352],e:[330,372]},
-  hot:{exit:[652,182,84,196],ofen:[108,272,92,185],fenster:[250,154,140,140],presse:[401,220,112,96],regal:[533,159,126,206],telefon:[721,271,62,50],tasse:[815,279,46,40],kalender:[741,141,46,62]},
-  cast:()=>f.allein?[]:[['e',250,360,.95,1]]
+  ding:[['Ofen',62,234,94,140],['Fenster zum Hof',181,30,124,208],['Kopierpresse auf Tisch',324,150,144,144],['Regal mit Ordnern',466,58,126,234],['Tür',604,82,98,198],['Schreibtisch',655,284,280,196],['Telefon',684,250,68,50],['Kaffeetasse',784,272,30,22],['Kalender',718,104,46,70]],
+  mark:{exit:[628,310],ofen:[212,392],fenster:[256,346],presse:[452,310],regal:[470,312],telefon:[634,388],tasse:[638,470],kalender:[636,340],e:[388,330]},
+  hot:{exit:[650,172,92,180],ofen:[110,300,96,150],fenster:[243,134,126,208],presse:[398,190,92,80],regal:[530,175,126,232],telefon:[718,276,68,52],tasse:[799,276,44,48],kalender:[741,138,48,72]},
+  cast:()=>f.allein?[]:[['e',324,314,.95,1]]
 });
 neu('tabak',['Mostar','Nikos Tabakladen',0,100,0,0,0],{aus:'bazaar',teil:[300,40,660],ton:'#ffe0b0',hell:1.0,unscharf:.16,spiegel:true},{
   sizes:[258,132,530,268],start:[640,330],

@@ -200,9 +200,17 @@ Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel:
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt. Musik und Geräusche sind gemessen, aber nicht mit dem Ohr abgehört.
 
+## Nach V5 · Die ersten gemalten Bilder
+
+- Nikos Kontor, Davids Gesicht und seine drei Haltungen sind da. Wege, Tippflächen und Licht im Kontor folgen dem Gemälde.
+- Fehlt von einem gemalten Raum noch ein zweiter Zustand, steht so lange der Raum selbst da, etwas dunkler und mit dem Hinweis „fehlt noch“. Bisher sprang das Bild auf einen ganz anderen Raum.
+- David sagte am 6. April, er habe den Schuh wieder an. Kurz vorher hält er ihn in der Hand, und so ist er auch gemalt. Jetzt kommt er noch nicht hinein.
+- Der April im Werbekalender zeigt kein Auto mehr, sondern nur die Straße.
+- `tools/bild.py` bringt Bilder aus dem Bildgenerator auf Maß: Köpfe, Räume, und Figuren samt Freistellen und Einteilen in Felder.
+
 ## Noch offen
 
-- Alle 82 Bilder aus [ASSETS_TODO.md](ASSETS_TODO.md). Bis dahin stehen beschriftete Platzhalter im Spiel.
+- 79 von 82 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md). Bis dahin stehen beschriftete Platzhalter im Spiel.
 - Eine Fachperson liest einmal die vier spaniolischen Sätze, bevor das Spiel veröffentlicht wird. Sie stehen in [DESIGN 7.4](DESIGN.md#74-die-spaniolischen-sätze).
 - Ein Probelauf auf einem echten Tablet und bei Netlify.
 - Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:

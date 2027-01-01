@@ -72,6 +72,7 @@ for(const f of fs.readdirSync(src,{recursive:true}).filter(f=>/\.(js|css|html)$/
 for(const t of new Set(fehler))console.log('! '+t);
 console.log(fehler.length?`${new Set(fehler).size} Befunde`:`Quellen in Ordnung: ${dateien.length} Dateien, ${gegenstaende.size} Gegenstände, ${bilder.size} Bilder, ${Object.keys(liste).length} Entscheidungen`);
 /* archive.webp gibt es schon, der Auftrag ersetzt es. Ob das geschehen ist, sieht die Prüfung nicht. */
+const da=(auftrag.match(/^Schon im Spiel: (.+)\.$/m)?.[1].match(/[a-z0-9-]+/g)||[]).sort().join(),liegt=[...auftraege().keys()].filter(k=>k!=='archive'&&bilder.has(k)).sort().join();if(da!==liegt)fehler.push(`ASSETS_TODO.md nennt als fertig ${da||'nichts'}, in src/assets liegt ${liegt||'nichts'}`);
 const offen=[...auftraege().keys()].filter(k=>k==='archive'||!fs.existsSync(path.join(src,'assets',k+'.webp')));
 if(offen.length)console.log(`Noch zu malen (${offen.length}): ${offen.sort().join(', ')}`);
 process.exit(fehler.length?1:0);
