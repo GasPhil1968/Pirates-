@@ -1,8 +1,8 @@
 # Gavans letzter Gast V5 · Entwurf für die Phasen 3 bis 6
 
-Phase 1 und 2 sind gebaut und geprüft (siehe [CHANGELOG.md](CHANGELOG.md)). Dieser Entwurf zeigt, was danach kommt: alle neuen Dialoge der Phase 3 im Wortlaut, die Räume und Rätsel der Phasen 4 und 5 als Plan. Die fehlenden Bilder stehen in [ASSETS_TODO.md](ASSETS_TODO.md).
+Dieser Entwurf entstand nach Phase 2. Er zeigt, was danach kam: alle neuen Dialoge der Phase 3 im Wortlaut, die Räume und Rätsel der Phasen 4 und 5 als Plan. Die fehlenden Bilder stehen in [ASSETS_TODO.md](ASSETS_TODO.md).
 
-**Freigegeben am 31. Dezember 2026,** mit allen Vorschlägen aus der Tabelle. Was schon gebaut ist, steht im [CHANGELOG.md](CHANGELOG.md). Wo der Bau vom Entwurf abweicht, steht es in [Abschnitt 9](#9-abweichungen-beim-bauen).
+**Freigegeben am 31. Dezember 2026,** mit allen Vorschlägen aus der Tabelle. Inzwischen ist alles gebaut, Phase für Phase im [CHANGELOG.md](CHANGELOG.md). Wo der Bau vom Entwurf abweicht, steht es in [Abschnitt 9](#9-abweichungen-beim-bauen).
 
 ## Entscheidungen
 
@@ -1018,7 +1018,7 @@ Dazu wie bisher das wahllose Spielen mit anschließender Lösbarkeit (`sackgasse
 
 ## 6. Stimmenblatt
 
-Die Satzlänge ist an den heutigen Texten gemessen (Wörter je Satz). Sie bleibt der Maßstab für neue Zeilen. Die letzte Spalte ist der Vorschlag für Phase 6: Jede Figur bekommt eine Szene, die ohne Pointe endet.
+Die Satzlänge ist an den heutigen Texten gemessen (Wörter je Satz). Sie bleibt der Maßstab für neue Zeilen. Die letzte Spalte nennt zu jeder Figur die Szene, die ohne Pointe endet. Alle sind gebaut.
 
 | Figur, Wörter je Satz | So klingt sie | Lieblingswörter | Sagt nie | Szene ohne Pointe |
 | --- | --- | --- | --- | --- |
@@ -1026,7 +1026,7 @@ Die Satzlänge ist an den heutigen Texten gemessen (Wörter je Satz). Sie bleibt
 | **Ester** 6,9 | Antwortet mit einem Bild. Kurze Gegenfragen. | „Ich weiß.“ „Erzähl.“ „Das war abgemacht.“ | Dass sie Angst hat. Sie nennt eine Strecke oder eine Zahl. | Drei Minuten (IV) |
 | **Lejla** 5,6 | Am kürzesten von allen. Spott über Dach, Direktor und Etat. | übrig, trocken, Monatsende | Ein Lob ohne Gegenstand | Eine Adresse (I) |
 | **Rahela** 7,6 | Rechnet in Zucker und Anschreiben. | „Das sage ich einmal.“ Fach, Lesezeichen | Den Namen eines Gastes | Das Radio (II) |
-| **Hamdija** 7,3 | Bilder aus der Werkstatt, langsam. | „Langsam, Herr Doktor.“ Kessel, Enkelin | Eine Zahl, die er nicht gemessen hat | Er verbrennt sein Lieferbuch, weil Namen darin stehen (II) |
+| **Hamdija** 7,3 | Bilder aus der Werkstatt, langsam. | „Langsam, Herr Doktor.“ Kessel, Enkelin | Eine Zahl, die er nicht gemessen hat | Er hat sein Auftragsbuch verbrannt, weil Namen darin stehen (II) |
 | **Vito** 7,1 | Druckerwitze über Ohren und Taschen. | Auflage, Rechnung, Dinar | Etwas Schlechtes über einen Kunden mit Namen | Er hat im Oktober die Verordnung gesetzt und danach den Satz eingeschmolzen (III) |
 | **Anka** 7,6 | Amtssprache, dahinter Einsamkeit. | Empfangsbestätigung, Zustellung, dienstlich | „Ich“ im Zusammenhang mit einem Wunsch | Sie hält eine Leitung offen und schreibt es nicht auf (Epilog) |
 | **Branko** 7,3 | Züge, Eier, Pfannkuchen, sein Sohn. Farbenblind. | Reisende, Augenblick, „unser“ | „Zu spät.“ | Sein Sohn ist einberufen (III) |
@@ -1038,12 +1038,14 @@ Die Satzlänge ist an den heutigen Texten gemessen (Wörter je Satz). Sie bleibt
 | **Veit** 8,4 | Die längsten Sätze. Nebensätze, in denen etwas verschwindet. | Ausgabe, Bericht, Gewissheit | Esters Namen. „Das weiß ich nicht.“ | Der Stift (Auftakt) |
 | **David** neu | Rutscht vom Witz in den Ernst und zurück. | „Ich kann das erklären.“ | Dass der Fuß weh tut | „Sie ist auch meine Tante.“ (Epilog) |
 | **Selma, Irma** neu | Antworten einander, bevor sie anderen antworten. | wir, die andere | „Ich allein“ | Das Lied im Keller (Zwischenspiel) |
-| **Emil** neu | Nennt die Uhrzeit, wenn er Angst hat. | auf die Minute, nach, vor | „Ungefähr.“ | Das zurückgegebene Brot (Zwischenspiel) |
+| **Emil** neu | Nennt die Uhrzeit, wenn er Angst hat. | auf die Minute, nach, vor | „Ungefähr.“ | Der zurückgegebene Zwieback (Zwischenspiel) |
 | **Else** neu | Ein schlichter Satz, dann Schweigen. | Schlüssel, Wohnung | Dasselbe zweimal | Der Schlüssel (VII, später VIII) |
-| **Bote** neu | Höflich, gebügelt, ohne Auftraggeber. | man, die Herren | Für wen er unterwegs ist | keine, er tritt nur in V auf |
+| **Bote** neu | Höflich, gebügelt, ohne Auftraggeber. | man, die Herren | Für wen er unterwegs ist | Auf der Kirchenstufe (V) |
 | **Sead** neu | Schnell, halb wie sein Vater. | „Weiß ich.“ | „Papa“, wenn andere zuhören | Auf der Brücke (IV) |
 
-„Eben.“ steht heute noch bei Rahela, Vito und Kata. In Phase 6 behält es eine von ihnen, Vorschlag: Kata.
+Auch wer nur kurz auftritt, hat eine: Vuks Mann auf der Nachtfahrt (V), der Junge im Hof des Pferdes und der Korporal mit seiner Zora (beide VII).
+
+„Eben.“ als Pointe sagt nur noch Kata, einmal. In V4 sagten es auch Lejla, Rahela und Vito.
 
 ## 7. Historische Grundlage
 
@@ -1161,6 +1163,7 @@ Papo schreibt o und e, Kamhi u und i. Eine Fachperson sollte die Schreibung angl
 - Bronzehand, Stećak mit Hand in Roško Polje, die Höfe, die Winde. Die Steine bei Roško Polje sind nach dem archäologischen Lexikon unverziert.
 - Dr. Veit als Geologe im Auftrag der Abwehr. Belegt ist nur, dass deutsche Firmen dem Nachrichtendienst dienten ([jugoslawische Aktenreihe](https://znaci.org/00003/511.pdf)).
 - Nikos Spedition, die Waage für Lastwagen, der Mann mit Kontor in Zadar.
+- Der Aushang mit der Schulverordnung, den Vito gesetzt hat. Die Verordnung ist belegt, ein solcher Druckauftrag nicht.
 - Das Radio in Katas Haus. Stromanschluss gab es im Dorf wohl nicht, es läuft deshalb mit Batterie.
 - Kind und alte Frau als Bettler, die drei Reliefs, die wechselnden Angaben der Sage.
 
@@ -1227,3 +1230,6 @@ Nach jeder Phase laufen alle Prüfungen, es gibt einen Eintrag in `CHANGELOG.md`
 | 4.8 Buch | fällt mit der Bronzehand | nur ohne Sead. Hält er das Führungsseil, fällt allein die Bronze. | wie in der Tabelle dort |
 | 4.8 Kata | Jakov sagt es ihr | Er sagt es mit einem Wort: „Kleiner.“ | So hat Niko ihn zuletzt gerufen. |
 | 4.9 Korb | halten und nachgeben | drei Züge, wenn Sead hilft, sonst fünf | Wer ihn geschützt hat, soll es merken. |
+| 6 Hamdija | Lieferbuch, das er vor Jakov verbrennt | Auftragsbuch, im Zinnofen verbrannt, bevor Jakov fragt | In der gemalten Werkstatt brennt kein Feuer. Und er soll es nicht vorführen. |
+| 6 Vito, Branko, Hamdija | Szene | ein eigenes Gesprächsthema | So stört es keine Rätselkette. Wer nicht fragt, verpasst es. |
+| 8 Mitwirkende | in der Hilfe | eigenes Fenster in den Einstellungen | Beides zusammen passte auf dem Telefon nicht mehr ins Bild. |

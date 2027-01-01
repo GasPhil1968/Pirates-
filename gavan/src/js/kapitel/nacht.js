@@ -78,6 +78,7 @@ async function nightPrinter(h){
    f.pencils=true;note('Ein Kunde mit österreichischem Akzent kaufte sämtliche Formulare. Die beiden Bleistifte erinnern mich an Veit. Eine Vermutung.');
    return say('t|Ich sehe die Leute immer nur bis zur Brusttasche. Zwei frisch gespitzte Stifte. Roter Staub unter den Nägeln. Deutsch, aus der Gegend von Graz.','Das macht nur einer. Konrad Veit hat vor jeder Vorlesung zwei Stifte gespitzt. Heute Nachmittag stand er noch in der Kazandžiluk.','t|Meiner hieß Herr Doktor. Genau wie du und die halbe Stadt.')
   }],
+  ['oktober','Das Fach mit den Paragrafen ist leer.',()=>say('t|Seit Oktober. Da kam die Verordnung zu mir. Einer wollte sie als Aushang.','Die über die Schulen.','t|Die über die Schulen.','0|Er wischt eine Stelle am Pult sauber, die schon sauber ist.','t|Sonst hebe ich einen Satz auf. Für die zweite Auflage.','Und den?','t|Den habe ich eingeschmolzen. Gedruckt war er da schon.')],
   ['buch','Was schuldete dir Niko für mein Buch?',()=>say('t|Für deine Arbeit? Drei Monatslöhne. Die zweite Auflage ging auf mich.','Es gab eine zweite?','t|Auf dem ersten Titelblatt war ein R zu viel. Deine Mutter hat seinerzeit darauf bestanden, dass sie das erste Exemplar behält.','Sie hat es ihrem Bruder in Livno gezeigt. Der ist Lehrer.','t|Dann weiß ich jetzt, warum er seine Weihnachtskarten in Split drucken lässt.')],
   f.nTrust?['risiko','Warum hast du das Risiko auf dich genommen?',()=>say('t|Dora hat meiner Frau 1935 auf dem Weg zur Entbindung den Wagen bezahlt. Vor dem Krankenhaus hat sie den Fahrer noch um vier Dinar heruntergehandelt.','Wie viel schuldest du ihr heute?','t|Zwei Töchter. Die vier Dinar habe ich ihr zurückgegeben.')]
   :['ester','Du weißt, dass ich für Ester hier bin.',()=>say('t|Heut Mittag war der Herr hier für Niko. Dann kam einer für die Polizei. Ihr drei habt zusammen genau ein ehrliches Gesicht.','Ich habe eine Chance von eins zu drei?','t|Das Gesicht gehört deiner Mutter. Von dir hätte ich gern etwas Schriftliches.')]
@@ -109,7 +110,7 @@ function nightShop(){
 async function nightPeel(byEster){
  f.nPeeled=true;weg('wachs',byEster?'ester':'lampe');drop('tape');take('cleanTape');sound('paper');
  if(byEster)await say('e|Das gelbe Zeug kenne ich vom Retuschieren. Ein Einsatz für meine Taschenwärmer.','Deine was?','e|Zwei heiße Kartoffeln. Rahela hat sie mir in Zeitung gewickelt. Die kann ich im Dunkeln wenigstens von einem Objektiv unterscheiden.','Vor ein paar Jahren hättest du sie gegessen.','e|Eine davon ist schon weg.');
- else await say('Das Wachs zieht sich im Schein der Birne zu kleinen Perlen zusammen. Die falsche Zeile schwimmt jetzt obenauf.','t|So nah am Schirm war das letzte Mal meine Krawatte.','Du trägst doch nie eine Krawatte.','t|Eben.');
+ else await say('Das Wachs zieht sich im Schein der Birne zu kleinen Perlen zusammen. Die falsche Zeile schwimmt jetzt obenauf.','t|So nah am Schirm war das letzte Mal meine Krawatte.','Du trägst doch nie eine Krawatte.','t|Seitdem.');
  await say('„An Ester Altarac, Fotoatelier. Nur Gepäck auf Reise. Wir nicht. Rückschein folgt. Dora.“',byEster?'e|Sie hat jedes Wort bezahlt. Und zwei davon dafür ausgegeben, dass wir uns keine falschen Hoffnungen machen.':'Das „wir“ ist doppelt unterstrichen.');
  note('Der Nachtrag überdeckt Esters Adresse. Dora schrieb am 22. März „Nur Gepäck auf Reise. Wir nicht.“ Danach kündigte sie einen Rückschein an.')
 }
@@ -258,6 +259,7 @@ async function nightBranko(h){
   }],
   ['altarac','War noch jemand wegen Frau Altarac hier?',()=>say('b|Ein Mann mit Hut. Wollte mir eine Fahrkarte abkaufen, die schon jemand benutzt hatte.','Einem Sammler sind alte Karten mehr wert als neue.','b|Ein Sammler, der sich für die Namen der Reisenden interessiert, hat bei mir Berufsverbot.')],
   ['anka','Ist Ihre Tochter schon lange beim Fernamt?',()=>say('b|Als kleines Kind hat sie uns beim Frühstück schon miteinander verbunden. Wir saßen alle drei am selben Tisch. Die Gebühr war ein halber Pfannkuchen.')],
+  ['sohn','Haben Sie außer Anka noch Kinder?',()=>say('b|Einen Sohn. Ein Nachzügler. Seit Februar ist er bei den Soldaten.','Schreibt er?','b|Was es zu essen gibt. Wo er ist, darf er nicht schreiben.','0|Er sieht auf die Uhr über dem Gleis, obwohl kein Zug kommt.','b|Ich habe ihn selbst hineingesetzt. Dritter Wagen, am Fenster. Sonntags gehe ich immer bis zum dritten Wagen mit.')],
   ['strecke','Haben Sie eigentlich eine Lieblingsstrecke?',()=>say('b|Die letzten drei Meter vorm Prellbock. Da sitzt der Reisende schon mit dem ganzen Wintermantel auf dem Schoß und zählt die Knöpfe. Noch einen Moment, dann sieht er, wer gekommen ist.')]
  ])
 }

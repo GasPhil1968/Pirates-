@@ -20,7 +20,7 @@ const ersatz={
 };
 /* Wer keine eigene Reihe in den alten Bildtafeln hat: kopf-<name> und figur-<name>. */
 const stimmen={k:'david',s:'selma',i:'irma',w:'emil',x:'else',z:'vermittlung',g:'sead',c:'bote',y:'vuksmann',q:'junge',o:'korporal',f:'bergleute'};
-const haltungen={david:3},frueher='figur-1937';
+const haltungen={david:3,bote:3,selma:3,irma:3,emil:3,else:3},frueher='figur-1937';
 const gibt=k=>Object.hasOwn(files,k);
 let gemalt='';
 /* Malt ein Bild auf ein Element der Bühne, notfalls seinen Vertreter. */
@@ -55,7 +55,8 @@ function kopf(id,active){
  const k='kopf-'+stimmen[id],i=gibt(k)?`<i style="background-image:url('${art(k)}');background-size:100% 100%"></i>`:`<b>${names[id].split(' ')[0]}</b>`;
  return `<div class="face ${active?'active':'dim'}">${i}</div>`
 }
-/* Felder von 384 × 512 nebeneinander, Scheitel bei 10, Sohlen bei 500. Fehlt die
+/* Haltungen: 0 steht, 1 spricht, 2 sitzt. Wer sitzt (_halt=2), bleibt auch beim Reden sitzen.
+   Felder von 384 × 512 nebeneinander, Scheitel bei 10, Sohlen bei 500. Fehlt die
    Datei, steht ein Umriss mit Namen da. */
 function fremdPose(a,id,n){
  const k='figur-'+stimmen[id],zahl=haltungen[stimmen[id]]||2;

@@ -4,7 +4,7 @@ Point-and-Click-Adventure, FG Arkada. Deutsch, Querformat, PC, Mac und Tablet.
 Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielbar.
 
 - [CHANGELOG.md](CHANGELOG.md): was sich seit V4 geändert hat
-- [DESIGN.md](DESIGN.md): Entwurf für die Phasen 3 bis 6
+- [DESIGN.md](DESIGN.md): Entwurf für die Phasen 3 bis 6, Stimmenblatt und historische Belege
 - [ASSETS_TODO.md](ASSETS_TODO.md): Aufträge für die fehlenden Bilder
 
 ## Aufbau
@@ -29,7 +29,7 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 | `src/js/kapitel/` | Inhalte, je Kapitel eine Datei |
 | `src/assets/` | Bilder (WebP). Ein neues Bild genügt als Datei. |
 | `src/schriften/`, `src/beilagen/` | Schriften, Service Worker, Manifest, Texte |
-| `entwurf/` | Maße und Lageskizzen der neuen Räume. Das Spiel benutzt sie noch nicht. |
+| `entwurf/` | Maße und Lageskizzen für die Bildaufträge. Das Spiel selbst benutzt sie nicht. |
 
 ## Bauen
 
@@ -51,6 +51,7 @@ Mit `--netlify` entsteht daraus eine vollständige Auslieferung samt Service Wor
 
 ```
 node tests/durchlauf.mjs      alle Kapitel, alle Wege, alle Enden, mit Maus und mit Touch
+node tests/durchlauf.mjs --bilder   dasselbe mit Testbildern für jeden Auftrag aus ASSETS_TODO.md
 node tests/sackgassen.mjs     erst wahllos spielen, dann muss jedes Kapitel lösbar sein
 node tests/altstaende.mjs     echte Spielstände aus V4 öffnen und einordnen
 node tests/offline.mjs        Service Worker, neue Fassung, einzelne Datei ohne Netz
@@ -58,6 +59,7 @@ node tests/bedienung.mjs      Tippen, Halten, Maus, Tasten und Größe aller Zie
 node tests/leben.mjs          Bewegung in Räumen und Figuren, Nähe, Sprechen, Schalter
 node tests/reise.mjs          Reisekarte: Linie, Überspringen, Beschriftung auf jedem Format
 node tests/rueckmeldung.mjs   Tasche: Aufnehmen, Abgeben, Kombinieren
+node tests/rettung.mjs        jede Reihenfolge am Korb und jede Fassung der Sage durchrechnen
 node tests/statisch.mjs       Texte, Gegenstände, Entscheidungen und Bilder in den Quellen
 node tests/demo.mjs           Demo auf allen Wegen, auch im hochformatigen Fenster und ohne Speicher
 node tests/adresse.mjs a b    zwei oder mehr Auslieferungen nacheinander unter derselben Adresse
@@ -77,5 +79,5 @@ dort hinein. `statisch.mjs` braucht nur Node.
 `decisions` nennt die Entscheidungen, die über ihr Kapitel hinaus zählen, und das
 Kapitel, in dem sie fallen. Alles andere beginnt mit jedem Kapitel neu. Wer in einem
 späteren Kapitel auf eine frühere Entscheidung zurückgreift, trägt sie dort ein.
-Spielstände haben das Format 2 und liegen unter `gavan41-v5-`. Stände aus V1 bis V4
+Spielstände haben das Format 3 und liegen unter `gavan41-v5-`. Stände aus V1 bis V4
 führt `earlier()` an den Anfang des erreichten Kapitels.

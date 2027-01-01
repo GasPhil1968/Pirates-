@@ -31,17 +31,23 @@ const {zeilen,fehler}=await sp.page.evaluate(()=>{
  }
  /* Sage: alle Verteilungen, alle Zeichen. */
  const alle=l=>l.length<2?[l]:l.flatMap((x,i)=>alle([...l.slice(0,i),...l.slice(i+1)]).map(r=>[x,...r])),wer=Object.keys(fassungen),drei=l=>wahlen(l,3).flatMap(alle);let faelle=0;
- const plaetzeAm=new Set(),finger=new Set();
+ let stellen=0;const plaetzeAm=new Set(),finger=new Set();
  for(const k of drei(sagenwerte.klopf))for(const g of drei(sagenwerte.finger))for(const h of drei(sagenwerte.hof))for(const r of wer){
-  neu({});const o=l=>Object.fromEntries(wer.map((n,i)=>[n,l[i]]));s.sage={werte:{klopf:o(k),finger:o(g),hof:o(h)},relief:{vorhof:r,winterhof:r,back:r,tuer:r},da:[],gesehen:[]};faelle++;
+  neu({});const o=l=>Object.fromEntries(wer.map((n,i)=>[n,l[i]]));s.sage={werte:{klopf:o(k),finger:o(g),hof:o(h)},relief:{hof1:r,hof2:r,hof3:r,tuer:r,vorhof:r,winterhof:r,back:r},da:[],gesehen:[]};faelle++;
   const was=JSON.stringify(s.sage.werte)+' '+r;
   if(![2,3,4].includes(angabe('klopf',relief('vorhof'))))fehler.push('Klopfzahl fehlt: '+was);
   const z=siebte();plaetzeAm.add(z);if(!(z>=0&&z<7))fehler.push('Siebte Mulde fehlt: '+was);
   let n=0;while((f.wasser||0)<3&&n++<5){const zug=hofsoll();f.wasser=zug==='beide'?3:(f.wasser||0)+1}if((f.wasser||0)!==3||n>3)fehler.push('Winterhof geht nicht auf: '+was);
   const hand=krumm('back'),i=hand.indexOf(1),wort=['erste','zweite','dritte','vierte'][4-i];finger.add(wort);
+  /* Das Feldbuch muss an jeder Station genau die Lösung nennen, die dort gilt. */
+  s.sage.gesehen=[['vorhof',r],['winterhof',r],['back',r]];const zahl={2:'zweimal',3:'dreimal',4:'viermal'}[o(k)[r]],kerbe={2:'zwei',3:'drei',4:'vier'}[o(k)[r]],fing=['','Zeigefinger','Mittelfinger','Ringfinger','kleinen Finger'][o(g)[r]],seite={winter:['Winterhang','Erst der Schieber'],sommer:['Sommerhang','Erst das Rad'],beide:['Grat','„Auf drei“']}[o(h)[r]];
+  for(const [ch,room,flags,worte] of [[7,'tischhof',{hof1:true},[zahl,kerbe+' Kerben']],[7,'pferdehof',{korporal:true,pferdweg:true,hof2:true},[seite[0]]],[7,'grenzhof',{},[fing]],[8,'vorhof',{dora:true,tor:true},[zahl]],[8,'winterhof',{dora:true,tor:true},[seite[1]]],[8,'winterhof',{dora:true,tor:true,winter:true},[fing,'Von mir weg']],[8,'lake',{anchor:true,sign:true,fed:true,dora:true},[fing,'Zu mir'],['fixedHand']]].map(z=>[...z])){
+   const alt=s;s={...s,ch,room,flags,bag:room==='lake'?['fixedHand']:[]};f=s.flags;const loesung=(ch===7?hoefeQuestion():hillQuestion())[1];stellen++;
+   for(const w of worte)if(!loesung.includes(w))fehler.push(`Feldbuch in ${room} nennt „${w}“ nicht: ${loesung}`);s=alt;f=s.flags
+  }
   if(hand.filter(Boolean).length!==1||vonLinks()!==wort)fehler.push(`Davids Blick stimmt nicht: ${vonLinks()} statt ${wort}, ${was}`)
  }
- zeilen.push(`Sage: ${faelle} Fälle, siebter Platz an ${plaetzeAm.size} Stellen, David nennt ${[...finger].join(', ')}`);
+ zeilen.push(`Sage: ${faelle} Fälle, siebter Platz an ${plaetzeAm.size} Stellen, David nennt ${[...finger].join(', ')}`,`Feldbuch: ${stellen} Lösungen verglichen`);
  return {zeilen,fehler:fehler.slice(0,20)}
 });
 for(const z of zeilen)console.log('ok     '+z);for(const e of [...fehler,...sp.fehler])console.log('! '+e);

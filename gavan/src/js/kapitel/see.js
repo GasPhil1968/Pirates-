@@ -1,7 +1,7 @@
 /* Roter See. Der Schacht, die Tür, die Schwelle. */
 'use strict';
 Object.assign(inventory,{
- veitstift:[42,'Gelenkstift','Goldbronze, kaum länger als ein Fingerglied. An einem Ende ist er warm, und das liegt nicht an mir.'],
+ veitstift:[['gelenkstift',42],'Gelenkstift','Goldbronze, kaum länger als ein Fingerglied. An einem Ende ist er warm, und das liegt nicht an mir.'],
  pin:[42,'Achsstift','Roter Staub in der Kerbe. Am Rand glänzt Fett.'],
  huelle:[['huelle',17,'grayscale(1) brightness(1.25)'],'Graue Passhülle','Grauer Stoff, grünes Garn. Die siebte von sechs.'],
  platte:[['platte',4,'brightness(.22)'],'Glasplatte Nr. 3','Vom Bild ist noch nichts zu sehen. Drauf ist sie trotzdem.'],

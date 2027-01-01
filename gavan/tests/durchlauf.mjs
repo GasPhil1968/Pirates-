@@ -5,12 +5,15 @@
      node tests/durchlauf.mjs                 alles
      node tests/durchlauf.mjs --nur 1         nur die erste Reise
      node tests/durchlauf.mjs --seite <html>  andere Datei prüfen
-     node tests/durchlauf.mjs --laut          jeden Schritt ausgeben                */
+     node tests/durchlauf.mjs --laut          jeden Schritt ausgeben
+     node tests/durchlauf.mjs --bilder        mit Testbildern für jeden Auftrag aus ASSETS_TODO.md:
+                                              Kein Platzhalter darf übrig sein, jedes Bild wird geholt */
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {chromium,seiteVon,Spieler} from './spieler.mjs';
 import {abschnitt,spieleAbschnitt} from './wege.mjs';
+import {auftraege,geholt,legeBilder} from './testbilder.mjs';
 
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]},laut=process.argv.includes('--laut');
 const url=seiteVon(arg('--seite')),nur=arg('--nur'),ergebnis=path.join(path.dirname(fileURLToPath(import.meta.url)),'ergebnis');
@@ -83,13 +86,14 @@ function paare(){
 /* Die Sage wird sonst beim ersten Gebrauch gewürfelt. Hier liegt der Würfel vorher. */
 const wuerfel=(wer,nr)=>{const dreh=(l,n)=>l.map((_,i)=>l[(i+n)%l.length]),n=['kata','gross','ester'],gib=l=>Object.fromEntries(n.map((k,i)=>[k,l[i]]));
  return {werte:{klopf:gib(dreh([2,3,4],nr)),finger:gib(dreh([1,2,3,4],nr)),hof:gib(dreh(['winter','sommer','beide'],nr+Math.floor(nr/3)))},relief:Object.fromEntries(['hof1','hof2','hof3','tuer','vorhof','winterhof','back'].map(o=>[o,wer])),da:[],gesehen:[]}};
-const enden=new Set();
+const enden=new Set(),bilder=new Set(),mitBildern=process.argv.includes('--bilder');
 
 async function reise(browser,w,nr){
  const t0=Date.now(),sp=await Spieler.starte(browser,{url,touch:w.touch,ruhig:w.ruhig,einwerfen:w.einwerfen,eilig:w.eilig,laut,name:`[${nr}]`});
  const stationen=[],bericht={nr,name:w.name,stationen,fehler:sp.fehler,protokoll:sp.protokoll};
  try{
   await sp.weiter();                                             // Vorspann bis zum Hauptmenü
+  if(mitBildern)await legeBilder(sp.page);
   await sp.treffe('#new','Neues Spiel');let z=await sp.weiter();
   await sp.page.evaluate(g=>{s.sage=g},wuerfel(w.sage,nr));
   while(z.mode!=='end'){
@@ -109,6 +113,7 @@ async function reise(browser,w,nr){
   bericht.enden.push(await titel());enden.add(bericht.enden[1]);
   await sp.treffe('#homeAgain','Hauptmenü');z=await sp.weiter();if(z.mode!=='home')throw Error('Das Hauptmenü fehlt nach dem Ende');
   bericht.speicher=await sp.speicher();
+  if(mitBildern){const g=await geholt(sp.page);g.geholt.forEach(k=>bilder.add(k));for(const t of g.rest)sp.fehler.push('Platzhalter trotz Bild: '+t)}
  }catch(e){sp.fehler.push(e.message);await sp.page.screenshot({path:path.join(ergebnis,`abbruch-${nr}.png`)}).catch(()=>{});if(laut)console.error(e)}
  Object.assign(bericht,{schritte:sp.schritte,zeilen:sp.zeilen,feldbuch:Object.fromEntries(sp.feldbuch),verdeckt:Object.fromEntries(sp.verdeckt),sekunden:Math.round((Date.now()-t0)/1000)});
  await sp.ende();return bericht
@@ -129,7 +134,9 @@ for(const b of berichte){
 }
 fs.writeFileSync(path.join(ergebnis,'durchlauf.json'),JSON.stringify(berichte,null,1));
 const speicher=berichte.find(b=>b.speicher)?.speicher;if(speicher)fs.writeFileSync(path.join(ergebnis,'speicher.json'),JSON.stringify(speicher));
-const n=berichte.reduce((a,b)=>a+b.fehler.length,0)+fehlt.length,soll=10;
+const ungeholt=mitBildern?[...auftraege().keys()].filter(k=>!bilder.has(k)):[];
+if(mitBildern)console.log(ungeholt.length?`${nur?'Hier':'FEHLER'} nie geholt: ${ungeholt.join(', ')}`:`Alle ${auftraege().size} beauftragten Bilder wurden geholt`);
+const n=berichte.reduce((a,b)=>a+b.fehler.length,0)+fehlt.length+(nur?0:ungeholt.length),soll=10;
 console.log(fehlt.length?`FEHLER Paare ohne Reise: ${fehlt.join(', ')}`:`${paarzahl} Paare von Entscheidungen, jedes kommt vor`);
 if(!nur&&enden.size!==soll)console.log(`FEHLER ${enden.size} verschiedene Schlusstafeln statt ${soll}`);
 console.log(n?`${n} Fehler`:`Durchlauf bestanden, ${enden.size} Schlusstafeln`);

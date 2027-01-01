@@ -70,11 +70,11 @@ function zip(dateien,wohin){
 let text=setzen(fs.readFileSync(path.join(src,'index.html'),'utf8').replace(/\n$/,''),'index.html');
 if(demo){
  const tausche=(alt,neu)=>{if(text.split(alt).length!==2)throw Error('Für die Demo nicht genau einmal gefunden: '+alt);text=text.replace(alt,()=>neu)};
- tausche('<title>Gavans letzter Gast · V5 in Arbeit','<title>Gavans letzter Gast · Demo');
- tausche('Point-and-Click-Adventure in sieben Kapiteln.',`Point-and-Click-Adventure. Demo mit ${kapitel}.`);
+ tausche('<title>Gavans letzter Gast · V5 ·','<title>Gavans letzter Gast · Demo ·');
+ tausche('Point-and-Click-Adventure in acht Kapiteln.',`Point-and-Click-Adventure. Demo mit ${kapitel}.`);
  // Eigene Spielstände: Das ganze Spiel und die Demo dürfen nacheinander unter derselben Adresse liegen.
  tausche("storeName='gavan41-v5-'","storeName='gavan41-demo-'");
- if(netlify)tausche('V5 in Arbeit <span id="cacheState">',`Demo mit ${kapitel} <span id="cacheState">`);
+ if(netlify)tausche('V5 <span id="cacheState">',`Demo mit ${kapitel} <span id="cacheState">`);
  else{
   // Eine einzelne Datei hat keinen Service Worker.
   tausche("if(location.protocol.startsWith('http'))",'if(false)');

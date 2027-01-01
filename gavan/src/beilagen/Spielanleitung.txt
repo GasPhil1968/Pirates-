@@ -1,8 +1,8 @@
 GAVANS LETZTER GAST
-Ein Abenteuer mit Jakov Soldo · FG Arkada · Version 5 in Arbeit
+Ein Abenteuer mit Jakov Soldo · FG Arkada · Version 5
 Deutsche Fassung · PC, Mac und Tablet im Querformat
 
-Sarajevo, 25. März 1941. Ester bringt zwei Glasplatten in den
+Sarajevo, März 1941. Ester bringt zwei Glasplatten in den
 Vortragssaal. Auf der einen ist ein leerer Weg am Roten See zu sehen.
 Auf der anderen stehst du. Zur selben Stunde hast du in Sarajevo einen
 Vortrag gehalten.
@@ -27,7 +27,7 @@ SPIELSTART
 SPIELEN
 
 Tippe oder klicke auf den Boden, um Jakov durch den Raum zu bewegen.
-Auf allen 16 begehbaren Schauplätzen kannst du bis in den Hintergrund
+Auf allen 31 begehbaren Schauplätzen kannst du bis in den Hintergrund
 gehen. Jakov läuft um Möbel und Personen herum. Tippe während des
 Gehens auf eine andere Stelle, um das Ziel zu ändern. Bei einer Aktion
 geht er selbstständig bis zum passenden Punkt. „Lauftempo“ in den
@@ -52,11 +52,21 @@ auf den ausgewählten Gegenstand am unteren Rand hebt die Auswahl auf.
 Kommt etwas in die Tasche oder geht etwas hinaus, leuchtet sie kurz auf
 und ein kleines Schild nennt das Stück.
 
-Alle Rätsel spielen sich in den Schauplätzen, der Tasche und den
-Gesprächen ab. Einige Situationen lassen sich auf mehrere Arten lösen.
-Es gibt keinen Zeitdruck und keine separaten Logikspiele.
+Die meisten Aufgaben löst du in den Schauplätzen, mit der Tasche und im
+Gespräch. Für einige öffnet sich ein eigenes Fenster: die Bronzehand mit
+ihren Fingern, Gavans Steintisch und die Waage am Korb. Fast alles lässt
+sich auf mehrere Arten lösen. Ein Fehlgriff kostet höchstens einen neuen
+Anlauf, stecken bleiben kannst du nicht.
 
-Im Feldbuch stehen Jakovs Beobachtungen und eine offene Frage.
+Drei kurze Szenen laufen in Echtzeit: der Weg aus dem Fuhrhof, die Fahrt
+ohne Licht und der Korb am Seil. Wer danebengreift, fängt sofort neu an.
+Der „Ruhige Modus“ nimmt ihnen die Uhr. Du schaltest ihn in der Szene
+selbst oder in den Einstellungen ein.
+
+Im Feldbuch stehen Jakovs Beobachtungen und eine offene Frage. Eine
+eigene Seite gehört der Sage von Gavan. Sie erzählt dir, wie die Hand und
+die Türen gestellt werden, und lautet in jedem neuen Spiel anders. Eine
+andere Seite zählt, wie viele Wege du schon gefunden hast.
 Nur wenn du „Denkanstoß“ wählst, erscheint ein Hinweis. Erst danach
 wird auf Wunsch mit „Lösung zeigen“ die konkrete Handlung eingeblendet.
 Beim Schließen des Feldbuchs oder beim Blättern verschwindet die Hilfe.
@@ -68,13 +78,15 @@ einen Unterschied machen. Nach einem Thema kehrt das Gespräch zur
 Themenliste zurück, bis du dich verabschiedest. Was du schon gefragt
 hast, ist abgedunkelt. Auch Zwischentafeln blättern beim Antippen weiter.
 
-Das Spiel hat sieben Kapitel. Die ersten drei spielen in Sarajevo. Dort
-öffnet „Orte“ die Karte mit den Schauplätzen des Kapitels. Zwischen den
+Das Spiel hat einen Auftakt, acht Kapitel, eine Rückblende, ein
+Zwischenspiel und einen Epilog. Die ersten drei Kapitel spielen in
+Sarajevo. Dort öffnet „Orte“ die Karte mit den Schauplätzen des Kapitels.
+Ab dem Bahnhof gibt es zwei Wege: zu zweit oder allein. Zwischen den
 Kapiteln zeigt eine Reisekarte den bisherigen und den nächsten Weg. Das
 erste Tippen zieht die Linie zu Ende, das zweite führt weiter.
 
-Im Menü „Einstellungen“ regelst du die Geräusche. Mausklänge sind
-beim ersten Start ausgeschaltet. Die Effekte entstehen lokal im Browser.
+Im Menü „Einstellungen“ regelst du Geräusche und Musik. Mausklänge sind
+beim ersten Start ausgeschaltet. Alles entsteht lokal im Browser.
 Es gibt keine Sprachausgabe. Auch akustische Hinweise sind lesbar.
 
 Dort lassen sich auch die Bewegungen abschalten. „Atmosphäre und
@@ -117,8 +129,15 @@ Gespeichert wird lokal im Browserprofil. Lokale Datei, bereitgestellte
 Website und installierte Web-App können getrennte Speicherbereiche
 haben. Verschieben oder Umbenennen der Datei, privates Surfen oder
 Löschen der Website-Daten kann gespeicherte Stände unzugänglich machen.
-Die Offline-Dateien einer installierten Web-App können bei Speicherknappheit
-vom Gerät entfernt werden. In diesem Fall noch einmal online öffnen.
+Die Offline-Dateien einer installierten Web-App können bei
+Speicherknappheit vom Gerät entfernt werden. In diesem Fall noch einmal
+online öffnen.
+
+BILDER
+
+Einige Schauplätze, Figuren und Fundstücke sind noch nicht gemalt. Dort
+steht ein Platzhalter mit der Aufschrift „Bild fehlt noch“. Alles ist
+trotzdem begehbar und spielbar.
 
 ZUR GESCHICHTE
 
@@ -126,9 +145,10 @@ Die Handlung spielt zwischen dem 22. März und dem 6. April 1941. Die
 Gavan-Sage aus dem Raum Imotski ist ihr Ausgangspunkt. Die Familienfassung
 der Soldos, die Aufnahmen der Fotografin und der Mechanismus am See sind
 erfunden. Die historischen Ereignisse bilden den Hintergrund für eine
-fiktive Geschichte über Flucht, politische Gewalt und Verantwortung.
+fiktive Geschichte über Flucht, politische Gewalt und Verantwortung. Was
+auf den Schlusstafeln steht, ist belegt.
 
-Grafik und Umsetzung mit KI-Unterstützung. Gemalte WebP-Kulissen,
-animierte Einzelbilder, HTML, CSS, SVG und lokale Geräuschsynthese.
-Die Lizenzen der eingebetteten Schriftfamilien Lora und Lato stehen in
-Schriften.txt.
+Grafik, Text, Musik und Umsetzung mit KI-Unterstützung. Gemalte
+WebP-Kulissen, animierte Einzelbilder, HTML, CSS, SVG und lokale
+Geräuschsynthese. Die Lizenzen der eingebetteten Schriftfamilien Lora
+und Lato stehen in Schriften.txt.

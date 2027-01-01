@@ -1,13 +1,13 @@
 GAVANS LETZTER GAST · DEMO
 Ein Abenteuer mit Jakov Soldo · FG Arkada
-{{kapitel}} von sieben Kapiteln · PC, Mac und Tablet im Querformat
+{{kapitel}} von acht Kapiteln · PC, Mac und Tablet im Querformat
 
 Sarajevo, 25. März 1941. Ester bringt zwei Glasplatten in den
 Vortragssaal. Auf der einen ist ein leerer Weg am Roten See zu sehen.
 Auf der anderen stehst du. Zur selben Stunde hast du in Sarajevo einen
 Vortrag gehalten.
 
-Die Demo endet mit einer Schlusstafel. Das ganze Spiel ist in Arbeit.
+Die Demo endet mit einer Schlusstafel. Das ganze Spiel hat acht.
 
 BEREITSTELLEN
 
@@ -17,7 +17,7 @@ BEREITSTELLEN
   PNG-Symbole bleiben zusammen mit der Startdatei im Hauptverzeichnis.
 • Ohne Netlify genügt index.html. Die Datei startet auch allein aus
   einem Ordner in einem aktuellen Browser.
-• Ist das ganze Spiel fertig, kommt es unter dieselbe Adresse. Wer die
+• Das ganze Spiel passt später unter dieselbe Adresse. Wer die
   Demo schon einmal geöffnet hatte, sieht sie beim ersten Besuch noch
   einmal. Beim nächsten Start läuft das ganze Spiel.
 

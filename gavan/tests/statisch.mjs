@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {auftraege} from './testbilder.mjs';
 
 const src=path.join(path.dirname(fileURLToPath(import.meta.url)),'../src'),lies=p=>fs.readFileSync(path.join(src,p),'utf8');
 const dateien=[...fs.readdirSync(path.join(src,'js')).filter(f=>f.endsWith('.js')).map(f=>'js/'+f),...fs.readdirSync(path.join(src,'js/kapitel')).map(f=>'js/kapitel/'+f)];
@@ -53,21 +54,24 @@ for(const [k,wo] of Object.entries(gelesen)){
 }
 for(const [k,ch] of Object.entries(liste)){if(!gesetzt[k]?.has(ch))fehler.push(`decisions nennt ${k} für Kapitel ${ch}, dort wird es nicht gesetzt`);if(![...(gelesen[k]||[])].some(n=>n>ch))fehler.push(`decisions nennt ${k}, aber kein späteres Kapitel liest es`)}
 /* 4. Bilder: Jeder Schlüssel, der gemalt wird, liegt als Datei vor oder hat einen Vertreter
-   in ersatz.js. Was fehlt, steht mit einem Auftrag in ASSETS_TODO.md. */
+   in ersatz.js, oder gibt('…') fragt vorher nach. Was fehlt, steht mit einem Auftrag in ASSETS_TODO.md. */
 const bilder=new Set(fs.readdirSync(path.join(src,'assets')).map(f=>f.replace(/\.webp$/,'')));
 const block=(d,name)=>new RegExp(`const ${name}=\\{([\\s\\S]*?)\\n?\\};`).exec(quelle[d])[1],vertreten=new Set([...block('js/ersatz.js','ersatz').matchAll(/^ '?([\w-]+)'?:\{/gm)].map(m=>m[1])),fehlt=new Set();
 for(const m of quelle['js/neuland.js'].matchAll(/^neu\('([\w-]+)'|ersatz(?:\.|\[')([\w-]+)(?:'\])?=\{/gm))vertreten.add(m[1]||m[2]);
-for(const d of dateien)for(const m of quelle[d].matchAll(/\b(?:art|clip|still|scenePic|kulisse)\('([\w-]+)'/g)){const k=m[1];if(bilder.has(k))continue;if(vertreten.has(k))fehlt.add(k);else fehler.push(`Kein Bild ${k} (${zeile(d,m.index)})`)}
+for(const d of dateien)for(const m of quelle[d].matchAll(/\b(?:art|clip|still|scenePic|kulisse)\('([\w-]+)'/g)){const k=m[1];if(bilder.has(k))continue;if(vertreten.has(k)||quelle[d].includes(`gibt('${k}')`))fehlt.add(k);else fehler.push(`Kein Bild ${k} (${zeile(d,m.index)})`)}
 for(const d of dateien)for(const m of quelle[d].matchAll(/\bauflage\('([\w-]+)'/g))if(!bilder.has(m[1]))fehlt.add(m[1]);
 for(const m of block('js/ersatz.js','stimmen').matchAll(/(\w):'(\w+)'/g))if(new RegExp(`'${m[1]}\\|`).test(alles)&&m[2]!=='vermittlung'&&!bilder.has('kopf-'+m[2]))fehlt.add('kopf-'+m[2]);
 for(const m of dateien.filter(d=>!d.endsWith('neuland.js')).map(d=>quelle[d]).join('\n').matchAll(/:\[\['([\w-]{2,})',\d+[,\]]/g))if(!bilder.has('ding-'+m[1]))fehlt.add('ding-'+m[1]);
 for(const m of quelle['js/neuland.js'].matchAll(/^neu\('([\w-]+)'/gm))if(!bilder.has(m[1]))fehlt.add(m[1]);
 const auftrag=fs.readFileSync(path.join(src,'../ASSETS_TODO.md'),'utf8');for(const k of fehlt)if(!auftrag.includes('`'+k+'`'))fehler.push(`Bild ${k} fehlt und hat keinen Auftrag in ASSETS_TODO.md`);
+const summe=+auftrag.match(/Zusammen sind das (\d+) Dateien/)?.[1];if(summe!==auftraege().size)fehler.push(`ASSETS_TODO.md zählt ${summe} Dateien, die Tabelle nennt ${auftraege().size}`);
 
 // Bewegung und Effekte kommen ohne Canvas und ohne fremde Bibliotheken aus.
 for(const f of fs.readdirSync(src,{recursive:true}).filter(f=>/\.(js|css|html)$/.test(f)&&!f.endsWith('bilder.js')))if(/<canvas|createElement\('canvas'\)|getContext\(|OffscreenCanvas|<script[^>]+src=/.test(fs.readFileSync(path.join(src,f),'utf8')))fehler.push(`Canvas oder fremdes Skript in ${f}`);
 
 for(const t of new Set(fehler))console.log('! '+t);
 console.log(fehler.length?`${new Set(fehler).size} Befunde`:`Quellen in Ordnung: ${dateien.length} Dateien, ${gegenstaende.size} Gegenstände, ${bilder.size} Bilder, ${Object.keys(liste).length} Entscheidungen`);
-if(fehlt.size)console.log(`Noch zu malen (${fehlt.size}): ${[...fehlt].sort().join(', ')}`);
+/* archive.webp gibt es schon, der Auftrag ersetzt es. Ob das geschehen ist, sieht die Prüfung nicht. */
+const offen=[...auftraege().keys()].filter(k=>k==='archive'||!fs.existsSync(path.join(src,'assets',k+'.webp')));
+if(offen.length)console.log(`Noch zu malen (${offen.length}): ${offen.sort().join(', ')}`);
 process.exit(fehler.length?1:0);

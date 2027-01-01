@@ -98,6 +98,7 @@ async function inDerKirche(){
  f.schatten=true;sound('found');
  note('Der Bote hat den falschen Brief in der Kirche übergeben, an den Herrn mit dem Kontor in Zadar. Ester hat ihn auf einer Platte. Er weiß jetzt, dass der Umschlag falsch war.');
  await say(...je(['Dann weiß er jetzt, dass es ein falscher war.','e|Ja. Und er will den richtigen.'],['Im Umschlag waren sechs Fahrkarten. Das hat er inzwischen gemerkt. Jetzt will er den richtigen.']));
+ await say(`0|Der Bote steht noch auf der Stufe. ${f.allein?'Ein':'Der'} Herr im grauen Mantel geht an ihm vorbei, ohne zu bezahlen.`,'c|Man hat zwei Kinder zu Hause.','0|Er sagt es zur Tür.');
  return go('quay',50,-1)
 }
 
@@ -127,7 +128,8 @@ async function nachtfahrt(){
    await say(...[['G|Altarac. Mit c?','e|Mit c.','G|Aus Sarajevo. Ihr Atelier hat meine Schwester fotografiert. Sie sieht auf dem Bild aus, als hätte sie recht.','e|Hatte sie.'],['G|Seit wann?','e|Seit der letzten Kurve.','G|Dann fahren Sie vorsichtig. Die nächsten sind schlimmer.'],['e|Ich habe ein eigenes Atelier.','G|Und er?','e|Er hat eine Tasche.']][a])
   }
   await say('0|Die Schranke geht auf.','G|Weiter hinten steht eine Streife. Die fragt nicht erst.','y|Dann machen wir hier das Licht aus. Und Sie fahren. Ich halte keine Tasse mehr gerade.',...je(['e|Ich gehe aufs Trittbrett.','y|Das wollte ich gerade vorschlagen. Ungern.'],['y|Ich gehe aufs Trittbrett. Da kann ich wenigstens zittern, wie ich will.']));
-  await strasseOhneLicht(kurven.straße,rufer,flucht)
+  await strasseOhneLicht(kurven.straße,rufer,flucht);
+  await say('0|Das Licht bleibt aus, auch als niemand mehr kommt.','y|Früher bin ich nachts nur zum Fischen hinausgefahren.','0|Mehr sagt er bis zum Dorf nicht.')
  }
  await say(...je(['e|Da unten ist ein Fenster hell.','Das ist die Küche.','e|Um diese Zeit?','Sie bäckt, wenn sie nicht schläft.'],['Da unten ist ein Fenster hell. Das ist die Küche.',ibro?'p|Um diese Zeit?':'y|Um diese Zeit?','Sie bäckt, wenn sie nicht schläft.']));
  return startChapter(6)

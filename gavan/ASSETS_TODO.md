@@ -2,14 +2,14 @@
 
 Hier steht jedes Bild, das für V5 noch fehlt, mit einem Auftrag zum Weitergeben. Neue Hintergründe im Stil des Spiels kann ich nicht malen, und ich täusche sie auch nicht vor. Bis ein Bild da ist, zeigt das Spiel an seiner Stelle einen beschrifteten Platzhalter aus vorhandenem Material. Kein Bild hält die Arbeit auf.
 
-Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem Malen kann es also losgehen. `node tests/statisch.mjs` nennt am Ende jedes Bild, das im gebauten Teil noch fehlt.
+Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem Malen kann es also losgehen. `node tests/statisch.mjs` nennt am Ende jedes Bild, das noch fehlt.
 
 **So kommt ein Bild ins Spiel**
 
 1. Als WebP unter dem genannten Namen in `src/assets/` legen.
 2. `node tools/build.mjs` ausführen.
 
-- `archive` ersetzt ein vorhandenes Bild und wirkt sofort. Alle anderen lösen ihren Platzhalter ab, sobald ihre Phase gebaut ist.
+- `archive` ersetzt ein vorhandenes Bild und wirkt sofort. Alle anderen lösen ihren Platzhalter ab. Mit Testbildern für jede Datei ist das durchgespielt (`node tests/durchlauf.mjs --bilder`).
 - Hast du nur PNG oder JPG, leg sie dazu. Ich wandle sie um.
 - Ein Bild darf von der Skizze abweichen. Dann ziehe ich Lauffläche und Ziele nach dem fertigen Bild nach.
 
@@ -84,7 +84,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`ding-gelenkstift`](#gegenstände) | Gegenstände | 4 |  | nötig |
 | [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kohle` | Gegenstände | 5 |  | schöner mit |
 
-Zusammen sind das 79 Dateien: 24 Hintergründe, 7 Zustände, 8 Überlagerungen, 9 Einzelbilder, 9 Köpfe, 13 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
+Zusammen sind das 82 Dateien: 24 Hintergründe, 7 Zustände, 12 Überlagerungen und lose Bildteile, 7 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 
 ## Vorgaben für alle Bilder
 
@@ -163,7 +163,7 @@ Vorlage für die Malweise: `cast` und `townFaces`.
 ### `figur-david` · David in der Tür
 
 - **Aussehen:** wie der Kopf. Hemdsärmel gerollt, Hose etwas zu kurz, ein Schuh an, einer in der Hand.
-- **Felder:** steht auf einem Socken, den Schuh in der Hand · spricht, die freie Hand erhoben · sitzt am Boden, Knöchel verbunden (erst für Phase 5).
+- **Felder:** steht auf einem Socken, den Schuh in der Hand · spricht, die freie Hand erhoben · sitzt am Boden, Knöchel verbunden.
 - **Vorlage:** `townSprites`. **Bis dahin:** beschrifteter Schattenriss.
 
 ### `bank` · Die Bank am Bahnsteig
@@ -290,7 +290,7 @@ Nur für die Rückblende 1937. Er legt sie als Maßstab auf das Relief, Ester fo
 
 - **Motiv:** Kalksteinplatte, bildfüllend. In der Mitte eine flache Mulde, in die eine Hand passt: Ballen, fünf Rinnen, unten ein rundes Loch für das Gelenk. Die Ränder sind von vielen Händen glatt.
 - **Licht:** Streiflicht von links. **Palette:** #4a4346 #7d6f6a #b3a08f #d9c6ae #8fa3b8
-- **Bis dahin:** Ausschnitt aus dem Grabstein in `court`, vergrößert.
+- **Bis dahin:** ein matter Lichthof hinter der Hand. Gezeigt wird die quadratische Mitte des Bildes.
 
 ### `relief-schuh`, `relief-kohl`, `relief-hand` · Drei Zeichen
 
@@ -538,7 +538,7 @@ Vorlage für alle: `townSprites` und `npcs`, für die Köpfe `cast`. **Bis dahin
 
 | Datei | Wer | Aussehen | Felder |
 | --- | --- | --- | --- |
-| `figur-sead`, `kopf-sead` | Sead Hadžić, 16, Ibros Sohn | Mütze wie sein Vater, nur zu groß. Blaue Arbeitsjacke, Ärmel umgeschlagen. Das Öl auf Wangen und Händen hat er sich selbst hingeschmiert. | sitzt auf der Mauer · spricht · steht mit einem Seil in beiden Händen |
+| `figur-sead`, `kopf-sead` | Sead Hadžić, 16, Ibros Sohn | Mütze wie sein Vater, nur zu groß. Blaue Arbeitsjacke, Ärmel umgeschlagen. Das Öl auf Wangen und Händen hat er sich selbst hingeschmiert. | sitzt auf der Mauer · spricht, noch immer im Sitzen |
 | `figur-bote`, `kopf-bote` | Der Bote, Mitte dreißig | Auffallend schöner heller Hut, gebügelte Hose, leichter Mantel. Ein höfliches Gesicht, das man sofort vergisst. | steht mit gefalteter Zeitung · spricht · sitzt |
 | `figur-vuksmann`, `kopf-vuksmann` | Vuks Mann, Mitte vierzig | Brauner Anzug, an den Ellbogen blank. Man sieht ihn erst beim zweiten Mal. | sitzt und liest Zeitung · sitzt, die Zeitung gesenkt |
 | `figur-junge`, `kopf-junge` | Der Junge vom zweiten Hof, zehn | Weste vom Vater, bis an die Knie. Kurz geschorenes Haar, Strohhalme am Ärmel. | hält ein Halfter · spricht |

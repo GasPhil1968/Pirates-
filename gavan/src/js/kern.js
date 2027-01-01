@@ -102,7 +102,7 @@ function note(t){if(!s.notes.some(n=>n.t===t)){s.notes.push({n:s.ch,t});s.newNot
 function framed(a,src,rect,center,bottom,h){
  const [w,H,x,y,x2,y2]=rect;let c=a.firstElementChild.firstElementChild;
  c.style.backgroundImage='url("'+art(src)+'")';c.style.backgroundSize=`${w/(x2-x)*100}% ${H/(y2-y)*100}%`;
- c.style.backgroundPosition=`${x/(w-(x2-x))*100}% ${y/(H-(y2-y))*100}%`;
+ c.style.backgroundPosition=`${x/(w-(x2-x)||1)*100}% ${y/(H-(y2-y)||1)*100}%`;
  let unit=a._size/h;c.style.width=unit*(x2-x)+'cqh';c.style.height=unit*(y2-y)+'cqh';c.style.bottom=unit*(bottom-y2)+'cqh';c.style.left=unit*(x-center)+'cqh';
 }
 function reflect(){
@@ -111,7 +111,7 @@ function reflect(){
  delete roomActors.u;crop.appendChild(watcher);$('changes').appendChild(crop);
  pose(watcher,1);setTimeout(()=>{if(watcher.isConnected)pose(watcher,0)},1300);
 }
-function pose(a,n=0,walk=false){
+function pose(a,n=a?._halt||0,walk=false){
  if(!a)return;let id=a.dataset.person,isW=id==='j'&&(s?.room==='lake'||f?.anchor)&&!$('home').hasChildNodes();
  if(id==='j'&&ground&&(walk||!n||(s.heading?.length>1||s.heading==='N'||s.heading==='S')&&mode!=='dlg'&&mode!=='busy')){
    jCel(a,s.heading||(s.dir===-1?'W':'E'),walk?n:-1,isW);return

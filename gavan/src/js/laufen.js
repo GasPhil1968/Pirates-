@@ -173,8 +173,8 @@ function players(){
  const [x,y]=ground.halt(pxX(s.x),pxY(s.y));
  const hero=actor('j',pcX(x),pcY(y),32,s.heading==='N'||s.heading==='S'?1:s.dir);
  fit(hero,x,y);pose(hero);
- for(const [k,x,y,scale,dir] of cast){
-  const a=dress(k,x,y,scale,dir);if(s.room==='truck'&&k==='e')pose(a,2)
+ for(const [k,x,y,scale,dir,halt] of cast){
+  const a=dress(k,x,y,scale,dir);if(s.room==='truck'&&k==='e')pose(a,2);if(halt){a._halt=halt;pose(a,halt)}
  }
 }
 function markFeet([x,y]){
@@ -244,6 +244,7 @@ setInterval(()=>{
  if(!settings.motion||!['room','home','dlg','walk'].includes(mode))return;
  let k=Object.keys(roomActors).filter(k=>!(roomActors[k].classList.contains('moving')||owner===k||k==='j'&&mode==='dlg'));
  if(!k.length)return;tick++;let id=k[tick%k.length],a=roomActors[id];
+ if(a._halt&&stimmen[id])return;
  let next=id==='e'?(tick%3===0?3:tick%2+1):1;
  pose(a,next);if(id==='e'&&next===3&&mode==='room')sound('camera');
  setTimeout(()=>{if(a===roomActors[id]&&!a.classList.contains('moving')&&owner!==id)pose(a)},id==='j'?1510:1140)

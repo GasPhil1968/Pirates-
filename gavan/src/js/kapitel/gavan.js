@@ -186,7 +186,7 @@ function backstube(){
  npc('k',async()=>{
   if(f.stuetze)return say('k|Ich wiege nicht viel.','w|Einundsechzig Kilo. Ich habe einen Arm frei und ein gutes Gefühl für Gewichte.');
   await say('Kannst du auftreten?','k|Ja.','x|Nein.','k|Auf dem anderen.','w|Ich nehme die linke Seite.','Dann nehme ich die rechte.','k|Ist sie da?',...(f.traded?['Oben. Sie hält den Hebel.']:['Sie steht draußen auf dem Sims.']),'k|Sie sollte zu Hause sein.','0|Er sagt es so leise, dass ich nicht antworten muss.');
-  f.stuetze=true;applyChanges()
+  f.stuetze=true;wipe();place(s.room,s.x,s.dir,true)
  },'Siebzehn Jahre, Bartwuchs wie Kreidestaub. Den linken Schuh hat er neben sich gestellt.');
  npc('s',()=>say('s|Wir waren sieben Stunden lang still. Das ist für uns sehr lang.','i|Danach haben wir gesungen, damit der Berg weiß, wo er aufhören muss.'),'Sie hat den platten Hut aufgesetzt. Er steht ihr.');
  npc('i',()=>say('i|Sagen Sie mir bitte, ob es draußen hell ist.','Noch eine halbe Stunde.','i|Das reicht.'),'Sie faltet die Decken. Alle, auch die, die keiner mitnimmt.');

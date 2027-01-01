@@ -44,7 +44,7 @@ neu('cafesplit',['Split','Café an der Riva',0,100,0,0,0],{aus:'quay',teil:[300,
   ding:[['Markise',0,40,420,92],['Cafétür',180,140,76,150],['Schaukasten mit Fotos',300,150,66,96],['Zeitungsständer',88,250,58,130],['Tisch 1',228,340,128,84],['Tisch 2',442,286,100,58],['Laterne',806,84,30,330],['Kai und Dampfer',600,120,340,110]],
   mark:{kai:[880,470],staender:[176,392],kasten:[352,300],platz:[560,362],c:[420,420],y:[190,440],e:[690,470]},
   hot:{kai:[880,300,130,200],staender:[117,315,64,130],kasten:[333,198,74,100],platz:[492,315,110,70]},
-  cast:()=>[...(f.offer&&!f.cafe?[['c',344,392,1,-1]]:[]),['y',252,408,1,1],...(f.allein===!f.route||!f.allein?[['e',780,470,.95,-1]]:[])]
+  cast:()=>[...(f.offer&&!f.cafe?[['c',344,392,1,-1,2]]:[]),['y',252,408,1,1],...(f.allein===!f.route||!f.allein?[['e',780,470,.95,-1]]:[])]
 });
 neu('riva1',['Split','An der Riva',0,100,0,0,0],{aus:'quay',teil:[100,0,860],ton:'#fff2da',hell:1.0,unscharf:.16},{
   sizes:[330,132,530,250],start:[560,470],
@@ -62,7 +62,7 @@ neu('riva2',['Split','An der Riva',0,100,0,0,0],{aus:'quay',teil:[0,60,700],ton:
   ding:[['Bank',50,290,150,84],['3 Schuhputzer mit Stuhl',250,220,150,150],['Anschlagsäule',470,140,84,214],['4 Kirchentür mit Stufen',640,84,230,264]],
   mark:{zurueck:[60,500],bank:[126,420],saeule:[512,392],weiter:[640,440],tuer:[756,376],c:[420,400],e:[590,470]},
   hot:{zurueck:[50,470,90,110],bank:[125,332,150,90],saeule:[512,247,90,220],weiter:[660,440,130,120],tuer:[755,216,190,264]},
-  cast:()=>[['c',...(f.spur>2?[700,392]:[325,380]),1.02,f.spur>2?1:-1],...(f.allein?[]:[['e',620,500,.95,-1]])]
+  cast:()=>[['c',...(f.spur>2?[700,392]:[325,380]),1.02,f.spur>2?1:-1,f.spur>2?0:2],...(f.allein?[]:[['e',620,500,.95,-1]])]
 });
 neu('grabung',['Crveno jezero','Grabung, Sommer 1937',0,100,0,0,0],{aus:'ruin',ton:'#ffe2a8',hell:1.12},{
   sizes:[105,36,530,235],start:[430,400],
@@ -138,7 +138,7 @@ world.backstube={
   ding:[['Backofen',60,130,320,300],['Gang, verschüttet',384,250,44,130],['Schutt, alter Eingang',440,110,210,180],['Steintür, offen',752,120,140,280],['Decken und Koffer',560,440,180,80]],
   mark:{ofen:[330,446],gang:[440,400],tuer:[806,430]},
   hot:{ofen:[225,198,300,136],gang:[406,315,56,140],tuer:[822,260,140,280]},
-  cast:()=>[['s',150,506,.94,1],['i',318,484,.92,1],['w',...(f.stuetze?[624,452]:[500,372]),.98,1],['x',f.stuetze?520:596,366,.93,1],['k',...(f.stuetze?[700,486]:[676,496]),.96,1]]
+  cast:()=>[['s',150,506,.94,1],['i',318,484,.92,1],['w',...(f.stuetze?[624,452]:[500,372]),.98,1],['x',f.stuetze?520:596,366,.93,1],['k',...(f.stuetze?[700,486]:[676,496]),.96,1,f.stuetze?0:2]]
 };
 ersatz.schacht={aus:'lake',teil:[330,0,560],ton:'#9fb0dc',hell:.9,unscharf:.16};ersatz.korb={};ersatz['winterhof-wasser']={};
 /* Andere Zustände derselben Räume. Der Keller hat keinen Weg, dort sitzt David. */

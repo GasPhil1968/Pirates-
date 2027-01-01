@@ -1,6 +1,6 @@
 # Gavans letzter Gast · Änderungen
 
-Stand: V5 in Arbeit. Die Phasen 1 bis 5 sind fertig und geprüft. Es fehlt Phase 6, der Abschluss.
+Stand: V5. Alle sechs Phasen sind gebaut und geprüft. Was noch fehlt, steht unter [Noch offen](#noch-offen), vor allem die gemalten Bilder.
 
 ## Grundlage
 
@@ -154,13 +154,25 @@ Stand in Git: Markierung `gavan-v5-phase5`, siehe [Noch offen](#noch-offen)
 - **Drei Szenen mit Tempo** (`eile.js`): Flucht aus dem Fuhrhof, Fahrt ohne Licht, der Korb am Seil. Ein Fehlschlag setzt sofort neu an. In den Einstellungen gibt es dafür den ruhigen Modus ohne Zeitgrenze.
 - **Neue Räume** haben bis zum gemalten Bild einen beschrifteten Platzhalter aus vorhandenem Material.
 
+## Phase 6 · Abschluss
+
+Stand in Git: Markierung `gavan-v5-phase6`, siehe [Noch offen](#noch-offen)
+
+- **Stimmen:** Die Pointe „Eben.“ gehört nur noch Kata. Jede Figur mit eigener Stimme hat mindestens eine Szene ohne Pointe. Neu sind sechs: Vito über die Verordnung, die er im Oktober gesetzt hat. Hamdija über sein Auftragsbuch. Branko über seinen Sohn. Anka hält am Morgen des 6. April eine gesperrte Leitung offen. Dazu der Bote auf der Kirchenstufe und Vuks Mann auf der Nachtfahrt.
+- **Hilfe** im Spiel und `Spielanleitung.txt` sind neu geschrieben. Sie nennen die drei Szenen in Echtzeit und den ruhigen Modus. Der Satz „kein Zeitdruck und keine separaten Logikspiele“ ist fort.
+- **Mitwirkende** haben ein eigenes Fenster in den Einstellungen. Dort steht auch, was erfunden ist und was nicht.
+- **Version V5** auf dem Titelbild, im Seitentitel und in der Anleitung.
+- **Neue Bilder genügen als Datei.** Das war zugesagt und ist jetzt geprüft: mit einem Testbild für jeden der 82 Aufträge. Drei Stellen fehlten und sind ergänzt: die Ausgabebücher in der Restaurierung, der Hintergrund hinter der Bronzehand und der Gelenkstift.
+- **Figurenbögen mit mehreren Haltungen** hätten nur das erste Feld gezeigt. Das war bisher nicht zu sehen, weil alle neuen Figuren noch Platzhalter sind. Behoben. Wer sitzt, bleibt jetzt auch beim Reden sitzen.
+- **In der Backstube** rücken David und Emil gleich nach dem Gespräch an ihren neuen Platz, nicht erst nach dem Neuladen.
+
 ## Demo mit Kapitel I
 
 - Als einzelne Datei: `node tools/build.mjs --demo 1`
 - Als vollständige Auslieferung für Netlify: `node tools/build.mjs --demo 1 --netlify --zip <datei.zip>`
 - Die Demo endet mit einer eigenen Tafel und hat eigene Spielstände. Kommt später das ganze Spiel unter dieselbe Adresse, löst es die Demo ab. Beim ersten Besuch danach erscheint noch einmal die Demo, ab dem zweiten das ganze Spiel. Stände aus V4 bleiben erhalten.
 
-## Entwurf für die Phasen 4 bis 6
+## Entwurf und Bildaufträge
 
 - [DESIGN.md](DESIGN.md): Kapitelplan, alle Dialoge der Phase 3 im Wortlaut, Raum- und Rätselpläne, Wegeplan, Stimmenblatt, Belege. Was beim Bauen anders wurde, steht in Abschnitt 9.
 - [ASSETS_TODO.md](ASSETS_TODO.md): ein Auftrag für jedes fehlende Bild, mit Lageskizzen in `entwurf/skizzen/`.
@@ -188,9 +200,9 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 
 ## Noch offen
 
-- Phase 5 und 6.
-- Alle 79 Bilder aus [ASSETS_TODO.md](ASSETS_TODO.md).
-- Das Spiel nennt sich bis Phase 6 „V5 in Arbeit“.
+- Alle 82 Bilder aus [ASSETS_TODO.md](ASSETS_TODO.md). Bis dahin stehen beschriftete Platzhalter im Spiel.
+- Eine Fachperson liest einmal die vier spaniolischen Sätze, bevor das Spiel veröffentlicht wird. Sie stehen in [DESIGN 7.4](DESIGN.md#74-die-spaniolischen-sätze).
+- Ein Probelauf auf einem echten Tablet und bei Netlify.
 - Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:
 
 ```

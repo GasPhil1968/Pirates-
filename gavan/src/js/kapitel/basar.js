@@ -403,7 +403,7 @@ async function blackbird(){
    'Ich kannte von all den Geschichten nur die mit dem Esel.',
    'Ich kenne ihn vor allem von einer Aufnahme in einem zu großen Anzug.',
    'So gut kenne ich ihn gar nicht.');
-  if(b===0)return say('r|Dann hat Ester dir auch erzählt, wer die Rechnung für den Teppich bezahlt hat.','Nein.','r|Eben. Die ist noch offen.');
+  if(b===0)return say('r|Dann hat Ester dir auch erzählt, wer die Rechnung für den Teppich bezahlt hat.','Nein.','r|Die ist noch offen.');
   if(b===1)return say('r|Das ist der Anzug seines Vaters. Das halbe Foto fehlt. Sonst hätte man die Kiste gesehen, auf der er stand.');
   return say('r|Eine Stunde genügt. Nach einer Stunde kennt man seine ganze Verwandtschaft. Und die vom Fußballverein gleich mit.');
 }
@@ -438,6 +438,7 @@ async function hamdija(k){
  if(k==='hand'||k==='mhGrip')return say('h|Die Finger liegen gut in der Hand. Weißt du, wie selten das ist?','Seither achte ich bei jedem Händedruck darauf.');
  return talk('h','bazaar.h','Sollen wir vor dem Reden einen Preis vereinbaren?',()=>[
   f.mhWitness&&['david','Wie hat David auf dich gewirkt?',()=>say('h|Er hat eine Taschenuhr ans Ohr gehalten. Fünf Minuten bevor der Wagen kam, hat er sie der Frau aus Wien in die Hand gedrückt.','Ein Geschenk?','h|Sie hat sie aufgezogen und ihm wiedergegeben. Er wollte wohl, dass sie für eine Minute die Hände aus den Taschen nimmt.')],
+  f.mhWitness&&['buch','Was hast du dem Herrn mit dem Hut gezeigt?',()=>say('h|Nichts. Und als er fort war, ist mein Auftragsbuch in den Zinnofen gegangen.','0|An seiner Schürze klebt noch Asche. Papier, keine Kohle.','h|Hinter jedem Kessel stand ein Name. Und wo der Mann wohnt. Oder die Frau.','Wie viele waren es?','h|Ich habe nicht gezählt. Ich habe sie vorher noch einmal gelesen. Alle.')],
   ['zeichen','Die Lieferungen an Frau Levi. Wie rechnet ihr das ab?',()=>say('h|Jeder in der Werkstatt hat sein Zeichen. Als ich meines machen durfte, hatte ich schon zwei Kinder.','Ein alter Brauch?','h|Ein geiziger Schwiegervater.')],
   f.mhCard?['hana','Was bekommt Hana noch außer dem Brief?',()=>say('h|Ein kleines Tablett. Es ist an einer Seite ein bisschen schief.','Absicht?','h|Die Seite hat sie schon selber gemacht. Ich lasse sie, wie sie ist.')]
   :['hemd',f.mhStrip?'Hast du dir für den Fototermin ein Hemd gekauft?':'Worauf achtest du, wenn du dich fotografieren lässt?',()=>say('h|Ich habe ein einziges weißes Hemd. Die Ärmel sind zu lang. Fotografen hören aber bei den Schultern auf.',

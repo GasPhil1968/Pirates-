@@ -10,7 +10,7 @@ function speak(id,text,choices=[],other='',list=null,offen=false){
  let delta=parseFloat(roomActors[second].style.left)-s.x;s.heading=delta<0?'W':'E';
  face(roomActors.j,delta);face(roomActors[second],-delta);s.dir=Math.sign(delta)||1;
  }
- for(let [k,a] of Object.entries(roomActors))pose(a,text&&k===id?(k==='j'||k==='e'?2:1):a._halt||0)   // _halt: Haltung, die jemand behält, während andere reden
+ for(let [k,a] of Object.entries(roomActors))pose(a,text&&k===id&&!(a._halt&&stimmen[k])?(k==='j'||k==='e'?2:1):a._halt||0)   // _halt: Haltung, die jemand behält, während andere reden
  const voices=text?`<div class="voices">${id==='0'?'':portrait(selbst,id===selbst)}<div class="speech ${id==='0'?'regie ':''}${text.length>165?"verylong":text.length>124?"long":""}" aria-live="polite">${id==='0'?'':`<div class="eyebrow">${names[id]}</div>`}${text}${!choices.length?'<small>◆</small>':''}</div>${second?portrait(second,second===id):''}</div>`:'';
  el('speaking',`<div class="dlg ${second?'':'single'}">${voices}${choices.length?`<div class="choices${list?' topics':''}${choices.length>7?' viele':''}">`+choices.map((v,i)=>`<button data-ans="${i}"${!list?'':i===choices.length-1?' class="leave"':list[i]?' class="asked" aria-description="schon gefragt"':''}>${v}</button>`).join('')+'</div>':''}${offen?'<button id="zwischen" class="orn">Etwas sagen</button>':''}</div>`);
  let a=roomActors[id];const my=++stamp;

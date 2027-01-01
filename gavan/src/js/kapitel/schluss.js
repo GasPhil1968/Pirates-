@@ -35,7 +35,7 @@ async function ending(save){
  sound('ansage');await wait(1240);S.stop();S.scene('morgen-still');
  await say('0|Eine Stimme setzt zu einer Ansage an. Dann kommt nichts mehr. Es rauscht nicht einmal.','m|Jetzt ist er kaputt.','u|Das ist keine Störung.','0|Kata deckt den Tisch. Keiner setzt sich.');
  wipe();sound('telefon');
- await say('0|Kurz vor acht läutet das Telefon. Vuk hebt ab.','a|Sarajevo für Roško Polje. Dienstlich. Das schreibe ich jedenfalls auf.','u|Für Sie, gnädige Frau.');
+ await say('0|Kurz vor acht läutet das Telefon. Vuk hebt ab.','a|Sarajevo für Roško Polje. Die Leitung ist für Gespräche gesperrt. Ich halte sie, solange es geht.','a|Aufgeschrieben wird das nicht.','u|Für Sie, gnädige Frau.');
  stell(['e',478,296,.94,-1],['u',668,330,1.02,-1]);
  await say('r|Ester? Habt ihr ihn?','e|Alle sechs. David sucht gerade seinen Schuh.','r|Gut. Hier hat es in Rajlovac gekracht. Seitdem fahren Lastwagen, und keiner weiß, wohin.','e|Mach zu, Rahela. Geh nach Hause.','r|Ich habe aufgemacht wie immer. Nachher kommt einer wegen Fach neun.',
   'r|Deine Mutter war am Donnerstag hier. Sie hat sich zwei Stühle geliehen.','r|Soll ich ihr etwas sagen?','e|Sag ihr … Nein. Das sage ich ihr selbst.','r|Dann beeil dich. Fach elf ist noch frei.','e|Dann nehme ich es.');

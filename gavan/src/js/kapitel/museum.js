@@ -41,6 +41,8 @@ async function chairs(){
 }
 /* Der Weg zur Platte von 1937. Entweder Jakov besorgt Lejla ihr Siegel, oder er sagt
    Ester, wer ihren Namen gestrichen hat. Dann genügt ihre Unterschrift. */
+/* Das Bild gehört dazu, sobald es gemalt ist. Ohne es liegen nur die zwei Bände auf dem Tisch. */
+raumbild.lab=()=>{if(gibt('lab-buecher'))$('changes').insertAdjacentHTML('beforeend',auflage('lab-buecher','',0,0,1,1))};
 function sealQuestion(){
  if(f.disc)return ['Reicht das Messing noch für ein Siegel?','Bring Lejla in der Restaurierung die drei Messingstücke.','Auf dem Formtisch steht warmes Wachs. Siegeln darf in diesem Haus nur eine.'];
  if(f.flow)return ['Was hat das Gewitter zurückgelassen?','Greif im Garten in das Gitter unter dem Brunnen.','Im nassen Laub ist ein heller Reflex geblieben.'];
