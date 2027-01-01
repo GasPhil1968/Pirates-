@@ -190,8 +190,8 @@ function backstube(){
  },'Siebzehn Jahre, Bartwuchs wie Kreidestaub. Den linken Schuh hat er neben sich gestellt.');
  npc('s',()=>say('s|Wir waren sieben Stunden lang still. Das ist für uns sehr lang.','i|Danach haben wir gesungen, damit der Berg weiß, wo er aufhören muss.'),'Den platten Hut hat sie in die Tasche gepackt. Weggeworfen hat sie ihn nicht.');
  npc('i',()=>say('i|Sagen Sie mir bitte, ob es draußen hell ist.','Noch eine halbe Stunde.','i|Das reicht.'),'Sie faltet die Decken. Alle, auch die, die keiner mitnimmt.');
- npc('w',()=>say(f.kerze===1?'w|Die Kerze hat neunundzwanzig Minuten gebrannt. Auf der Schachtel steht dreißig.':'w|Mit der Kerze haben wir den Gang gefunden. Danach brauchte sie keiner mehr auszublasen.','0|Er klappt die Uhr zu und steckt sie dorthin, wo das Herz ist.'),'Er hat die Krawatte neu gebunden. Im Dunkeln, und sie sitzt.');
- npc('x',()=>say('x|Bei uns zu Hause klemmt die Tür auch. Man muss sie ein wenig anheben.','0|Sie zeigt es mir mit der Hand.'),'Der Schlüssel hängt an der Schnur. Sie hat ihn geputzt.');
+ npc('w',()=>say(f.kerze===1?'w|Die Kerze hat neunundzwanzig Minuten gebrannt. Auf der Schachtel steht dreißig.':'w|Mit der Kerze haben wir den Gang gefunden. Danach brauchte sie keiner mehr auszublasen.','0|Er klappt die Uhr zu und steckt sie dorthin, wo das Herz ist.'),'Er hat den Hut abgebürstet. Im Dunkeln, und es ist kein Staub mehr darauf.');
+ npc('x',()=>say('x|Bei uns zu Hause klemmt die Tür auch. Man muss sie ein wenig anheben.','0|Sie zeigt es mir mit der Hand.'),'Der Schlüssel hängt an seinem Band. Sie hat ihn geputzt.');
  hot('ofen','Backofen',0,0,0,0,0,'Ansehen',()=>say('Gavans Sage endet damit, dass alles versinkt. Vom Backen sagt sie nichts.'),'Groß genug für zwanzig Laibe. Davor liegt eine Hühnerfeder.');
  hot('gang','Spalt hinter dem Ofen',0,0,0,0,0,'Ansehen',()=>say('Nach zwei Metern nur noch Steine. Sie ist da durch, im Dunkeln und mit dem Mantel voraus.'),'So breit wie Dora.');
  hot('tuer','Steintür',0,0,0,0,0,'Gehen',async()=>{if(!f.stuetze)return say('k|Geht schon vor. Ich komme nach.','Wir gehen zusammen. Zeig den Fuß.');await hinaus()},'Dahinter steht kaltes Abendlicht.')

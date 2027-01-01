@@ -161,5 +161,5 @@ function sims(){
   w:['w|Einundachtzig Kilo. Ohne Werkzeug.','Und mit?','w|Das hat noch nie jemand gefragt.'],x:['x|Mir ist gleich, wann. Nur nicht allein.']
  };
  if(roomActors.e)npc('e',()=>say('e|Er hat abgenommen.','David?','e|Alle.'),'Sie lässt den Kragen nicht los.');
- for(const p of da)if(roomActors[p])npc(p,()=>say(...wort[p]),{d:'Sie hält die Liste so, dass niemand hineinsehen muss.',k:'Er sitzt auf dem Sims. Den Schuh hat er neben sich gestellt, weit weg von der Kante.',s:'Sie summt schon, ohne Ton.',i:'Ihre Tasche ist schwerer als die andere. Da sind die Noten drin.',w:'An der Seite beult eine Lederrolle den Mantel aus.',x:'Ihre Hand steckt in der Tasche ihres Mannes.'}[p])
+ for(const p of da)if(roomActors[p])npc(p,()=>say(...wort[p]),{d:'Sie hält die Liste so, dass niemand hineinsehen muss.',k:'Er sitzt auf dem Sims. Den Schuh hat er neben sich gestellt, weit weg von der Kante.',s:'Sie summt schon, ohne Ton.',i:'Ihre Tasche ist schwerer als die andere. Da sind die Noten drin.',w:'An der Seite beult eine Lederrolle die Jacke aus.',x:'Sie hält den Schlüssel fest und bleibt einen halben Schritt hinter ihrem Mann.'}[p])
 }
