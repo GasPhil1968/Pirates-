@@ -26,8 +26,13 @@ const andereWege={
  waesche:[5,'Zwei Listen: in der Tasche, am Tresen.',2],
  karte:[6,'Die halbe Karte: Tasche oder Ester.',2],
  haken:[6,'Heißes Eisen: Tuch oder ganzes Brot.',2],
- achse:[7,'Der Achsstift: Prüfung oder Motor.',2],
- gelenk:[7,'Das Gelenk: Doras Knopf oder Veits Stift.',2]
+ tisch:[7,'Über dem Herd: Kerze oder Abendsonne.',2],
+ pferd:[7,'Der Korporal: drei Bände oder ein Wehrpass.',2],
+ mulde:[7,'Die Hand im Grenzstein: Sage oder Papier.',2],
+ zug:[7,'Der Luftzug im Keller: Flamme oder Feder.',2],
+ pfloecke:[7,'Drei Pflöcke, die keiner mehr findet.',1],
+ achse:[8,'Der Achsstift: Prüfung oder Motor.',2],
+ gelenk:[8,'Das Gelenk: Doras Knopf oder Veits Stift.',2]
 };
 function weg(k,wie){
  const alle=read('wege',{})||{},alt=alle[k]||[];if(alt.includes(wie))return;

@@ -13,7 +13,7 @@ const browser=await chromium.launch({args:['--mute-audio']});
 async function lauf(name,groesse,extra={}){
  const sp=await Spieler.starte(browser,{url,faktor:1,touch:true,groesse,name,speicher:{'gavan41-v5-prefs':JSON.stringify({mute:true,motion:true,fast:true,gelernt:true,...extra})}}),p=sp.page,wo=t=>`${name}: ${t}`;
  await p.waitForFunction(()=>mode==='film'||mode==='home');if(await p.evaluate(()=>mode)==='film')await sp.treffe('#skip');await p.waitForFunction(()=>mode==='home');
- const raum=async(room,ch,bag,flags={})=>{await p.evaluate(d=>loadGame(d),{v:2,ch,room,x:50,dir:1,flags,notes:[],asked:{},bag,stamp:Date.now()});await p.waitForFunction(()=>mode==='room');await p.evaluate(()=>{window.toene=[];const alt=S.fx;S.fx=(n,o)=>{toene.push(n);return alt(n,o)}})};
+ const raum=async(room,ch,bag,flags={})=>{await p.evaluate(d=>loadGame(d),{v:3,ch,room,x:50,dir:1,flags,notes:[],asked:{},bag,stamp:Date.now()});await p.waitForFunction(()=>mode==='room');await p.evaluate(()=>{window.toene=[];const alt=S.fx;S.fx=(n,o)=>{toene.push(n);return alt(n,o)}})};
  const schild=()=>p.evaluate(()=>{const t=document.getElementById('tasche'),r=t.getBoundingClientRect(),st=stage.getBoundingClientRect(),hud=[...document.querySelectorAll('#hud .sq')].map(b=>b.getBoundingClientRect());return {text:t.innerText.replace(/\s+/g,' ').trim(),art:t.querySelector('.regung>div')?.className||'',bilder:t.querySelectorAll('.ding').length,b:r.width,h:r.height,drin:r.left>=0&&r.top>=0&&r.right<=innerWidth&&r.bottom<=innerHeight,frei:hud.every(q=>q.right<=r.left||q.left>=r.right||q.bottom<=r.top||q.top>=r.bottom),mode}});
  const bild=n=>bilder&&p.screenshot({path:`${bilder}/${name}-${n}.png`});
  const an=extra.hinweise!==false;

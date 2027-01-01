@@ -213,13 +213,11 @@
     "dinge": [["Haustür, Korporal", 330, 82, 112, 168], ["Relief im Türsturz", 346, 46, 80, 34], ["Verhängtes Fenster", 170, 100, 96, 96], ["Pferd, eigenes Bild", 540, 150, 300, 290], ["Krippe und Stroh", 800, 280, 130, 130], ["Tischbank", 70, 300, 130, 90]],
     "figuren": [["Jakov", 385, 340], ["Junge", 500, 400], ["Ester", 840, 470]],
     "platzhalter": {
-      "quelle": "ruin",
-      "ausschnitt": [330, 40, 620],
+      "quelle": "kitchen",
+      "ausschnitt": [109, 0, 549],
       "gespiegelt": true,
-      "toenung": "#b9c4e6",
-      "hell": 0.8,
-      "boden": [[254, 540], [181, 451], [489, 310], [334, 158], [305, 111], [319, 94], [386, 158], [609, 242], [830, 279], [960, 273], [960, 540]],
-      "figur": [[94, 53], [540, 261]]
+      "toenung": "#c2c9b0",
+      "hell": 0.95
     }
   },
   "grenzhof": {
@@ -232,13 +230,11 @@
     "dinge": [["Grenzstein mit Mulde", 438, 212, 118, 176], ["Mauerreste ohne Dach", 90, 130, 330, 170], ["Türloch", 250, 150, 74, 130], ["Weg zum See", 640, 170, 150, 90], ["Horizont, hier der Feuerschein", 620, 90, 300, 60]],
     "figuren": [["Jakov", 400, 430], ["Ester", 650, 400]],
     "platzhalter": {
-      "quelle": "court",
-      "ausschnitt": [0, 150, 640],
+      "quelle": "ruin",
+      "ausschnitt": [7, 30, 560],
       "gespiegelt": true,
-      "toenung": "#b9a0d0",
-      "hell": 0.85,
-      "boden": [[0, 540], [0, 213], [92, 190], [134, 60], [176, 60], [186, 86], [406, 192], [411, 243], [456, 285], [579, 342], [862, 400], [832, 442], [693, 453], [637, 540]],
-      "figur": [[60, 66], [540, 355]]
+      "toenung": "#c79cb4",
+      "hell": 0.88
     }
   },
   "keller": {
@@ -327,7 +323,8 @@
     "titel": "Grabung am Roten See, Juli 1937",
     "figur": [[105, 36], [530, 235]],
     "boden": [[137, 530], [29, 443], [30, 352], [190, 299], [147, 224], [414, 220], [557, 196], [753, 112], [634, 240], [833, 331], [799, 380], [539, 528]],
-    "dinge": [["Säule", 278, 196, 76, 108], ["Mauer mit Fries", 470, 150, 150, 74], ["Winde, neu", 808, 190, 150, 134], ["Schnitt mit Schnüren", 120, 420, 190, 90], ["Zelt und Tisch", 60, 150, 150, 110], ["Korb mit Huhn", 720, 300, 70, 60]],
+    "sperren": {"Säule": [[236, 246], [316, 246], [322, 272], [232, 272]]},
+    "dinge": [["Säule", 239, 155, 76, 108], ["Mauer mit Fries", 440, 130, 150, 74], ["Winde, neu", 745, 125, 190, 150], ["Schnitt mit Schnüren", 120, 420, 190, 90], ["Zelt und Tisch", 60, 150, 150, 110], ["Korb mit Huhn", 690, 290, 70, 60]],
     "figuren": [["Jakov 1937", 430, 400], ["Ester 1937", 600, 360]],
     "platzhalter": {
       "quelle": "ruin",

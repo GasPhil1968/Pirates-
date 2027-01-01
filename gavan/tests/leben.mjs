@@ -10,7 +10,7 @@ import {chromium,seiteVon,Spieler} from './spieler.mjs';
 
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]};
 const url=seiteVon(arg('--seite')),bilder=arg('--bilder');if(bilder)fs.mkdirSync(bilder,{recursive:true});
-const kapitelVon={museum:1,archive:1,court:1,lab:1,cafe:2,bazaar:2,studio:2,print:3,post:3,station:3,truck:4,quay:5,inn:5,kitchen:6,ruin:7,lake:7};
+const kapitelVon={museum:1,archive:1,court:1,lab:1,cafe:2,bazaar:2,studio:2,print:3,post:3,station:3,truck:4,quay:5,inn:5,kitchen:6,ruin:8,lake:8};
 const befunde=[];let geprueft=0;
 const gilt=(ok,was)=>{geprueft++;if(!ok)befunde.push(was)};
 const browser=await chromium.launch({args:['--mute-audio']});
@@ -18,7 +18,7 @@ async function sitzung(name,mehr={},groesse={width:1180,height:820}){
  const sp=await Spieler.starte(browser,{url,faktor:1,touch:true,groesse,name,speicher:{'gavan41-v5-prefs':JSON.stringify({mute:true,motion:true,fast:true,gelernt:true,...mehr})}});
  const p=sp.page;await p.waitForFunction(()=>mode==='film'||mode==='home');if(await p.evaluate(()=>mode)==='film')await sp.treffe('#skip');await p.waitForFunction(()=>mode==='home');
  return Object.assign(sp,{async raum(room,x=50){
-  await p.evaluate(d=>loadGame(d),{v:2,ch:kapitelVon[room],room,x,dir:1,flags:{},notes:[],asked:{},bag:[],stamp:Date.now()});
+  await p.evaluate(d=>loadGame(d),{v:3,ch:kapitelVon[room],room,x,dir:1,flags:{},notes:[],asked:{},bag:[],stamp:Date.now()});
   await p.waitForFunction(()=>mode==='room')
  }})
 }

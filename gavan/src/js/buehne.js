@@ -165,9 +165,11 @@ function buchauf(an,inhalt){
  all('[data-leiste]').forEach(b=>b.onclick=()=>{if(b.dataset.leiste!==an)leisten[b.dataset.leiste][1]()})
 }
 function blatt(k){buchauf(k,`<div class="ganz">${k==='sage'?sagenBlatt():wegeBlatt()}</div>`)}
+/* Wo ein anderer schreibt oder ein anderes Jahr ist, steht links nur ein einziges Blatt. */
+const notizblatt={grabung:'Juli 1937. Vier Wochen, zwei Leute, ein Huhn auf Leihbasis. Ester fotografiert. Ich messe nach.',keller:'Freitag, 4. April. Ich bin David. Ich schreibe nichts auf, es ist zu dunkel. Ich merke es mir.'};
 function journal(page=s.notes.length-1){
- const info=objective(),entry=s.notes[page];
- buchauf('notizen',`<section><div class="eyebrow">Feldbuch · ${roman[entry?.n??s.ch]}</div><h2>${chapterNames[entry?.n??s.ch]}</h2><p class="entry">${entry?.t||'Wo ist Dora?'}</p><div class="pages"><button id="prev" aria-label="Frühere Notiz" ${page<=0?'disabled':''}>‹</button>${page+1} / ${s.notes.length}<button id="next" aria-label="Nächste Notiz" ${page>=s.notes.length-1?'disabled':''}>›</button></div></section><section class="think"><div class="eyebrow">${rooms[s.room][0]} · ${roman[s.ch]}</div><h2>Offene Frage</h2><p id="question">${info[0]}</p><p id="clue" role="status"></p><div class="hintbar"><button class="orn" id="hint">Denkanstoß</button><button class="orn" id="solve" hidden>Lösung zeigen</button></div></section>`);
+ const info=objective(),fremd=notizblatt[s.room],entry=fremd?{n:s.ch,t:fremd}:s.notes[page];
+ buchauf('notizen',`<section><div class="eyebrow">Feldbuch · ${roman[entry?.n??s.ch]}</div><h2>${chapterNames[entry?.n??s.ch]}</h2><p class="entry">${entry?.t||'Wo ist Dora?'}</p><div class="pages"${fremd?' style="visibility:hidden"':''}><button id="prev" aria-label="Frühere Notiz" ${page<=0?'disabled':''}>‹</button>${page+1} / ${s.notes.length}<button id="next" aria-label="Nächste Notiz" ${page>=s.notes.length-1?'disabled':''}>›</button></div></section><section class="think"><div class="eyebrow">${rooms[s.room][0]} · ${roman[s.ch]}</div><h2>Offene Frage</h2><p id="question">${info[0]}</p><p id="clue" role="status"></p><div class="hintbar"><button class="orn" id="hint">Denkanstoß</button><button class="orn" id="solve" hidden>Lösung zeigen</button></div></section>`);
  $('prev').onclick=()=>journal(page-1);$('next').onclick=()=>journal(page+1);
  $('hint').onclick=()=>{
   const open=$('clue').textContent!=='';

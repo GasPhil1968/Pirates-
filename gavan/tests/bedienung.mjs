@@ -10,7 +10,7 @@ import {chromium,seiteVon,Spieler} from './spieler.mjs';
 
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]};
 const url=seiteVon(arg('--seite')),bilder=arg('--bilder');if(bilder)fs.mkdirSync(bilder,{recursive:true});
-export const kapitelVon={museum:1,archive:1,court:1,lab:1,cafe:2,bazaar:2,studio:2,print:3,post:3,station:3,truck:4,quay:5,inn:5,kitchen:6,ruin:7,lake:7,threshold:7};
+export const kapitelVon={museum:1,archive:1,court:1,lab:1,cafe:2,bazaar:2,studio:2,print:3,post:3,station:3,truck:4,quay:5,inn:5,kitchen:6,tischhof:7,pferdehof:7,grenzhof:7,keller:7,ruin:8,lake:8,threshold:8};
 const formate={tablet:{touch:true,groesse:{width:1180,height:820}},klein:{touch:true,groesse:{width:1024,height:768}},telefon:{touch:true,groesse:{width:844,height:390}},rechner:{touch:false,groesse:{width:1280,height:720}}};
 const befunde=[];let geprueft=0;
 const gilt=(ok,was)=>{geprueft++;if(!ok)befunde.push(was)};
@@ -23,7 +23,7 @@ async function sitzung(format,{gelernt=true,adresse=url}={}){
  return Object.assign(sp,{
   format,
   async raum(room,mehr={}){
-   await p.evaluate(d=>loadGame(d),{v:2,ch:kapitelVon[room],room,x:50,dir:1,flags:{},notes:[],asked:{},bag:[],stamp:Date.now(),...mehr});
+   await p.evaluate(d=>loadGame(d),{v:3,ch:kapitelVon[room],room,x:50,dir:1,flags:{},notes:[],asked:{},bag:[],stamp:Date.now(),...mehr});
    await p.waitForFunction(()=>mode==='room')
   },
   frei1:t=>sp.frei(`#zones .hot[aria-label="${t}"]`,t),
@@ -118,7 +118,7 @@ async function rechner(){
 async function flaechen(format){
  const sp=await sitzung(format),p=sp.page,klein=[],eng=[];
  for(const [room,ch] of Object.entries(kapitelVon))for(const flags of room==='kitchen'?[{},{epi:1,gerettet:true}]:[{}]){
-  await sp.raum(room,{flags,ch:flags.epi?7:ch});
+  await sp.raum(room,{flags,ch:flags.epi?8:ch});
   const r=await p.evaluate(async()=>{
    const st=stage.getBoundingClientRect(),W=st.width,H=st.height,raus=[];
    const koepfe=Object.entries(roomActors).map(([k,a])=>{const h=a._size*(a._depth||1)*H/100,x=parseFloat(a.style.left)*W/100,o=H-parseFloat(a.style.bottom)*H/100-h;return [k,x-h*.1,o,h*.2,h*.23]});

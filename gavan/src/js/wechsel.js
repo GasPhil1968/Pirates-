@@ -5,6 +5,8 @@ function interactions(){if(inSarajevo())return localRoom();
  case 'prologue':return amSee();
  case 'truck':return yard();case 'kontor':return kontor();case 'bruecke':return bruecke();case 'tabak':return tabak();
  case 'cafesplit':return cafe();case 'riva1':case 'riva2':return riva();
+ case 'grabung':return grabung();
+ case 'tischhof':return tischhof();case 'pferdehof':return pferdehof();case 'grenzhof':return grenzhof();case 'keller':return keller();
  case 'inn':return inn();
  case 'quay':return quay();
  case 'kitchen':return f.epi?morning():kitchen();

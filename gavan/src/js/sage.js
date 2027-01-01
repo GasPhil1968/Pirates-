@@ -34,5 +34,5 @@ const sagenzeilen=()=>{const w=k=>Object.keys(fassungen).map(n=>angabe(k,n));ret
 ]};
 function sagenBlatt(){
  const g=sage(),wer=Object.keys(fassungen),da=wer.map(k=>g.da.includes(k));
- return `<div class="fassungen"><b></b>${wer.map((k,i)=>`<h3${da[i]?'':' class="offen"'}>${fassungen[k][0]}</h3>`).join('')}${sagenzeilen().map(([frage,...a])=>`<b>${frage}</b>${a.map((t,i)=>`<span>${da[i]?t:'…'}</span>`).join('')}`).join('')}</div><p class="reliefs">${g.gesehen.length?g.gesehen.map(([ort,wo])=>`${wo}: ${reliefWort(ort)}.`).join(' '):da.some(Boolean)?'Keine zwei erzählen dasselbe. Irgendwo muss stehen, wem man glauben soll.':'Am See stand der Hof eines reichen Mannes. Er hieß Gavan. Alles Weitere kommt darauf an, wen man fragt.'}</p>`
+ return `<div class="fassungen"><b></b>${wer.map((k,i)=>`<h3${da[i]?'':' class="offen"'}>${fassungen[k][0]}</h3>`).join('')}${sagenzeilen().map(([frage,...a])=>`<b>${frage}</b>${a.map((t,i)=>`<span>${da[i]?t:'…'}</span>`).join('')}`).join('')}</div><p class="reliefs">${g.gesehen.length||g.irr?[...g.gesehen.map(([ort,wo])=>`${wo}: ${reliefWort(ort)}.`),...(g.irr||[]).map(([,was])=>`<s>${was}.</s>`)].join(' '):da.some(Boolean)?'Keine zwei erzählen dasselbe. Irgendwo muss stehen, wem man glauben soll.':'Am See stand der Hof eines reichen Mannes. Er hieß Gavan. Alles Weitere kommt darauf an, wen man fragt.'}</p>`
 }

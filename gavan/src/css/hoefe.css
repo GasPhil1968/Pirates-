@@ -1,0 +1,35 @@
+/* Kapitel VII, der Keller und die Rückblende 1937. */
+/* Der Keller. Wie dunkel es ist, sagt stage.dataset.dunkel: 1 schwarz, 2 gewöhnt, 3 Kerze. */
+#stage[data-dunkel] #painting{transition:filter 1.1s}
+#stage[data-dunkel="1"] #painting{filter:brightness(.07) blur(.3cqw)!important}
+#stage[data-dunkel="2"] #painting{filter:brightness(.26) saturate(.5)!important}
+#stage[data-dunkel="3"] #painting{filter:brightness(.62) sepia(.25)!important}
+#stage[data-dunkel="1"] #frieze,#stage[data-dunkel="2"] #frieze{opacity:.12}#stage[data-dunkel="3"] #frieze{opacity:.34}
+#stage[data-dunkel="1"] #people .actor{opacity:.26}#stage[data-dunkel="2"] #people .actor{opacity:.5}
+#changes .ruf{position:absolute;width:26%;height:46%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,#f5c987,#f5c98744 52%,transparent);opacity:0;animation:ruf .42s ease-in-out calc(var(--n,1)*2) alternate;will-change:opacity}
+#changes .ruf[data-schlag="1"]{animation:ruf 1.5s ease-in-out infinite alternate}
+@keyframes ruf{from{opacity:0}to{opacity:.62}}
+#stage[data-reduced=true] #changes .ruf[data-schlag="1"]{animation:none;opacity:.5}
+#changes .kiste{position:absolute;left:50%;top:83.5%;width:5.2%;aspect-ratio:1}#changes .kiste .prop{display:block;width:100%;height:100%;background-size:400% 400%}
+#stage[data-dunkel="2"] #changes .kiste{filter:brightness(.55)}
+/* Das Pferd in der Stube. */
+#changes .pferd{position:absolute;background-repeat:no-repeat}
+#changes .pferd.feld{border:.14cqw dashed #f3d6a577;border-radius:38% 46% 10% 10%/46% 40% 8% 8%;background:#1a111c70}
+#changes .pferd:not(.still){animation:scharrt 5.2s ease-in-out infinite}
+@keyframes scharrt{0%,62%,100%{transform:none}68%{transform:translate(.25cqw,-.2cqw)}74%{transform:translateX(-.2cqw)}80%{transform:translate(.15cqw,-.12cqw)}}
+#stage[data-reduced=true] #changes .pferd{animation:none}
+/* Jakovs eigene Hand, bis sie gemalt ist: die Bronze in Hautton. */
+.bronze.haut{filter:saturate(.62) brightness(1.5) sepia(.28)}
+/* Der Korrekturbogen. */
+.fahne{position:relative;width:50%;padding:2.6cqw 3.4cqw 2.4cqw;color:#2a2430;background:linear-gradient(160deg,#f7efdd,#e4d4b4);box-shadow:0 1cqw 3cqw #000a;font-family:Lora,Georgia,serif;transform:rotate(-.7deg)}
+.fahne .x{position:absolute;right:1cqw;top:1cqw}
+.fahne small{font:italic 1.25cqw Lora,Georgia,serif;color:#6d5a4a}
+.fahne h3{font:700 2.2cqw/1.25 Lora,Georgia,serif;margin:1.2cqw 0 .2cqw}.fahne p{margin:0;font-size:1.5cqw}
+.fahne .tafel{display:grid;place-items:center;height:9cqw;margin:1.1cqw 0;color:#6d5a4a;font-size:1.3cqw;border:1px solid #8d7a63;background:repeating-linear-gradient(135deg,#0000 0 .9cqw,#8d7a6322 .9cqw 1cqw)}
+.fahne #zeile{position:relative;display:block;width:100%;min-height:max(4.2cqw,44px);padding:.4cqw .8cqw;text-align:left;color:inherit;background:none;border:1px dashed #b9402e88;font:1.7cqw Lora,Georgia,serif;cursor:pointer;touch-action:manipulation}
+.fahne #zeile span{position:relative}
+.fahne #zeile span:after{content:"";position:absolute;left:5.6em;right:-.3em;top:52%;height:.24cqw;background:#c22f1f;transform:scaleX(0);transform-origin:0 50%;transition:transform .7s ease-in}
+.fahne #zeile em{margin-left:1.2cqw;color:#c22f1f;opacity:0;transition:opacity .5s .2s}
+.fahne #zeile.weg{border-color:transparent;cursor:default}.fahne #zeile.weg span:after{transform:scaleX(1)}.fahne #zeile.weg em{opacity:1;transition-delay:1.1s}
+.fahne aside{margin-top:1.2cqw;padding-top:.8cqw;border-top:1px solid #8d7a63;font:italic 1.35cqw/1.35 Lora,Georgia,serif;color:#5b4a5e}.fahne aside b{float:right;font-style:normal}
+.reliefs s{opacity:.62}

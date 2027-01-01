@@ -64,3 +64,42 @@ neu('riva2',['Split','An der Riva',0,100,0,0,0],{aus:'quay',teil:[0,60,700],ton:
   hot:{zurueck:[50,470,90,110],bank:[125,332,150,90],saeule:[512,247,90,220],weiter:[660,440,130,120],tuer:[755,216,190,264]},
   cast:()=>[['c',...(f.spur>2?[700,392]:[325,380]),1.02,f.spur>2?1:-1],...(f.allein?[]:[['e',620,500,.95,-1]])]
 });
+neu('grabung',['Crveno jezero','Grabung, Sommer 1937',0,100,0,0,0],{aus:'ruin',ton:'#ffe2a8',hell:1.12},{
+  sizes:[105,36,530,235],start:[430,400],
+  floor:[[137,530],[29,443],[30,352],[190,299],[147,224],[414,220],[557,196],[753,112],[634,240],[833,331],[799,380],[539,528]],
+  block:[[[236,246],[316,246],[322,272],[232,272]]],layers:[],
+  ding:[['Schnitt mit Schnüren',120,420,190,90],['Zelt und Tisch',60,150,150,110],['Korb mit Huhn',690,290,70,60]],
+  mark:{saeule:[290,300],winde:[748,318],korb:[690,350],fries:[505,246],zelt:[186,312],schnitt:[300,420],e:[530,420]},
+  hot:{saeule:[277,207,84,116],winde:[840,196,190,150],korb:[725,322,84,74],fries:[515,162,150,80],zelt:[135,205,150,116],schnitt:[215,465,190,90]},
+  cast:()=>[['e',620,372,.95,-1]]
+});
+neu('tischhof',['Am Zavelim','Erster Hof, der gedeckte Tisch',0,100,0,0,0],{aus:'kitchen',teil:[0,0,960],ton:'#8fa3dc',hell:0.9,unscharf:.16,spiegel:true},{
+  sizes:[242,122,530,264],start:[480,440],
+  floor:[[60,530],[80,430],[205,330],[385,252],[560,242],[690,290],[860,380],[920,530]],
+  block:[[[250,372],[470,340],[530,400],[290,440]]],layers:[],
+  ding:[['Tisch, vier Teller',240,300,300,140],['Fenster',205,96,104,100],['Haustür',420,80,112,164],['Relief über dem Herd',742,112,92,66],['Herd, kalt',690,190,200,170],['Truhe mit Decke',62,300,140,100]],
+  mark:{teller:[420,470],kerze:[300,470],fenster:[300,325],truhe:[215,400],herd:[740,360],relief:[700,330],haken:[556,272],pflock:[420,268],tuer:[476,272],e:[540,320]},
+  hot:{teller:[430,360,170,80],kerze:[292,340,56,66],fenster:[257,146,104,100],truhe:[132,350,140,100],herd:[800,290,180,160],relief:[788,145,110,76],haken:[566,158,40,56],pflock:[402,232,34,46],tuer:[476,162,104,160]},
+  cast:()=>[['e',630,318,.95,-1]]
+});
+neu('pferdehof',['Am Zavelim','Zweiter Hof, die Stube',0,100,0,0,0],{aus:'kitchen',teil:[109,0,549],ton:'#c2c9b0',hell:.95,unscharf:.16,spiegel:true},{
+  sizes:[246,124,530,266],start:[360,420],
+  floor:[[60,530],[85,420],[215,318],[385,254],[580,248],[740,300],[880,400],[920,530]],
+  block:[[[560,378],[600,345],[790,345],[826,388],[790,428],[600,428]]],layers:[],
+  ding:[['Haustür, Korporal',330,82,112,168],['Relief im Türsturz',346,46,80,34],['Verhängtes Fenster',170,100,96,96],['Krippe und Stroh',800,280,130,130],['Tischbank',70,300,130,90]],
+  mark:{pferd:[520,345],fenster:[238,340],krippe:[846,436],bank:[205,400],relief:[420,300],pflock:[462,290],tuer:[386,284],q:[380,430],e:[730,480]},
+  hot:{pferd:[690,280,260,180],fenster:[218,148,104,100],krippe:[865,345,130,130],bank:[135,345,130,90],relief:[386,62,104,42],pflock:[462,238,34,46],tuer:[386,170,110,160]},
+  cast:()=>[['q',470,440,.72,-1],['e',830,486,.95,-1]]
+});
+neu('grenzhof',['Über Imotski','Dritter Hof, der Grenzstein',0,100,0,0,0],{aus:'ruin',teil:[7,30,560],ton:'#c79cb4',hell:.88,unscharf:.16,spiegel:true},{
+  sizes:[240,112,530,262],start:[330,430],
+  floor:[[40,530],[70,420],[190,325],[350,262],[620,250],[790,300],[900,400],[930,530]],
+  block:[[[440,352],[545,346],[560,384],[446,392]]],layers:[],
+  ding:[['Grenzstein mit Mulde',438,212,118,176],['Mauerreste ohne Dach',90,130,330,170],['Türloch',250,150,74,130],['Weg zum See',640,170,150,90],['Horizont, hier der Feuerschein',620,90,300,60]],
+  mark:{stein:[500,420],mauer:[215,360],tuer:[300,330],horizont:[780,335],weg:[715,310],pflock:[372,300],e:[590,440]},
+  hot:{stein:[497,300,118,176],mauer:[160,215,140,150],tuer:[287,215,74,130],horizont:[790,112,240,60],weg:[715,220,150,90],pflock:[366,258,34,46]},
+  cast:()=>[['e',670,420,.95,-1]]
+});
+/* Andere Zustände derselben Räume. Der Keller hat keinen Weg, dort sitzt David. */
+ersatz['tischhof-abend']={aus:'kitchen',teil:[0,0,960],ton:'#ffa86a',hell:1.08,unscharf:.16,spiegel:true};ersatz['tischhof-decke']={};ersatz['grenzhof-schein']={};
+ersatz.keller={aus:'kitchen',teil:[440,0,520],ton:'#9a7666',hell:0.8,unscharf:.16};

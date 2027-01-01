@@ -5,7 +5,7 @@
    sind die Antworten für das, was auf dem Weg in den Raum geschieht.
    Mit w.fragen stellt der Wegweiser auch die Fragen, die niemand stellen muss. */
 
-export const abschnitt=z=>['auftakt','museum','basar','nacht','mostar','split','polje','see'][z.ch];
+export const abschnitt=z=>['auftakt','museum','basar','nacht','mostar','split','polje','hoefe','see'][z.ch];
 const hat=(z,...k)=>k.some(x=>z.bag.includes(x));
 /* Der erste Punkt der Liste, der noch offen ist: [Kennung, Frage davor oder null, Schritt]. */
 const offeneFrage=(z,liste)=>liste.find(([k,vor])=>!z.gefragt[k]&&(!vor||z.gefragt[vor]))?.[2];
@@ -14,6 +14,7 @@ const offeneFrage=(z,liste)=>liste.find(([k,vor])=>!z.gefragt[k]&&(!vor||z.gefra
    w.patzer={kaffee:[1,0]} heißt: beim ersten Anlauf in Runde 1 danebengreifen, beim zweiten in Runde 0 (oder der, die noch offen ist). */
 const reden={
  kaffee:[[[/heiß/,/zu viel Zucker/],[/Hamdijas/,/hier liegt Post/]],[[/niemanden/,/^Eine/],[/Auf Ester/,/Sechs/]],[[/Kaffee gut/,/^Zucker/],[/nicht für ihn/,/geht ihn nichts/]]],
+ korporal:[[[/^Grenzsteine/,/dritten Grenzstein/],[/ruhen uns/,/gerade gehen/]],[[/An der Kante/,/Sieben, mit/],[/schwer zu erkl/,/Ungefähr/]],[[/Drei Bände/,/Mit Steinen/],[/^Nein/,/selbst Land/]]],
  zeitung:[[[/so eine Seite/,/vorgestellt/],[/Hilfe/,/Nachrichtendienst/]],[[/hat er es eben/,/etwas wollte/],[/Ihr Wort/,/versprechen/]],[[/liegen ließe/,/vergisst/],[/Manteltasche/,/Quittung/]]]
 };
 function rede(z,w,k){
@@ -43,8 +44,16 @@ function auftakt(z,w){
  return {ziel:'Diaprojektor'}
 }
 
+/* Sommer 1937. w.kurbel: erst kurbeln, dann die Klinke. */
+function grabung(z,w){
+ const f=z.f;
+ if(!f.winde37)return hat(z,'achse37')?{ziel:'Seilwinde',mit:'achse37',ant:w.kurbel?[/Kurbeln/,/Klinke/]:[/Klinke/]}:{ziel:'Säule'};
+ if(!f.mass37)return {ziel:'Fries in der Mauer',ant:[{hand:[0,0,0,1,1]}]};
+ return {ziel:'Zelt'}
+}
 function museum(z,w){
  const f=z.f;
+ if(z.room==='grabung')return grabung(z,w);
  if(!f.projector)return {raum:'museum',ziel:'Diaprojektor'};
  if(!f.handTaken)return {raum:'museum',ziel:'Bronzehand'};
  if(w.fragen){
@@ -152,7 +161,7 @@ function nacht(z,w){
 }
 
 /* Der Anrufer im Kontor will, dass man ihn wiederholt. */
-reden.kontor=[[[/^Hadžić/,/spricht denn/],[/^Hadžić/,/Bruder/]],[[/^Der Siebzehner/,/^Wohin/],[/^Siebzehn und/,/Ja\. Und/]],[[/^Samstag um sechs/,/Wer bezahlt/],[/^Um sechs/,/^Am See/]]];
+reden.kontor=[[[/^Hadžić/,/^Hadžić/],[/spricht denn/,/Bruder/]],[[/^Der Siebzehner/,/^Siebzehn und/],[/^Wohin/,/Ja\. Und/]],[[/^Samstag um sechs/,/^Um sechs/],[/Wer bezahlt/,/^Am See/]]];
 function mostar(z,w){
  const f=z.f,vorbei=hat(z,'tickets')&&f.yTrust,hof=x=>({raum:'truck',...x});
  if(f.yDriver)return bestellung(z,w);
@@ -284,6 +293,61 @@ function polje(z,w){
  return {raum:'kitchen',ziel:'Weg über den Zavelim'}
 }
 
+/* Drei leere Höfe. w.hof1: 'kerze' oder 'abend' · w.streife: erst Licht ohne Decke · w.irrweg: einmal den
+   falschen Weg · w.hof2: 'vortrag', 'wehrpass', 'zeigen' oder 'hergeben' · w.ohneTuch: einmal ohne Kopftuch
+   · w.hof3: 'sage' oder 'papier' · w.pfloecke: alle drei ziehen · w.kerze: 0 gleich, 1 später · w.gang: Fehlgriffe im Keller */
+const einmal=(w,k)=>!w.schon?.[k]&&!!((w.schon??={})[k]=1);
+function hoefe(z,w){
+ const f=z.f,h=z.hof;
+ if(z.room==='keller')return keller(z,w);
+ if(w.pfloecke&&!(f.gezogen||[]).includes(z.room))return {ziel:'Holzpflock',ant:[/Herausziehen/]};
+ if(z.room==='tischhof'){
+  const stift=['bleistift','kohle'].find(k=>hat(z,k));
+  if(!f.hof1){
+   if(f.abend)return {ziel:'Feld über dem Herd'};
+   if(w.hof1==='abend')return {ziel:'Haustür',ant:[0]};
+   if(!f.flach&&!hat(z,'kerze'))return {ziel:'Kerzenstummel'};
+   if(w.streife&&!f.zu&&einmal(w,'streife'))return {ziel:'Feld über dem Herd',mit:'kerze'};
+   if(!f.zu&&!f.flach){if(!hat(z,'decke'))return {ziel:'Truhe'};if(!hat(z,'klammern'))return {ziel:'Kleines Fenster'};return {ziel:'Kleines Fenster',mit:w.streife?'klammern':'decke'}}
+   if(!f.flach)return {ziel:'Feld über dem Herd',mit:'kerze'};
+   return stift?{ziel:'Feld über dem Herd',mit:stift}:{ziel:'Kalter Herd'}
+  }
+  if(!f.abend)return {ziel:'Haustür',ant:[0]};
+  return {ziel:'Haustür',ant:[w.irrweg&&einmal(w,'irr1')?(h.kerben-1)%3:h.kerben-2]}
+ }
+ if(z.room==='pferdehof'){
+  if(!f.korporal){
+   if(w.ohneTuch&&!f.tuch&&einmal(w,'tuch'))return {ziel:'Haustür',ant:[0]};
+   if(w.hof2==='wehrpass')return {ziel:'Haustür',ant:[/Wehrpass/]};
+   if(w.hof2==='zeigen')return {ziel:'Haustür',mit:'wehrpass'};
+   if(w.hof2==='hergeben')return {ziel:'Haustür',ant:[/Es steht in/]};
+   if(!f.scheu)return {ziel:'Pferd'};
+   if(!f.tuch)return {ziel:'Ester Altarac',ant:[/darf die Tür/]};
+   return {ziel:'Haustür',ant:[0,...rede(z,w,'korporal')]}
+  }
+  if(!f.pferdweg)return {ziel:'Junge',ant:[/Zeig uns/]};
+  if(!f.hof2)return {ziel:'Relief im Türsturz'};
+  const n=['winter','sommer','beide'].indexOf(h.zuerst);return {ziel:'Haustür',ant:[w.irrweg&&einmal(w,'irr2')?(n+1)%3:n]}
+ }
+ if(!f.rinne){
+  const papier=['bleistift','kohle','abreibung'].find(k=>hat(z,k));
+  if(w.hof3==='papier'&&!f.mulde&&papier)return {ziel:'Grenzstein',mit:papier};
+  return {ziel:'Grenzstein',mit:'hand',ant:w.falscheHand&&einmal(w,'stein')?[{hand:[1,1,1,1,1],falsch:true}]:[{hand:h.krumm}]}
+ }
+ return {ziel:'Weg zum See'}
+}
+const gangweg=w=>w.gang==='still'&&einmal(w,'gang')?[1]:w.gang==='laut'&&einmal(w,'gang')?[0,0]:w.gang==='lauscher'?[2,0,1,0,2,1,0]:[0,1,0,1,0];
+function keller(z,w){
+ const f=z.f,n=f.stimmen||0;
+ if(n<4)return z.ruft?{ziel:['Links vorn','Am Backofen','Beim Schutt','Rechts an der Wand'][w.gang==='laut'&&einmal(w,'ecke')?n===3?0:n+1:n]}:{ziel:'Zwei Finger im Mund'};
+ if(!f.kerze)return {ziel:'Dora Winter',ant:[w.kerze??0]};
+ if(!f.brot)return {ziel:'Der letzte Zwieback'};
+ const wer=[['s','Selma Blumau'],['w','Emil Lichtenau'],['x','Else Lichtenau'],['d','Dora Winter']].find(([k])=>!(f.hat||[]).includes(k));
+ if(wer&&!f.satt)return {ziel:wer[1]};
+ if(!f.zieht&&!f.gang)return {ziel:f.kerze===2?'Kerzenstummel':'Hühnerfeder'};
+ return {ziel:f.gang&&w.gang==='laut'?'Dora Winter':'Backofen',ant:gangweg(w)}
+}
+
 /* Der Achsstift steckt hinter Veit. Entweder prüft er Jakov, während Ester arbeitet,
    oder sein Motor hustet und er läuft hin. */
 const pruefungen={
@@ -326,7 +390,7 @@ function see(z,w){
  }
  return {raum:'threshold',ziel:w.ende==='riegel'?'Der Riegel':'Nikos Hand',schluss:true}
 }
-export const wegweiser={auftakt,museum,basar,nacht,mostar,split,polje,see};
+export const wegweiser={auftakt,museum,basar,nacht,mostar,split,polje,hoefe,see};
 
 /* Wie man innerhalb eines Abschnitts den Raum wechselt. */
 export async function geheNach(sp,z,raum,unterwegs){

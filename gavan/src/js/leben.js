@@ -187,7 +187,7 @@ const leben={
   ['ast',90,-14,260,130,{a:.8,um:'0% 50%',t:5.6}],
   ['wasser',480,400,330,130,{d:2.4,t:3.8}]]
 };
-leben['kitchen-offen']=leben['kitchen-morgen'];
+leben['kitchen-offen']=leben['kitchen-morgen'];leben.grabung=leben.ruin;
 /* Ein Ausschnitt x, y, b, h aus einem Bild von B × H als Hintergrund eines Elements derselben Größe. */
 const ausschnitt=(B,H,x,y,b,h)=>`background-size:${B/b*100}% ${H/h*100}%;background-position:${x/(B-b)*100}% ${y/(H-h)*100}%;`;
 /* Legt die bewegten Ausschnitte auf das Gemälde k. Ein Platzhalter bekommt sie nur,

@@ -13,8 +13,8 @@ import {chromium,seiteVon,Spieler} from './spieler.mjs';
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]};
 const ordner=path.dirname(fileURLToPath(import.meta.url)),url=seiteVon(arg('--seite'));
 const alt=JSON.parse(fs.readFileSync(path.join(ordner,'altstaende-v4.json'),'utf8'));
-const roemisch=['','I','II','III','IV','V','VI','VII'],anfaenge=[,'museum','cafe','print','truck','quay','kitchen','ruin'];
-const kapitel={museum:1,basar:2,nacht:3,mostar:4,split:5,polje:6,see:7};
+const roemisch=['','I','II','III','IV','V','VI','VII','VIII'],anfaenge=[,'museum','cafe','print','truck','quay','kitchen','tischhof','ruin'];
+const kapitel={museum:1,basar:2,nacht:3,mostar:4,split:5,polje:6,see:8};
 const text=o=>JSON.stringify(o),jobs=[];
 
 /* Jeder Stand einmal als automatischer Stand und einmal auf Platz 2. */
@@ -40,19 +40,32 @@ for(const [name,stand] of Object.entries(alt)){
   /* Das Feldbuch hilft sofort weiter. */
   const hilfe=await sp.nachschlagen();if(!hilfe.frage||!hilfe.anstoss||!hilfe.loesung)meldet('Das Feldbuch hilft am Einstieg nicht weiter');
   /* Ein neuer Stand aus derselben Lage ist kein älterer mehr. */
-  const neu=await sp.speicher();if(JSON.parse(neu['gavan41-v5-start'+ch]||'{}').v!==2)meldet('Der Kapitelanfang ist nicht im neuen Format gesichert');
+  const neu=await sp.speicher();if(JSON.parse(neu['gavan41-v5-start'+ch]||'{}').v!==3)meldet('Der Kapitelanfang ist nicht im neuen Format gesichert');
   if(neu['gavan41-v4-auto']!==text(stand))meldet('Der alte Stand wurde verändert')
  },speicher:{'gavan41-v4-auto':text(stand),'gavan41-v4-2':text(stand),'gavan41-v4-prefs':text(alt.prefs)}})
 }
 
 /* Das Kapitelmenü schaltet frei, was in V4 erreicht war. */
-for(const [bis,frei] of [[1,1],[2,4],[3,5],[4,6],[5,7]])jobs.push({name:`Kapitelmenü nach V4-Kapitel ${bis}`,async lauf(sp,meldet){
+for(const [bis,frei] of [[1,1],[2,4],[3,5],[4,6],[5,8]])jobs.push({name:`Kapitelmenü nach V4-Kapitel ${bis}`,async lauf(sp,meldet){
  await sp.treffe('#chapters','Kapitel');
  const offen=await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].filter(b=>!b.disabled).length);
  if(offen!==frei+1)meldet(`${offen} Einträge offen statt ${frei+1} mit dem Auftakt`);
  await sp.treffe(`[data-ch="${frei}"]`,'Kapitel '+frei);
  const z=await sp.weiter();if(z.ch!==frei||z.room!==anfaenge[frei])meldet(`Start in Kapitel ${z.ch}, ${z.room}`)
 },speicher:Object.fromEntries(Array.from({length:bis},(_,i)=>['gavan41-v4-start'+(i+1),text(alt['start'+(i+1)])]))});
+
+/* Stände aus V5 in Arbeit, Format 2: Der See war dort Kapitel VII. */
+for(const [ch,soll] of [[2,2],[6,6],[7,8]])jobs.push({name:`Format 2, Kapitel ${ch}`,async lauf(sp,meldet){
+ await sp.treffe('#slots','Spielstände');await sp.treffe('[data-slot="1"]','Älterer Stand');
+ const z=await sp.weiter();if(z.ch!==soll||z.room!==anfaenge[soll])meldet(`Einstieg in Kapitel ${z.ch}, ${z.room} statt ${soll}`);
+ if(soll===8&&(!z.f.cow||z.f.rig))meldet('Entscheidungen falsch übernommen: '+text(z.f));
+ const sage=await sp.page.evaluate(()=>s.sage?.werte?.klopf?.kata);if(sage!==4)meldet('Die Sage wurde neu verteilt: '+sage)
+},speicher:{'gavan41-v5-1':text({v:2,ch,room:ch===7?'lake':'kitchen',x:40,dir:1,flags:{cow:true,rig:true,apology:'ester'},notes:[],asked:{},bag:['hand'],sage:{werte:{klopf:{kata:4,gross:2,ester:3},finger:{kata:1,gross:2,ester:3},hof:{kata:'winter',gross:'sommer',ester:'beide'}},relief:{},da:[],gesehen:[]},stamp:1})}});
+jobs.push({name:'Format 2, Kapitelmenü',async lauf(sp,meldet){
+ await sp.treffe('#chapters','Kapitel');const offen=await sp.page.evaluate(()=>[...document.querySelectorAll('[data-ch]')].filter(b=>!b.disabled).map(b=>+b.dataset.ch).join());
+ if(offen!=='0,1,7,8')meldet('Offen sind '+offen);
+ await sp.treffe('[data-ch="7"]','Kapitel 7');const z=await sp.weiter();if(z.ch!==7||z.room!=='tischhof'||!z.bag.includes('wehrpass'))meldet(`Start in ${z.ch}, ${z.room}`)
+},speicher:{'gavan41-v5-start7':text({v:2,ch:7,room:'ruin',x:40,dir:1,flags:{cow:true},notes:[],asked:{},bag:[],stamp:1})}});
 
 /* Beschädigte oder fremde Einträge dürfen den Start nicht verhindern. */
 jobs.push({name:'Beschädigte Einträge',async lauf(sp,meldet){

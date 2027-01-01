@@ -270,6 +270,9 @@ x('kurbel','Kurbel am Wandapparat','M',-15,3,1.42,'Das Fernamt rufen','Eine Hand
 x('telefon','Telefon','M',-15,2,2.35,'Ein Anruf in Katas Küche','Zwei Glockenschalen und ein Klöppel, zwei lange Zeichen.',({mode,hit})=>{for(const a of [.01,1.22])for(let i=0;i<19;i++){const t=a+i*.049;hit(t,900,.1,.02,.8);mode(t,.36,i%2?1480:1870,.34);mode(t,.22,i%2?3620:4410,.1)}});
 x('auflegen','Hörer einhängen','M',-17,3,.62,'Ende eines Gesprächs','Der Haken gibt nach, die Glocke im Kasten klingt noch einen Augenblick.',({hit,brass,mode})=>{hit(.01,268,.7,.1,.5);brass(.05,.4,.8,.12);mode(.07,.42,1720,.14)});
 x('rangieren','Rangierlokomotive','S',-18,2,4.1,'Nachts am Bahnhof','Fünf schwere Auspuffschläge, dann stoßen weit hinten Puffer aneinander.',({noise,brass,thud})=>{for(let i=0;i<5;i++){noise(.05+i*.47,.4,330,.6,.55-.05*i,.05);noise(.07+i*.47,.3,1250,.7,.2,.06)}for(const [t,g] of [[2.72,.9],[2.95,.55],[3.13,.38],[3.28,.24]]){thud(t,g*.7);brass(t+.01,g*.6,.52,.5)}});
+x('klopf','Ein Klopfen','M',-13,3,.5,'Hinter dem Backofen','Ein einzelner Knöchelschlag auf Stein, kurz und hohl.',({hit,noise})=>{hit(.008,172,.9,.24,.44);noise(.016,.3,284,1.9,.42,.008,3)});
+x('einton','Zwei Stimmen, ein Ton','M',-19,2,2.6,'Im Dunkeln','Zwei Frauen summen denselben Ton, um ein Haar verstimmt.',({tone,noise})=>{tone(.02,2.3,392,.5,[1,.42,.2,.09,.04],.22,.8);tone(.16,2.1,394.4,.38,[1,.5,.16,.1,.03],.26,1.1);noise(.02,2.2,1500,1.4,.025,.3,1)});
+x('ticken','Taschenuhr','M',-19,2,2.3,'Emil sieht nach der Zeit','Ein Deckel springt auf, darunter läuft eine kleine Unruh.',({hit,brass})=>{brass(.01,.32,1.9,.07);for(let i=0;i<9;i++)hit(.26+i*.2,i%2?2350:2750,.3,.018,.9)});
 x('pfiffe','Zwei Pfiffe','M',-18,2,1.5,'Davids Zeichen','Eine Blechpfeife, zweimal kurz hintereinander.',({tone,noise})=>{for(const [t,d] of [[.02,.34],[.6,.46]]){tone(t,d,1690,.6,[1,.16,.05],.03,.5);noise(t,d,1690,9,.2,.04,1);noise(t,.05,3300,1.2,.25,.004)}});
 x('ansage','Anfang einer Ansage','M',-19,2,1.24,'Radio am 6. April','Eine Stimme holt aus und kommt nicht weiter.',({murmur,noise})=>{noise(0,1.2,1500,.6,.05,.02,1);murmur(.05,1.22,112,.8)});
 
@@ -359,6 +362,11 @@ space('cafesplit','Café an der Riva','stone','Geschirr, Zeitungen, zwei Tische 
 space('riva1','Riva, am Steg','stone','Aussteigende, ein Bootsmotor, Möwen keine.',.12,['shore',-2,1.06,.3],['people',-9,1,-.2],['harbour',-6,.93,.47]);
 space('riva2','Riva, vor der Kirche','stone','Weniger Leute. Der Kai endet hier.',.13,['shore',-4,1,.4],['people',-13,1,-.2]);
 space('strasse','Im Führerhaus','wood','Nur der Motor und der Wind in der Plane.',.05,['rails',-9,.62,0],['wind',-4,.9,.3]);
+space('grabung','Grabung 1937','rock','Juli. Grillen, ein Pinsel auf Stein, sonst nur Hitze.',.16,['insects',-5,1,.2],['wind',-11,.9,-.3]);
+space('tischhof','Erster Hof','wood','Ein leeres Haus. Der Wind sucht die Ritzen ab.',.1,['wind',-7,.7,.35],['air',-8,.8,-.2]);
+space('pferdehof','Zweiter Hof','wood','Stroh, ein schwerer Atem, draußen Fliegen.',.08,['air',-5,.8,.3],['insects',-15,.9,-.3],['wind',-13,.8,.2]);
+space('grenzhof','Dritter Hof','rock','Offener Himmel, der Berg kühlt ab.',.2,['wind',-3,.82,.24],['insects',-12,.9,-.3]);
+space('keller','Die alte Backstube','stone','Tief unter dem Stall. Putz rieselt, sonst nichts.',.26,['drip',-10,.84,.4],['air',-9,.7,-.2]);
 space('morgen-still','Katas Küche, Radio stumm','wood','Der Herd ist fast aus. Im Radio rauscht es nicht einmal.',.07,['stove',-12,.7,.32],['wind',-13,.66,.34]);
 
 // Runtime: bounded PCM cache, separate room and foreground buses, soft-knee output.

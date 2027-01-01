@@ -39,7 +39,7 @@ export class Spieler{
   return sp
  }
  merke(t){this.protokoll.push(t);if(this.laut)console.log('   ',this.name,t)}
- stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,tuer:s?.room==='lake'&&typeof krumm==='function'?krumm('tuer'):null,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
+ stand(){return this.page.evaluate(()=>({mode,ch:s?.ch,room:s?.room,f:s?{...s.flags}:{},bag:s?[...s.bag]:[],gefragt:s?{...s.asked}:{},notizen:s?.notes.length||0,tuer:s?.room==='lake'&&typeof krumm==='function'?krumm('tuer'):null,hof:s?.ch===7?{kerben:angabe('klopf',relief('hof1')),zuerst:angabe('hof',relief('hof2')),krumm:krumm('hof3')}:null,ruft:typeof rufer!=='undefined'&&!!rufer,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),meldung:document.getElementById('msg').textContent}))}
  /* Im Zeitraffer wäre schon ein gewöhnliches Tippen ein langes Drücken. Darum wartet das Spiel beim Tippen länger. */
  async geduld(ms){if(this.faktor>1)await this.page.evaluate(ms=>{if(typeof griff!=="undefined")griff.lang=ms},ms)}
  async tippe(x,y){await this.geduld(430*this.faktor*4);if(this.touch)await this.page.touchscreen.tap(x,y);else await this.page.mouse.click(x,y)}
@@ -85,6 +85,7 @@ export class Spieler{
      if(mode==='dlg'&&document.querySelector('.dlg'))return fertig(lies());
      if(mode==='hand'&&document.querySelector('.handtisch'))return fertig({...lies(),hand:true});
      if(mode==='eile'&&document.querySelector('.eile'))return fertig({...lies(),eile:true});
+     if(mode==='panel'&&document.querySelector('.fahne')){if(!document.querySelector('#zeile.weg'))return fertig({...lies(),fahne:true});ruhe=0;return setTimeout(takt,60)}
      if(mode==='film'&&!filme&&document.getElementById('skip'))return fertig(lies());
      if(['room','home','end','panel'].includes(mode)){if(++ruhe>3)return fertig({...lies(),frei:true})}else ruhe=0;
      if(performance.now()>ende)return fertig({...lies(),haengt:true});
@@ -100,6 +101,8 @@ export class Spieler{
     const plan=offen&&typeof offen[0]==='object'&&!(offen[0] instanceof RegExp)?offen.shift():null;await this.stelle(plan);continue
    }
    if(z.eile){await this.spute();continue}
+   /* Der Korrekturbogen von 1937. Wer wahllos spielt, macht ihn auch einmal wieder zu. */
+   if(z.fahne){if(!offen&&antworten(['ja','nein'],false)){this.merke('      Bogen: zu');await this.treffe('.fahne .x','Bogen schließen')}else{this.merke('      Bogen: gestrichen');await this.treffe('#zeile','Zeile im Bogen')}continue}
    if(z.mode==='dlg'){
     if(z.wahl.length){
      let a=!offen?antworten(z.wahl,z.themen):offen.length?offen.shift():z.themen?z.wahl.length-1:0;

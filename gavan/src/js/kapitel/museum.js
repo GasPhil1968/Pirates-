@@ -66,6 +66,11 @@ function museumQuestion(){
  if(!f.exposed)return ['Was hat sich am See verändert?','Lege das Plattenpaar auf den Leuchttisch im Vortragssaal.','Der Fels bleibt derselbe. Licht von unten macht die Unterschiede sichtbar.'];
  return ['Wen habe ich auf dem Bild erkannt?','Sprich mit Ester im Vortragssaal über den Lastwagen.','Die Spur führt in die eigene Familie.'];
 }
+/* Zurück aus dem Sommer 1937, wieder am Leuchttisch. */
+async function nieten(){
+ note('Das helle Stück Blech hat sechs Nieten. Die letzte sitzt schief. Ich war dabei, als Niko den Kotflügel repariert hat.');
+ await say('Als wir die letzte Niete einschlugen, hielt Niko den Dorn. Ich hatte den Hammer.','e|Sein kleiner Finger?','Seitdem kann er beim Trinken unheimlich vornehm aussehen.','e|Jakov. Wessen Wagen ist das?')
+}
 function museumCombine(a,b){
  const both=(x,y)=>[a,b].includes(x)&&[a,b].includes(y);
  if(both('disc','record'))return say('Der helle Fleck auf der Mappe ist genau so groß wie die drei Stücke zusammen. Ein Siegel wird erst bei Lejla daraus.');
@@ -100,10 +105,9 @@ function museum(){
    return say('Mein Vorgänger hat das Gestell für zwei Gläser bauen lassen. Bezahlt hat er für eins.');
   }
   if(!f.corrected)return say('Ester hält den Finger auf meinen Namen.','e|Die Zeitschrift hat mich nach einem Beleg gefragt. Ich konnte ihnen nur die gedruckte Fassung schicken. Mit deinem Namen.','Die Freigabe von damals trägt meine Unterschrift. Die gilt noch.');
-  f.exposed=true;sound('magic');wipe('flash');
+  sound('magic');wipe('flash');
   await still('vision','Zwei Aufnahmen  ·  Vier Jahre','Im unteren Bildrand decken sich die Felsen. Eine helle Kante ragt über die alte Mauer.');
-  note('Das helle Stück Blech hat sechs Nieten. Die letzte sitzt schief. Ich war dabei, als Niko den Kotflügel repariert hat.');
-  await say('Als wir die letzte Niete einschlugen, hielt Niko den Dorn. Ich hatte den Hammer.','e|Sein kleiner Finger?','Seitdem kann er beim Trinken unheimlich vornehm aussehen.','e|Jakov. Wessen Wagen ist das?');
+  await damals()
  },'Zwei Führungen, eine Gelenklupe. Im Glas spiegelt sich ein sehr müder Mann.','pair glass old');
  hot('archive','Ins Fotoarchiv',0,0,0,0,0,'Gehen',()=>go('archive',87,-1),'Die Tür zum Fotoarchiv. Dahinter riecht es nach Staub und Fixierbad.');
  if(roomActors.e)npc('e',async k=>{

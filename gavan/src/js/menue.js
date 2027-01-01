@@ -43,7 +43,7 @@ async function intro(){
    weiter, siehe reise.js. */
 async function chapterMovie(n){
  if(n>1)await reise(n);
- S.scene(['saal','museum','cafe','print','intro','quay','kitchen','ruin'][n]);
+ S.scene(['saal','museum','cafe','print','intro','quay','kitchen','tischhof','ruin'][n]);
  if(!n)await montage([clip('saal','projector','Sarajevo  ·  22. März 1941, sechs Uhr abends','',2700)],0);
  if(n===1)await montage([clip('museum','projector','Sarajevo  ·  25. März 1941, sechs Uhr früh','',2700)],1)
 }

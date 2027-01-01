@@ -13,7 +13,7 @@ import {chromium,seiteVon,Spieler} from './spieler.mjs';
 import {abschnitt,spieleAbschnitt} from './wege.mjs';
 
 const arg=n=>{const i=process.argv.indexOf(n);return i<0?null:process.argv[i+1]},zahlen=t=>t.split(',').map(Number);
-const url=seiteVon(arg('--seite')),kapitel=zahlen(arg('--kapitel')||'0,1,2,3,4,5,6,7'),saaten=zahlen(arg('--saat')||'1,2,3,4'),zuege=+(arg('--zuege')||40);
+const url=seiteVon(arg('--seite')),kapitel=zahlen(arg('--kapitel')||'0,1,2,3,4,5,6,7,8'),saaten=zahlen(arg('--saat')||'1,2,3,4'),zuege=+(arg('--zuege')||40);
 const ergebnis=path.join(path.dirname(fileURLToPath(import.meta.url)),'ergebnis');fs.mkdirSync(ergebnis,{recursive:true});
 const zufall=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 
@@ -23,11 +23,12 @@ async function lauf(browser,ch,saat){
   pulver:wahl('buch','tablett'),zeichen:wahl('buch','teller',''),zeuge:wahl(0,1,2),post:wahl('faecher','rahela'),spiegel:wahl('tablett','teller','amboss','ester'),korn:wahl('leine','ester','tasche'),gewicht:wahl('hand','hammer'),bildZuerst:r()<.5,
   druck:wahl('presse','hand'),wachs:wahl('lampe','ester'),koffer:wahl('hand','ester','thema'),pfeife:wahl('ester','pinzette'),plan:wahl('aushang','branko'),anruf:wahl(0,1,2),
   leitung:wahl('fracht','dienst'),leitungZuerst:r()<.5,wand:wahl('laken','vuk'),licht:wahl('laterne','ester'),sead:wahl(0,1,2),fahrt:wahl(0,1,2),waesche:wahl('tasche','bon','buch'),angebot:wahl(0,1,2),kuvert:wahl('voll','name'),durchschlag:wahl('post','vuk'),
-  fragen:r()<.5,bank:wahl(0,1,2),gavan:wahl(0,1,2),karte:wahl('tasche','ester','bild'),haken:wahl('tuch','griff','wegzehrung'),veit:wahl('nein','handel','ohne'),pruefung:wahl('glatt','umweg','abbruch','hebel','dochhebel'),ende:wahl('hand','riegel'),preis:wahl('gut','zweiter','schlecht'),gelenk:wahl('stift','knopf'),patzer:{kaffee:wahl([],[0],[1,2]),zeitung:wahl([],[2],[0,1]),kontor:wahl([],[1])},
-  allein:r()<.5,kontor:wahl('apparat','sead','fenster','ester'),blatt:wahl('sonne','plinius'),blattMit:r()<.5,blattZuerst:r()<.5,veitFragt:r()<.5,plane:wahl('angel','sead'),bruecke:r()<.5,niko:wahl([0,0,1,0],[1,1,0,1],[2,2,2,2]),tisch:wahl(0,1,2),danebenstehen:r()<.5,sperre:wahl(0,1,2)};
+  fragen:r()<.5,bank:wahl(0,1,2),gavan:wahl(0,1,2),karte:wahl('tasche','ester','bild'),haken:wahl('tuch','griff','wegzehrung'),veit:wahl('nein','handel','ohne'),pruefung:wahl('glatt','umweg','abbruch','hebel','dochhebel'),ende:wahl('hand','riegel'),preis:wahl('gut','zweiter','schlecht'),gelenk:wahl('stift','knopf'),patzer:{kaffee:wahl([],[0],[1,2]),zeitung:wahl([],[2],[0,1]),korporal:wahl([],[0],[1,2]),kontor:wahl([],[1])},
+  allein:r()<.5,kontor:wahl('apparat','sead','fenster','ester'),blatt:wahl('sonne','plinius'),blattMit:r()<.5,blattZuerst:r()<.5,veitFragt:r()<.5,plane:wahl('angel','sead'),bruecke:r()<.5,niko:wahl([0,0,1,0],[1,1,0,1],[2,2,2,2]),tisch:wahl(0,1,2),danebenstehen:r()<.5,sperre:wahl(0,1,2),
+  kurbel:r()<.5,hof1:wahl('kerze','abend'),streife:r()<.4,irrweg:r()<.5,hof2:wahl('vortrag','wehrpass','zeigen','hergeben'),ohneTuch:r()<.4,hof3:wahl('sage','papier'),pfloecke:r()<.5,kerze:wahl(0,1),gang:wahl('','still','laut','lauscher')};
  /* Was vor diesem Kapitel entschieden sein kann. Das Spiel übernimmt davon nur, was früher liegt. */
- const flags=Object.fromEntries(Object.entries({stift:r()<.5,bleistift:r()<.5,vonWem:wahl(1,2,3),apology:wahl('press','ester'),stone:r()<.5,toldEarly:r()<.5,setter:r()<.5,sorry:wahl(2,3,5,9),october:wahl(0,1,2),pencils:r()<.5,warned:r()<.5,allein:r()<.5,ySon:wahl(0,1,2),route:wahl('post','vuk'),cow:r()<.5}).filter(([,v])=>v!==false));
- const speicher={['gavan41-v5-start'+ch]:JSON.stringify({v:2,ch,room:'museum',x:50,dir:1,flags,notes:[],asked:{},bag:[],stamp:Date.now()})};
+ const flags=Object.fromEntries(Object.entries({stift:r()<.5,bleistift:r()<.5,vonWem:wahl(1,2,3),apology:wahl('press','ester'),stone:r()<.5,toldEarly:r()<.5,setter:r()<.5,sorry:wahl(2,3,5,9),october:wahl(0,1,2),pencils:r()<.5,warned:r()<.5,allein:r()<.5,ySon:wahl(0,1,2),route:wahl('post','vuk'),cow:r()<.5,pfloecke:r()<.5,notiert:r()<.5,pferdweg:r()<.5,kerze:wahl(1,2)}).filter(([,v])=>v!==false));
+ const speicher={['gavan41-v5-start'+ch]:JSON.stringify({v:3,ch,room:'museum',x:50,dir:1,flags,notes:[],asked:{},bag:[],stamp:Date.now()})};
  const sp=await Spieler.starte(browser,{url,name:`[${ch}/${saat}]`,touch:saat%2===0,eilig:wahl('','ruhig','patzer'),einwerfen:()=>r()<.4,speicher});
  const antwort=a=>Math.floor(r()*a.length);let zahl=0,z,wo='';
  try{
@@ -36,15 +37,15 @@ async function lauf(browser,ch,saat){
   const wahllos=async(zuege,weiter=()=>true)=>{for(let n=0;n<zuege&&z.mode==='room'&&!['threshold','prologue'].includes(z.room)&&abschnitt(z)===wo&&weiter();n++){
    zahl++;const x=r();
    if(x<.16&&z.bag.length>1){const a=eins(z.bag),b=eins(z.bag.filter(k=>k!==a));z=await sp.kombiniere(a,b,antwort);continue}
-   if(x<.3&&z.ch&&z.ch<=3){const orte=await sp.page.evaluate(()=>routeSet[s.ch].filter(k=>!lockedPlace(k)));z=await sp.reise(eins(orte));continue}
+   if(x<.3&&z.ch&&z.ch<=3&&z.room!=='grabung'){const orte=await sp.page.evaluate(()=>routeSet[s.ch].filter(k=>!lockedPlace(k)));z=await sp.reise(eins(orte));continue}
    const ziele=await sp.page.evaluate(()=>active.map(a=>[a.title,!!a.look])),[name,hatText]=eins(ziele);
    const mit=x>.72&&z.bag.length?eins(z.bag):null;
    z=await sp.ziel(name,{mit,ansehen:hatText&&!mit&&r()<.35,ant:antwort})
   }};
   await wahllos(zuege);
-  if(ch===7){z=await spieleAbschnitt(sp,w,{bis:z=>z.f.epi});await wahllos(10)}   // auch am Morgen des 6. April
+  if(ch===8){z=await spieleAbschnitt(sp,w,{bis:z=>z.f.epi});await wahllos(10)}   // auch am Morgen des 6. April
   if(z.mode==='room'&&abschnitt(z)===wo)z=await spieleAbschnitt(sp,w);
-  if(ch===7?z.mode!=='end':z.ch!==ch+1)throw Error(`Kapitel ${ch} endet in ${z.mode}, Kapitel ${z.ch}`)
+  if(ch===8?z.mode!=='end':z.ch!==ch+1)throw Error(`Kapitel ${ch} endet in ${z.mode}, Kapitel ${z.ch}`)
  }catch(e){
   sp.fehler.push(e.message);fs.writeFileSync(path.join(ergebnis,`sackgasse-${ch}-${saat}.json`),JSON.stringify({w,flags,stand:await sp.stand().catch(()=>null),letzte:sp.protokoll.slice(-60)},null,1));
   await sp.page.screenshot({path:path.join(ergebnis,`sackgasse-${ch}-${saat}.png`)}).catch(()=>{})

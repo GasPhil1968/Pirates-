@@ -78,10 +78,11 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`kopf-sead`](#phase-5-figuren), `kopf-bote`, `kopf-vuksmann`, `kopf-junge`, `kopf-korporal` | Köpfe | 5 |  | nötig |
 | [`figur-sead`](#phase-5-figuren), `figur-bote`, `figur-vuksmann`, `figur-junge`, `figur-korporal`, `figur-bergleute` | Figuren | 5 |  | nötig |
 | [`figur-selma`](#phase-5-figuren), `figur-irma`, `figur-emil`, `figur-else`, `figur-pferd` | Figuren | 5 |  | nötig |
+| [`hand-jakov`](#hand-jakov-hand-jakov-zu--jakovs-eigene-hand), `hand-jakov-zu` | Einzelbild | 5 |  | schöner mit |
 | [`figur-1937`](#phase-5-figuren) | Figuren | 5 |  | schöner mit |
 | [`ding-huelle`](#gegenstände), `ding-platte` | Gegenstände | 3 |  | nötig |
 | [`ding-gelenkstift`](#gegenstände) | Gegenstände | 4 |  | nötig |
-| [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kopftuch` | Gegenstände | 5 |  | schöner mit |
+| [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kohle` | Gegenstände | 5 |  | schöner mit |
 
 Zusammen sind das 79 Dateien: 24 Hintergründe, 7 Zustände, 8 Überlagerungen, 9 Einzelbilder, 9 Köpfe, 13 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 
@@ -276,6 +277,15 @@ Für jede Stelle, an der man die Hand stellt. DESIGN 3.4.
 - **Palette:** #3a2a1c #6b4a2a #a87a3e #d9ad62 #4f6b58
 - **Vorlage:** die Hand in `items` (vierter Gegenstand). **Bis dahin:** dieselbe Hand vergrößert, die Finger als beschriftete Tasten.
 
+### `hand-jakov`, `hand-jakov-zu` · Jakovs eigene Hand
+
+Nur für die Rückblende 1937. Er legt sie als Maßstab auf das Relief, Ester fotografiert. DESIGN 4.1.
+
+- **Motiv:** dieselbe Haltung und dieselben Umrisse wie `hand-offen` und `hand-zu`, aber eine lebendige Männerhand um die dreißig. Sonnengebräunt, Kalkstaub in den Falten, hochgekrempelter heller Ärmel statt der Manschette.
+- **Größe:** 1024 × 1024, durchsichtig. **Licht:** hoher Mittag, von links oben.
+- **Palette:** #5a3a2a #a8704c #d9a47c #f0cda6 #e9dfd0
+- **Bis dahin:** die Bronzehand in Hautton.
+
 ### `mulde` · Hintergrund der Nahansicht
 
 - **Motiv:** Kalksteinplatte, bildfüllend. In der Mitte eine flache Mulde, in die eine Hand passt: Ballen, fünf Rinnen, unten ein rundes Loch für das Gelenk. Die Ränder sind von vielen Händen glatt.
@@ -304,7 +314,8 @@ Rückblende. DESIGN 4.1.
 - **Begehbar:** wie `ruin`. Eine Figur ist 36 hoch, wenn sie bei y 105 steht, und 235 bei y 530.
 - **Verdeckt:** die Säule und die Büsche vorn rechts.
 - **Zu beachten:** Die hohe Westwand des Roten Sees stand 1937 und 1941 noch, sie stürzte erst im Dezember 1942 ein. Heutige Fotos zeigen einen anderen See.
-- **Zustände:** keine. Den Korb mit dem Huhn setzt der Code davor.
+- **Lage:** Säule, Mauer und Winde stehen genau dort, wo sie in `ruin` stehen. Der Korb mit dem Huhn steht vor der Winde und ist mit gemalt.
+- **Zustände:** keine.
 - **Bis dahin:** `ruin`, heller und wärmer.
 
 ### `kontor` · Nikos Kontor
@@ -428,7 +439,7 @@ Kapitel VII, Do 3. April, Tag. DESIGN 4.4.
 - **Begehbar:** der ganze Boden, das Pferd sperrt der Code. Umriss (60,530) (85,420) (215,318) (385,254) (580,248) (740,300) (880,400) (920,530). Eine Figur ist 124 hoch, wenn sie bei y 246 steht, und 266 bei y 530.
 - **Verdeckt:** die Krippe.
 - **Zustände:** keine.
-- **Vorlage:** `kitchen`. **Bis dahin:** gespiegelter Ausschnitt aus `ruin`, dunkel.
+- **Vorlage:** `kitchen`. **Bis dahin:** gespiegelter Ausschnitt aus derselben Küche, blasser.
 
 ### `grenzhof` · Dritter Hof, der Grenzstein
 
@@ -442,7 +453,7 @@ Kapitel VII, Fr 4. April, Abend. DESIGN 4.4.
 - **Begehbar:** der Platz um den Stein. Umriss (40,530) (70,420) (190,325) (350,262) (620,250) (790,300) (900,400) (930,530). Ausgespart: Stein (440,352) (545,346) (560,384) (446,392). Eine Figur ist 112 hoch, wenn sie bei y 240 steht, und 262 bei y 530.
 - **Verdeckt:** der Stein.
 - **Zustände:** Überlagerung `grenzhof-schein` (Staubwolke und ein matter Lichtschein am Horizont, x 620 bis 920, y 60 bis 150).
-- **Vorlage:** `ruin`. **Bis dahin:** gespiegelter Ausschnitt aus `court`, violett.
+- **Vorlage:** `ruin`. **Bis dahin:** gespiegelter Ausschnitt aus `ruin`, violett. Die alte Säule steht dort, wo der Grenzstein hinkommt.
 
 ### `keller` · Die Backstube unter dem Hühnerstall
 
@@ -536,7 +547,7 @@ Vorlage für alle: `townSprites` und `npcs`, für die Köpfe `cast`. **Bis dahin
 | `figur-selma`, `figur-irma` | Die Schwestern Blumau | wie ihre Köpfe, feste Schuhe, jede mit einer Tasche | steht · spricht · sitzt |
 | `figur-emil`, `figur-else` | Das Ehepaar Lichtenau | wie ihre Köpfe. Er hält eine Taschenuhr, sie den Schlüssel. | steht · spricht · sitzt |
 | `figur-pferd` | Das Pferd im zweiten Hof | Kleines, kräftiges Bergpferd, dunkelbraun, Winterfell, Halfter | unruhig, Kopf hoch · ruhig, ein Tuch über den Augen. Felder hier 640 × 512. |
-| `figur-1937` | Jakov und Ester, vier Jahre jünger | Er ohne Weste, Strohhut, Spaten. Sie in heller Bluse, das Haar kürzer, dieselbe Kamera. | Jakov steht · Jakov kurbelt · Ester steht · Ester fotografiert |
+| `figur-1937` | Ester, vier Jahre jünger | Helle Bluse, Strohhut im Nacken, das Haar kürzer, dieselbe Kamera. Jakov geht mit seiner gewohnten Figur. | steht · fotografiert |
 
 ## Gegenstände
 
@@ -552,7 +563,7 @@ Vorlage für alle: `items`, `caseitems` und `props`. **Bis dahin:** der ähnlich
 | `ding-kerze` | Kerzenstummel auf einer Untertasse | Erster Hof, Keller |
 | `ding-feder` | Braune Hühnerfeder | Keller |
 | `ding-wehrpass` | Abgegriffenes Militärbuch ohne lesbare Schrift | Zweiter Hof |
-| `ding-kopftuch` | Dunkles Kopftuch mit kleinem Muster, gefaltet | Kirche in Split, zweiter Hof |
+| `ding-kohle` | Stück Holzkohle, daumenlang, mit grauer Bruchkante | Erster Hof, Grenzstein |
 
 ## Was schon gemalt und noch frei ist
 

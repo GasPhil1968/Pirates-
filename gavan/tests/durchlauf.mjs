@@ -25,7 +25,8 @@ const reisen=[
   druck:'presse',wer:0,wachs:'lampe',telefon:0,koffer:'hand',pfeife:'ester',plan:'aushang',anruf:0,
   leitung:'fracht',leitungZuerst:true,wand:'laken',licht:'laterne',sead:0,fahrt:0,waesche:'tasche',vorwurf:'listen',angebot:0,kuvert:'voll',durchschlag:'post',
   kontor:'fenster',blatt:'sonne',bruecke:true,tisch:1,danebenstehen:true,
-  gavan:0,karte:'tasche',haken:'tuch',veit:'nein',pruefung:'umweg',falscheHand:true},
+  gavan:0,karte:'tasche',haken:'tuch',veit:'nein',pruefung:'umweg',falscheHand:true,
+  kurbel:true,hof1:'kerze',streife:true,irrweg:true,hof2:'vortrag',ohneTuch:true,hof3:'sage',pfloecke:true,kerze:0,gang:'still'},
  {name:'Vuk, Handel mit Veit',touch:true,einwerfen:true,bank:1,
   hand:'lejla',saal:[1,1,1,1,1],bleistift:true,
   freigabe:'ester',ausrede:true,mappe:true,berichtigung:1,abschied:1,
@@ -33,7 +34,8 @@ const reisen=[
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:1,holunder:true,koffer:'ester',pfeife:'pinzette',plan:'branko',anruf:1,
   leitung:'dienst',wand:'vuk',licht:'ester',sead:1,fahrt:1,angelZuerst:true,waesche:'bon',angebot:1,kuvert:'name',durchschlag:'vuk',
   allein:true,kontor:'ester',blatt:'plinius',veitFragt:true,niko:[1,1,0,1],tisch:2,eilig:'ruhig',sperre:1,
-  gavan:1,kuh:true,karte:'ester',haken:'wegzehrung',veit:'handel',preis:'zweiter',patzer:{kaffee:[1,1],zeitung:[0,2]},brotZuerst:true},
+  gavan:1,kuh:true,karte:'ester',haken:'wegzehrung',veit:'handel',preis:'zweiter',patzer:{kaffee:[1,1],zeitung:[0,2],korporal:[1]},brotZuerst:true,
+  hof1:'abend',hof2:'wehrpass',hof3:'sage',kerze:1,gang:'laut'},
  {name:'Post, Handel mit Veit',touch:false,bank:2,
   hand:'strahl',saal:[2,2,2,2,0],
   freigabe:'siegel',siegel:'thema',ausrede:true,berichtigung:0,abschied:0,lejla:3,
@@ -41,7 +43,8 @@ const reisen=[
   druck:'presse',wer:0,wachs:'lampe',telefon:2,koffer:'thema',pfeife:'ester',plan:'aushang',anruf:2,
   leitung:'fracht',wand:'vuk',licht:'laterne',sead:2,fahrt:2,waesche:'buch',angebot:2,kuvert:'voll',durchschlag:'post',
   kontor:'ester',blatt:'sonne',blattMit:true,blattZuerst:true,niko:[2,2,2,2],eilig:'patzer',
-  gavan:2,karte:'bild',haken:'griff',packen:'tuch',veit:'handel',preis:'schlecht',patzer:{kaffee:[2]}},
+  gavan:2,karte:'bild',haken:'griff',packen:'tuch',veit:'handel',preis:'schlecht',patzer:{kaffee:[2]},
+  kurbel:true,hof1:'kerze',hof2:'hergeben',irrweg:true,hof3:'papier',pfloecke:true,kerze:1,gang:'lauscher'},
  {name:'Vuk, ohne Handel',touch:true,ruhig:true,fragen:true,bank:2,
   hand:'lejla',saal:[0,1,2,2,1],stift:true,
   freigabe:'ester',berichtigung:0,abschied:0,relief:true,
@@ -49,7 +52,8 @@ const reisen=[
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:0,holunder:true,koffer:'hand',pfeife:'pinzette',plan:'branko',anruf:1,
   leitung:'dienst',wand:'laken',licht:'ester',sead:0,fahrt:0,waesche:'tasche',angebot:0,kuvert:'name',durchschlag:'vuk',
   allein:true,plane:'sead',bruecke:true,kontor:'apparat',blatt:'sonne',danebenstehen:true,sperre:2,
-  gavan:0,kuh:true,karte:'tasche',haken:'tuch',veit:'ohne',pruefung:'hebel',patzer:{zeitung:[1]}}
+  gavan:0,kuh:true,karte:'tasche',haken:'tuch',veit:'ohne',pruefung:'hebel',patzer:{zeitung:[1],korporal:[0,2]},
+  hof1:'abend',hof2:'vortrag',hof3:'papier',kerze:0}
 ];
 const enden=new Set();
 

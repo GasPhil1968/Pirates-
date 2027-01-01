@@ -20,7 +20,7 @@ const ersatz={
 };
 /* Wer keine eigene Reihe in den alten Bildtafeln hat: kopf-<name> und figur-<name>. */
 const stimmen={k:'david',s:'selma',i:'irma',w:'emil',x:'else',z:'vermittlung',g:'sead',c:'bote',y:'vuksmann',q:'junge',o:'korporal',f:'bergleute'};
-const haltungen={david:3};
+const haltungen={david:3},frueher='figur-1937';
 const gibt=k=>Object.hasOwn(files,k);
 let gemalt='';
 /* Malt ein Bild auf ein Element der Bühne, notfalls seinen Vertreter. */
@@ -34,7 +34,7 @@ function male(e,k){
  st.transform=v?.spiegel?'scaleX(-1)':''
 }
 /* Ein Raum kann mehrere Bilder haben. Katas Küche ist am Morgen des 6. April eine andere. */
-const ansicht=r=>r==='saal'?saalBild():r==='kontor'&&f?.warned?'kontor-leer':r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
+const ansicht=r=>r==='saal'?saalBild():r==='kontor'&&f?.warned?'kontor-leer':r==='tischhof'&&f?.abend?'tischhof-abend':r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
 /* Tauscht nur das gemalte Bild samt den Kulissen davor. Wer im Raum steht, bleibt. */
 function kulisse(k){
  gemalt=k;male($('painting'),k);belebe(k);

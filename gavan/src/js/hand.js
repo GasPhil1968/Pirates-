@@ -19,18 +19,18 @@ const handbild={
 const zahlwort=['Kein','Ein','Zwei','Drei','Vier','Fünf'];
 /* Die übliche Auskunft bei einem Fehlschlag: wie viele, nicht welche. */
 const haltlos=(soll,finger)=>{const n=soll.filter((k,i)=>!!k!==!!finger[i]).length;return n?`${zahlwort[n]} Finger ${n>1?'finden':'findet'} keinen Halt.`:''};
-function stelleHand({titel,text='',relief=null,stand=[0,0,0,0,0],gelenk=null,ein='Einsetzen',pruefe}){
+function stelleHand({titel,text='',relief=null,haut=false,stand=[0,0,0,0,0],gelenk=null,ein='Einsetzen',pruefe}){
  const finger=[...stand],zeichen='relief-'+relief;let dreh=gelenk;
  cleanHand();mode='hand';sound('metal');
- const offen=gibt('hand-offen'),zu=gibt('hand-zu'),bild=k=>`background-image:url('${art(k)}');background-size:100% 100%`,blatt=offen?bild('hand-offen'):`background-image:url('${art('items')}');background-size:400% 400%;background-position:100% 0`;
+ const [ob,zb]=haut?['hand-jakov','hand-jakov-zu']:['hand-offen','hand-zu'],offen=gibt(ob),zu=gibt(zb),bild=k=>`background-image:url('${art(k)}');background-size:100% 100%`,blatt=offen?bild(ob):`background-image:url('${art('items')}');background-size:400% 400%;background-position:100% 0`;
  el('panel',`<div class="deck"><section class="handtisch" role="dialog" aria-label="${titel}"><button class="x" aria-label="Schließen">×</button>
-  <div class="handfeld"><div class="bronze"><i class="ballen" style="${blatt};clip-path:polygon(${handbild.ballen})"></i>${handbild.finger.map((f,i)=>`<i class="finger" data-i="${i}" style="${blatt};clip-path:polygon(${f.feld});transform-origin:${f.fuss[0]}% ${f.fuss[1]}%;--dreh:${f.dreh}deg"></i>`).join('')}</div>${offen?'':'<span class="fehltbild">Platzhalter · Bild „hand-offen“ fehlt noch</span>'}</div>
-  <div class="handwerk"><div class="eyebrow">Fund siebzehn</div><h2>${titel}</h2>${relief?`<div class="zeichen">${gibt(zeichen)?`<i style="background-image:url('${art(zeichen)}')"></i>`:`<i>Bild „${zeichen}“ fehlt noch</i>`}</div>`:''}<p class="lage" role="status">${text}</p>
+  <div class="handfeld"><div class="bronze${haut&&!offen?' haut':''}"><i class="ballen" style="${blatt};clip-path:polygon(${handbild.ballen})"></i>${handbild.finger.map((f,i)=>`<i class="finger" data-i="${i}" style="${blatt};clip-path:polygon(${f.feld});transform-origin:${f.fuss[0]}% ${f.fuss[1]}%;--dreh:${f.dreh}deg"></i>`).join('')}</div>${offen?'':'<span class="fehltbild">Platzhalter · Bild „${ob}“ fehlt noch</span>'}</div>
+  <div class="handwerk"><div class="eyebrow">${haut?'Zwei Stunden Sonne':'Fund siebzehn'}</div><h2>${titel}</h2>${relief?`<div class="zeichen">${gibt(zeichen)?`<i style="background-image:url('${art(zeichen)}')"></i>`:`<i>Bild „${zeichen}“ fehlt noch</i>`}</div>`:''}<p class="lage" role="status">${text}</p>
   <div class="fingerreihe">${fingerName.map((n,i)=>`<button data-finger="${i}"><b>${n}</b><small></small></button>`).join('')}</div>
   ${dreh===null?'':`<div class="gelenkreihe" role="radiogroup" aria-label="Handgelenk">${gelenkName.map((n,i)=>`<button data-gelenk="${i}" role="radio">${n}</button>`).join('')}</div>`}
   <div class="actions">${opt('handEin',ein)}${opt('handWeg','Zurück')}</div></div></section></div>`);
  const zeige=()=>{
-  all('.finger').forEach((e,i)=>{e.classList.toggle('krumm',!!finger[i]);if(zu)e.style.backgroundImage=`url("${art(finger[i]?'hand-zu':'hand-offen')}")`});
+  all('.finger').forEach((e,i)=>{e.classList.toggle('krumm',!!finger[i]);if(zu)e.style.backgroundImage=`url("${art(finger[i]?zb:ob)}")`});
   all('[data-finger]').forEach((b,i)=>{b.classList.toggle('krumm',!!finger[i]);b.setAttribute('aria-pressed',String(!!finger[i]));b.lastElementChild.textContent=finger[i]?'krumm':'gestreckt'});
   all('[data-gelenk]').forEach((b,i)=>{b.classList.toggle('active',i===dreh);b.setAttribute('aria-checked',String(i===dreh))});
   if(dreh!==null)one('.bronze').dataset.dreh=dreh

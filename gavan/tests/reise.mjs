@@ -14,8 +14,8 @@ const browser=await chromium.launch({args:['--mute-audio']});
 async function fenster(name,groesse,extra={}){
  const sp=await Spieler.starte(browser,{url,faktor:1,touch:true,groesse,name,speicher:{'gavan41-v5-prefs':JSON.stringify({mute:true,motion:true,fast:true,gelernt:true,...extra})}}),p=sp.page;
  await p.waitForFunction(()=>mode==='film'||mode==='home');await p.evaluate(()=>skipMovie?.());await p.waitForFunction(()=>mode==='home');
- // Die Karte gehört zum Kapitelanfang. Hier läuft er wirklich ab.
- const los=async n=>{await p.evaluate(n=>{f={apology:'ester'};s={ch:n-1,flags:f,bag:[],notes:[],asked:{},room:'museum',x:50,dir:1};window.begonnen=performance.now();startChapter(+n).catch(e=>console.error(e))},n);await p.waitForSelector('.reisekarte',{state:'attached'})};
+ // Die Karte gehört zum Kapitelanfang, in den drei Höfen auch zu jeder Nacht. Hier läuft sie wirklich ab.
+ const los=async n=>{await p.evaluate(n=>{f={apology:'ester'};s={ch:n-1,flags:f,bag:[],notes:[],asked:{},room:'museum',x:50,dir:1};window.begonnen=performance.now();(typeof n==='number'?startChapter(n):reise(n).then(()=>{mode='busy';place(s.room='museum',50,1)})).catch(e=>console.error(e))},n);await p.waitForSelector('.reisekarte',{state:'attached'})};
  const stand=()=>p.evaluate(()=>({mode,karte:!!document.querySelector('.reisekarte'),da:!!document.querySelector('.reisekarte.da'),neu:[...document.querySelectorAll('.reisekarte .neu')].map(e=>+parseFloat(getComputedStyle(e).strokeDashoffset).toFixed(3)),titel:document.querySelector('#movie .kapitel')?.innerText.replace(/\s+/g,' ')||''}));
  const tipp=async()=>{const [x,y]=await p.evaluate(()=>{const r=stage.getBoundingClientRect();return [r.left+r.width*.5,r.top+r.height*.6]});await p.touchscreen.tap(x,y)};
  return {sp,p,los,stand,tipp,name}
@@ -43,7 +43,7 @@ async function still(extra,name){
 /* Jeder Name im Bild, nicht unter Titel, Satz oder Knopf. Der Weg liegt ganz im Bild. */
 async function lesbar(name,groesse){
  const {sp,p,los,tipp}=await fenster(name,groesse);
- for(const n of [2,3,4,5,6,7]){
+ for(const n of [2,3,4,5,6,7,8,'hof2','hof3','irr1','irr2']){
   await los(n);await p.waitForTimeout(420);await tipp();await p.waitForTimeout(750);
   const r=await p.evaluate(()=>{
    const eck=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.right,r.bottom]},schneidet=(a,b)=>a[0]<b[2]&&a[2]>b[0]&&a[1]<b[3]&&a[3]>b[1];
