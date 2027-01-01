@@ -6,7 +6,7 @@ Object.assign(inventory,{achse37:[42,'Achsstift','Frisch gefettet. Ohne ihn ist 
 async function damals(){
  f.damals={bag:[...s.bag]};s.bag=[];
  await montage([clip('grabung','magic','Am Roten See  ·  Juli 1937','Vier Jahre früher.',4300)]);
- place('grabung',45,1);
+ place('grabung',pcX(470),1);
  await say('e|Jakov! Der Korb steht seit einer Stunde.','Der Winde fehlt die Achse.','e|Und wer hat sie herausgezogen?','Ich. Damit nachts keiner daran spielt.','e|Wo ist sie?','An einem sicheren Ort.','e|Du weißt es nicht mehr.','Ich taste mich heran.')
 }
 function grabungQuestion(){
@@ -35,7 +35,7 @@ function grabung(){
   place('grabung',pcX(780),1,true);
   await say('e|Unversehrt.','Und leicht empört.','e|Das war die Abmachung.')
  },()=>f.winde37?'Helles Holz, gerades Seil. Sie riecht noch nach Harz.':'Ganz neu. Nur in der Mitte ist ein Loch, durch das man das Tal sieht.','achse37');
- hot('korb',f.winde37?'Leerer Korb':'Korb mit Huhn',0,0,0,0,0,'Ansehen',()=>say(...(f.winde37?['Zwei Federn. Mehr ist vom ersten Fahrgast nicht geblieben.']:['Aus dem Stall da drüben. Zwei Dinar Leihgebühr für den halben Tag.','e|Es ist das einzige Mitglied der Grabung, das bezahlt wird.'])),'Geflochten, drei Ketten, Platz für zwei. Oder für ein Huhn mit Ansprüchen.');
+ hot('korb','Korb mit Huhn',0,0,0,0,0,'Ansehen',()=>say(...(spaet?['Vier Wochen zu zwei Dinar den halben Tag. Inzwischen hätten wir es kaufen können.']:f.winde37?['Seit der Fahrt steigt es nicht mehr aus. Die Leihgebühr läuft weiter.']:['Aus dem Stall da drüben. Zwei Dinar Leihgebühr für den halben Tag.','e|Es ist das einzige Mitglied der Grabung, das bezahlt wird.'])),'Geflochten, zwei Henkel. Der große kommt an die Winde, sobald das Huhn zufrieden ist.');
  hot('fries','Fries in der Mauer',0,0,0,0,0,'Abtasten',async()=>{
   if(f.mass37)return say('Eine Hand, sechs Finger. So steht es bei mir.');
   if(!f.winde37)return say('e|Erst der Korb. Dann die Kunst.');
@@ -48,9 +48,9 @@ function grabung(){
   await montage([clip('grabung','page','14. August 1937','Vier Wochen später. Zweiunddreißig Platten, eine Nacht im Regen, ein Bogen aus Wien.',5200)]);
   place('grabung',pcX(430),-1,true);
   await say('e|Die Fahne ist da. Sie liegt im Zelt, der Postbote wartet bis sechs.','Ich sehe sie durch.','e|Und ich hole die letzte Platte. Das Licht ist gerade höflich.')
- },'Eine gehobene Hand, so groß wie meine. Zwei Finger sind eingeschlagen.');
+ },'Zwischen den Wellen eine gehobene Hand, so groß wie meine. Zwei Finger sind eingeschlagen.');
  hot('zelt','Zelt',0,0,0,0,0,spaet?'Hineingehen':'Ansehen',()=>spaet?bogen():say('Ein Tisch, drei Pinsel, eine Kiste mit Glas. Die Kiste hat das bessere Bett.'),()=>spaet?'Auf dem Tisch liegt ein Bogen mit breitem Rand.':'Das Sonnensegel gehört dem Institut. Der Schatten gehört Ester.');
- hot('schnitt','Grabungsschnitt',0,0,0,0,0,'Ansehen',()=>say('Vier Pflöcke, eine Schnur, ein Loch. Im Bericht klingt es besser.'),'Abgesteckt auf den Zentimeter. Die Hühner halten sich nicht daran.');
+ hot('schnitt','Grabungsschnitt',0,0,0,0,0,'Ansehen',()=>say('Zwölf Pflöcke, viel Schnur, ein Loch. Im Bericht klingt es besser.'),'Abgesteckt auf den Zentimeter. Die Hühner halten sich nicht daran.');
  npc('e',()=>say(...(spaet?['e|Ist sie gut geworden?','Ich habe sie noch nicht aufgeschlagen.','e|Ich meine, mein Name. Meistens schreiben sie ihn mit k.']
   :f.winde37?['e|Ich brauche einen Maßstab. Einen, der nicht umfällt.','Ich habe ein Maßband.','e|Du hast eine Hand. Die Leute wissen, wie groß eine Hand ist.']
   :['e|Das Huhn wartet. Ich habe ihm gesagt, dass du Akademiker bist.','Und?','e|Es hat sich hingesetzt.'])),'Vier Jahre jünger. Sie misst das Licht mit dem Daumen.')

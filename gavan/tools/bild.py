@@ -7,6 +7,7 @@ kopf-*   quadratisch, 512 × 512
 figur-*  grüner oder magentafarbener Grund wird entfernt, jede Haltung bekommt ein Feld
          von 384 × 512, Scheitel der ersten Haltung bei 10, Sohlen bei 500
          (figur-pferd: Felder von 640 × 512, beide Haltungen an den Hufen ausgerichtet)
+karte    2576 × 1449, denn die Reisekarte zeigt in den Nächten nur ein Viertel davon
 sonst    Raum, 1672 × 941
 Das Ergebnis liegt danach in src/assets/<Name>.webp. Braucht Pillow und NumPy."""
 import sys
@@ -119,7 +120,7 @@ def main():
         # Ein Hundertstel rundum fällt weg: dort malt der Generator manchmal eine dunkle Leiste.
         neu = ImageOps.fit(bild.convert('RGB'), (512, 512), Image.LANCZOS, bleed=.01)
     else:
-        neu = ImageOps.fit(bild.convert('RGB'), (1672, 941), Image.LANCZOS)
+        neu = ImageOps.fit(bild.convert('RGB'), (2576, 1449) if name == 'karte' else (1672, 941), Image.LANCZOS)
     ziel = ZIEL / f'{name}.webp'
     neu.save(ziel, quality=88, method=6, alpha_quality=95)
     print(f'{name}: {bild.width}×{bild.height} → {neu.width}×{neu.height}, {ziel.stat().st_size // 1024} KB')

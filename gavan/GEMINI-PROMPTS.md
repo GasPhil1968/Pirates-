@@ -7,6 +7,8 @@ Ein Startprompt und 83 Aufträge, einer für jedes Bild aus [ASSETS_TODO.md](ASS
 3. Gehe Auftrag für Auftrag durch: Vorlagen anhängen, Text kopieren, abschicken. Immer nur ein Auftrag je Nachricht.
 4. Speichere jedes Bild unter dem Namen des Auftrags.
 
+Was schon gemalt und eingebaut ist, steht [am Ende](#erledigt).
+
 Halte dich innerhalb einer Gruppe an die Reihenfolge, denn manche Aufträge brauchen ein Bild, das gerade erst entstanden ist. Grüne und magentafarbene Hintergründe sind Absicht. Sie werden beim Einbauen entfernt.
 
 Ein Bild aus Gemini passt noch nicht ohne Weiteres ins Spiel: Köpfe, Räume und Karten müssen auf Maß gebracht werden, Figuren in Felder geteilt, Überlagerungen aus dem geänderten Bild herausgelöst. Maße und Namen stehen in [ASSETS_TODO.md](ASSETS_TODO.md).
@@ -35,180 +37,6 @@ Keine Schrift, keine Buchstaben, keine Zahlen. Keine Fahnen, keine politischen o
 Bestätige in einem Satz, dass du bereit bist. Male noch nichts.
 ```
 
-## A · Köpfe
-
-**Stilbilder:** [`cast`](src/assets/cast.webp), [`townFaces`](src/assets/townFaces.webp), [`faces`](src/assets/faces.webp)
-
-### 1 · kopf-david
-
-```text
-KOPF. David, 17 Jahre, Esters Vetter. Schmales Gesicht, dunkle Locken, mit zu viel Pomade nach hinten gekämmt, eine löst sich. Offener, leicht spöttischer Ausdruck. Er sieht der Frau mit den dunklen Locken und der grünblauen Jacke auf dem Stilbild ähnlich, man erkennt die Familie. Helles Hemd ohne Kragen, graue Strickweste, eine Blechpfeife an einer Schnur um den Hals.
-```
-
-### 2 · kopf-selma
-
-```text
-KOPF. Selma, Mitte fünfzig, aus Graz. Runde Brille, graues Haar unter einem blauen Kopftuch, grauer Wollmantel. Sie hört gerade jemandem aufmerksam zu.
-```
-
-### 3 · kopf-irma
-
-**Anhängen:** fertiges Bild `kopf-selma`
-
-```text
-KOPF. Irma, Ende fünfzig, die ältere Schwester der Frau auf dem angehängten Bild. Dieselbe Nase, derselbe graue Wollmantel, aber ein weinrotes Kopftuch und keine Brille. Ihr Mund ist kurz vor dem Sprechen.
-```
-
-### 4 · kopf-emil
-
-```text
-KOPF. Emil, Anfang sechzig, Uhrmacher aus Wien. Rundes Gesicht, weiße Bartstoppeln, dunkler Filzhut, dunkler Anzug, das weiße Hemd bis oben zugeknöpft, keine Krawatte. Eine Uhrmacherlupe hängt ihm an einer Schnur um den Hals. Besorgter, genauer Blick.
-```
-
-### 5 · kopf-else
-
-```text
-KOPF. Else, sechzig, aus Wien. Weißes Haar zum Knoten gesteckt, dunkelblaues Kleid mit kleinem weißem Kragen, ein einzelner Wohnungsschlüssel an einem Band um den Hals. Ruhiger, klarer Blick.
-```
-
-### 6 · kopf-sead
-
-```text
-KOPF. Sead, 16 Jahre, Sohn eines Fuhrmanns aus Mostar. Flache Schirmmütze wie die des älteren Mannes mit den Hosenträgern auf dem Stilbild, aber zu groß für ihn. Blaue Arbeitsjacke. Motoröl auf den Wangen, zu gleichmäßig, er hat es sich selbst hingeschmiert. Er will älter wirken, als er ist.
-```
-
-### 7 · kopf-bote
-
-```text
-KOPF. Ein Bote, Mitte dreißig. Auffallend schöner heller Filzhut, leichter heller Mantel, tadellos gebügelt. Ein höfliches, glatt rasiertes Gesicht, das man sofort wieder vergisst.
-```
-
-### 8 · kopf-vuksmann
-
-```text
-KOPF. Ein unauffälliger Beamter in Zivil, Mitte vierzig. Brauner, abgetragener Anzug, schmale Krawatte, müde Augen, schütteres Haar. Man bemerkt ihn erst beim zweiten Hinsehen.
-```
-
-### 9 · kopf-junge
-
-```text
-KOPF. Ein Bauernjunge, zehn Jahre, aus den Bergen. Kurz geschorenes Haar, viel zu große Männerweste über einem groben Leinenhemd, Strohhalme am Ärmel. Ernst und wachsam.
-```
-
-### 10 · kopf-korporal
-
-**Von dir:** Ein Foto einer jugoslawischen Heeresuniform um 1941. Ich habe für Farbe und Schnitt keinen Beleg gefunden, deshalb nicht ohne Foto malen.
-
-```text
-KOPF. Ein Korporal des jugoslawischen Heeres, um die vierzig. Müde, unrasiert, freundlich. Farbe und Schnitt der Uniform wie auf dem angehängten Foto, aber getragen und staubig. Abzeichen nur als unscharfe Farbflecken. Das Gesicht ist frei erfunden und nicht das vom Foto.
-```
-
-### 11 · kopf-bergleute
-
-```text
-KOPF, hier mit zwei Personen. Zwei Bergleute, der vordere Mitte vierzig, der hintere Anfang dreißig und halb verdeckt. Staubige Arbeitsjacken, Helme mit Karbidlampen. Der Vordere hält eine gefaltete Zeitung, ihre Schrift ist nur als graue Striche zu sehen. Beide schauen skeptisch.
-```
-
-## B · Figuren
-
-**Stilbilder:** [`townSprites`](src/assets/townSprites.webp), [`npcs`](src/assets/npcs.webp), [`couple`](src/assets/couple.webp)
-
-### 12 · figur-david
-
-**Anhängen:** fertiges Bild `kopf-david`
-
-```text
-FIGUREN, drei Haltungen. David vom angehängten Kopfbild, 17 Jahre, ganze Figur. Hemdsärmel gerollt, graue Strickweste, Hose etwas zu kurz, nur ein Schuh am Fuß. 1: Er steht auf dem Socken und hält den anderen Schuh in der Hand. 2: Er spricht, die freie Hand erhoben. 3: Er sitzt am Boden. Der Knöchel ohne Schuh ist verbunden, der Schuh steht neben ihm. Hintergrund: reines Grün #00FF00.
-```
-
-### 13 · figur-selma
-
-**Anhängen:** fertiges Bild `kopf-selma`
-
-```text
-FIGUREN, drei Haltungen. Selma vom angehängten Kopfbild, ganze Figur. Blaues Kopftuch, runde Brille, grauer Wollmantel, feste Schuhe, eine Reisetasche. 1: Sie steht. 2: Sie spricht, eine Hand offen nach vorn. 3: Sie sitzt am Boden, die Tasche neben sich. Hintergrund: reines Grün #00FF00.
-```
-
-### 14 · figur-irma
-
-**Anhängen:** fertiges Bild `kopf-irma`
-
-```text
-FIGUREN, drei Haltungen. Irma vom angehängten Kopfbild, ganze Figur. Weinrotes Kopftuch, keine Brille, grauer Wollmantel, hier ganz zugeknöpft, feste Schuhe. Ihre Tasche ist groß, hoch und fast schwarz, mit zwei Riemen und Schnallen, prall gefüllt, oben schauen vergilbte Notenblätter heraus. 1: Sie steht und drückt die Tasche mit beiden Armen vor den Bauch. 2: Sie spricht, die Tasche unter den einen Arm geklemmt, die andere Hand mit erhobenem Zeigefinger. 3: Sie sitzt am Boden, die Beine seitlich untergeschlagen, die Tasche auf dem Schoß, beide Arme darum. Hintergrund: reines Grün #00FF00.
-```
-
-### 15 · figur-emil
-
-**Anhängen:** fertiges Bild `kopf-emil`
-
-```text
-FIGUREN, drei Haltungen. Emil vom angehängten Kopfbild, ganze Figur, rundlich. Dunkler Anzug, Filzhut, in der Hand eine aufgeklappte Taschenuhr. 1: Er steht und sieht auf die Uhr. 2: Er spricht, die Uhr in der einen, die andere Hand erhoben. 3: Er sitzt am Boden, die Beine angezogen. Hintergrund: reines Grün #00FF00.
-```
-
-### 16 · figur-else
-
-**Anhängen:** fertiges Bild `kopf-else`
-
-```text
-FIGUREN, drei Haltungen. Else vom angehängten Kopfbild, ganze Figur. Dunkelblaues Kleid mit kleinem weißem Kragen, dunkler Mantel offen darüber, Halbschuhe. Sie hält den Schlüssel an ihrem Band. 1: Sie steht. 2: Sie spricht, eine Hand leicht erhoben. 3: Sie sitzt am Boden, die Beine zur Seite gelegt. Hintergrund: reines Grün #00FF00.
-```
-
-### 17 · figur-sead
-
-**Anhängen:** fertiges Bild `kopf-sead`
-
-```text
-FIGUREN, zwei Haltungen. Sead vom angehängten Kopfbild, 16 Jahre, ganze Figur, schlaksig. Blaue Arbeitsjacke mit umgeschlagenen Ärmeln, zu große Mütze, derbe Schuhe. In beiden Haltungen sitzt er, als säße er auf einer niedrigen Mauer, die Mauer selbst ist nicht zu sehen. 1: Er sitzt und lässt die Beine hängen. 2: Er sitzt genauso und spricht, eine Hand in der Luft. Hintergrund: reines Grün #00FF00.
-```
-
-### 18 · figur-bote
-
-**Anhängen:** fertiges Bild `kopf-bote`
-
-```text
-FIGUREN, drei Haltungen. Der Bote vom angehängten Kopfbild, ganze Figur, schlank. Heller Hut, leichter heller Mantel, gebügelte Hose, geputzte Schuhe. 1: Er steht, eine gefaltete Zeitung unter dem Arm. 2: Er spricht höflich, eine Hand geöffnet. 3: Er sitzt, als säße er auf einem Stuhl, der Stuhl ist nicht zu sehen. Hintergrund: reines Grün #00FF00.
-```
-
-### 19 · figur-vuksmann
-
-**Anhängen:** fertiges Bild `kopf-vuksmann`
-
-```text
-FIGUREN, zwei Haltungen. Der Mann vom angehängten Kopfbild, ganze Figur. Brauner Anzug, an den Ellbogen blank. In beiden Haltungen sitzt er, als säße er auf einem Stuhl, der Stuhl ist nicht zu sehen. 1: Er liest eine aufgeschlagene Zeitung, ihre Schrift ist nur als graue Striche zu sehen. 2: Die Zeitung ist gesenkt, er sieht auf und spricht. Hintergrund: reines Grün #00FF00.
-```
-
-### 20 · figur-junge
-
-**Anhängen:** fertiges Bild `kopf-junge`
-
-```text
-FIGUREN, zwei Haltungen. Der Junge vom angehängten Kopfbild, zehn Jahre, ganze Figur. Eine Männerweste, die ihm bis an die Knie reicht, grobe Hose, Opanken. 1: Er steht und hält ein Pferdehalfter aus Leder in beiden Händen. 2: Er spricht, das Halfter in einer Hand. Hintergrund: reines Grün #00FF00.
-```
-
-### 21 · figur-korporal
-
-**Anhängen:** fertiges Bild `kopf-korporal`
-
-**Von dir:** Dasselbe Uniformfoto wie beim Kopf.
-
-```text
-FIGUREN, zwei Haltungen. Der Korporal vom angehängten Kopfbild, ganze Figur. Uniform wie auf dem Foto, getragen und staubig, Abzeichen nur als unscharfe Farbflecken, keine Waffe. 1: Er steht mit Notizbuch und Bleistift. 2: Er spricht, das Notizbuch gesenkt. Hintergrund: reines Grün #00FF00.
-```
-
-### 22 · figur-pferd
-
-```text
-FIGUREN, hier ein Tier in zwei Haltungen. Ein kleines, kräftiges Bergpferd, dunkelbraun, mit dichtem Winterfell und Lederhalfter, ganz von der Seite, Kopf nach rechts. 1: Unruhig, den Kopf hoch, die Ohren angelegt. 2: Ruhig, den Kopf gesenkt, ein helles Tuch über den Augen. Hintergrund: reines Grün #00FF00.
-```
-
-### 23 · figur-1937
-
-**Anhängen:** [`faces`](src/assets/faces.webp), [`couple`](src/assets/couple.webp)
-
-```text
-FIGUREN, zwei Haltungen. Die Frau mit den dunklen Locken von den angehängten Bildern, aber vier Jahre jünger, im Sommer 1937. Helle Bluse, weinroter Rock, das Haar kürzer, ein Strohhut hängt ihr im Nacken. Sie trägt dieselbe Kamera. 1: Sie steht, die Kamera vor der Brust. 2: Sie fotografiert, die Kamera am Auge. Hintergrund: reines Grün #00FF00.
-```
-
 ## C · Sarajevo, Reise und Epilog
 
 **Stilbilder:** [`lab`](src/assets/lab.webp), [`kitchen`](src/assets/kitchen.webp), [`ruin`](src/assets/ruin.webp)
@@ -221,52 +49,12 @@ FIGUREN, zwei Haltungen. Die Frau mit den dunklen Locken von den angehängten Bi
 ÄNDERUNG am angehängten Archivraum. Statt der Regennacht ist es jetzt sechs Uhr früh im März. Hinter den nassen Scheiben liegt graublaue Dämmerung mit einem hellen Streifen über den Dächern. Kein Mond. Die Schreibtischlampe brennt noch. Auch der Gang rechts hinter der Tür wird etwas heller. Alle Möbel bleiben genau an ihrer Stelle.
 ```
 
-### 25 · saal
-
-**Anhängen:** [`museum`](src/assets/museum.webp), [Skizze](entwurf/skizzen/saal.png)
-
-```text
-ÄNDERUNG am angehängten Saal. Es ist ein Vortragsabend zur blauen Stunde, das Glasdach ist tiefblau, es regnet nicht. Im Saal ist es dunkel bis auf den Strahl des Projektors und eine kleine Lampe an einem Rednerpult neben der Leinwand. Die Leinwand ist ein leeres weißes Rechteck. Der Leuchttisch rechts ist mit einem Tuch zugedeckt. Vorn in der rechten unteren Bildhälfte stehen dicht besetzte Stuhlreihen, das Publikum sieht man nur von hinten: Hüte auf den Knien, ein Fes, zwei Zöpfe, ein kahler Kopf. Ganz rechts außen in der vordersten Bildebene sitzt ein blonder Mann im hellen Mantel. Der Gang links und der Streifen vor der Leinwand bleiben frei.
-```
-
 ### 26 · saal-halb
 
 **Anhängen:** fertiges Bild `saal`, fertiges Bild `saal-leer`
 
 ```text
 ÄNDERUNG am ersten angehängten Bild. Gut die Hälfte des Publikums ist gegangen. Alle Leute aus dem zweiten angehängten Bild sitzen noch auf denselben Plätzen, dazu etwa zwanzig andere aus dem ersten Bild, verstreut. Auch der blonde Mann im hellen Mantel rechts außen sitzt noch da. Die leeren Stühle sehen aus wie im zweiten Bild. Ändere sonst nichts, auch nicht den Bildausschnitt.
-```
-
-### 27 · saal-leer
-
-**Anhängen:** fertiges Bild `saal-halb`
-
-```text
-ÄNDERUNG am angehängten Bild. Nur noch zwölf Leute sitzen weit verstreut. Auch der blonde Mann im hellen Mantel rechts außen ist gegangen, sein Stuhl ist leer. Alle leeren Sitze sind hochgeklappt. Ändere sonst nichts, auch nicht den Bildausschnitt.
-```
-
-### 28 · bank
-
-**Anhängen:** [`faces`](src/assets/faces.webp), [`couple`](src/assets/couple.webp), [`station`](src/assets/station.webp), [Skizze](entwurf/skizzen/bank.png)
-
-```text
-Kein begehbarer RAUM, sondern eine nahe Ansicht, Querformat 16:9. Zwei Uhr nachts auf einem Bahnsteig. Zwei Menschen sitzen nebeneinander auf einer Holzbank, bis zu den Knien im Bild, frontal und auf ihrer Augenhöhe gesehen. Es sind die Frau und der Mann von den angehängten Bildern. Links sie, die Hände im Schoß, rechts er, vorgebeugt, die Unterarme auf den Knien. Zwischen ihnen steht eine Kameratasche, sie berühren sich nicht. Beide sehen geradeaus. Dahinter eine Mauer mit einem Fahrplankasten ohne Schrift, rechts eine Bahnhofsuhr, links im Dunkeln Gleise und ein Signal. Eine einzige Lampe über der Bank wirft einen warmen Lichtkegel, ringsum ist es fast schwarz. Keine Tränen, kein Lächeln. Farben: #0e1122 #24273f #4e3b4a #a8683a #f0b45e.
-```
-
-### 29 · bank-ester
-
-**Anhängen:** fertiges Bild `bank`
-
-```text
-ÄNDERUNG am angehängten Bild. Die Frau wendet den Kopf und sieht den Mann an. Er sieht vor sich auf den Boden. Körper, Hände, Bank und Licht bleiben gleich. Keine Berührung, keine Tränen, kein Lächeln.
-```
-
-### 30 · kitchen-morgen
-
-**Anhängen:** [`kitchen`](src/assets/kitchen.webp), [Skizze](entwurf/skizzen/kitchen-morgen.png)
-
-```text
-ÄNDERUNG an der angehängten Küche. Es ist sieben Uhr früh an einem grauen Aprilmorgen. Kaltes, flaches Licht kommt durch das Fenster, es gibt kaum Schatten und kein warmes Licht. Der Herd glimmt nur noch schwach. Auf dem Tisch steht sauberes Geschirr, das niemand benutzt hat. Neu sind ein kleines Radio mit Holzgehäuse auf der Fensterbank und ein Wandtelefon mit Kurbel links neben der Bogentür. Die Tür ist zu. Farben: #3c3f4e #6a6c7c #9aa0ab #7d5a4a #c9b39a.
 ```
 
 ### 31 · kitchen-offen
@@ -277,49 +65,9 @@ Kein begehbarer RAUM, sondern eine nahe Ansicht, Querformat 16:9. Zwei Uhr nacht
 ÄNDERUNG am angehängten Bild. Die Bogentür hinten steht jetzt weit offen. Dahinter liegt ein kurzer Flur mit einer Treppe, an seinem Ende eine offene Haustür. Draußen sieht man einen Hof mit Reifenspuren. Kaltes Morgenlicht fällt durch die Tür auf den Boden bis zum Tisch.
 ```
 
-### 32 · huelle
-
-**Anhängen:** [`items`](src/assets/items.webp), [Skizze](entwurf/skizzen/huelle.png)
-
-```text
-Kein begehbarer RAUM, sondern eine Nahaufnahme, Querformat 16:9, senkrecht von oben auf einen alten Holztisch. Darauf liegt leicht gedreht eine aufgeklappte Passhülle aus grauem Stoff, mit grünem Garn genäht. Statt eines Passes steckt eine Glasplatte darin, in schwarzes Papier eingeschlagen, mit einem leeren Papieretikett. Daneben ein paar Brotkrumen. Von rechts fällt ein Streifen kaltes Morgenlicht über den Tisch, die linke Hälfte liegt im Schatten. Farben: #2a2328 #5c5a60 #8f8d90 #3f6b4a #e6d3b0.
-```
-
-### 33 · karte
-
-**Anhängen:** [Lagebild](entwurf/skizzen/lage-karte.png)
-
-```text
-Kein begehbarer RAUM, sondern eine gemalte Landkarte, Querformat 16:9, senkrecht von oben. Ein gebrauchtes Blatt auf einem Tisch, es füllt das ganze Bild, einmal gefaltet, in einer Ecke ein Kaffeerand. Das angehängte Bild zeigt die richtige Lage von Küste, Inseln, Flüssen und Bergen. Übernimm genau diesen Verlauf, aber nicht die Malweise. Gemalt sind nur Gebirge, Flüsse und Meer, keine Grenzen, keine Straßen, keine Orte. Wo das Rechteck unten rechts eingezeichnet ist, liegt ein zweites, kleineres Blatt auf der Karte. Es zeigt einen Berghang aus der Nähe, mit einem kreisrunden See an der Stelle des Kreises. Warmes Lampenlicht von links oben. Farben: #3a2a20 #8c6a43 #c9a46b #e6cf9f #5e7f86.
-```
-
-### 34 · karte-sarajevo
-
-**Anhängen:** fertiges Bild `karte`, [Lagebild](entwurf/skizzen/lage-karte-sarajevo.png)
-
-```text
-Kein begehbarer RAUM, sondern ein gemalter Stadtplan, Querformat 16:9, senkrecht von oben. Dasselbe Papier und dieselbe Hand wie auf der angehängten Landkarte, nur näher, das Blatt füllt das ganze Bild. Die Lagezeichnung zeigt den Fluss, die Brücken als kurze Querstriche und einige Gassen. Übernimm genau diesen Verlauf, aber nicht die Malweise. Die kleinen Dächer der Stadt sind nur angedeutet, oben und unten steigen Hänge an.
-```
-
-### 35 · grabung
-
-**Anhängen:** [`ruin`](src/assets/ruin.webp), [Skizze](entwurf/skizzen/grabung.png)
-
-```text
-ÄNDERUNG an der angehängten Ruine. Es ist Juli 1937, vier Jahre früher, hoher Mittag mit harten, kurzen Schatten und flimmernder Luft. Säule, Mauer, Winde und Krater bleiben genau an ihrer Stelle. Die Winde ist neu, ihr Holz noch hell. Vor der Winde steht ein geflochtener Korb, darin sitzt ein Huhn. Links steht ein Sonnensegel mit Tisch, Pinseln und einer Holzkiste. Vorn links ist ein flacher Grabungsschnitt im Boden, mit Pflöcken und Schnüren abgesteckt. Das Gras ist niedergetreten, alles ist staubig. Farben: #8e95a9 #f7b897 #eea385 #6f7f4a #483b47.
-```
-
 ## D · Mostar, Split und die Nachtfahrt
 
 **Stilbilder:** [`lab`](src/assets/lab.webp), [`truck`](src/assets/truck.webp), [`quay`](src/assets/quay.webp)
-
-### 36 · kontor
-
-**Anhängen:** [`archive`](src/assets/archive.webp), [Skizze](entwurf/skizzen/kontor.png)
-
-```text
-RAUM. Das kleine, sehr aufgeräumte Büro einer Spedition in Mostar, später Nachmittag. Links ein eiserner Ofen und ein Fenster zum Hof. An der Rückwand eine eiserne Kopierpresse auf einem niedrigen Tisch, ein Regal mit Ordnern und eine Tür. Rechts vorn ein schwerer Schreibtisch mit Telefon, grüner Lampe und einer dampfenden Kaffeetasse. An der Wand ein Kalender ohne Zahlen. Dielenboden. Orange Abendsonne fällt von links durch das Fenster als langer Streifen über den Boden. Das angehängte Archiv zeigt, wie so ein Raum im Spiel aussieht. Farben: #1f2430 #4a3a34 #7a5238 #b5763f #d9b07a.
-```
 
 ### 37 · kontor-leer
 
@@ -414,46 +162,6 @@ GEGENSTAND, hier gerade und von vorn gesehen. Ein Stück abgebrochener Straße, 
 ## E · Die Höfe und der See
 
 **Stilbilder:** [`kitchen`](src/assets/kitchen.webp), [`lake`](src/assets/lake.webp), [`ruin`](src/assets/ruin.webp)
-
-### 48 · tischhof
-
-**Anhängen:** [Skizze](entwurf/skizzen/tischhof.png)
-
-```text
-RAUM. Eine verlassene Bauernstube in den Bergen in der letzten blauen Dämmerung. In der Mitte links ein Holztisch mit vier Tellern und vier Löffeln, als käme gleich jemand. Rechts ein kalter Herd aus Stein, darüber ein glattes, leeres Feld aus hellem Stein. Links ein kleines Fenster und eine Truhe mit einer Wolldecke. Hinten die geschlossene Haustür, daneben ein leerer Haken. Neben der Schwelle steckt ein frischer Holzpflock. Steinboden, sauber gefegt. Das einzige Licht kommt blau durch das Fenster. Farben: #161b33 #2f3558 #5b4a5e #8a6a55 #c98b57.
-```
-
-### 49 · tischhof-abend
-
-**Anhängen:** fertiges Bild `tischhof`
-
-```text
-ÄNDERUNG am angehängten Bild. Es ist ein Tag später, kurz vor Sonnenuntergang. Die Haustür steht offen. Tiefrote Sonne läuft flach über den Boden bis hinauf zu dem leeren Steinfeld über dem Herd. Alles andere bleibt dunkel und blau.
-```
-
-### 50 · tischhof-decke
-
-**Anhängen:** fertiges Bild `tischhof`
-
-```text
-ÄNDERUNG am angehängten Bild. Die Wolldecke von der Truhe hängt jetzt mit Wäscheklammern vor dem kleinen Fenster links und verdeckt es ganz. Ändere sonst nichts, auch nicht das Licht im Raum.
-```
-
-### 51 · pferdehof
-
-**Anhängen:** fertiges Bild `tischhof`, [Skizze](entwurf/skizzen/pferdehof.png)
-
-```text
-RAUM. Eine kleine Bauernstube, die jemand zum Stall gemacht hat, am Tag. Gebaut wie die Stube auf dem angehängten Bild, aber ein anderes Haus. Stroh auf dem Steinboden, links eine Bank, ganz rechts eine Krippe. Das Fenster links ist mit einem Sack verhängt. Hinten links von der Mitte die Haustür, im Steinbalken darüber ein leeres, glattes Feld. Rechts von der Tür bleibt viel freier Platz für ein Pferd, das Pferd selbst ist nicht zu sehen. Neben der Schwelle steckt ein frischer Holzpflock. Tageslicht kommt nur durch Ritzen und den Türspalt, als scharfe helle Streifen im Staub. Farben: #1d1a26 #4b3a38 #7c5b45 #b99468 #dfe3ea.
-```
-
-### 52 · pferdehof-offen
-
-**Anhängen:** fertiges Bild `pferdehof`
-
-```text
-ÄNDERUNG am angehängten Bild. Die Haustür steht weit offen, der Türflügel ist nach innen an die Wand geklappt. Draußen ist blendend heller Tag, man sieht einen hellen Kiesweg und einen kahlen Hang. Das Licht fällt als breiter Streifen durch die Tür auf den Boden. Niemand ist zu sehen. Ändere sonst nichts.
-```
 
 ### 53 · grenzhof
 
@@ -696,3 +404,17 @@ GEGENSTAND. Ein abgegriffenes kleines Militärbuch mit dunklem Einband, ohne Sch
 ```text
 GEGENSTAND. Ein daumenlanges Stück Holzkohle mit grauer Bruchkante. Hintergrund: reines Grün #00FF00.
 ```
+
+## Erledigt
+
+38 von 83 Bildern sind gemalt und eingebaut.
+
+**A · Köpfe:** `kopf-david`, `kopf-selma`, `kopf-irma`, `kopf-emil`, `kopf-else`, `kopf-sead`, `kopf-bote`, `kopf-vuksmann`, `kopf-junge`, `kopf-korporal`, `kopf-bergleute`
+
+**B · Figuren:** `figur-david`, `figur-selma`, `figur-irma`, `figur-emil`, `figur-else`, `figur-sead`, `figur-bote`, `figur-vuksmann`, `figur-junge`, `figur-korporal`, `figur-pferd`, `figur-1937`
+
+**C · Sarajevo, Reise und Epilog:** `saal`, `saal-leer`, `bank`, `bank-ester`, `kitchen-morgen`, `huelle`, `karte`, `karte-sarajevo`, `grabung`
+
+**D · Mostar, Split und die Nachtfahrt:** `kontor`
+
+**E · Die Höfe und der See:** `tischhof`, `tischhof-abend`, `tischhof-decke`, `pferdehof`, `pferdehof-offen`

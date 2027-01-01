@@ -205,6 +205,12 @@
       motes(5,42.84,37.17,14.18,7.3,'#f5d686');
     }
 
+    // Juli 1937: Staub und Mücken, sonst steht die Luft
+    function grabung() {
+      birds(95.2,7.6,-53.34,3,'#4a5578',.9,29);
+      motes(7,40,34,30,30,'#f7e2ac');
+      wind(41,60,'#e0b56a',2);
+    }
     function prologue() {
       water(72,55.8,2.1,13.4,10,'rgba(255,215,146,.66)',.83);
       water(66.94,56.21,1.31,9.12,6,'rgba(250,203,146,.52)',.63);
@@ -219,7 +225,7 @@
       water(44.2,29.52,1.43,6.76,6,'rgba(247,217,154,.55)',.61);
       water(49,33.23,1.7,3.8,3,'rgba(244,210,140,.43)',.58);
     }
-    const scenes={saal,'saal-halb':saal,'saal-leer':saal,bank,museum,truck,lake,archive,kontor,'kontor-leer':kontor,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
+    const scenes={saal,'saal-halb':saal,'saal-leer':saal,bank,museum,truck,lake,archive,kontor,'kontor-leer':kontor,tischhof:hof,'tischhof-abend':hofabend,pferdehof:hof,quay,inn,kitchen,ruin,grabung,prologue,threshold,menu:lake,'kitchen-morgen':morgen,'kitchen-offen':morgen};
     if (Object.prototype.hasOwnProperty.call(scenes,id)) scenes[id]();
     layer.replaceChildren(air);
   };

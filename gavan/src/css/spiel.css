@@ -505,6 +505,8 @@ body{height:100vh;height:100dvh;isolation:isolate}
 #movie .tafel.unten{align-content:end;padding-bottom:3cqw;background:linear-gradient(transparent 62%,#090716cf 80%,#070819ed)}
 #movie .tafel.etikett{background:radial-gradient(ellipse at 62% 46%,transparent,#07060ecc 74%)}
 #movie .tafel.etikett>p:first-child{padding:1.5cqw 3cqw;border:.1cqw solid #8a7a62;background:#d9c7a4;color:#2b2320;font:1.75cqw/1.5 Georgia,serif;rotate:-1.2deg}
+#changes .aufschrift{position:absolute;left:50.6%;top:47.3%;width:18.8%;height:18.2%;display:grid;place-items:center;text-align:center}#changes .aufschrift p{margin:0;font:italic 1.62cqw/1.45 Georgia,serif;color:#2b2320;rotate:-.6deg}
+#movie .tafel.etikett.gemalt{align-content:end;padding-bottom:2.2cqw;background:radial-gradient(ellipse at 60% 55%,transparent 30%,#07060ed9 92%)}
 #movie .tafel .actions,#movie .tafel .endcredit{animation:appear 1.2s}
 #movie .tafel .endcredit{font:700 1.06cqw/1.35 Lato,Arial,sans-serif;letter-spacing:.13em;color:#d4ae85;margin-top:2.6cqw}
 .landkarte{position:absolute;inset:0;width:100%;height:100%}

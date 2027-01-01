@@ -172,6 +172,14 @@ const leben={
  'kitchen-morgen':[
   ['pendel',270,14,30,88,{a:.8,t:5.4}],
   ['pendel',298,14,30,76,{a:.9,t:4.9}]],
+ grabung:[
+  ['ast',90,-16,180,120,{a:1.3,um:'10% 20%',t:5.5}],
+  ['ast',200,-16,190,100,{a:1.1,um:'30% 0%',t:6.2}],
+  ['wasser',300,100,120,32,{d:1.4,t:4.8}],
+  ['wasser',880,172,76,46,{d:1.6,t:4.3}],
+  ['ast',760,326,210,90,{a:.7,um:'50% 100%',t:6.6}],
+  ['ast',524,62,82,46,{a:1,um:'50% 100%',t:5.7}],
+  ['boot',698,286,56,24,{a:1.2,d:.5,t:2.6}]],
  ruin:[
   ['zug',330,-8,310,56,{d:16,t:48}],
   ['zug',620,-8,350,60,{d:16,t:55}],
@@ -211,7 +219,7 @@ const leben={
   ['ast',90,-14,260,130,{a:.8,um:'0% 50%',t:5.6}],
   ['wasser',480,400,330,130,{d:2.4,t:3.8}]]
 };
-leben['kitchen-offen']=leben['kitchen-morgen'];leben['bank-ester']=leben.bank;leben['saal-leer']=leben['saal-halb']=leben.saal;leben['pferdehof-offen']=leben.pferdehof;leben.grabung=leben.ruin;
+leben['kitchen-offen']=leben['kitchen-morgen'];leben['bank-ester']=leben.bank;leben['saal-leer']=leben['saal-halb']=leben.saal;leben['pferdehof-offen']=leben.pferdehof;
 /* Ein Ausschnitt x, y, b, h aus einem Bild von B × H als Hintergrund eines Elements derselben Größe. */
 const ausschnitt=(B,H,x,y,b,h)=>`background-size:${B/b*100}% ${H/h*100}%;background-position:${x/(B-b)*100}% ${y/(H-h)*100}%;`;
 /* Legt die bewegten Ausschnitte auf das Gemälde k. Ein Platzhalter bekommt sie nur,

@@ -106,7 +106,9 @@ async function finale(){
   {text:p('Jakov schrieb noch viele Briefe an Fach elf. Keiner kam zurück.')}
  ]);
  mode='end';write('auto',read('schwelle'));scenePic('huelle');
- el('movie',`<section class="tafel etikett"><p>Glasplatte Nr. 3<br>Ester Altarac<br>Aufnahme J. Soldo<br>Nicht entwickelt</p></section>`);wipe();
+ // Die Aufschrift steht auf dem gemalten Etikett. Fehlt das Bild, hat sie ihr eigenes Papier.
+ const aufschrift='<p>Glasplatte Nr. 3<br>Ester Altarac<br>Aufnahme J. Soldo<br>Nicht entwickelt</p>',gemalt=gibt('huelle');
+ el('movie',`<section class="tafel etikett${gemalt?' gemalt':''}">${gemalt?'':aufschrift}</section>`);if(gemalt)el('changes',`<div class="aufschrift">${aufschrift}</div>`);wipe();
  const hier=$('movie').firstElementChild;
  setTimeout(()=>{if(hier.isConnected)sound('pfiffe')},1700);
  setTimeout(()=>{
