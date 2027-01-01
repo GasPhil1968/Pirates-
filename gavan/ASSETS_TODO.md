@@ -84,7 +84,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`ding-gelenkstift`](#gegenstände) | Gegenstände | 4 |  | nötig |
 | [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kohle` | Gegenstände | 5 |  | schöner mit |
 
-Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selma`, `kopf-irma`, `figur-irma`, `kopf-emil`, `figur-emil`, `kopf-else`, `figur-else`, `kopf-sead`, `figur-sead`.
+Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selma`, `kopf-irma`, `figur-irma`, `kopf-emil`, `figur-emil`, `kopf-else`, `figur-else`, `kopf-sead`, `figur-sead`, `kopf-bote`, `figur-bote`.
 
 Zusammen sind das 82 Dateien: 24 Hintergründe, 7 Zustände, 12 Überlagerungen und lose Bildteile, 7 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 

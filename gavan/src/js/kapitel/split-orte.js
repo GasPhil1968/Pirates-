@@ -19,7 +19,7 @@ function cafe(){
  hot('kasten','Schaukasten',0,0,0,0,0,'Ansehen',()=>f.allein?say(schaukasten(),'In der Ecke ein kleiner Kreidestrich. So unterschreibt sie sonst nie.'):say('Matrosen, ein Brautpaar und ein Hund mit Hut.','e|Der Hund hat als Einziger stillgehalten.'),()=>f.allein?'„Straßenphotographie. Heute geknipst, morgen gerahmt.“ Oben hängt ein Abzug, der noch feucht ist.':'„Straßenphotographie. Heute geknipst, morgen gerahmt.“');
  if(!f.cafe)hot('platz','Freier Tisch',0,0,0,0,0,'Hinsetzen',()=>f.offer?zweiZeitungen():say('Ich weiß noch nicht, auf wen ich hier warten würde.'),'Ein Stuhl mit dem Rücken zum Wasser. Von dort sieht man jeden Tisch.');
  npc('y',()=>say(...f.cafe?['y|Die Kleinanzeigen sind heute sehr schwer.','Haben Sie etwas gefunden?','y|Ich lese nur. Gekauft wird woanders.']:f.offer?['y|Hier ist besetzt.','Der Stuhl ist leer.','y|Der Stuhl schon.']:['y|Hier ist besetzt. Da drüben auch. Ich warte auf niemanden.']),()=>f.offer?'Vor ihm steht der dritte Kaffee. Den ersten beiden ist die Untertasse ausgegangen.':'Ein Mann mit einer Zeitung. Er blättert nie um.');
- if(roomActors.c)npc('c',()=>say('c|Man kennt sich?','Ich glaube nicht.','c|Dann hat man sich gewiss verwechselt.'),'Gebügelte Hose, ein Hut, der eine Nummer zu klein ist. Seine Zeitung ist dicker als die Nachrichten.');
+ if(roomActors.c)npc('c',()=>say('c|Man kennt sich?','Ich glaube nicht.','c|Dann hat man sich gewiss verwechselt.'),'Gebügelte Hose, ein Hut, der eine Nummer zu schön ist. Die Zeitung vor ihm ist dicker als die Nachrichten.');
  if(roomActors.e)npc('e',async()=>{
   if(!f.allein)return say(f.offer&&!f.cafe?'e|Setz dich. Und schau nicht hin. Schau auf das, was sie in der Hand haben.':'e|Ein Kaffee kostet hier so viel wie in Wien. Nur sitzt man näher am Dampfer.');
   return say(...[['e|Ein Bild, der Herr? Zwölf Dinar. Morgen ist es fertig.','Ich lächle nicht auf Bildern.','e|Das macht nichts. Ich knipse auch Möbel.','e|Die fertigen hängen drüben im Kasten. Es lohnt sich, hinzusehen.'],['e|Der Herr kommt wieder. Dann hat er sich die Bilder angesehen.']][s.asked['cafe.e']?1:0]),s.asked['cafe.e']=true
@@ -30,7 +30,7 @@ async function zweiZeitungen(){
  Musik.still();
  const erst=!f.zusehen;f.zusehen=true;
  if(erst)await say('0|Am Nebentisch sitzen zwei Herren. Sie kennen sich nicht, und das sehr sorgfältig.','y|Ist hier noch frei?','c|Man sitzt ja schon.');
- await say('0|Der mit dem engen Hut legt seine Zeitung ab. Der Tisch wackelt.','0|Der andere legt seine daneben. Der Tisch wackelt nicht.','c|Man liest ja überall dasselbe.','y|Am Samstag steht wenigstens das Wetter drin.','0|Der Bote steht auf, nimmt eine Zeitung und klemmt sie unter den Arm. Sie knickt sofort ab.');
+ await say('0|Der mit dem schönen Hut legt seine Zeitung ab. Der Tisch wackelt.','0|Der andere legt seine daneben. Der Tisch wackelt nicht.','c|Man liest ja überall dasselbe.','y|Am Samstag steht wenigstens das Wetter drin.','0|Der Bote steht auf, nimmt eine Zeitung und klemmt sie unter den Arm. Sie knickt sofort ab.');
  const a=await ask(f.allein?'0':'e',f.allein?'Zwei Zeitungen, und jeder hat jetzt die vom anderen.':'Was hast du gesehen?','Sie haben nur ihre Zeitungen verwechselt.','Vuks Mann hat dem Boten etwas gegeben.','Der Bote hat Vuks Mann etwas gegeben.');
  if(a<2){
   await say(...a?je(['e|Dann wäre seine jetzt die schwere.'],['Dann wäre seine jetzt die schwere. Sie ist aber abgeknickt.']):je(['e|Beide im selben Augenblick? So höflich ist man hier nicht.'],['Beide im selben Augenblick? So höflich ist man hier nicht.']),'0|Der Bote kommt zurück. Er hat seinen Schirm vergessen. Die Zeitungen liegen wieder nebeneinander.','y|Man verwechselt das so leicht.');
@@ -54,7 +54,7 @@ const hinweis=()=>[
 ][spur()];
 async function erwischt(...zeilen){
  f.fehltritte=(f.fehltritte||0)+1;
- await say(...zeilen,'0|Der Bote geht zur nächsten Bank. Er setzt sich und schlägt die Beine übereinander.','c|Man hat ja Zeit.',hinweis(),'0|Nach einer Weile steht er auf und geht noch einmal an dieselbe Stelle.')
+ await say(...zeilen,'0|Der Bote geht zur nächsten Bank. Er setzt sich und legt die Hände auf die Knie.','c|Man hat ja Zeit.',hinweis(),'0|Nach einer Weile steht er auf und geht noch einmal an dieselbe Stelle.')
 }
 async function weiterAuf(n,raum,x,...zeilen){
  f.spur=n;sound('cloth');await say(...zeilen);
@@ -63,14 +63,14 @@ async function weiterAuf(n,raum,x,...zeilen){
 }
 async function folgen(){
  if(spur()>1)return go('riva2',50,1);
- if(!f.spurAuf){f.spurAuf=true;await say('0|Vuks Mann kommt aus der Pension und gibt dem Boten einen dicken Umschlag. Der Bote wiegt ihn in der Hand und geht los. Nicht schnell.','Jetzt will ich wissen, wem er ihn bringt.',...je(['e|Dann bleib hinter ihm. Aber nicht dort, wo man hinter jemandem bleibt.'],['Hinter ihm bleiben. Aber nicht dort, wo man hinter jemandem bleibt.']));note('Der Bote trägt den falschen Brief über die Riva. Wir müssen wissen, wem er ihn gibt, und er darf uns nicht sehen.')}
+ if(!f.spurAuf){f.spurAuf=true;await say('0|Vuks Mann kommt aus der Pension und gibt dem Boten einen dicken Umschlag. Der Bote wiegt ihn in der Hand, schiebt ihn in den Mantel und geht los. Nicht schnell.','Jetzt will ich wissen, wem er ihn bringt.',...je(['e|Dann bleib hinter ihm. Aber nicht dort, wo man hinter jemandem bleibt.'],['Hinter ihm bleiben. Aber nicht dort, wo man hinter jemandem bleibt.']));note('Der Bote trägt den falschen Brief über die Riva. Wir müssen wissen, wem er ihn gibt, und er darf uns nicht sehen.')}
  return go('riva1',58,-1)
 }
 function riva(){
  const eins=s.room==='riva1',n=spur();
  hot('zurueck','Zurück zur Pension',0,0,0,0,0,'Gehen',()=>go('quay',40,-1),'Dort hinten hängt das goldene Bett.');
  if(eins){
-  hot('stand','Zeitungsstand',0,0,0,0,0,'Dahinterstellen',()=>n?erwischt('Hier war ich eben schon. Er auch.'):weiterAuf(1,'',0,'Von hier sehe ich ihn schräg von der Seite. Im Glas steht nur der Stand.','0|Der Bote rückt seinen Hut zurecht. Dann geht er zur Anlegestelle.',...je(['e|Der Hut ist ihm zu klein, seit er ihn hat.'],[])),'Ein Kiosk mit Zeitungen bis zum Dach. Er steht schräg hinter dem Schaufenster.');
+  hot('stand','Zeitungsstand',0,0,0,0,0,'Dahinterstellen',()=>n?erwischt('Hier war ich eben schon. Er auch.'):weiterAuf(1,'',0,'Von hier sehe ich ihn schräg von der Seite. Im Glas steht nur der Stand.','0|Der Bote rückt seinen Hut zurecht. Dann geht er zur Anlegestelle.',...je(['e|Den Hut hat ihm ein anderer bezahlt.'],[])),'Ein Kiosk mit Zeitungen bis zum Dach. Er steht schräg hinter dem Schaufenster.');
   hot('laterne','Laterne',0,0,0,0,0,'Dahinterstellen',()=>{
    if(f.allein&&!s.asked['kreide'+n]){s.asked['kreide'+n]=true;return say(n?'Ein Kreidestrich. Darunter viele kleine Striche nebeneinander, die alle in dieselbe Richtung laufen.':'Ein Kreidestrich. Darunter ein Viereck mit Zeilen darin. Wie eine Zeitung.')}
    return erwischt('Die Laterne ist schmaler als ich.')
@@ -88,7 +88,7 @@ function riva(){
   if(n<3)hot('weiter','An ihm vorbei',0,0,0,0,0,'Weitergehen',()=>weiterAuf(3,'',0,'0|Der Schuhputzer hat erst einen Schuh fertig. Ich gehe vorbei, ohne den Schritt zu ändern.','c|Den anderen auch. Man will ja nicht auffallen.','Wer vor ihm ist, verfolgt ihn nicht.','0|Zehn Minuten später kommt er mit zwei glänzenden Schuhen an mir vorbei. Zur Kirche.'),'Der Kai geht hinter dem Schuhputzer einfach weiter.');
   hot('tuer','Kirchentür',0,0,0,0,0,'Hineingehen',()=>n<3?erwischt('Um diese Zeit will nur einer in die Kirche. Und der lässt sich gerade die Schuhe putzen.'):erwischt('0|Er hält mir die Tür auf.','c|Man geht doch hinein?','Ich … habe den Hut vergessen.','c|Den nimmt man ab.'),()=>n<3?'Ein Seiteneingang mit drei Stufen.':'Der Bote steht auf der Stufe und hält die Tür auf. Er hat Zeit.')
  }
- npc('c',()=>erwischt('c|Man verwechselt mich oft.'),()=>['Er betrachtet seinen Hut im Schaufenster. Sehr lange für so einen Hut.','Er steht am Steg und zählt mit den Lippen mit.','Er sitzt beim Schuhputzer und sieht die Riva hinauf. Den Umschlag hat er auf den Knien.','Er hält die Tür auf und sieht jedem ins Gesicht.'][n]);
+ npc('c',()=>erwischt('c|Man verwechselt mich oft.'),()=>['Er betrachtet seinen Hut im Schaufenster. Sehr lange, auch für so einen Hut.','Er steht am Steg und zählt mit den Lippen mit.','Er sitzt beim Schuhputzer und sieht die Riva hinauf. Der Umschlag beult ihm den Mantel aus.','Er hält die Tür auf und sieht jedem ins Gesicht.'][n]);
  if(roomActors.e)npc('e',()=>n>2?inDerKirche():say(hinweis()),'Sie hat die Kamera unter dem Mantel. Man sieht nur, dass sie friert.')
 }
 async function inDerKirche(){
