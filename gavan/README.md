@@ -4,6 +4,7 @@ Point-and-Click-Adventure, FG Arkada. Deutsch, Querformat, PC, Mac und Tablet.
 Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielbar.
 
 - [CHANGELOG.md](CHANGELOG.md): was sich seit V4 geändert hat
+- [OBERFLAECHE.md](OBERFLAECHE.md): Hauptmenü, Intro und Rätsel-Screens, warum sie so aussehen und wo ihr Code steht
 - [DESIGN.md](DESIGN.md): Entwurf für die Phasen 3 bis 6, Stimmenblatt und historische Belege
 - [ASSETS_TODO.md](ASSETS_TODO.md): Aufträge für die fehlenden Bilder
 - [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md): dieselben Aufträge als fertige Prompts

@@ -218,7 +218,7 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 - **Je nach Ort eine andere Wand:** heller Stein am See, Metall am Beschlag, Projektorlicht im Saal, Himmel bei der Grabung.
 - **Der Steintisch** ist der gemalte Tisch aus Gavans Sommerhof, nah herangeholt (`sommerhof-tisch.webp`). Die Mulden im Bild sind die Knöpfe.
 - **Die Waage** hängt am Seil, die sechs Leute stehen daneben ohne Kästen.
-- **Sitzt die Hand,** sinkt sie in den Stein, bevor es weitergeht. Ein Fehlversuch ruckt kurz. Mit „Ruhige Bilder“ entfällt beides.
+- **Sitzt die Hand,** sinkt sie in den Stein, bevor es weitergeht. Ein Fehlversuch ruckt kurz. Ohne „Atmosphäre und Animationen“ entfällt beides.
 - **Lesetext** in Lora (SIL Open Font License, zwei Dateien, 33 KB).
 - Behoben: „Werkzeug hierlassen“ stand am Korb schon da, bevor es etwas bewirkte.
 - Neu: `tests/raetsel.mjs` prüft Trefferflächen, Überdeckungen, Tastatur und alle Ausgänge auf fünf Bildschirmen.
