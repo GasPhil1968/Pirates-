@@ -69,19 +69,15 @@ button:focus-visible{outline:2px solid #fff4aa}button:disabled{opacity:.52;curso
 .dlg.single .voices{left:16%;width:68%}.single .speech small{right:1.2cqw}
 .choices{position:absolute;left:50%;transform:translateX(-50%);bottom:1.5%;display:grid;background:#101020f5;width:max-content;min-width:52%;max-width:79%;border:1px solid #cc995e;box-shadow:0 .25cqw 1.1cqw #000a;animation:reveal .2s}
 .choices button{padding:.52cqw 2cqw .52cqw 2.45cqw;min-height:4.35cqw;font:1.88cqw/1.24 Georgia,serif;display:flex;align-items:center;text-align:left;gap:1.3cqw;border-left:.23cqw solid transparent}
-.choices button:before,.titles button:before{content:'';width:.55cqw;height:.55cqw;display:block;flex-shrink:0;rotate:45deg;border:1px solid var(--gold)}
+.choices button:before{content:'';width:.55cqw;height:.55cqw;display:block;flex-shrink:0;rotate:45deg;border:1px solid var(--gold)}
 .choices button:hover,.choices button:focus-visible{border-left-color:var(--gold);background:linear-gradient(90deg,#92674350,transparent);color:#ffd799}
-.choices button:hover:before,.titles button:hover:before,.choices button:focus-visible:before{background:var(--gold);box-shadow:0 0 .6cqw #fec37f80}
+.choices button:hover:before,.choices button:focus-visible:before{background:var(--gold);box-shadow:0 0 .6cqw #fec37f80}
 .shade,.book,.deck{background:#09081ac4;display:grid;place-items:center;animation:appear .18s}
-.box{width:54%;max-height:96%;padding:2.3cqw 3.35cqw;background:linear-gradient(135deg,#252036,#0e1022);border:1px solid #dbad73;outline:1px solid #c69b635f;outline-offset:-.57cqw;position:relative;box-shadow:0 1.4cqw 4cqw #08061099;font-size:1.63cqw;line-height:1.45;text-align:center}
-.box h2,.diary h2{font:700 2.6cqw/1.2 Lora,Georgia,serif;color:var(--ivory);margin:.65cqw 0 1.55cqw}
-.box p{margin:1cqw 0}.box hr{height:1px;border:none;background:#d7ad7759;margin:1.3cqw 0}
+.diary h2{font:700 2.6cqw/1.2 Lora,Georgia,serif;margin:.65cqw 0 1.55cqw}
 .x{position:absolute;right:.7cqw;top:.65cqw;height:4.15cqw;width:4.15cqw;font:2.55cqw Georgia,serif;color:var(--gold)}
 .orn{min-height:4.35cqw;padding:.62cqw 1.4cqw;font:1.74cqw Georgia,serif}
 .actions{display:flex;gap:.8cqw;flex-wrap:wrap;justify-content:center;margin-top:1.8cqw}
-.list{display:grid;gap:.65cqw}.list button{width:100%;position:relative}.list button small{font:1.31cqw Lato,sans-serif;color:#e3d3ba;margin-top:.2cqw}
-.box .slot{display:flex;text-align:left;justify-content:flex-start;gap:1cqw;padding:.5cqw 1cqw}
-.slot i{width:9cqw;aspect-ratio:1.7778;background-size:cover}.slot b{font:700 1.6cqw Lato,sans-serif;display:block}
+.list{display:grid;gap:.65cqw}.list button{width:100%;position:relative}
 .bag{position:absolute;left:50%;transform:translateX(-50%);bottom:2.3%;width:80%;background:linear-gradient(#1b1829f8,#110f1ffa);border:1px solid #a87b53;padding:1.2cqw 1.9cqw;box-shadow:0 .4cqw 1.6cqw #090718b8;text-align:center}
 .bag .rack{display:flex;justify-content:center;gap:1.15cqw;margin:1.1cqw 0}
 .bag .rack button{min-width:8.2cqw;max-width:11.5cqw;flex:1 1 0;display:grid;justify-items:center;align-content:space-between;padding:.55cqw;line-height:1.08;gap:.4cqw;font:1.28cqw Lato,sans-serif;border:1px solid #c09b6d59}
@@ -92,19 +88,6 @@ button:focus-visible{outline:2px solid #fff4aa}button:disabled{opacity:.52;curso
 .diary p{font:1.8cqw/1.32 Georgia,serif;margin:1.3cqw 0}.diary h2{color:#2e2832;font-size:2.22cqw;margin:1.27cqw 0}.diary .eyebrow,.diary .x{color:#844021}
 .diary .pages{position:absolute;bottom:1.55cqw;left:3cqw;display:flex;gap:1.25cqw;align-items:center;font-size:1.35cqw}
 .pages button{width:4cqw;height:4cqw;font-size:2.4cqw}.diary .orn{margin-top:1cqw;font-size:1.6cqw;min-width:14cqw}
-#home{pointer-events:none}.front{position:absolute;inset:0;background:linear-gradient(90deg,#09091ae8 0%,#09091abb 29%,#15111d30 53%,transparent 77%);animation:appear .7s;pointer-events:auto}
-.titleBlock{position:absolute;left:7.8%;top:11.65%;width:50%;animation:reveal 1s both;}
-.titleBlock .eyebrow{letter-spacing:.38em;font:700 1.2cqw Lato;color:#f6cb90}
-.titleBlock h1{font:700 6.05cqw/.96 Lora,Georgia,serif;letter-spacing:-.043em;margin:1.65cqw 0 1.62cqw;text-shadow:0 .36cqw 1cqw #0b0813;color:#ffedc5}
-.titleBlock h1 em{font-size:5.25cqw;font-style:normal;color:#f8bf79}
-.thread{height:1px;width:28cqw;background:linear-gradient(90deg,#e8b778,#deb38355,transparent);position:relative;margin:1.9cqw 0}
-.thread:before{content:'';display:block;width:.68cqw;aspect-ratio:1;transform:translateY(-48%) rotate(45deg);background:#fddb96;box-shadow:0 0 .5cqw #f8b86c}
-.titles{display:grid;width:max-content;gap:0;animation:reveal .68s .25s backwards}
-.titles button{height:4.15cqw;font:2.12cqw Georgia,serif;display:flex;align-items:center;gap:1.25cqw;transition:transform .2s}
-.titles button:hover,.titles button:focus,.titles button:first-of-type{color:#ffd490}
-.titles button:hover,.titles button:focus{transform:translateX(.55cqw)}
-.front .quick{top:auto;bottom:3.2%;right:2.3%}
-.front footer{position:absolute;left:7.8%;bottom:4%;font:700 1.01cqw Lato;letter-spacing:.22em;color:#e2c9b0}
 .menuActor{animation:reveal 1s}.film #set{animation:zoom 12s linear both;transform-origin:70% 50%}
 #movie .subtitle{position:absolute;inset:auto 0 0;background:linear-gradient(transparent,#090716cf 40%,#070819ed);padding:5.4cqw 12% 2.6cqw;font:2.15cqw/1.3 Georgia,serif;text-align:center;text-wrap:balance;animation:reveal .58s both;text-shadow:0 .12em .24em #080618}
 #movie .eyebrow{margin-bottom:1cqw}
@@ -135,10 +118,8 @@ button:focus-visible{outline:2px solid #fff4aa}button:disabled{opacity:.52;curso
 @media (max-height:490px) and (orientation:landscape){
  .bag{width:93%}.bag .rack button{max-width:14.5cqw;font-size:1.55cqw;overflow-wrap:anywhere}.bag .hint{font-size:1.65cqw}
  .orn,.skip,.choices button{min-height:5.25cqw}.x{width:5.6cqw;height:5.6cqw}.quick .sq{width:5.65cqw;height:5.65cqw}
- .titles button{height:4.85cqw}.titleBlock{top:6%}.front footer{bottom:2.5%}
 }
 #introSound{left:1.55%;right:auto}
-#cacheState{color:#f0bb7e;letter-spacing:.135em}
 #changes .emptyfelt{position:absolute;left:90.7%;top:65.15%;width:7.3%;height:6.7%;clip-path:polygon(15% 0,87% 1%,100% 100%,0 100%);background:radial-gradient(closest-side at 49% 49%,#812f20,#943926 72%,#842416)}
 #changes .emptyfelt:after{content:'17';display:grid;place-items:center;position:absolute;left:13%;top:66%;width:23%;height:23%;color:#30232a;background:#dfc898;transform:skewX(-11deg);font:700 .62cqw/1 Georgia,serif;box-shadow:1px 1px 2px #551c16}
 #changes .emptyslot{position:absolute;left:93.8%;top:42.7%;width:3.34%;height:4.7%;clip-path:polygon(0 8%,100% 0,100% 76%,0 100%);background:linear-gradient(100deg,#191416,#211717)}
@@ -342,7 +323,7 @@ button:focus-visible{outline:2px solid #fff4aa}button:disabled{opacity:.52;curso
 #changes .townFx{position:absolute;inset:0;clip-path:inset(0)}
 @media(max-height:490px) and (orientation:landscape){#town span{font-size:1.32cqw}.traces button{font-size:1.67cqw}.traces button small{font-size:1.47cqw}.atlas .eyebrow{font-size:1.4cqw}.box{overflow-y:auto}}
 
-.volume{display:flex;align-items:center;justify-content:space-between;font:1.55cqw Lato,sans-serif;color:#fce0bd;padding:.16cqw 1cqw}.volume input{flex:1;margin:0 1.4cqw;accent-color:#e4b46c;min-height:2.9cqw}.volume output{width:5cqw}
+.volume{display:flex;align-items:center;justify-content:space-between}.volume input{flex:1}
 .traces button:disabled{opacity:.62;cursor:default;filter:grayscale(.85)}.box{overflow-y:auto}
 /* Each foreground cut uses the same art source and exact projection as the
    painted room. The actor shadow shares its foot transform at every depth. */
@@ -380,11 +361,9 @@ body{height:100vh;height:100dvh;isolation:isolate}
 #stage #hud,#game>div#hud{inset:var(--wy) var(--wx);overflow:visible}
 #stage .quick,#game .tools{right:var(--right);top:var(--top)}
 #stage .dock,#game .kit,#game .menuTools{bottom:var(--bottom);left:var(--left)}
-#stage .front .quick{top:auto;bottom:var(--bottom);right:var(--right)}
 #stage #badge{top:calc(var(--wy) + var(--top));left:calc(var(--wx) + var(--left))}
 #game .loc{top:var(--top);left:var(--left)}
 #stage .front,#stage #fade,#stage #movie,#stage #speaking,#game #overlay .menu,#game #overlay .film{inset:var(--wy) var(--wx)}
-#stage .front footer{bottom:var(--bottom);max-width:64cqw;line-height:1.55}
 #stage .skip{top:var(--top);right:var(--right)}
 #stage #introSound{left:var(--left);right:auto}
 #stage #held,#game #toast,#game #action .strip{bottom:calc(var(--wy) + var(--bottom))}
@@ -397,9 +376,7 @@ body{height:100vh;height:100dvh;isolation:isolate}
 #stage .shade,#stage .deck,#stage .book,#game .scrim,#game .credits{box-shadow:0 0 0 100vmax #080c18a8}
 #stage #zones{overflow:hidden}
 #stage #set{overflow:hidden}
-#stage:has(.front) #set,#stage.film #set{width:max(100vw,177.77778vh);height:max(56.25vw,100vh);width:max(100vw,177.77778dvh);height:max(56.25vw,100dvh);top:50%;left:50%;translate:-50% -50%;container-type:size}
-#stage .titleBlock{left:max(7.8%,env(safe-area-inset-left));top:47.7%;transform:translateY(-50%)}
-#stage .titles button{height:clamp(4.15cqw,5.9dvh,5.4cqw)}
+#stage:has(.front) #set,#stage:is(.film,.vorspiel) #set{width:max(100vw,177.77778vh);height:max(56.25vw,100vh);width:max(100vw,177.77778dvh);height:max(56.25vw,100dvh);top:50%;left:50%;translate:-50% -50%;container-type:size}
 #game #world:has(.season),#game:not(:has(#cameo)) #world:has(.cinema:not(.stillHarbor)){inset:var(--wy) var(--wx)}
 #game .season,#game .cinema:not(.stillHarbor){background-size:cover}
 #game .season{background-position:34% 50%}
@@ -407,10 +384,9 @@ body{height:100vh;height:100dvh;isolation:isolate}
 #game .progress{bottom:0}
 #game .menu .mark{left:var(--left);top:var(--top)}
 #game .menuTools .medal,#game .kit .medal,#game .tools .medal,#game .panel header .medal,#stage .sq,#stage .x{min-width:min(44px,6.1cqw);min-height:min(44px,6.1cqw)}
-#stage .titles button,#game .menu nav button,#game .answers button,#game .list button,#stage .choices button,#stage .skip,#game .skip{min-height:min(44px,4.35cqw)}
+#game .menu nav button,#game .answers button,#game .list button,#stage .choices button,#stage .skip,#game .skip{min-height:min(44px,4.35cqw)}
 #game .menuMain{max-width:65cqw}
 @media(min-aspect-ratio:19/10){
- #stage .titleBlock,#stage .front footer{left:calc(7cqw - var(--wx))}
  #game .menuMain{right:calc(3cqw - var(--wx));width:48cqw}
  #stage #speaking{left:0;right:0}
  #stage #movie .subtitle{padding-inline:max(12%,calc(6cqw - var(--wx)))}
@@ -420,8 +396,8 @@ body{height:100vh;height:100dvh;isolation:isolate}
  #game .menu nav button{min-height:clamp(4.35cqw,6.8dvh,5.45cqw)}
  #game .menuMain{width:50%}
  #game .menuMain nav{margin-top:1.1cqw;min-width:24cqw}
- #game .menu nav button,#stage .titles button{font-size:2.22cqw}
- #game .menu .mark,#game .menu .year,#stage .front footer,#stage .titleBlock .eyebrow{font-size:1.22cqw}
+ #game .menu nav button{font-size:2.22cqw}
+ #game .menu .mark,#game .menu .year{font-size:1.22cqw}
  #game .kit .medal,#game .tools .medal,#game .menuTools .medal{width:5.2cqw;height:5.2cqw}
  #game .medal svg{width:2.6cqw;height:2.6cqw}
  #game .answers button,#stage .choices button{min-height:4.7cqw;font-size:1.95cqw}
@@ -429,11 +405,9 @@ body{height:100vh;height:100dvh;isolation:isolate}
  #game .speechText,#stage .speech{font-size:2.15cqw}
 }
 #game>div#overlay .menu,#game>div#overlay .film{inset:var(--wy) var(--wx)}
-#stage .front h1{margin-block:1.55cqw}
-#stage .titles:has(#resume) button{height:clamp(4.15cqw,7.2dvh,5.25cqw)}
 #game>div#action .strip{max-height:92%;overflow:auto}
 @media(min-aspect-ratio:18/10) {
- #stage:has(.front) #set,#stage.film #set{width:min(100vw,207dvh);height:min(56.25vw,116.4375dvh)}
+ #stage:has(.front) #set,#stage:is(.film,.vorspiel) #set{width:min(100vw,207dvh);height:min(56.25vw,116.4375dvh)}
 }
 @media(max-aspect-ratio:5/3) {
  #game>div#hud:has(.kit)::after,#stage #hud:has(.dock)::after{
@@ -477,7 +451,7 @@ body{height:100vh;height:100dvh;isolation:isolate}
 #stage .topics.viele{grid-template-columns:1fr 1fr;width:90%;max-width:90%}#stage .topics.viele .leave{grid-column:1/-1}
 #stage .topics .leave:before{content:'‹';width:auto;height:auto;rotate:none;border:0;background:none;box-shadow:none;color:var(--gold)}
 /* Zwischentitel: Antippen blättert weiter. */
-#stage.film #movie{pointer-events:auto;cursor:pointer}
+#stage:is(.film,.vorspiel) #movie{pointer-events:auto;cursor:pointer}
 #movie .turn{display:block;color:var(--gold);font-size:1.1cqw;margin-top:.9cqw;animation:pulse 1.56s infinite}
 
 /* Was zu hören oder zu sehen ist, ohne dass jemand spricht. */

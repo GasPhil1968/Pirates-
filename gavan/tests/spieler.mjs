@@ -80,7 +80,7 @@ export class Spieler{
       für einen Augenblick frei. */
    const z=await this.page.evaluate(filme=>new Promise(fertig=>{
     let ruhe=0;const ende=performance.now()+4e5;
-    const lies=()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),themen:!!document.querySelector('.topics'),film:!!document.getElementById('skip'),tafel:document.querySelector('#movie .tafel')?.innerText.trim().replace(/\s*\n\s*/g,' / ')||'',zwischen:!!document.getElementById('zwischen')});
+    const lies=()=>({mode,wahl:[...document.querySelectorAll('[data-ans]')].map(b=>b.textContent),themen:!!document.querySelector('.topics'),film:!!document.getElementById('skip'),tafel:(document.querySelector('#movie .tafel.gemalt')?document.querySelector('#changes .aufschrift'):document.querySelector('#movie .tafel'))?.innerText.trim().replace(/\s*\n\s*/g,' / ')||'',zwischen:!!document.getElementById('zwischen')});
     const takt=()=>{
      if(mode==='dlg'&&document.querySelector('.dlg'))return fertig(lies());
      if(mode==='hand'&&document.querySelector('.handtisch'))return fertig({...lies(),hand:true});

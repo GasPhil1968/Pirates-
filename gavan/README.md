@@ -27,6 +27,7 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 | `src/js/reise.js` | Reisekarte zwischen den Kapiteln: Stationen, Wege, Sätze |
 | `src/js/ersatz.js` | welcher Ausschnitt ein fehlendes Bild vertritt |
 | `src/js/ablauf.js`, `wechsel.js`, `menue.js` | Abschnitte, Raumwechsel, Menüs, Spielstände, Tasten |
+| `src/js/titelbild.js`, `vorspiel.js`, `src/css/menue.css`, `vorspiel.css` | Szene des Hauptmenüs, Intro, Aussehen von Menü und Tafeln |
 | `src/js/kapitel/` | Inhalte, je Kapitel eine Datei |
 | `src/assets/` | Bilder (WebP). Ein neues Bild genügt als Datei. |
 | `src/schriften/`, `src/beilagen/` | Schriften, Service Worker, Manifest, Texte |
@@ -58,6 +59,7 @@ node tests/altstaende.mjs     echte Spielstände aus V4 öffnen und einordnen
 node tests/offline.mjs        Service Worker, neue Fassung, einzelne Datei ohne Netz
 node tests/bedienung.mjs      Tippen, Halten, Maus, Tasten und Größe aller Ziele auf vier Formaten
 node tests/leben.mjs          Bewegung in Räumen und Figuren, Nähe, Sprechen, Schalter
+node tests/menue.mjs          Hauptmenü, Tafeln und Intro auf allen Formaten
 node tests/reise.mjs          Reisekarte: Linie, Überspringen, Beschriftung auf jedem Format
 node tests/rueckmeldung.mjs   Tasche: Aufnehmen, Abgeben, Kombinieren
 node tests/rettung.mjs        jede Reihenfolge am Korb und jede Fassung der Sage durchrechnen

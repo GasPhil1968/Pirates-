@@ -1,6 +1,8 @@
 const $on=(k,cb)=>{if($(k))$(k).onclick=cb};
 const opt=(k,label)=>`<button class="orn" id="${k}">${label}</button>`;
 let soundUnlocked=false;
+const version='5.0';
+const schriftzug='<h1 class="schriftzug"><span>Gavans</span> <em>letzter Gast</em></h1>';
 // Standzeit einer Tafel: in Ruhe zu lesen, auch laut. Wer fertig ist, tippt weiter.
 function clip(sc,evt,loc,word,ms){return {sc,evt,loc,word,ms:Math.max(ms,4800,word.length*75+2000)}}
 function montage(sequence,chapter=null){
@@ -18,7 +20,7 @@ function montage(sequence,chapter=null){
  wipe(evt==='camera'?'flash':'change');if(sc==='rail')S.scene('rail');if(evt)sound(evt);
  if(evt==='collapse')bell=setTimeout(()=>sound('splash'),1200);
  if(evt==='knock')bell=setTimeout(()=>sound('knock'),780);
- let sub=seg.titel?`<div class="vorspann"><div class="eyebrow">${loc}</div><h1>Gavans<br><em>letzter Gast</em></h1><i class="turn">◆</i></div>`:chapter!==null&&pos===sequence.length-1?`<div class="intertitle"><div class="eyebrow">${kapitelwort(chapter)}</div><h2>${chapterNames[chapter]}</h2><p>${loc}</p><i class="turn">◆</i></div>`:`<div class="subtitle"><div class="eyebrow">${loc}</div>${word}<i class="turn">◆</i></div>`;
+ let sub=seg.titel?`<div class="vorspann"><div class="eyebrow">${loc}</div>${schriftzug}<i class="turn">◆</i></div>`:chapter!==null&&pos===sequence.length-1?`<div class="intertitle"><div class="eyebrow">${kapitelwort(chapter)}</div><h2>${chapterNames[chapter]}</h2><p>${loc}</p><i class="turn">◆</i></div>`:`<div class="subtitle"><div class="eyebrow">${loc}</div>${word}<i class="turn">◆</i></div>`;
  el('movie',sub+`<div class="timeline" style="--duration:${ms}ms"></div><button id="skip" class="skip">Überspringen &nbsp; ›</button>`);
  if(!soundUnlocked&&!settings.mute){
  $('movie').insertAdjacentHTML('beforeend','<button id="introSound" class="skip">Ton einschalten</button>');
@@ -34,11 +36,6 @@ function montage(sequence,chapter=null){
  next()
  }).then(()=>{mode='busy'})
 }
-async function intro(){
- S.scene('intro');await montage([
- clip('lake','knock','Imotski   ·   22. März 1941','„Am Abend klopfte ein Fremder an Gavans Tür. Der reiche Mann zählte gerade die Laibe in seiner Kammer.“',3900)
- ]);menu()
-}
 /* Vor dem Auftakt und vor Kapitel I steht nur der Titel. Danach führt jedes Mal die Karte
    weiter, siehe reise.js. */
 async function chapterMovie(n){
@@ -49,23 +46,31 @@ async function chapterMovie(n){
 }
 async function still(key,title,text){await montage([clip(key,'camera',title,text,5500)]);place(s.room,s.x,s.dir,true)}
 function menu(){
- mode='home';cleanUI();s=null;f=null;owner='';scenePic('lake');atmosphere('menu');S.scene('menu');
- actor('j',62.8,65,29,1);wipe();const can=read('auto');
- el('home',`<section class="front"><div class="titleBlock"><div class="eyebrow">Ein Abenteuer mit Jakov Soldo</div><h1>Gavans<br><em>letzter Gast</em></h1><div class="thread"></div><nav class="titles">${can?'<button id="resume">Fortsetzen</button>':''}<button id="new">Neues Spiel</button><button id="chapters">Kapitel</button><button id="slots">Spielstände</button><button id="config">Einstellungen</button><button id="again">Intro ansehen</button></nav></div><footer>FG ARKADA &nbsp; · &nbsp; V5 <span id="cacheState"></span></footer>
+ // Von einer Tafel zurück: Das Titelbild steht noch, also nur die Tafel schließen.
+ if(mode==='panel'&&one('#home .front')){
+  const von=$(menuPunkt);mode='home';el('panel');panelClose=null;$('home').inert=false;one('.front').classList.remove('auftritt');
+  $('sound').innerHTML=icon(settings.mute?'off':'on');von?.focus({preventScroll:true});return
+ }
+ mode='home';cleanUI();s=null;f=null;owner='';
+ // Nach dem Vorspiel steht die Szene schon. Sonst wird sie hier aufgebaut.
+ if(stage.classList.contains('vorspiel'))vorspielEnde();else{titelszene();wipe()}
+ S.scene('menu');const can=read('auto'),wo=can&&chapterNames[can.ch];
+ el('home',`<section class="front auftritt"><div class="titleBlock">${schriftzug}<p class="unterzeile">Ein Abenteuer mit Jakov Soldo</p><i class="schwung"></i><nav class="titles" aria-label="Hauptmenü">${can?`<button id="resume" class="haupt" style="--n:0">Fortsetzen${wo?`<small>${kapitelwort(can.ch)} · ${wo}</small>`:''}</button>`:''}<button id="new" class="haupt" style="--n:1">Neues Spiel</button>${[['chapters','Kapitel'],['slots','Spielstände'],['config','Einstellungen'],['again','Intro ansehen']].map(([k,t],n)=>`<button id="${k}" style="--n:${n+2}">${t}</button>`).join('')}</nav></div><footer><span>Version ${version}</span><span>© by FG</span><span id="cacheState"></span></footer>
  <div class="quick"><button id="sound" class="sq" aria-label="Ton umschalten">${icon(settings.mute?'off':'on')}</button><button id="screen" data-fg-toggle class="sq" aria-label="Vollbild">${icon('full')}</button></div></section>`);
- if(location.protocol==='file:')$('cacheState').textContent=' · Lokale Ausgabe';
- else if('serviceWorker' in navigator){
-   const label=$('cacheState');label.textContent=' · Offline-Dateien werden geladen';
+ if(location.protocol.startsWith('http')&&'serviceWorker' in navigator){
+   const label=$('cacheState');label.textContent='Offline-Dateien werden geladen';
    navigator.serviceWorker.ready.then(async registration=>{
      const items=await Promise.all(['./index.html','./icon-192.png','./icon-512.png','./manifest.webmanifest'].map(path=>caches.match(new URL(path,document.baseURI).href)));
-     if(items.every(Boolean))label.textContent=' · Offline bereit';else label.textContent='';
+     if(items.every(Boolean))label.textContent='Offline bereit';else label.textContent='';
    }).catch(()=>{label.textContent=''})
  }
  /* Der Knopf im Titelbild meint alles, was klingt. In den Einstellungen geht es einzeln. */
  $on('sound',()=>{settings.mute=!settings.mute;if(settings.mute){settings.musikWar=settings.musik!==false;settings.musik=false}else settings.musik=settings.musikWar!==false;prefs();Musik.schalte();$('sound').innerHTML=icon(settings.mute?'off':'on');sound('click')});
  $on('screen',full);$on('again',intro);$on('new',()=>can?confirmIt('Neue Reise beginnen?','Der automatische Spielstand wird ersetzt. Manuelle Spielstände und freigeschaltete Kapitel bleiben erhalten.',()=>fresh(),menu):fresh());$on('resume',()=>loadGame(can));
- $on('chapters',chapters);$on('slots',()=>slots(false,menu));$on('config',()=>config(menu))
+ $on('chapters',chapters);$on('slots',()=>slots(false,menu));$on('config',()=>config(menu));
+ one('.titles').addEventListener('click',e=>{menuPunkt=e.target.closest('button')?.id||''},true)
 }
+let menuPunkt='';   // zuletzt gewählter Menüpunkt, dorthin kehrt die Tastatur zurück
 function full(){window.fgToggleFullscreen()}
 function confirmIt(title,desc,done,back){
  tell(title,`<p>${desc}</p><div class="actions">${opt('no','Abbrechen')}${opt('yes','Bestätigen')}</div>`,back);
@@ -83,7 +88,7 @@ function loadGame(data){
  place(s.room,s.x,s.dir,true);idle();badge()
 }
 function chapters(){
- tell('Kapitel',`<div class="list">${chapterNames.map((name,i)=>{const zu=i>1&&!read('start'+i);return `<button class="orn" data-ch="${i}" ${zu?'disabled':''}>${roman[i]} &nbsp; · &nbsp; ${zu?'Noch nicht erreicht':name}</button>`}).join('')}</div><p>Die Reise schaltet jedes Kapitel mit deinen bisherigen Entscheidungen frei.</p>`,menu,'Gavans letzter Gast');
+ tell('Kapitel',`<div class="list">${chapterNames.map((name,i)=>{const zu=i>1&&!read('start'+i);return `<button class="orn" data-ch="${i}" ${zu?'disabled':''}><b>${roman[i]}</b><span>${zu?'Noch nicht erreicht':name}</span></button>`}).join('')}</div><p>Die Reise schaltet jedes Kapitel mit deinen bisherigen Entscheidungen frei.</p>`,menu,'Gavans letzter Gast');
  all('[data-ch]').forEach(b=>b.onclick=()=>{
  const n=+b.dataset.ch;let run=async()=>{if(n<=1)return fresh(n);let data=read('start'+n);s=copy(data);f=s.flags;await startChapter(n);idle()};
  if(read('auto'))confirmIt('Kapitel neu beginnen?','Das ersetzt den automatischen Spielstand.',run,chapters);else run()})
@@ -99,23 +104,43 @@ function slots(saving,back){
  if(saving&&old)confirmIt('Platz '+k+' überschreiben?','Der bisherige Spielstand auf diesem Platz wird ersetzt.',run,()=>slots(saving,back));else run()
  })
 }
+/* Ein Schalter: Name, die zwei Möglichkeiten, gilt die erste?, umlegen. Was noch niemand
+   umgestellt hat, ist an. Die Wörter stehen so auch in der Spielanleitung. */
+const giltAn=k=>settings[k]!==false,AN=['An','Aus'],legeUm=k=>{settings[k]=!giltAn(k)};
+const regler={
+ mute:['Geräusche',AN,()=>!settings.mute,()=>{settings.mute=!settings.mute}],
+ musik:['Musik',AN,()=>giltAn('musik'),()=>legeUm('musik')],
+ hoverSound:['Mausklänge',AN,()=>!!settings.hover,()=>{settings.hover=!settings.hover}],
+ motion:['Atmosphäre und Animationen',AN,()=>!!settings.motion,()=>{settings.motion=!settings.motion}],
+ reise:['Reisekarte',['Bewegt','Still'],()=>giltAn('reise'),()=>legeUm('reise')],
+ fast:['Lauftempo',['Normal','Schnell'],()=>!settings.fast,()=>{settings.fast=!settings.fast}],
+ ruhig:['Ruhiger Modus',AN,()=>gemach(),()=>{settings.ruhig=!gemach()}],
+ naehe:['Figuren reagieren auf Nähe',AN,()=>giltAn('naehe'),()=>legeUm('naehe')],
+ hinweise:['Taschen-Hinweise',AN,()=>giltAn('hinweise'),()=>legeUm('hinweise')]
+};
 function config(back){
- // Was noch niemand umgestellt hat, ist an.
- const an=k=>settings[k]!==false,schalter=[['musik','Musik',['An','Aus']],['naehe','Figuren reagieren auf Nähe',['An','Aus']],['reise','Reisekarte',['Bewegt','Still']],['hinweise','Taschen-Hinweise',['An','Aus']]];
- tell('Einstellungen',`<div class="list zwei">${opt('mute','Geräusche · '+(settings.mute?'Aus':'An'))}<label class="volume">Lautstärke <input id="volume" type="range" min="0" max="100" value="${Math.round(100*(settings.volume??.83))}"><output id="volP">${Math.round(100*(settings.volume??.83))} %</output></label>${opt('hoverSound','Mausklänge · '+(settings.hover?'An':'Aus'))}${opt('motion','Atmosphäre und Animationen · '+(settings.motion?'An':'Aus'))}${schalter.map(([k,t,w])=>opt(k,t+' · '+w[an(k)?0:1])).join('')}${opt('fast','Lauftempo · '+(settings.fast?'Schnell':'Normal'))}${opt('ruhig','Ruhiger Modus · '+(gemach()?'An':'Aus'))}${opt('full','Vollbild umschalten')}${opt('help','Steuerung')}${opt('leute','Mitwirkende')}</div>`,back);
- $('volume').oninput=e=>{settings.volume=e.target.value/100;S.level(settings.volume);$('volP').textContent=e.target.value+' %';write('prefs',settings)};
+ const zeile=k=>`<button class="orn schalter" id="${k}"><span>${regler[k][0]}</span><span class="wahl"><b>${regler[k][1][0]}</b><b>${regler[k][1][1]}</b></span></button>`;
+ const laut=()=>Math.round(100*(settings.volume??.83));
+ tell('Einstellungen',`<div class="regler"><div><h3>Klang</h3>${zeile('mute')}<label class="volume">Lautstärke <input id="volume" type="range" min="0" max="100" value="${laut()}"><output id="volP"></output></label>${zeile('musik')}${zeile('hoverSound')}<h3>Bild</h3>${zeile('motion')}${zeile('reise')}${opt('full','Vollbild umschalten')}</div><div><h3>Spiel</h3>${zeile('fast')}${zeile('ruhig')}${zeile('naehe')}${zeile('hinweise')}<h3>Nachlesen</h3>${opt('help','Steuerung')}${opt('leute','Mitwirkende')}</div></div>`,back);
+ /* Die Tafel bleibt beim Umlegen stehen, nur die Anzeige wechselt. Ein Schalter kann andere
+    mitnehmen (ohne Animationen gilt der Ruhige Modus), darum immer alle. */
+ const zeigen=()=>{
+  for(const [k,[name,wahl,erste]] of Object.entries(regler)){
+   const an=erste(),[a,b]=$(k).querySelectorAll('b');a.classList.toggle('an',an);b.classList.toggle('an',!an);$(k).setAttribute('aria-label',name+': '+wahl[an?0:1])
+  }
+  $('volP').textContent=laut()+' %';$('volume').style.setProperty('--p',laut()+'%')
+ };
+ for(const k in regler)$on(k,()=>{regler[k][3]();prefs();if(k==='musik')Musik.schalte();zeigen();sound('click')});
+ $('volume').oninput=e=>{settings.volume=e.target.value/100;S.level(settings.volume);zeigen();write('prefs',settings)};
  $('volume').onchange=()=>sound('click');
- $on('hoverSound',()=>{settings.hover=!settings.hover;prefs();config(back);sound('click')});
- for(let k of ['mute','motion','fast'])$on(k,()=>{settings[k]=!settings[k];prefs();config(back);sound('click')});
- for(const [k] of schalter)$on(k,()=>{settings[k]=!an(k);prefs();if(k==='musik')Musik.schalte();config(back);sound('click')});
- $on('ruhig',()=>{settings.ruhig=!gemach();prefs();config(back);sound('click')});
+ zeigen();
  $on('full',full);$on('help',()=>help(()=>config(back)));$on('leute',()=>mitwirkende(()=>config(back)))
 }
 function help(back){
  tell('Unterwegs mit Jakov',`<div class="hilfe"><p>Tippe auf eine Person, um sie anzusprechen, und auf einen Gegenstand, um ihn zu nehmen oder zu benutzen. Drücke lange, um nur hinzusehen. Am Rechner geht dafür auch die rechte Maustaste. Das Auge zeigt alle Ziele. Tippe auf den Boden, um zu gehen.</p><p>Wähle einen Gegenstand in der Tasche und dann sein Ziel. Für eine Kombination die Tasche erneut öffnen. Im Feldbuch stehen Jakovs Beobachtungen. „Denkanstoß“ und „Lösung zeigen“ sind freiwillig.</p><p>Tippen oder Leertaste blättert in Gesprächen und Zwischentafeln. Auf der Reisekarte zieht das erste Tippen die Linie zu Ende, das zweite führt weiter. Die Ziffern wählen Themen und Antworten, Esc beendet ein Gespräch. Was du schon gefragt hast, ist abgedunkelt.</p><p>Drei kurze Szenen laufen in Echtzeit. Wer danebengreift, fängt sofort neu an. Der „Ruhige Modus“ in den Einstellungen nimmt ihnen die Uhr. Dort lassen sich auch Musik, bewegte Bilder, Reaktionen auf Nähe und Taschen-Hinweise abschalten.</p><p>M öffnet die Orte in Sarajevo, I die Tasche, F das Feldbuch, H die Ziele und Esc die Pause. Mit der Tabulatortaste gehst du durch die Ziele, Enter handelt, A sieht an.</p></div>`,back,'Gavans letzter Gast')
 }
 function mitwirkende(back){
- tell('Mitwirkende',`<p>FG Arkada · Gavans letzter Gast · V5<br>Illustrationen, Text, Musik und Umsetzung mit KI-Unterstützung.<br>Schriften: Lora und Lato, unter der SIL Open Font License.<br>Musik und Geräusche entstehen beim Spielen im Browser.</p><p>Flächen mit der Aufschrift „Bild fehlt noch“ sind noch nicht gemalt.</p><hr><p>Handlung, Felstür und Figuren sind erfunden. Die Daten vom 25. März bis 6. April 1941 sind es nicht. Der Name Altarac war in Sarajevo häufig. Viele, die ihn trugen, wurden ermordet.</p>`,back,'Gavans letzter Gast')
+ tell('Mitwirkende',`<p>FG Arkada · Gavans letzter Gast · Version ${version}<br>Illustrationen, Text, Musik und Umsetzung mit KI-Unterstützung.<br>Schriften: Almendra, Lora und Lato, unter der SIL Open Font License.<br>Musik und Geräusche entstehen beim Spielen im Browser.</p><p>Flächen mit der Aufschrift „Bild fehlt noch“ sind noch nicht gemalt.</p><hr><p>Handlung, Felstür und Figuren sind erfunden. Die Daten vom 25. März bis 6. April 1941 sind es nicht. Der Name Altarac war in Sarajevo häufig. Viele, die ihn trugen, wurden ermordet.</p>`,back,'Gavans letzter Gast')
 }
 function pause(){
  lock();tell('Pause',`<div class="list">${opt('go','Zurück ins Spiel')}${opt('save','Speichern')}${opt('load','Laden')}${opt('cfg','Einstellungen')}${opt('learn','Steuerung')}${opt('back','Hauptmenü')}</div>`,idle,rooms[s.room][0]+' · '+kapitelwort(s.ch)+(inSarajevo()?' · '+elapsed():''));
@@ -139,6 +164,7 @@ function unlock(){S.init();soundUnlocked=true;let b=$('introSound');if(b)b.style
 for(const n of ['pointerdown','pointerup','keydown'])document.addEventListener(n,unlock,{passive:true});
 document.addEventListener('visibilitychange',()=>S.mute(document.hidden||settings.mute));
 document.addEventListener('contextmenu',e=>e.preventDefault());
-prefs();intro();
+/* Beim allerersten Öffnen läuft das Vorspiel, danach nur noch auf Wunsch über „Intro ansehen“. */
+prefs();settings.vorspiel?menu():intro();
 
 

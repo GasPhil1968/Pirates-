@@ -330,6 +330,7 @@ function space(id,title,surface,environment,wet,...layers){
  for(const [k] of layers){const u=units[k];u.trigger=(u.trigger==='Raumspur'?'':u.trigger+' · ')+title;}
 }
 space('menu','Hauptmenü','rock','Abend am See, bevor das Bild zum Leben kommt.',.09,['wind',-3,.82,-.26],['ripples',-7,.74,.34],['insects',-13,.92,.19]);
+space('vorspiel','Vorspiel','rock','Nacht vor Gavans Tür. Wind im Kessel, weit unten Wasser.',.29,['wind',-4,.72,.22],['ripples',-10,.69,-.34]);
 space('intro','Prolog','rock','Drohendes Wetter, Regen erreicht die Felskante.',.19,['wind',-1,.88,.25],['rain',-4,.79,-.46]);
 space('museum','Vortragssaal','stone','Im Lampenschein, während Regen auf das Glasdach fällt.',.24,['rain',-4,.76,.31],['roof',-7,.93,.53],['fan',-5,.96,-.41]);
 space('saal','Vortragssaal am Abend','stone','Achtzig Leute, die still sein wollen, und die Lüftung des Projektors.',.24,['fan',-4,.96,-.41],['people',-11,.9,.2]);

@@ -6,8 +6,7 @@
 #changes .dia .prop{display:block;width:100%;height:100%}
 #changes .saaldunkel{position:absolute;inset:0;background:#070614c9;animation:appear .5s}
 .vorspann{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;text-align:center;background:#0908166b;animation:appear .9s;text-shadow:0 .36cqw 1cqw #0b0813}
-.vorspann h1{margin:1.6cqw 0 0;font:700 7.4cqw/.96 Lora,Georgia,serif;letter-spacing:-.043em;color:#ffedc5}
-.vorspann em{font-size:6.4cqw;font-style:normal;color:#f8bf79}
+.vorspann .schriftzug{margin-top:1.8cqw;font-size:11cqw}.vorspann .schriftzug span{margin-left:-.1em}
 .vorspann .eyebrow{color:#f6cb90}
 /* Im Saal sprechen die Leute unter der Leinwand, damit man das Bild sieht. */
 #stage[data-raum=saal] .dlg{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:.7cqw;padding-bottom:var(--bottom);box-sizing:border-box}

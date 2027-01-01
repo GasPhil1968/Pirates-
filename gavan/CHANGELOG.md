@@ -194,11 +194,22 @@ Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel:
 | `adresse.mjs` | Legt V4, Demo und ganzes Spiel nacheinander unter dieselbe Adresse | bestanden, alte Stände bleiben erhalten |
 | `statisch.mjs` | Prüft Quelltexte, Gegenstände, Bilder, gesperrte Wörter und die Länge der Dialogzeilen | bestanden |
 | `bedienung.mjs` | Tippt und hält auf Tablet, Telefon und mit der Maus: jede Figur ansprechen und ansehen, Gegenstände benutzen, Erklärung, weggezogener Finger, verspäteter Klick | 2060 Prüfungen, keine Befunde |
+| `menue.mjs` | Hauptmenü und Tafeln auf fünf Bildschirmen, das Intro auf sechs: Dauer, Text im Bild, keine Bildkante, kein Sprung ins Menü | bestanden, 485 Prüfungen |
 | `reise.mjs` | Jede Reisekarte bewegt und still, Überspringen mit einem Tipp, Lage der Linie auf der Karte | bestanden, 175 Prüfungen |
 | `rueckmeldung.mjs` | Aufnehmen, Ablegen und Verbinden bei offener und geschlossener Tasche, mit und ohne Schalter | bestanden, 45 Prüfungen |
 | `leben.mjs` | Bewegung in allen Räumen, Atmen, Blinzeln, Sprechen, Reaktion auf Nähe, alle Schalter, Sparsamkeit auf langsamen Geräten | bestanden, 399 Prüfungen |
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt. Musik und Geräusche sind gemessen, aber nicht mit dem Ohr abgehört.
+
+## Nach V5 · Hauptmenü und Intro
+
+- **Ein Gedanke für alles:** Licht kommt nur aus der angelehnten Tür. Der Schriftzug ist auf der Türseite hell und wirft den Schatten von ihr weg. Wer einen Punkt wählt, zieht das Licht unter das Wort, und die gemalte Tür leuchtet mit.
+- **Schrift:** Almendra (SIL Open Font License, drei Dateien, 29 KB) für Titel, Menü, Tafeln und Intro. „Fortsetzen“ nennt das Kapitel. Hauptpunkte und Nebenpunkte sind in Größe und Abstand getrennt.
+- **Hintergrund:** dasselbe Gemälde, aber später am Abend. Die Dämmerung ist mit dem Bild multipliziert statt darübergelegt. Die Felsen vorn rechts sind eine eigene Ebene und bewegen sich mit der Maus weiter als das Bild dahinter. Jakov hat eine warme Kante und einen Schatten, beides aus dem Türlicht.
+- **Fußzeile:** Versionsnummer und „© by FG“. Der Offline-Zustand steht nur noch da, wenn es etwas zu sagen gibt.
+- **Tafeln:** Einstellungen, Kapitel, Spielstände, Steuerung und Pause sind keine Kästen mehr. Die Schalter zeigen beide Möglichkeiten, die geltende ist angeleuchtet. Die Tafel bleibt beim Umlegen stehen. Pfeiltasten gehen durch Menü und Tafeln.
+- **Intro:** statt eines Standbilds eine Kamerafahrt von 34 Sekunden durch das Titelbild, ohne Schnitt. Sie beginnt im Dunkeln am Türspalt, zeigt den See und endet dort, wo das Menü steht. Sie läuft beim ersten Öffnen von selbst, danach über „Intro ansehen“. Tippen blättert weiter, „Überspringen“ und Escape führen sofort ins Menü.
+- **Tempo:** Ohne Grafikkarte gemessen schafft das neue Menü 52 Bilder in der Sekunde, das alte schaffte 60.
 
 ## Nach V5 · Die ersten gemalten Bilder
 

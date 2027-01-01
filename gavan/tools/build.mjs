@@ -28,7 +28,7 @@ const demo=+option('--demo')||0,netlify=process.argv.includes('--netlify');
 if(demo>3)throw Error('Eine Demo gibt es nur für die Kapitel I bis III.');
 const kapitel=['','Kapitel I','Kapitel I und II','Kapitel I bis III'][demo];
 const ziel=path.resolve(option('--ziel')||path.join(root,!demo?'dist':netlify?'dist-demo-netlify':'dist-demo'));
-const typen={'.webp':'image/webp','.png':'image/png','.ttf':'font/ttf'};
+const typen={'.webp':'image/webp','.png':'image/png','.ttf':'font/ttf','.woff2':'font/woff2'};
 const beilagen=['sw.js','manifest.webmanifest','_headers','icon-192.png','icon-512.png','QUERFORMAT.txt','Schriften.txt','Spielanleitung.txt'];
 
 const daten=file=>{
@@ -74,11 +74,11 @@ if(demo){
  tausche('Point-and-Click-Adventure in acht Kapiteln.',`Point-and-Click-Adventure. Demo mit ${kapitel}.`);
  // Eigene Spielstände: Das ganze Spiel und die Demo dürfen nacheinander unter derselben Adresse liegen.
  tausche("storeName='gavan41-v5-'","storeName='gavan41-demo-'");
- if(netlify)tausche('V5 <span id="cacheState">',`Demo mit ${kapitel} <span id="cacheState">`);
- else{
+ tausche('<span>Version ${version}</span><span>© by FG',`<span>Demo mit ${kapitel}</span><span>© by FG`);
+ if(!netlify){
   // Eine einzelne Datei hat keinen Service Worker.
   tausche("if(location.protocol.startsWith('http'))",'if(false)');
-  tausche("if(location.protocol==='file:')$('cacheState').textContent=' · Lokale Ausgabe';\n else if('serviceWorker' in navigator){",`if(true)$('cacheState').textContent=' · Demo mit ${kapitel}';\n else if(false){`);
+  tausche("if(location.protocol.startsWith('http')&&'serviceWorker' in navigator)",'if(false)');
   // Auch in einem hochformatigen Fenster spielbar. Nur auf dem Telefon kommt die Bitte ums Querformat.
   tausche("matchMedia('(orientation: portrait)')","matchMedia('(orientation: portrait) and (max-width: 559px)')")
  }

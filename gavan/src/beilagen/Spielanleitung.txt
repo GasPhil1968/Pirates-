@@ -150,5 +150,5 @@ auf den Schlusstafeln steht, ist belegt.
 
 Grafik, Text, Musik und Umsetzung mit KI-Unterstützung. Gemalte
 WebP-Kulissen, animierte Einzelbilder, HTML, CSS, SVG und lokale
-Geräuschsynthese. Die Lizenzen der eingebetteten Schriftfamilien Lora
-und Lato stehen in Schriften.txt.
+Geräuschsynthese. Die Lizenzen der eingebetteten Schriftfamilien
+Almendra, Lora und Lato stehen in Schriften.txt.
