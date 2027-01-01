@@ -28,5 +28,6 @@ export async function legeBilder(page){
   new MutationObserver(()=>{for(const e of document.querySelectorAll('#stage *'))if(!e.children.length&&/fehlt noch/.test(e.textContent))__rest.add((typeof s!=='undefined'&&s?s.room+': ':'')+e.textContent.trim())}).observe(document.getElementById('stage'),{subtree:true,childList:true,characterData:true})
  },alle)
 }
-/* Was nur in der Tasche zu sehen ist, wird hier am Ende einmal aufgeschlagen. */
-export const geholt=page=>page.evaluate(()=>{for(const [b] of Object.values(inventory))itemPic(b);return {geholt:[...__geholt],rest:[...__rest]}});
+/* Was nur in der Tasche zu sehen ist, wird hier am Ende einmal aufgeschlagen. Ein Raum mit „-aus“
+   ist dasselbe Gemälde mit gelöschter Kerze (tools/flicken.py), also zählt auch das Gemälde. */
+export const geholt=page=>page.evaluate(()=>{for(const [b] of Object.values(inventory))itemPic(b);return {geholt:[...__geholt].flatMap(k=>k.endsWith('-aus')?[k,k.slice(0,-4)]:[k]),rest:[...__rest]}});

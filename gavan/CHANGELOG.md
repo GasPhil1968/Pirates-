@@ -179,12 +179,12 @@ Stand in Git: Markierung `gavan-v5-phase6`, siehe [Noch offen](#noch-offen)
 
 ## Prüfstand
 
-Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel: Fassung `d7019dfbdad4`, Datei für Datei gleich mit dem Inhalt des ZIP. Demo: `5cedc96a2859`.
+Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel: Fassung `aa44b7ceb355`, Datei für Datei gleich mit dem Inhalt des ZIP. Demo: `28b9cac4bf7f`.
 
 | Prüfung | Was sie tut | Ergebnis |
 | --- | --- | --- |
 | `durchlauf.mjs` | Zehn Reisen durch den Auftakt, alle acht Kapitel und den Morgen des 6. April, zu zweit und allein, mit Maus und mit Touch. Jedes Paar großer Entscheidungen kommt mindestens einmal zusammen vor. | bestanden, 141 Paare, zehn verschiedene Schlüsse, keine Konsolenfehler |
-| `durchlauf.mjs --bilder` | Dieselben zehn Reisen mit einem Testbild für jeden Auftrag aus ASSETS_TODO.md | bestanden, alle 82 Bilder werden geholt, kein Platzhalter bleibt übrig |
+| `durchlauf.mjs --bilder` | Dieselben zehn Reisen mit einem Testbild für jeden Auftrag aus ASSETS_TODO.md | bestanden, alle 83 Bilder werden geholt, kein Platzhalter bleibt übrig. `keller-offen` zählt über seine Fassung ohne Kerzenlicht, das ist mit einer Reise nachgeprüft. |
 | `rettung.mjs` | Rechnet jede Reihenfolge am Korb und jede Fassung der Sage durch und vergleicht sie mit den Lösungen im Feldbuch | bestanden, 18144 Vergleiche |
 | `sackgassen.mjs` | 36 Läufe spielen erst wahllos drauflos und lösen das Kapitel dann aus genau diesem Stand | keine Sackgasse |
 | `musik.mjs` | Rechnet alle drei Stücke, misst Lautstärke und Tonhöhe, prüft den Schalter und die stillen Stellen | bestanden, 39 Prüfungen |
@@ -193,7 +193,8 @@ Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel:
 | `demo.mjs` | Spielt die Demo auf beiden Wegen, mit Maus, mit Touch und im Telefonformat | bestanden |
 | `adresse.mjs` | Legt V4, Demo und ganzes Spiel nacheinander unter dieselbe Adresse | bestanden, alte Stände bleiben erhalten |
 | `statisch.mjs` | Prüft Quelltexte, Gegenstände, Bilder, gesperrte Wörter und die Länge der Dialogzeilen | bestanden |
-| `bedienung.mjs` | Tippt und hält auf Tablet, Telefon und mit der Maus: jede Figur ansprechen und ansehen, Gegenstände benutzen, Erklärung, weggezogener Finger, verspäteter Klick | 2060 Prüfungen, keine Befunde |
+| `bedienung.mjs` | Tippt und hält auf Tablet, Telefon und mit der Maus: jede Figur ansprechen und ansehen, Gegenstände benutzen, Erklärung, weggezogener Finger, verspäteter Klick | 2140 Prüfungen, keine Befunde |
+| `raetsel.mjs` | Hand in sechs Umgebungen, Steintisch und Korb auf fünf Bildschirmen: Trefferflächen, Überdeckungen, Tasten, richtiger und falscher Versuch, Wegstecken | bestanden, 625 Prüfungen |
 | `menue.mjs` | Hauptmenü und Tafeln auf fünf Bildschirmen, das Intro auf sechs: Dauer, Text im Bild, keine Bildkante, kein Sprung ins Menü | bestanden, 485 Prüfungen |
 | `reise.mjs` | Jede Reisekarte bewegt und still, Überspringen mit einem Tipp, Lage der Linie auf der Karte | bestanden, 175 Prüfungen |
 | `rueckmeldung.mjs` | Aufnehmen, Ablegen und Verbinden bei offener und geschlossener Tasche, mit und ohne Schalter | bestanden, 45 Prüfungen |
