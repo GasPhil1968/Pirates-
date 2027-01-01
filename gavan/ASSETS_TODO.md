@@ -266,7 +266,7 @@ Auftakt, 18 Uhr. DESIGN 3.2. Die ersten Minuten des Spiels.
 - **Palette:** #251c2c #464161 #6e5a86 #844435 #c78f64
 - **Begehbar:** der Streifen vor der Leinwand und der Gang links bis zur Tür. Umriss (126,214) (136,148) (196,148) (197,185) (612,194) (745,290) (700,330) (270,330) (200,527) (60,527) (39,420) (32,278). Eine Figur ist 71 hoch, wenn sie bei y 145 steht, und 267 bei y 530.
 - **Verdeckt:** die Stuhlreihen vorn verdecken Beine, der Projektor verdeckt, wer dahinter steht.
-- **Zustände:** `saal` (alle achtzig Stühle besetzt) · `saal-halb` (gut die Hälfte ist gegangen, Stühle hochgeklappt) · `saal-leer` (zwölf Leute. Der Stuhl des blonden Mannes ist leer, denn er steht in dieser Szene auf. Bis dahin legt der Code ihn aus `saal` darüber).
+- **Zustände:** `saal` (alle achtzig Stühle besetzt) · `saal-halb` (gut die Hälfte ist gegangen, die zwölf aus `saal-leer` sitzen an denselben Plätzen) · `saal-leer` (zwölf Leute. Der Stuhl des blonden Mannes ist leer, denn er steht in dieser Szene auf. Bis dahin legt der Code ihn aus `saal` darüber).
 - **Vorlage:** `museum`. **Bis dahin:** `museum`, das Publikum hört man nur.
 
 ### `hand-offen`, `hand-zu` · Die Bronzehand aus der Nähe

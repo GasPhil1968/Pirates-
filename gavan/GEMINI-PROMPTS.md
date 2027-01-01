@@ -231,10 +231,10 @@ FIGUREN, zwei Haltungen. Die Frau mit den dunklen Locken von den angehängten Bi
 
 ### 26 · saal-halb
 
-**Anhängen:** fertiges Bild `saal`
+**Anhängen:** fertiges Bild `saal`, fertiges Bild `saal-leer`
 
 ```text
-ÄNDERUNG am angehängten Bild. Gut die Hälfte des Publikums ist gegangen. Ihre Stühle sind leer, die Sitze hochgeklappt. Die übrigen Leute sitzen verstreut. Der blonde Mann im hellen Mantel rechts außen sitzt noch da.
+ÄNDERUNG am ersten angehängten Bild. Gut die Hälfte des Publikums ist gegangen. Alle Leute aus dem zweiten angehängten Bild sitzen noch auf denselben Plätzen, dazu etwa zwanzig andere aus dem ersten Bild, verstreut. Auch der blonde Mann im hellen Mantel rechts außen sitzt noch da. Die leeren Stühle sehen aus wie im zweiten Bild. Ändere sonst nichts, auch nicht den Bildausschnitt.
 ```
 
 ### 27 · saal-leer
