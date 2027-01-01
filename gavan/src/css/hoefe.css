@@ -47,41 +47,6 @@
 #stage[data-reduced=true] .strahl{animation:none}
 /* Das Bild zeigt den ganzen Hof mit Wasser. Gebraucht wird nur die Rinne. */
 #changes .wasser .auflage{transition:opacity .6s;clip-path:polygon(52% 47.4%,57.5% 47.4%,59% 60.6%,59.6% 68.7%,62.7% 100%,30.2% 100%,44.2% 68.7%,47% 60.6%)}#changes .wasser[data-stand="1"] .auflage{opacity:.4;filter:brightness(.6)}#changes .wasser[data-stand="2"] .auflage{opacity:.72;filter:brightness(.8)}
-/* Der Steintisch von oben. Sechs Mulden sind glatt, in der siebten hat nie einer gegessen. */
-.steintisch,.korbtisch{position:relative;width:84%;padding:2cqw 2.6cqw;color:var(--ivory);background:linear-gradient(135deg,#252036,#0e1022);border:1px solid #dbad73;outline:1px solid #c69b635f;outline-offset:-.7cqw;box-shadow:0 1cqw 4cqw #000a}
-.steintisch h2,.korbtisch h2{font:700 2.4cqw/1.2 Lora,Georgia,serif;margin:.3cqw 3cqw .8cqw 0}
-.steintisch .x,.korbtisch .x{position:absolute;right:1cqw;top:1cqw;z-index:3}
-.steintisch .platte{display:flex;align-items:center;justify-content:space-between;gap:.9cqw;padding:2.4cqw 2cqw;border-radius:8cqw/6cqw;background:radial-gradient(circle at 30% 20%,#9a938d,#6c6765 60%,#4e4a4e);box-shadow:inset 0 .3cqw .6cqw #ffffff3a,inset 0 -.6cqw 1.2cqw #0008}
-.platte button{position:relative;flex:1;aspect-ratio:1;min-width:max(8cqw,44px);border:0;border-radius:50%;background:radial-gradient(circle at 50% 62%,#8b8480,#4b474c 72%);box-shadow:inset 0 .9cqw 1.3cqw #000a,0 .16cqw 0 #ffffff33;cursor:pointer;touch-action:manipulation;transition:transform .25s,box-shadow .25s}
-.platte button.active{outline:.22cqw solid #fbcc8c;outline-offset:.35cqw}
-.platte button.hell{background:radial-gradient(circle at 50% 55%,#f6dca4,#a48755 72%)}
-.platte button.sinkt{animation:sinkt 1s ease-in-out}
-@keyframes sinkt{35%,55%{transform:scale(.9);box-shadow:inset 0 1.5cqw 1.9cqw #000c}}
-.steintisch .lage,.korbtisch .lage{min-height:4.6cqw;margin:1.1cqw 0;font-size:1.6cqw;line-height:1.35}
-.steintisch .actions,.korbtisch .actions{display:flex;gap:1cqw;justify-content:flex-end}
-.steintisch .actions button,.korbtisch .actions button{min-height:44px}
-.steintisch .actions button:disabled{opacity:.45;cursor:default}
-/* Der Korb mit der Waage. */
-.korbtisch{width:90%;display:grid;grid-template-columns:27% 1fr;gap:2.4cqw}
-.waage{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6cqw}
-.waage.nein{animation:handnein .34s}
-.zifferblatt{position:relative;width:15cqw;height:15cqw;border-radius:50%;border:.5cqw solid #a98556;background:radial-gradient(circle,#fbf4e3,#dccfb2);color:#2a2430;text-align:center}
-.zifferblatt:before{content:"";position:absolute;inset:1cqw;border-radius:50%;background:repeating-conic-gradient(from -110deg,#2a2430 0 1deg,transparent 1deg 13.75deg);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 87%);mask:radial-gradient(closest-side,transparent 86%,#000 87%);clip-path:polygon(0 0,100% 0,100% 71%,50% 50%,0 71%)}
-.zifferblatt b{position:absolute;left:0;right:0;bottom:2.3cqw;font:700 2.5cqw/1 Lora,Georgia,serif}.zifferblatt small{position:absolute;left:0;right:0;bottom:.8cqw;font-size:1.15cqw}
-.zifferblatt .zeiger,.zifferblatt .strich{position:absolute;left:50%;top:50%;width:.34cqw;height:5.9cqw;margin:-5.9cqw 0 0 -.17cqw;transform-origin:50% 100%;background:#2a2430;transform:rotate(-110deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
-.zifferblatt .strich{background:linear-gradient(#c22f1f 0 1.5cqw,transparent 0);transform:rotate(110deg)}
-.zifferblatt.schwer b{color:#b3261a}
-.korbbild{position:relative;width:13cqw;height:13cqw;background:50%/contain no-repeat;text-align:center}
-.korbbild.form{height:8cqw;border:.14cqw dashed #f3d6a577;border-radius:8% 8% 24% 24%;background:#4a382588}
-.korbbild #drin{position:absolute;left:0;right:0;bottom:14%;font:700 1.45cqw/1.25 Lato,Arial,sans-serif;text-shadow:0 0 .5cqw #000}
-.korbbild em{position:absolute;left:0;right:0;top:8%;font:1.05cqw Lato,sans-serif;color:#d9c6ae}
-.korbtisch .liste{display:flex;flex-direction:column;min-width:0}
-.leute{display:grid;grid-template-columns:repeat(3,1fr);gap:.8cqw}
-.leute button{display:flex;align-items:center;gap:.8cqw;min-height:max(6.6cqw,44px);padding:.5cqw .8cqw;text-align:left;color:var(--ivory);background:#17152b;border:1px solid #a98556;cursor:pointer;touch-action:manipulation;font:1.5cqw/1.2 Lato,sans-serif}
-.leute button .face{position:relative;flex:none;width:5cqw;height:5cqw;left:auto;right:auto;top:auto;bottom:auto;opacity:1;transform:none!important;border-width:1px}.leute .face b{font-size:1.05cqw}
-.leute button span{min-width:0}.leute span b{display:block}.leute small{font-size:1.25cqw;color:#d9b884}
-.leute button[aria-pressed=true]{background:#5a3a22;border-color:#fbcc8c}
-#stage[data-reduced=true] .zifferblatt .zeiger{transition:none}#stage[data-reduced=true] .waage.nein,#stage[data-reduced=true] .platte button.sinkt{animation:none}
 #changes .korbhier{position:absolute;left:15.6%;top:57%;width:9.8%;aspect-ratio:1;background:50%/contain no-repeat}
 #changes .korbhier.form{aspect-ratio:1.1;border:.14cqw dashed #f3d6a577;border-radius:8% 8% 24% 24%;background:#4a382599}
 #changes .korbhier span{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);color:#f3e2c4;font:700 1cqw/1.2 Lato,Arial,sans-serif;text-align:center}

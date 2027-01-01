@@ -1,28 +1,92 @@
-/* Die Bronzehand aus der Nähe, siehe hand.js. */
-.handtisch{position:relative;width:86%;height:88%;display:grid;grid-template-columns:41% 1fr;gap:2.4cqw;padding:2cqw 2.6cqw;color:var(--ivory);background:linear-gradient(135deg,#252036,#0e1022);border:1px solid #dbad73;outline:1px solid #c69b635f;outline-offset:-.57cqw;box-shadow:0 1.4cqw 4cqw #08061099}
-.handtisch .x{position:absolute;right:1cqw;top:1cqw;z-index:3}
-.handfeld{position:relative;align-self:center;aspect-ratio:1;background:radial-gradient(circle at 46% 52%,#7d6f6a66,transparent 66%)}
-.bronze{position:absolute;inset:0;transition:transform .34s ease-out,filter .34s}
-.bronze[data-dreh="0"]{transform:scaleX(-1);filter:brightness(.62)}.bronze[data-dreh="1"]{transform:scaleX(.5);filter:brightness(.84)}
-.bronze i{position:absolute;inset:0;background:50%/100% 100% no-repeat}
-.bronze .finger{cursor:pointer;animation:streckt .2s ease-out}
-.bronze .finger.krumm{z-index:1;animation:beugt .2s ease-out}
+/* ── Die Hand aus der Nähe, siehe hand.js ─────────────────────────────────────────────────
+   Kein Fenster, sondern ein Stück Wand: Aus dem Dunkeln holt das Licht die Mulde, die Hand
+   und das Zeichen darüber. Die Finger bedient man an der Hand. --hoch ist die Kantenlänge
+   des Handbildes, alles andere richtet sich danach. */
+.handtisch{--hoch:44cqw;--oben:9.4cqw;--mitte:28.5cqw;--schrift:#f8e6c9;--ranke:#f0cf9f;--dunkel:#140b2c}
+.handtisch.mitZeichen{--hoch:38.5cqw;--oben:16.2cqw}
+.handtisch.mitGelenk{--hoch:39cqw;--oben:8.6cqw}
+.handtisch.mitZeichen.mitGelenk{--hoch:33.4cqw;--oben:14.6cqw}
+
+/* Die Wand dahinter: derselbe gemalte Stein, nah herangeholt und fast ohne Licht. Er geht über
+   den Rand der Bühne hinaus, damit er auf jedem Bildschirm den Rand füllt. */
+.handtisch .wand{position:absolute;inset:var(--wy) var(--wx);background:
+  linear-gradient(90deg,#1b1136 0%,#170e30 46%,#110a26 72%,#0f0922 100%),
+  var(--stein) 1% 14%/330% auto;background-blend-mode:multiply;
+ -webkit-mask:linear-gradient(90deg,#000 52%,#000000d9 78%,#000000b8);mask:linear-gradient(90deg,#000 52%,#000000d9 78%,#000000b8)}
+.handfeld{position:absolute;left:var(--mitte);top:var(--oben);width:var(--hoch);aspect-ratio:1;margin-left:calc(var(--hoch)/-2)}
+/* Die Lichtung: das ganze Gemälde mit der Mulde genau unter der Hand. Ihr Licht kommt von links
+   oben und verliert sich, ehe das Bild zu Ende ist. */
+.lichtung{--licht:radial-gradient(ellipse 44% 80% at 43% 40%,#fff6e4 0%,#f6dfc2 34%,#b58f93 64%,#4a3468 100%);
+ position:absolute;left:50%;top:50%;width:182.3%;aspect-ratio:16/9;translate:-50% -50%;pointer-events:none;
+ background:var(--licht),var(--stein) 50%/100% 100%;background-blend-mode:multiply;
+ -webkit-mask:linear-gradient(transparent 1%,#000 15%,#000 84%,transparent 99%),radial-gradient(ellipse 46% 74% at 50% 50%,#000 46%,#000a 68%,transparent 100%);-webkit-mask-composite:source-in;
+ mask:linear-gradient(transparent 1%,#000 15%,#000 84%,transparent 99%),radial-gradient(ellipse 46% 74% at 50% 50%,#000 46%,#000a 68%,transparent 100%);mask-composite:intersect}
+.andersherum .lichtung{--licht:radial-gradient(ellipse 44% 80% at 57% 40%,#cfcbe2 0%,#948bb0 40%,#4f4379 72%,#241a47 100%);scale:-1 1}
+.metall .lichtung{--licht:radial-gradient(ellipse 42% 74% at 44% 42%,#d9ac5c 0%,#93702f 38%,#4f3a2c 70%,#1d1433 100%)}
+.glatt .lichtung{background-position:0 0,4% 62%;background-size:auto,250% auto}
+/* Ohne Stein: Die Szene bleibt dahinter stehen, das Licht fällt auf die Hand. */
+.handtisch:is(.strahl,.sonne) .wand{background:radial-gradient(ellipse 72% 104% at 27% 46%,#180f348f 0%,#150d30bd 44%,#110a28f0 72%);background-blend-mode:normal;-webkit-mask:none;mask:none}
+.handtisch:is(.strahl,.sonne) .lichtung{background:radial-gradient(ellipse 29% 51% at 50% 50%,#fff3d3 0%,#ffe7b4 52%,#ffd692d9 72%,#f3a95a59 86%,transparent 100%);background-blend-mode:normal;-webkit-mask:none;mask:none}
+.handtisch.sonne .lichtung{background:radial-gradient(ellipse 29% 49% at 50% 50%,#ffe9b8a6 0%,#f2b9687a 50%,transparent 100%)}
+.handtisch.sonne .bronze{-webkit-mask:linear-gradient(#000 86%,transparent 99%);mask:linear-gradient(#000 86%,transparent 99%)}
+
+/* Das Feld über der Mulde, in den Stein gehauen wie in den gemalten Räumen */
+.steinfeld{position:absolute;left:50%;bottom:calc(100% + 5.5cqw);width:12.4cqw;height:8.6cqw;translate:-50% 0;border-radius:.3cqw;
+ background:radial-gradient(ellipse 80% 90% at 40% 30%,#e6cdb4,#8d7488 78%),var(--stein) 8% 40%/420% auto;background-blend-mode:multiply;
+ box-shadow:inset .3cqw .42cqw .5cqw #150b2cd9,inset -.14cqw -.16cqw .1cqw #ffe9c84d,0 0 3.4cqw 1.2cqw #a07f7a2e}
+.steinfeld i{position:absolute;inset:.35cqw;background:50%/contain no-repeat;mix-blend-mode:hard-light;filter:grayscale(1) brightness(.8) contrast(1.2);opacity:.9;-webkit-mask:radial-gradient(ellipse 50% 50%,#000 62%,transparent 98%);mask:radial-gradient(ellipse 50% 50%,#000 62%,transparent 98%)}
+.metall .steinfeld{background:radial-gradient(ellipse 80% 90% at 40% 30%,#d3a456,#5d4434 78%),var(--stein) 8% 40%/420% auto;background-blend-mode:multiply}
+
+/* Die Hand. Ihr Schatten liegt im Stein, im Strahl fällt er weit nach hinten. */
+.bronze{--hell:1;position:absolute;inset:0;transition:transform .34s ease-out,filter .34s;filter:brightness(var(--hell)) drop-shadow(.16cqw .3cqw .22cqw #1a0e24cc) drop-shadow(.5cqw 1cqw 1.3cqw #1a0e2480)}
+.bronze[data-dreh="0"]{transform:scaleX(-1);--hell:.7}.bronze[data-dreh="1"]{transform:scaleX(.5);--hell:.86}
+.strahl .bronze{filter:drop-shadow(0 0 .1cqw #3a1d12) drop-shadow(2.6cqw 1.7cqw .7cqw #3b1c3a99)}
+.bronze i{position:absolute;inset:0;background:50%/100% 100% no-repeat;pointer-events:none}
+.bronze .finger{cursor:pointer;pointer-events:auto;touch-action:manipulation;animation:streckt .22s ease-out;transition:filter .25s}
+.bronze .finger.krumm{z-index:1;animation:beugt .22s ease-out}
+.bronze .finger.nah{filter:brightness(1.26) saturate(1.12)}
 @keyframes streckt{from{transform:scaleY(.72)}}@keyframes beugt{from{transform:scaleY(1.32)}}
-/* Die Mulde liegt genau unter der Hand. Wo ein Finger krumm ist, sieht man seine Rinne. */
-.steinmulde{position:absolute;inset:0;background:50%/102.5% 102.5% no-repeat;-webkit-mask:radial-gradient(closest-side,#000 72%,transparent);mask:radial-gradient(closest-side,#000 72%,transparent)}
-.steinmulde.andersherum{transform:scaleX(-1);filter:brightness(.66) saturate(.7)}
-.steinmulde.metall{filter:sepia(.75) saturate(1.5) brightness(.5)}
-.handfeld.nein{animation:handnein .34s}@keyframes handnein{25%{transform:translateX(-.7cqw)}60%{transform:translateX(.5cqw)}}
-.handwerk{display:flex;flex-direction:column;min-height:0}
-.handwerk h2{font:700 2.4cqw/1.2 Lora,Georgia,serif;margin:.4cqw 3cqw .5cqw 0}
-.handwerk .lage{min-height:4.4cqw;margin:0 0 .5cqw;font-size:1.6cqw;line-height:1.35}
-.fingerreihe{display:grid;grid-template-columns:repeat(6,1fr);gap:.7cqw}
-.fingerreihe button{grid-column:span 2}.fingerreihe button:nth-child(4){grid-column:2/span 2}
-.fingerreihe button,.gelenkreihe button{min-height:6cqw;padding:.4cqw;color:var(--ivory);background:#17152b;border:1px solid #a98556;font:1.5cqw/1.2 Lato,sans-serif;cursor:pointer;touch-action:manipulation}
-.fingerreihe b{display:block;font-weight:700}.fingerreihe small{font-size:1.25cqw;color:#d9b884}
-.fingerreihe .krumm{background:#5a3a22;border-color:#fbcc8c}
-.gelenkreihe{display:grid;grid-template-columns:repeat(3,1fr);gap:.7cqw;margin-top:.7cqw}
-.gelenkreihe .active{background:#5a3a22;border-color:#fbcc8c}
-.handwerk .actions{margin-top:auto;display:flex;gap:1cqw;justify-content:flex-end}
-#stage[data-reduced=true] .bronze{transition:none}#stage[data-reduced=true] .finger{animation:none!important}#stage[data-reduced=true] .handfeld.nein{animation:none}
-@media(any-pointer:coarse){.fingerreihe button,.gelenkreihe button{min-height:max(6cqw,44px)}}
+
+/* Namen und Ranken. Gestreckt: eingeritzt und ruhig. Krumm: Das Licht aus dem Menü liegt darauf. */
+.ranken{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 .1cqw .1cqw #140b2ce6)}
+.ranken path{fill:none;stroke:var(--ranke);stroke-width:.42;stroke-linecap:round;stroke-dasharray:1 1;opacity:.72;transition:stroke .3s,opacity .3s}
+.ranken path.krumm{stroke:#ffc873;stroke-width:.62;opacity:1}
+.ranken path.nah{opacity:1;stroke:#ffe6b0}
+.ranken circle{fill:#ffe2ae}
+.ranken path.zieht{animation:rankt .42s cubic-bezier(.3,.1,.3,1)}
+@keyframes rankt{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.handfeld [data-finger],.gelenkreihe button{position:absolute;isolation:isolate;translate:-50% -50%;padding:.3cqw 1cqw;min-width:44px;min-height:max(4cqw,44px);white-space:nowrap;text-align:center;
+ font:400 2.05cqw/1.05 var(--zier);letter-spacing:.01em;color:var(--schrift);background:none;border:0;cursor:pointer;touch-action:manipulation;
+ text-shadow:0 .1cqw .12cqw #120926,0 0 .7cqw #120926e6;transition:color .3s,left .34s ease-out}
+.handfeld [data-finger] b{display:block;font-weight:700}
+.handfeld [data-finger] small{display:block;margin-top:.1cqw;font:400 1.42cqw/1.15 Lato,sans-serif;letter-spacing:.02em;color:#dcc0ae;transition:color .3s}
+.handfeld [data-finger]::before,.gelenkreihe button::before,.handfeld [data-finger]::after{content:'';position:absolute;z-index:-1;inset:-.9cqw -1.8cqw;pointer-events:none}
+.handfeld [data-finger]::after{z-index:-2;background:radial-gradient(closest-side,#150c30b8 20%,#150c3085 52%,transparent)}
+.handfeld [data-finger]::before,.gelenkreihe button::before{opacity:0;transform:scaleX(.55);transition:opacity .35s,transform .45s cubic-bezier(.16,.75,.25,1);
+ background:radial-gradient(closest-side,#ffb44da8 0%,#f78f387a 38%,#d860343d 68%,transparent)}
+.handfeld [data-finger].krumm,.gelenkreihe .active{color:#fff0c4}
+.handfeld [data-finger].krumm small{color:#ffd795}
+.handfeld [data-finger].krumm::before,.gelenkreihe .active::before{opacity:1;transform:none}
+.handfeld [data-finger]:is(.nah,:focus-visible),.gelenkreihe button:focus-visible{color:#fff6d6;outline:0}
+.handfeld [data-finger]:is(.nah,:focus-visible):not(.krumm)::before,.gelenkreihe button:focus-visible:not(.active)::before{opacity:.5;transform:none}
+@media(hover:hover){.gelenkreihe button:hover{color:#fff6d6}.gelenkreihe button:hover:not(.active)::before{opacity:.5;transform:none}}
+
+/* Das Gelenk: eine Rinne um das Handgelenk, in der ein Lichtpunkt läuft */
+.gelenkreihe{position:absolute;left:50%;top:calc(100% + .6cqw);width:38cqw;height:6.4cqw;translate:-50% 0}
+.gelenkreihe::before{content:'';position:absolute;left:12%;right:12%;top:-4.4cqw;height:5.6cqw;border-radius:50%;border-bottom:.2cqw solid #f0cf9f8c;clip-path:inset(60% 0 -1cqw 0);filter:drop-shadow(0 .12cqw 0 #140b2c)}
+.gelenkreihe i{position:absolute;left:50%;top:1.2cqw;width:1.5cqw;height:1.5cqw;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fffbe2 18%,#ffcf7c 40%,#ff9d3a66 62%,transparent 72%);transition:transform .34s ease-out}
+.gelenkreihe[data-dreh="0"] i{transform:translate(-10.6cqw,-.8cqw)}.gelenkreihe[data-dreh="2"] i{transform:translate(10.6cqw,-.8cqw)}
+.gelenkreihe button{left:50%;top:3.8cqw}
+.gelenkreihe [data-gelenk="0"]{left:17%;top:3.2cqw}.gelenkreihe [data-gelenk="2"]{left:83%;top:3.2cqw}
+
+/* Rechts der Text, frei auf der dunklen Wand */
+.handwerk{position:absolute;left:57.5cqw;right:4cqw;top:50%;translate:0 -50%}
+.handwerk .lage{min-height:8.4cqw}
+
+/* Passt nicht, passt */
+.handfeld.nein .bronze{animation:handnein .34s}@keyframes handnein{25%{translate:-.7cqw 0}60%{translate:.5cqw 0}}
+.passt .ranken,.passt [data-finger],.passt .gelenkreihe{opacity:0;transition:opacity .2s}
+.passt .bronze{scale:.975;filter:brightness(calc(var(--hell)*1.12)) drop-shadow(.06cqw .1cqw .1cqw #1a0e24);transition:scale .4s cubic-bezier(.3,0,.2,1),filter .4s}
+.passt .lichtung{filter:brightness(1.3);transition:filter .5s}
+#stage[data-reduced=true] :is(.bronze,.ranken path,[data-finger],[data-finger]::before,.gelenkreihe i,.lichtung){transition:none}
+#stage[data-reduced=true] :is(.finger,.ranken path,.bronze){animation:none!important}

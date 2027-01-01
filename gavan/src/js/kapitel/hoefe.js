@@ -283,7 +283,7 @@ async function grenzstein(k){
  }
  if(k!=='hand')return say('Ich lege meine Hand hinein. Zu groß an allen Seiten. Der Stein ist anderes gewohnt.');
  const wort=besieh('hof3','Am dritten Hof, im Grenzstein');
- const r=await stelleHand({titel:'Die Mulde im Grenzstein',mulde:'stein',text:`Fünf Finger tief im Stein. Darüber ist ${wort} eingeschlagen.`,relief:fassungen[relief('hof3')][2],pruefe:finger=>haltlos(krumm('hof3'),finger)});
+ const r=await stelleHand({titel:'Die Mulde im Grenzstein',grund:'stein',text:`Fünf Finger tief im Stein. Darüber ist ${wort} eingeschlagen.`,relief:fassungen[relief('hof3')][2],pruefe:finger=>haltlos(krumm('hof3'),finger)});
  if(!r)return say('Ich nehme sie wieder heraus. Der Stein hat Zeit.');
  f.rinne=true;weg('mulde',f.mulde?'papier':'sage');sound('stone');
  await say('0|Der Stein gibt nach. Er dreht sich um eine Handbreit und bleibt stehen.','Darunter läuft eine Rinne. Schnurgerade hangabwärts.','e|Und die hat in vier Wochen keiner von uns gefunden.','Wir haben oben gesucht.');

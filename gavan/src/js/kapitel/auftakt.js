@@ -54,7 +54,7 @@ async function rahmen(){
 async function imStrahl(){
  f.schatten='krumm';sound('projector');applyChanges();
  await say('0|Auf der Leinwand steht eine Hand, so hoch wie eine Tür.','A|Vier Finger!','Fünf. Einer ist schüchtern.');
- const r=await stelleHand({titel:'Die Hand im Lichtstrahl',text:'Ein Finger hat sich gekrümmt. Tippe ihn an, dann streckt er sich.',stand:[0,0,0,1,0],ein:'In den Strahl halten',
+ const r=await stelleHand({titel:'Die Hand im Lichtstrahl',text:'Ein Finger hat sich gekrümmt. Tippe ihn an, dann streckt er sich.',stand:[0,0,0,1,0],ein:'In den Strahl halten',grund:'strahl',
   pruefe:finger=>{const n=finger.filter(k=>!k).length;return n===5?'':`Aus der dritten Reihe zählt jemand laut mit. „${['Keiner','Einer','Zwei','Drei','Vier'][n]}!“`}});
  if(!r){f.schatten=0;applyChanges();return say('Einen Augenblick noch. Sie klemmt.')}
  f.schatten='offen';applyChanges();

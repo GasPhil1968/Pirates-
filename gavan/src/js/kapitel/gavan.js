@@ -79,14 +79,18 @@ function steintisch(){
  return new Promise(fertig=>{
   mode='panel';sound('stone');
   const zu=r=>{panelClose=null;el('panel');mode='busy';fertig(r)};
-  el('panel',`<div class="deck"><section class="steintisch" role="dialog" aria-label="Steintisch"><button class="x" aria-label="Schließen">×</button><div class="eyebrow">Gavans Sommerhof</div><h2>Sieben Plätze</h2>
-   <div class="platte">${Array.from({length:7},(_,i)=>`<button data-mulde="${i}"${f.strahl&&i===ziel?' class="hell"':''} aria-label="Mulde ${i+1}"></button>`).join('')}</div>
-   <p class="lage" role="status">${f.strahl?'Der Lichtstreifen liegt quer über dem Tisch und endet in einer Mulde.':'Im Halbdunkel sehen alle sieben gleich aus. Mit den Fingern ist man klüger.'}</p>
-   <div class="actions">${opt('brotEin','Brot hineinlegen')}${opt('brotWeg','Zurück')}</div></section></div>`);
+  // Derselbe Lichtstreifen wie im Raum, nur aus der Nähe. Der Ausschnitt beginnt bei 268, 246 und ist 424 breit.
+  const zx=x=>(x-268)/4.24,x7=346+44.4*ziel,oben=480+(x7-480)*.67;
+  const bahn=f.strahl?`<i class="lichtbahn" style="--x:${zx(x7)}%;clip-path:polygon(${zx(oben-13)}% 0,${zx(oben+13)}% 0,${zx(x7+17)}% 34%,${zx(x7)}% 36.4%,${zx(x7-17)}% 34%)"></i><i class="lichtfleck" style="left:${zx(x7)}%"></i>`:'';
+  el('panel',`<div class="deck"><section class="raetsel steintisch" role="dialog" aria-label="Steintisch"><i class="tischbild" style="background-image:var(--licht),url('${art('sommerhof-tisch')}')"></i>${bahn}
+   <div class="kopf"><div class="eyebrow">Gavans Sommerhof</div><h2>Sieben Plätze</h2></div>
+   <div class="platte" role="group" aria-label="Mulden">${Array.from({length:7},(_,i)=>`<button data-mulde="${i}"${f.strahl&&i===ziel?' class="hell"':''} style="left:${zx(346+44.4*i)}%" aria-label="Mulde ${i+1}"></button>`).join('')}</div>
+   <div class="fuss"><p class="lage" role="status">${f.strahl?'Der Lichtstreifen liegt quer über dem Tisch und endet in einer Mulde.':'Im Halbdunkel sehen alle sieben gleich aus. Mit den Fingern ist man klüger.'}</p>
+   <div class="actions">${opt('brotEin','Brot hineinlegen')}${opt('brotWeg','Zurück')}</div></div><button class="x" aria-label="Schließen">×</button></section></div>`);
   const knopf=$('brotEin'),lage=one('.steintisch .lage');knopf.disabled=true;
   panelClose=()=>{sound('put');zu(false)};one('.steintisch .x').onclick=$('brotWeg').onclick=()=>panelClose();
   all('[data-mulde]').forEach(b=>b.onclick=()=>{
-   wahl=+b.dataset.mulde;sound('reach');all('[data-mulde]').forEach(e=>e.classList.toggle('active',e===b));knopf.disabled=false;
+   wahl=+b.dataset.mulde;sound('reach');all('[data-mulde]').forEach(e=>{e.classList.toggle('active',e===b);e.setAttribute('aria-pressed',String(e===b))});knopf.disabled=false;
    lage.textContent=wahl===ziel?'Die Kante ist noch scharf. Hier hat nie jemand gegessen.':fuehlt[(wahl-ziel+6)%7%6]
   });
   knopf.onclick=()=>{
@@ -175,7 +179,7 @@ async function letzteTuer(k){
   if(!k)return
  }
  if(k==='fixedHand'){
-  const r=await stelleHand({titel:'Die letzte Tür',mulde:'andersherum',text:'Die Mulde ist vom Wasser rund gewaschen. Wie tief die Finger sitzen, weiß nur, wer auf der anderen Seite steht.',gelenk:2,
+  const r=await stelleHand({titel:'Die letzte Tür',grund:'andersherum',text:'Die Mulde ist vom Wasser rund gewaschen. Wie tief die Finger sitzen, weiß nur, wer auf der anderen Seite steht.',gelenk:2,
    pruefe:(finger,gelenk)=>haltlos(krumm('back'),finger)||(gelenk===0?'':'Die Finger sitzen. Das Gelenk sträubt sich. Auf dieser Seite der Tür ist alles andersherum.')});
   if(!r)return say('Ich ziehe sie wieder heraus.','k|War das alles?');
   return hinein()

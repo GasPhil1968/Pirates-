@@ -209,7 +209,7 @@ function bestellung(z,w){
   return {raum:'kontor',ziel:'Fenster zum Hof',mit:'kopie'}
  }
  if(!f.blatt)return veitsBlatt(z,w);
- if(f.warned&&!f.tabak)return {raum:'bruecke',ziel:'Tabakladen',ant:w.niko||[0,0,1,0]};
+ if(f.warned&&!f.tabak)return {raum:'bruecke',ziel:'Zum Tabakladen',ant:w.niko||[0,0,1,0]};
  return {raum:z.room==='bruecke'?'truck':'bruecke',ziel:'Zum Frachthof'}
 }
 function veitsBlatt(z,w){

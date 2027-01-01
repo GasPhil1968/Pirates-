@@ -16,7 +16,8 @@ hand-*, korb
          einfarbiger Grund wird entfernt, das Feld bleibt, wie es ist: 1024 × 1024, Korb 768 × 768
 ding-*   einfarbiger Grund wird entfernt, der Gegenstand füllt ein Feld von 384 × 384
 relief-* 768 × 576, der Rand läuft ins Durchsichtige
-mulde    die quadratische Mitte, 1024 × 1024
+sommerhof-tisch
+         der Steintisch aus der Nähe, geschnitten aus derselben Vorlage wie sommerhof
 karte    2576 × 1449, denn die Reisekarte zeigt in den Nächten nur ein Viertel davon
 sonst    Raum, 1672 × 941
 Das Ergebnis liegt danach in src/assets/<Name>.webp. Braucht Pillow und NumPy."""
@@ -218,8 +219,9 @@ def main():
         rand = np.minimum(np.minimum(gx, 767 - gx) / 84, np.minimum(gy, 575 - gy) / 64)
         rand = np.clip(rand, 0, 1)
         neu.putalpha(Image.fromarray((rand * rand * (3 - 2 * rand) * 255).round().astype(np.uint8)))
-    elif name == 'mulde':
-        neu = ImageOps.fit(bild.convert('RGB'), (1024, 1024), Image.LANCZOS)
+    elif name == 'sommerhof-tisch':
+        m = bild.width / 960
+        neu = bild.convert('RGB').crop(tuple(round(v * m) for v in (268, 246, 692, 484.5)))
     else:
         neu = ImageOps.fit(bild.convert('RGB'), (2576, 1449) if name == 'karte' else (1672, 941), Image.LANCZOS)
     ziel = ZIEL / f'{name}.webp'

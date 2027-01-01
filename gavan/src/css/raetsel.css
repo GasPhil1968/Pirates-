@@ -1,0 +1,83 @@
+/* ── Rätsel aus der Nähe: die Hand, der Steintisch, der Korb ──────────────────────────────
+   Titel, Text und Knöpfe sind dieselben wie auf den Tafeln des Hauptmenüs (menue.css, .raetsel
+   steht dort neben .box). Hier steht, was alle drei gemeinsam haben, danach Tisch und Korb.
+   Die Hand hat ihre eigene Datei. Kein Fenster: Die Szene wird dunkel, und das, worum es geht,
+   liegt im Licht. */
+.deck:has(.raetsel){inset:var(--wy) var(--wx);display:block;box-shadow:none!important;background:var(--rand),#0d081fd9;
+ /* Auf breiten und auf hohen Bildschirmen endet das Gemälde vor dem Rand. Bis dorthin ist es dunkel. */
+ --rand:linear-gradient(90deg,#0f0922 calc(var(--wx)*-1),#0f092200 calc(var(--wx)*-1 + 9cqw),#0f092200 calc(100% + var(--wx) - 9cqw),#0f0922 calc(100% + var(--wx))),
+  linear-gradient(#0f0922 calc(var(--wy)*-1),#0f092200 calc(var(--wy)*-1 + 6cqw),#0f092200 calc(100% + var(--wy) - 6cqw),#0f0922 calc(100% + var(--wy)))}
+.deck:has(.strahl,.sonne){background:var(--rand)}
+/* Tasche, Feldbuch und Menü liegen darunter und sind hier nicht zu bedienen. */
+#stage:has(.raetsel) #hud{opacity:0;transition:opacity .2s}
+/* .raetsel ist wieder genau die Bühne, damit alle Maße in cqw gelten. */
+.raetsel{position:absolute;inset:calc(var(--wy)*-1) calc(var(--wx)*-1);color:#f6e3c8;animation:t-tafel .4s cubic-bezier(.2,.7,.3,1)}
+.raetsel .x{position:absolute;min-width:44px!important;min-height:44px!important;z-index:3;right:calc(var(--wx) + var(--right));top:calc(var(--wy) + var(--top))}
+.raetsel .eyebrow{margin-bottom:.35cqw}.raetsel h2{text-wrap:balance}
+.raetsel .lage{margin:1.5cqw 0 0;font:400 2cqw/1.5 'Lora Text',Lora,Georgia,serif;color:#f3dfc4;text-shadow:0 .1cqw .3cqw #0d0628;text-wrap:pretty}
+.raetsel .lage.neu{animation:lagenneu .6s ease-out}
+@keyframes lagenneu{from{opacity:0;color:#ffc873;transform:translateX(.8cqw)}30%{color:#ffc873}}
+/* Die eine Handlung trägt das Licht, der Rückweg steht leise daneben. */
+.raetsel .actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:.4cqw 1.6cqw;margin-top:1.6cqw}
+.raetsel .actions .orn{min-height:max(4.3cqw,44px);padding:.4cqw 1cqw;background:none}
+.raetsel .actions .orn:first-child{font-weight:700;font-size:2.9cqw}
+.raetsel .actions .orn:first-child:not(:disabled,:hover,:focus-visible){color:#ffecc6}
+.raetsel .actions .orn:disabled{color:#a9929b;opacity:.62}
+.raetsel .actions .orn:first-child:not(:disabled)::before{opacity:.5;transform:none}
+.raetsel .actions .orn:first-child:is(:hover,:focus-visible):not(:disabled)::before{opacity:1}
+#stage[data-reduced=true] :is(.raetsel,.raetsel .lage.neu){animation:none}
+/* Was nicht gilt, steht auch nicht da. .orn setzt sonst display und hebt hidden auf. */
+.raetsel .orn[hidden]{display:none}
+
+/* ── Der Steintisch. Die Kamera geht an den gemalten Tisch heran, getippt wird in die gemalten
+   Mulden. Sechs sind glatt, in der siebten hat nie einer gegessen. ── */
+.tischbild{--licht:linear-gradient(#2a1c45 0%,#96809c 24%,#b89d9f 38%,#5a4568 60%,#150d30 84%);position:absolute;inset:0;background-size:100% 100%;background-blend-mode:multiply;
+ -webkit-mask:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);-webkit-mask-composite:source-in;
+ mask:linear-gradient(transparent,#000 9%,#000 88%,transparent),linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-composite:intersect}
+.lichtbahn{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:linear-gradient(#ffe3a300 1%,#e9b87059 16%,#f3c98196 35%)}
+.lichtfleck{position:absolute;top:34.2%;width:15cqw;height:6.6cqw;translate:-50% -50%;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(closest-side,#fff6d8,#ffd98ab3 46%,transparent)}
+.steintisch .kopf{position:absolute;left:5.6cqw;top:2.6cqw}
+.platte{position:absolute;inset:0}
+.platte button{position:absolute;top:34.2%;width:max(9.6cqw,44px);height:max(7cqw,44px);translate:-50% -50%;padding:0;background:none;border:0;cursor:pointer;touch-action:manipulation}
+.platte button::before,.platte button::after{content:'';position:absolute;left:50%;top:50%;width:8.3cqw;height:2.95cqw;translate:-50% -50%;border-radius:50%;transition:opacity .25s,box-shadow .25s}
+.platte button::before{box-shadow:0 0 0 .14cqw #ffe2ae00,0 0 1.6cqw .5cqw #ffb04f00}
+.platte button::after{background:radial-gradient(ellipse at 50% 30%,#1d1030 40%,#3c2740);opacity:0}
+.platte button:focus-visible{outline:0}
+.platte button:focus-visible::before{box-shadow:0 0 0 .14cqw #ffe2ae99,0 0 1.6cqw .5cqw #ffb04f59}
+@media(hover:hover){.platte button:hover::before{box-shadow:0 0 0 .14cqw #ffe2ae99,0 0 1.6cqw .5cqw #ffb04f59}}
+.platte button.active::before{box-shadow:0 0 0 .2cqw #ffd48d,0 0 2cqw .9cqw #ffa53f8c}
+.platte button.sinkt::after{animation:sinkt 1s ease-in-out}
+@keyframes sinkt{0%,100%{opacity:0;transform:none}35%,55%{opacity:.72;transform:translateY(.35cqw) scale(.95)}}
+.steintisch .fuss{position:absolute;left:5.6cqw;right:5.6cqw;bottom:3.2cqw;display:grid;grid-template-columns:1fr auto;align-items:center;gap:3cqw}
+.steintisch .actions{margin:0;flex-wrap:nowrap}.steintisch .lage{margin:0;min-height:6cqw;display:grid;align-content:center}
+
+/* ── Der Korb mit der Waage. Sie hängt am Seil von oben, die Leute stehen daneben. ── */
+.korbtisch::before{content:'';position:absolute;z-index:-1;inset:var(--wy) var(--wx);background:radial-gradient(ellipse 70% 96% at 64% 50%,#130b2ceb 0%,#130b2cd9 58%,#0f0924a6 100%)}
+.deck:has(.korbtisch){background:var(--rand),#0d081f8c}
+.waage{position:absolute;left:5cqw;top:0;width:24cqw;bottom:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2cqw;transform-origin:50% -20%}
+.waage::before{content:'';position:absolute;left:50%;top:var(--wy);height:calc(50% - var(--wy) - 16.6cqw);width:.5cqw;translate:-50% 0;background:repeating-linear-gradient(160deg,#d9b27c 0 .34cqw,#7c5733 .34cqw .62cqw);box-shadow:.2cqw 0 .5cqw #0b0620}
+.waage.nein{animation:waagenein .5s}@keyframes waagenein{25%{transform:rotate(1.6deg)}60%{transform:rotate(-1deg)}}
+.zifferblatt{position:relative;flex:none;width:17cqw;height:17cqw;border-radius:50%;color:#2b1f2e;text-align:center;border:.62cqw solid #8d6236;border-color:#e0b06f #a8763f #6d4a2b #b98648;
+ background:radial-gradient(circle at 38% 30%,#fdf3dc 0%,#eddcb9 52%,#c5a87e 100%);box-shadow:0 .9cqw 1.8cqw #0b0620b3,inset 0 .3cqw .9cqw #5a3a24a6}
+.zifferblatt:before{content:"";position:absolute;inset:1cqw;border-radius:50%;background:repeating-conic-gradient(from -110deg,#4a3434 0 1deg,transparent 1deg 13.75deg);-webkit-mask:radial-gradient(closest-side,transparent 86%,#000 87%);mask:radial-gradient(closest-side,transparent 86%,#000 87%);clip-path:polygon(0 0,100% 0,100% 71%,50% 50%,0 71%)}
+.zifferblatt b{position:absolute;left:0;right:0;bottom:2.6cqw;font:700 3.2cqw/1 var(--zier)}.zifferblatt small{position:absolute;left:0;right:0;bottom:1.1cqw;font:400 1.4cqw/1 var(--zier)}
+.zifferblatt .zeiger,.zifferblatt .strich{position:absolute;left:50%;top:50%;width:.36cqw;height:6.5cqw;margin:-6.5cqw 0 0 -.18cqw;transform-origin:50% 100%;background:#2b1f2e;clip-path:polygon(50% 0,100% 100%,0 100%);transform:rotate(-110deg);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.zifferblatt .zeiger{width:.7cqw;margin-left:-.35cqw}
+.zifferblatt .strich{clip-path:none;background:linear-gradient(#b3261a 0 1.6cqw,transparent 0);transform:rotate(110deg)}
+.zifferblatt.schwer b{color:#b3261a}
+.korbbild{position:relative;flex:none;width:17cqw;height:17cqw;background:50%/contain no-repeat;text-align:center;filter:drop-shadow(0 .8cqw 1cqw #0b0620a6)}
+.korbbild.form{height:8cqw;border:.14cqw dashed #f3d6a577;border-radius:8% 8% 24% 24%;background:#4a382588}
+.korbbild #drin{position:absolute;left:0;right:0;bottom:13%;font:700 1.95cqw/1.1 var(--zier);color:#fff0c4;text-shadow:0 0 .4cqw #1a0e24,0 0 .9cqw #1a0e24}
+.korbbild em{position:absolute;left:0;right:0;top:8%;font:1.05cqw Lato,sans-serif;color:#d9c6ae}
+.korbtisch .liste{position:absolute;left:34cqw;right:5cqw;top:50%;translate:0 -50%;min-width:0}
+.leute{display:grid;grid-template-columns:repeat(3,1fr);gap:1cqw 1.4cqw}
+.leute button{position:relative;isolation:isolate;display:flex;align-items:center;gap:1.1cqw;min-height:max(8cqw,44px);padding:.3cqw;text-align:left;color:#f5dcbd;background:none;border:0;cursor:pointer;touch-action:manipulation;transition:color .3s}
+.leute button::before{content:'';position:absolute;z-index:-1;inset:-.5cqw -1cqw;pointer-events:none;opacity:0;transform:scaleX(.6);transition:opacity .4s,transform .5s cubic-bezier(.16,.75,.25,1);background:radial-gradient(closest-side,#ffb44d9e 0%,#f78f3875 38%,#d860343d 68%,transparent)}
+.leute button .face{position:relative;flex:none;width:7.4cqw;height:7.4cqw;left:auto;right:auto;top:auto;bottom:auto;opacity:1;transform:none!important;border:0;box-shadow:none;filter:brightness(.74) saturate(.8);-webkit-mask:var(--fleck) 0/100% 100% no-repeat;mask:var(--fleck) 0/100% 100% no-repeat;transition:filter .3s}.leute .face b{font-size:1.05cqw}
+.leute button span{min-width:0}.leute span b{display:block;font:700 2.3cqw/1.1 var(--zier)}.leute small{display:block;margin-top:.2cqw;font:400 1.4cqw/1.2 Lato,sans-serif;color:#cdb0a4}
+.leute button[aria-pressed=true]{color:#fff0c4}.leute button[aria-pressed=true] small{color:#ffd795}
+.leute button[aria-pressed=true]::before{opacity:1;transform:none}.leute button[aria-pressed=true] .face{filter:none}
+.leute button:focus-visible{outline:0;color:#fff6d6}.leute button:focus-visible:not([aria-pressed=true])::before{opacity:.5;transform:none}
+@media(hover:hover){.leute button:hover{color:#fff6d6}.leute button:hover:not([aria-pressed=true])::before{opacity:.45;transform:none}}
+.korbtisch .lage{min-height:6cqw}
+#stage[data-reduced=true] :is(.zifferblatt .zeiger,.leute button::before){transition:none}#stage[data-reduced=true] :is(.waage.nein,.platte button.sinkt::after){animation:none}

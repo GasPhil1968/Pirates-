@@ -104,21 +104,21 @@
 
 /* ── Der Lichtfleck: derselbe im Menü und auf jeder Tafel ──
    ::before ist das Licht, es kommt von rechts. ::after sind Staubkörner darin. */
-.titles button::before,.box .orn::before{content:'';position:absolute;z-index:-1;inset:-.5cqw -3.2cqw -.5cqw -3.6cqw;pointer-events:none;opacity:0;
+.titles button::before,:is(.box,.raetsel) .orn::before{content:'';position:absolute;z-index:-1;inset:-.5cqw -3.2cqw -.5cqw -3.6cqw;pointer-events:none;opacity:0;
  background:radial-gradient(ellipse 50% 50% at 50% 52%,#ffb44d9e 0%,#f78f3875 36%,#d860343d 66%,transparent 100%);
  transform:translateX(5cqw) scaleX(.55);transform-origin:100% 50%;transition:opacity .45s,transform .6s cubic-bezier(.16,.75,.25,1)}
-.titles button::after,.box .orn::after{content:'';position:absolute;z-index:-1;right:2.4cqw;top:64%;width:.15cqw;height:.15cqw;min-width:1px;min-height:1px;border-radius:50%;pointer-events:none;opacity:0;
+.titles button::after,:is(.box,.raetsel) .orn::after{content:'';position:absolute;z-index:-1;right:2.4cqw;top:64%;width:.15cqw;height:.15cqw;min-width:1px;min-height:1px;border-radius:50%;pointer-events:none;opacity:0;
  color:#ffe9ad;background:currentColor;box-shadow:-1.9cqw .5cqw 0 -.02cqw,-4.4cqw -.3cqw,-7.6cqw .7cqw 0 -.03cqw,-10.8cqw .1cqw,-13.4cqw .6cqw 0 -.02cqw}
-.titles button,.box .orn{transition:color .3s,text-shadow .3s}
+.titles button,:is(.box,.raetsel) .orn{transition:color .3s,text-shadow .3s}
 /* Ruhezustand: Der erste Punkt ist schon angeleuchtet. */
 .titles button:first-child::before{opacity:.5;transform:none}
 .titles:has(button:is(:hover,:focus-visible)) button:first-child:not(:hover,:focus-visible)::before{opacity:0}
-.titles button:is(:focus-visible,:active),.box .orn:is(:focus-visible,:active):not(:disabled){outline:0;color:#fff0c4;text-shadow:0 .1cqw .45cqw #0d0628,0 0 1.3cqw #ffb04fb3}
-.titles button:is(:focus-visible,:active)::before,.box .orn:is(:focus-visible,:active):not(:disabled)::before{opacity:1;transform:none}
+.titles button:is(:focus-visible,:active),:is(.box,.raetsel) .orn:is(:focus-visible,:active):not(:disabled){outline:0;color:#fff0c4;text-shadow:0 .1cqw .45cqw #0d0628,0 0 1.3cqw #ffb04fb3}
+.titles button:is(:focus-visible,:active)::before,:is(.box,.raetsel) .orn:is(:focus-visible,:active):not(:disabled)::before{opacity:1;transform:none}
 @media(hover:hover){
- .titles button:hover,.box .orn:hover:not(:disabled){color:#fff0c4;text-shadow:0 .1cqw .45cqw #0d0628,0 0 1.3cqw #ffb04fb3}
- .titles button:hover::before,.box .orn:hover:not(:disabled)::before{opacity:1;transform:none}
- #stage[data-reduced=false] :is(.titles button,.box .orn:not(:disabled)):hover::after{animation:t-staub 3.4s ease-in-out infinite}
+ .titles button:hover,:is(.box,.raetsel) .orn:hover:not(:disabled){color:#fff0c4;text-shadow:0 .1cqw .45cqw #0d0628,0 0 1.3cqw #ffb04fb3}
+ .titles button:hover::before,:is(.box,.raetsel) .orn:hover:not(:disabled)::before{opacity:1;transform:none}
+ #stage[data-reduced=false] :is(.titles button,:is(.box,.raetsel) .orn:not(:disabled)):hover::after{animation:t-staub 3.4s ease-in-out infinite}
 }
 @keyframes t-staub{0%,100%{opacity:0;transform:translate(.5cqw,.5cqw)}35%{opacity:.85}70%{opacity:.55}99%{transform:translate(-.7cqw,-1.5cqw)}}
 
@@ -138,20 +138,20 @@
 .box{width:50cqw;max-height:96%;padding:1.6cqw 2.6cqw 2cqw;position:relative;font-size:1.63cqw;line-height:1.45;text-align:left;color:#f6e3c8;animation:t-tafel .4s cubic-bezier(.2,.7,.3,1);scrollbar-width:thin;scrollbar-color:#b77f4f66 transparent}
 #stage .box{overflow:hidden auto} /* Das Licht darf über den Rand ragen, die Tafel darf davon nicht seitlich rollen. */
 @keyframes t-tafel{from{opacity:0;transform:translateX(1.6cqw)}}
-.box .eyebrow{font:400 1.35cqw/1.3 Lato,sans-serif;letter-spacing:.02em;text-transform:none;color:#dcb08c}
-.box h2{margin:0;padding:0 4.6cqw .9cqw 0;font:700 3.9cqw/1.05 var(--zier);color:#ffecc6;text-shadow:-.12cqw .2cqw .1cqw #0c0624;background:var(--schwung) 0 100%/22cqw 1.15cqw no-repeat}
-.box h2+*{margin-top:1.1cqw}
+:is(.box,.raetsel) .eyebrow{font:400 1.35cqw/1.3 Lato,sans-serif;letter-spacing:.02em;text-transform:none;color:#dcb08c}
+:is(.box,.raetsel) h2{margin:0;padding:0 4.6cqw .9cqw 0;font:700 3.9cqw/1.05 var(--zier);color:#ffecc6;text-shadow:-.12cqw .2cqw .1cqw #0c0624;background:var(--schwung) 0 100%/22cqw 1.15cqw no-repeat}
+:is(.box,.raetsel) h2+*{margin-top:1.1cqw}
 .box p{margin:1cqw 0}.box hr{height:3px;border:0;margin:1.5cqw 0;background:var(--strich) 0/100% 100% no-repeat;opacity:.6}
-.box .x{right:1.4cqw;top:1cqw;color:#f3c48c;transition:color .25s,rotate .4s;border-radius:50%}
-.box .x:is(:hover,:focus-visible){color:#fff3cf;rotate:90deg}
-.box .orn{position:relative;isolation:isolate;display:block;min-height:max(3.7cqw,min(44px,5.25cqw));padding:.5cqw .8cqw;text-align:left;
+:is(.box,.raetsel) .x{right:1.4cqw;top:1cqw;color:#f3c48c;transition:color .25s,rotate .4s;border-radius:50%}
+:is(.box,.raetsel) .x:is(:hover,:focus-visible){color:#fff3cf;rotate:90deg}
+:is(.box,.raetsel) .orn{position:relative;isolation:isolate;display:block;min-height:max(3.7cqw,min(44px,5.25cqw));padding:.5cqw .8cqw;text-align:left;
  font:400 2.05cqw/1.15 var(--zier);letter-spacing:.008em;color:#f5dcbd;background:var(--strich) 50% 100%/100% 3px no-repeat;border:0;box-shadow:none}
-.box .orn::before{inset:-.2cqw -2cqw}
-.box .orn:disabled{opacity:1;color:#a48d94}
+:is(.box,.raetsel) .orn::before{inset:-.2cqw -2cqw}
+:is(.box,.raetsel) .orn:disabled{opacity:1;color:#a48d94}
 .box .list{gap:0}
 /* Kapitel: Die Zahlen stehen in einer eigenen Spalte. */
-.box .orn[data-ch]{display:grid;grid-template-columns:8cqw 1fr;align-items:center;justify-items:start}
-.box .orn[data-ch] b{font-weight:400;color:#e5ac70}.box .orn[data-ch]:disabled b{color:inherit}
+:is(.box,.raetsel) .orn[data-ch]{display:grid;grid-template-columns:8cqw 1fr;align-items:center;justify-items:start}
+:is(.box,.raetsel) .orn[data-ch] b{font-weight:400;color:#e5ac70}:is(.box,.raetsel) .orn[data-ch]:disabled b{color:inherit}
 /* Spielstände: das Ortsbild mit verlaufendem Rand */
 .box .slot{display:flex;align-items:center;justify-content:flex-start;gap:1.4cqw;padding:.55cqw .8cqw}
 .box .slot i{flex:none;width:10.5cqw;aspect-ratio:1.9;background-size:cover;background-position:center;-webkit-mask:var(--fleck) 0/100% 100% no-repeat;mask:var(--fleck) 0/100% 100% no-repeat}
@@ -206,8 +206,8 @@
  #stage .titleBlock{top:46.5%;width:52cqw}.titles{grid-template-columns:max-content max-content;width:auto;column-gap:2.2cqw}.titles .haupt{grid-column:1/-1}
  .titles button{min-height:6.2cqw;min-width:17cqw;font-size:2.7cqw;padding-right:2cqw}.titles .haupt{font-size:3.4cqw;min-height:6.2cqw}.titles #resume{min-height:7cqw}.titles #new{margin-bottom:.4cqw}
  .titles small{font-size:1.85cqw}.front footer{font-size:1.85cqw}
- .box{padding-block:1.2cqw}.box h2{font-size:3.6cqw;padding-bottom:.7cqw}.box h2+*{margin-top:.7cqw}.box .eyebrow{font-size:1.8cqw}
- .box .orn{font-size:2.3cqw}.box .slot small{font-size:1.65cqw}.box .slot b{font-size:2.2cqw}
+ .box{padding-block:1.2cqw}:is(.box,.raetsel) h2{font-size:3.6cqw;padding-bottom:.7cqw}:is(.box,.raetsel) h2+*{margin-top:.7cqw}:is(.box,.raetsel) .eyebrow{font-size:1.8cqw}
+ :is(.box,.raetsel) .orn{font-size:2.3cqw}.box .slot small{font-size:1.65cqw}.box .slot b{font-size:2.2cqw}
  .regler .orn,.regler .volume{font-size:2.05cqw;min-height:5.25cqw;padding-block:.1cqw}.regler h3{font-size:2cqw;margin-top:.6cqw}
  #stage:has(.front) .box{width:54cqw}#stage:has(.front) .box:has(.regler),.box:has(.regler){width:80cqw}
  #stage:has(.front) .box:has(.hilfe),.box:has(.hilfe){width:92cqw;font-size:1.8cqw}

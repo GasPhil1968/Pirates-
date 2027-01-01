@@ -55,12 +55,12 @@ function korbtisch(){
  return new Promise(fertig=>{
   mode='panel';sound('chain');
   const zu=r=>{panelClose=null;el('panel');mode='busy';fertig(r)},da=gibt('korb');
-  el('panel',`<div class="deck"><section class="korbtisch" role="dialog" aria-label="Förderkorb"><button class="x" aria-label="Schließen">×</button>
+  el('panel',`<div class="deck"><section class="raetsel korbtisch" role="dialog" aria-label="Förderkorb">
    <div class="waage"><div class="zifferblatt"><i class="zeiger"></i><i class="strich"></i><b id="kilo">0</b><small>Kilo</small></div><div class="korbbild${da?'':' form'}"${da?` style="background-image:url('${art('korb')}')"`:''}><span id="drin"></span>${da?'':'<em>Korb · Bild fehlt noch</em>'}</div></div>
    <div class="liste"><div class="eyebrow">${['Erste','Zweite','Dritte'][vor]} Fahrt · höchstens ${grenze()} Kilo</div><h2>Wer steigt ein?</h2>
     <div class="leute">${unten().map(p=>`<button data-wer="${p}" aria-pressed="false">${portrait(p,true)}<span><b>${rufname[p]}</b><small></small></span></button>`).join('')}</div>
     <p class="lage" role="status">${oben.length?`Oben sind ${aufzaehlung(oben.map(p=>rufname[p]))}.`:f.traded?'Drei Plätze je Fahrt. Zwei Fahrten, dann ist das Benzin alle.':'Zwei Plätze je Fahrt. Drei Fahrten, dann ist es dunkel.'}</p>
-    <div class="actions">${opt('ablegen','Werkzeug hierlassen')}${opt('korbLos','Hochziehen')}${opt('korbWeg','Zurück')}</div></div></section></div>`);
+    <div class="actions">${opt('korbLos','Hochziehen')}${opt('ablegen','Werkzeug hierlassen')}${opt('korbWeg','Zurück')}</div></div><button class="x" aria-label="Schließen">×</button></section></div>`);
   const lage=t=>{one('.korbtisch .lage').innerHTML=t.map(z=>{const [,wer,text]=/^(?:(\w)\|)?(.*)$/.exec(z);return wer?`<b>${names[wer].split(' ')[0]}:</b> ${text}`:text}).join('<br>')};
   const zeige=()=>{
    const n=summe(drin);$('kilo').textContent=n;one('.zeiger').style.transform=`rotate(${lim(n/grenze(),0,1.25)*220-110}deg)`;one('.zifferblatt').classList.toggle('schwer',n>grenze());

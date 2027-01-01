@@ -69,10 +69,13 @@ const summe=+auftrag.match(/Zusammen sind das (\d+) Dateien/)?.[1];if(summe!==au
 // Bewegung und Effekte kommen ohne Canvas und ohne fremde Bibliotheken aus.
 for(const f of fs.readdirSync(src,{recursive:true}).filter(f=>/\.(js|css|html)$/.test(f)&&!f.endsWith('bilder.js')))if(/<canvas|createElement\('canvas'\)|getContext\(|OffscreenCanvas|<script[^>]+src=/.test(fs.readFileSync(path.join(src,f),'utf8')))fehler.push(`Canvas oder fremdes Skript in ${f}`);
 
-for(const t of new Set(fehler))console.log('! '+t);
-console.log(fehler.length?`${new Set(fehler).size} Befunde`:`Quellen in Ordnung: ${dateien.length} Dateien, ${gegenstaende.size} Gegenstände, ${bilder.size} Bilder, ${Object.keys(liste).length} Entscheidungen`);
+// 5. Die Spielerin im Test kennt jedes Ziel beim Namen. Heißt es im Spiel anders, fällt das hier auf und nicht erst nach Minuten.
+{const js=Object.keys(quelle).filter(d=>d.endsWith('.js')).map(d=>quelle[d]).join('\n'),wege=fs.readFileSync(path.join(src,'../tests/wege.mjs'),'utf8');
+ for(const m of wege.matchAll(/\bziel:'([^']+)'/g))if(!js.includes(`'${m[1]}'`))fehler.push(`tests/wege.mjs sucht „${m[1]}“, im Spiel heißt nichts so`)}
 /* archive.webp gibt es schon, der Auftrag ersetzt es. Ob das geschehen ist, sieht die Prüfung nicht. */
 const da=(auftrag.match(/^Schon im Spiel: (.+)\.$/m)?.[1].match(/[a-z0-9-]+/g)||[]).sort().join(),liegt=[...auftraege().keys()].filter(k=>k!=='archive'&&bilder.has(k)).sort().join();if(da!==liegt)fehler.push(`ASSETS_TODO.md nennt als fertig ${da||'nichts'}, in src/assets liegt ${liegt||'nichts'}`);
+for(const t of new Set(fehler))console.log('! '+t);
+console.log(fehler.length?`${new Set(fehler).size} Befunde`:`Quellen in Ordnung: ${dateien.length} Dateien, ${gegenstaende.size} Gegenstände, ${bilder.size} Bilder, ${Object.keys(liste).length} Entscheidungen`);
 const offen=[...auftraege().keys()].filter(k=>k==='archive'||!fs.existsSync(path.join(src,'assets',k+'.webp')));
 if(offen.length)console.log(`Noch zu malen (${offen.length}): ${offen.sort().join(', ')}`);
 process.exit(fehler.length?1:0);

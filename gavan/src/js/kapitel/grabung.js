@@ -39,7 +39,7 @@ function grabung(){
  hot('fries','Fries in der Mauer',0,0,0,0,0,'Abtasten',async()=>{
   if(f.mass37)return say('Eine Hand, sechs Finger. So steht es bei mir.');
   if(!f.winde37)return say('e|Erst der Korb. Dann die Kunst.');
-  const soll=[0,0,0,1,1],r=await stelleHand({titel:'Maßstab, lebend',text:'Ester steht acht Schritte entfernt unter dem Tuch. „Leg deine darauf. Sie soll genau decken.“',haut:true,ein:'Stillhalten',
+  const soll=[0,0,0,1,1],r=await stelleHand({titel:'Maßstab, lebend',text:'Ester steht acht Schritte entfernt unter dem Tuch. „Leg deine darauf. Sie soll genau decken.“',haut:true,grund:'sonne',ein:'Stillhalten',
    pruefe:finger=>{const n=soll.filter((k,i)=>!!k!==!!finger[i]).length;return n?`„${zahlwort[n]} Finger ${n>1?'stimmen':'stimmt'} nicht.“`:''}});
   if(!r)return say('e|Bleib da. Das Licht geht auch nicht weg.');
   f.mass37=true;sound('shutter');
