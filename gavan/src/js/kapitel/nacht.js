@@ -305,8 +305,12 @@ function nightStation(){
  },'Über den Verbindungen zur Küste hat jemand mit Kreide einen leeren Koffer gezeichnet.','nStub passB');
  hot('depart','Zug nach Mostar',55,47,21,25,48,'Einsteigen',async h=>{
   if(!f.verified)return say(f.trains?'Seit wir den Namen Soldo gelesen haben, hält Ester die Faust geschlossen. Ich kenne diesen Blick.':'Die Lok setzt noch um. Der Schaffner hält sich mit beiden Händen an seinem ersten Kaffee fest.');
-  const a=await ask('e','Da ist der Schaffner. Unser Abteil ist gleich hinter ihm.','Heute nehme ich die Seite mit der Aussicht.','Einen Moment noch.');
-  if(a)return;
+  if(!f.vorschlag){f.vorschlag=true;await say('e|Die Koffer sind am Meer. Wer nach ihnen fragt, fragt am Hafen.','Dann fragen wir am Hafen.','e|Wenn wir beide fragen, sind wir ein Paar mit einer Frage.','e|Wenn ich vorfahre, bin ich eine Frau mit einer Kamera. Davon sitzen am Hafen drei.')}
+  const a=await ask('e','Der Zug geht über Mostar bis Metković. Von dort fährt ein Dampfer.','Fahren wir zusammen.','Fahr vor. Ich komme nach.','Einen Moment noch.');
+  if(a===2)return;
+  f.allein=a===1;
+  if(f.allein)await say('e|In Mostar bleibe ich sitzen. Du steigst aus, als hättest du mich nie gesehen.','Und wenn etwas ist?','e|Dann rufe ich in eurem Hof an und verlange Fracht.');
+  else await say('e|Dann nimm den Fensterplatz. Du schläfst sowieso.');
   sound('whistle');
   await say(f.delivered?'b|Zwei Pfannkuchen für unterwegs. Der mit dem Holunder gehört eigentlich meiner Tochter. Sie ist ja der Meinung, ich sei schon zu Hause.':'b|Gute Fahrt. Wenn ihr auf der Rückreise wieder hier schlafen wollt, ist eure Bank vermutlich noch frei.',f.pencils?'e|Auf dem Bahnsteig steht einer mit zwei Bleistiften in der Brusttasche. Er hat mich eben nach der Uhrzeit gefragt. Erkannt hat er mich nicht.':'e|Jakov, deine Fahrkarte. Du hattest sie eben zwischen den Zähnen.');
   if(f.pencils&&f.bleistift)await say('Einer von den beiden ist neu.','e|Woher weißt du das?','Den alten habe ich.');

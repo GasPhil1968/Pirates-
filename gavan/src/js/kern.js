@@ -16,7 +16,7 @@ const beginnings=[
 ];
 /* Was über das Kapitel hinaus zählt, in dem es entschieden wurde. Alles andere
    beginnt mit jedem Kapitel neu. */
-const decisions={stift:0,bleistift:0,vonWem:0,apology:1,stone:1,toldEarly:1,setter:1,sorry:1,october:3,pencils:3,warned:3,ySon:4,route:5,cow:6};
+const decisions={stift:0,bleistift:0,vonWem:0,apology:1,stone:1,toldEarly:1,setter:1,sorry:1,october:3,pencils:3,warned:3,allein:3,ySon:4,route:5,cow:6};
 function carried(flags,ch){return Object.fromEntries(Object.entries(flags||{}).filter(([k])=>decisions[k]<ch))}
 /* Stände aus V1 bis V4. Sie bleiben unverändert liegen und führen an den Anfang des
    Abschnitts, der erreicht war. Bis V4 war Sarajevo ein Kapitel mit drei Teilen. */
@@ -34,7 +34,7 @@ function read(k,d=null){try{if(k in temp)return copy(temp[k]);let v=localStorage
 
 function write(k,v){temp[k]=copy(v);try{localStorage.setItem(storeName+k,JSON.stringify(v))}catch{noDisk=true}}
 let settings=read('prefs',{mute:false,motion:!matchMedia('(prefers-reduced-motion:reduce)').matches,fast:false});
-const names={j:'Jakov Soldo',e:'Ester Altarac',p:'Ibro Hadžić',v:'Dr. Konrad Veit',u:'Vuk Radović',m:'Mama · Kata Soldo',d:'Dora Winter',n:'Niko Soldo',k:'David Altarac',s:'Selma Blumau',i:'Irma Blumau',w:'Emil Lichtenau',x:'Else Lichtenau',z:'Vermittlung'};
+const names={j:'Jakov Soldo',e:'Ester Altarac',p:'Ibro Hadžić',v:'Dr. Konrad Veit',u:'Vuk Radović',m:'Mama · Kata Soldo',d:'Dora Winter',n:'Niko Soldo',k:'David Altarac',s:'Selma Blumau',i:'Irma Blumau',w:'Emil Lichtenau',x:'Else Lichtenau',z:'Vermittlung',g:'Sead Hadžić',c:'Bote',y:'Vuks Mann',q:'Junge',o:'Korporal',f:'Bergleute',Q:'Eine Stimme',G:'Gendarm'};
 const roles='pvumdn';
 const chapterNames=['Achtzig Stühle','Der Mann auf dem Glas','Die Stunden am Basar','Der Bogen ohne Namen','Vierhundert Kilo Luft','Unberührte Betten','Das Brot der Fremden','Gavans letzter Gast'];
 const roman=['Auftakt','I','II','III','IV','V','VI','VII'];

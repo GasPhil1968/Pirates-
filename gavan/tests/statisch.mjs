@@ -43,7 +43,7 @@ for(const d of dateien){
 const benutzt=k=>new RegExp(`take\\([^)]*'${k}'|'${k}'\\]`).test(alles);
 for(const k of gegenstaende)if(!benutzt(k)&&!new RegExp(`take\\([^)]*\\?[^)]*'${k}'`).test(alles))fehler.push(`Gegenstand ${k} wird nirgends genommen`);
 /* 3. Entscheidungen: Was in einem späteren Kapitel gelesen wird, steht in decisions. */
-const kapitel={auftakt:0,museum:1,basar:2,nacht:3,mostar:4,split:5,roskopolje:6,see:7,schluss:7},gesetzt={},gelesen={};
+const kapitel={auftakt:0,museum:1,basar:2,nacht:3,mostar:4,'mostar-orte':4,split:5,'split-orte':5,roskopolje:6,see:7,schluss:7},gesetzt={},gelesen={};
 for(const [n,k] of Object.entries(kapitel))for(const m of quelle[`js/kapitel/${n}.js`].matchAll(/\bf\.([A-Za-z]\w*)(\s*=(?!=))?/g))((m[2]?gesetzt:gelesen)[m[1]]??=new Set()).add(k);
 for(const m of alles.matchAll(/\bf\.(\w+)=f\.(\w+)=/g)){for(const k of gesetzt[m[1]]||[])(gesetzt[m[2]]??=new Set()).add(k)}
 const liste=Object.fromEntries([...(/const decisions=\{([^}]*)\}/.exec(quelle['js/kern.js'])[1]).matchAll(/(\w+):(\d)/g)].map(m=>[m[1],+m[2]]));
@@ -59,7 +59,8 @@ const block=(d,name)=>new RegExp(`const ${name}=\\{([\\s\\S]*?)\\n?\\};`).exec(q
 for(const d of dateien)for(const m of quelle[d].matchAll(/\b(?:art|clip|still|scenePic|kulisse)\('([\w-]+)'/g)){const k=m[1];if(bilder.has(k))continue;if(vertreten.has(k))fehlt.add(k);else fehler.push(`Kein Bild ${k} (${zeile(d,m.index)})`)}
 for(const d of dateien)for(const m of quelle[d].matchAll(/\bauflage\('([\w-]+)'/g))if(!bilder.has(m[1]))fehlt.add(m[1]);
 for(const m of block('js/ersatz.js','stimmen').matchAll(/(\w):'(\w+)'/g))if(new RegExp(`'${m[1]}\\|`).test(alles)&&m[2]!=='vermittlung'&&!bilder.has('kopf-'+m[2]))fehlt.add('kopf-'+m[2]);
-for(const m of alles.matchAll(/:\[\['([\w-]{2,})',\d+[,\]]/g))if(!bilder.has('ding-'+m[1]))fehlt.add('ding-'+m[1]);
+for(const m of dateien.filter(d=>!d.endsWith('neuland.js')).map(d=>quelle[d]).join('\n').matchAll(/:\[\['([\w-]{2,})',\d+[,\]]/g))if(!bilder.has('ding-'+m[1]))fehlt.add('ding-'+m[1]);
+for(const m of quelle['js/neuland.js'].matchAll(/^neu\('([\w-]+)'/gm))if(!bilder.has(m[1]))fehlt.add(m[1]);
 const auftrag=fs.readFileSync(path.join(src,'../ASSETS_TODO.md'),'utf8');for(const k of fehlt)if(!auftrag.includes('`'+k+'`'))fehler.push(`Bild ${k} fehlt und hat keinen Auftrag in ASSETS_TODO.md`);
 
 // Bewegung und Effekte kommen ohne Canvas und ohne fremde Bibliotheken aus.

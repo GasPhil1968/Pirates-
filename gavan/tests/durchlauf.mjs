@@ -24,6 +24,7 @@ const reisen=[
   pulver:'buch',zeichen:'buch',zeuge:0,post:'faecher',spiegel:'tablett',korn:'leine',gestaendnis:0,karteK:0,gewicht:'hand',kameraProbe:true,
   druck:'presse',wer:0,wachs:'lampe',telefon:0,koffer:'hand',pfeife:'ester',plan:'aushang',anruf:0,
   leitung:'fracht',leitungZuerst:true,wand:'laken',licht:'laterne',sead:0,fahrt:0,waesche:'tasche',vorwurf:'listen',angebot:0,kuvert:'voll',durchschlag:'post',
+  kontor:'fenster',blatt:'sonne',bruecke:true,tisch:1,danebenstehen:true,
   gavan:0,karte:'tasche',haken:'tuch',veit:'nein',pruefung:'umweg',falscheHand:true},
  {name:'Vuk, Handel mit Veit',touch:true,einwerfen:true,bank:1,
   hand:'lejla',saal:[1,1,1,1,1],bleistift:true,
@@ -31,6 +32,7 @@ const reisen=[
   pulver:'tablett',zeichen:'teller',zeuge:1,post:'rahela',spiegel:'teller',korn:'ester',gestaendnis:1,karteK:1,gewicht:'hammer',hammerZurueck:true,bildZuerst:true,porträts:true,anrede:0,zeilen:true,
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:1,holunder:true,koffer:'ester',pfeife:'pinzette',plan:'branko',anruf:1,
   leitung:'dienst',wand:'vuk',licht:'ester',sead:1,fahrt:1,angelZuerst:true,waesche:'bon',angebot:1,kuvert:'name',durchschlag:'vuk',
+  allein:true,kontor:'ester',blatt:'plinius',veitFragt:true,niko:[1,1,0,1],tisch:2,eilig:'ruhig',sperre:1,
   gavan:1,kuh:true,karte:'ester',haken:'wegzehrung',veit:'handel',preis:'zweiter',patzer:{kaffee:[1,1],zeitung:[0,2]},brotZuerst:true},
  {name:'Post, Handel mit Veit',touch:false,bank:2,
   hand:'strahl',saal:[2,2,2,2,0],
@@ -38,6 +40,7 @@ const reisen=[
   pulver:'buch',zeichen:'',zeuge:2,post:'faecher',spiegel:'amboss',korn:'tasche',gestaendnis:2,karteK:2,gewicht:'hammer',gewichtBei:'ester',porträts:true,anrede:1,
   druck:'presse',wer:0,wachs:'lampe',telefon:2,koffer:'thema',pfeife:'ester',plan:'aushang',anruf:2,
   leitung:'fracht',wand:'vuk',licht:'laterne',sead:2,fahrt:2,waesche:'buch',angebot:2,kuvert:'voll',durchschlag:'post',
+  kontor:'ester',blatt:'sonne',blattMit:true,blattZuerst:true,niko:[2,2,2,2],eilig:'patzer',
   gavan:2,karte:'bild',haken:'griff',packen:'tuch',veit:'handel',preis:'schlecht',patzer:{kaffee:[2]}},
  {name:'Vuk, ohne Handel',touch:true,ruhig:true,fragen:true,bank:2,
   hand:'lejla',saal:[0,1,2,2,1],stift:true,
@@ -45,12 +48,13 @@ const reisen=[
   pulver:'tablett',zeichen:'buch',zeuge:0,post:'rahela',spiegel:'ester',korn:'leine',gestaendnis:0,karteK:0,gewicht:'hand',gewichtBei:'ester',bildZuerst:true,porträts:true,anrede:2,
   druck:'hand',wer:1,stifte:true,wachs:'ester',telefon:0,holunder:true,koffer:'hand',pfeife:'pinzette',plan:'branko',anruf:1,
   leitung:'dienst',wand:'laken',licht:'ester',sead:0,fahrt:0,waesche:'tasche',angebot:0,kuvert:'name',durchschlag:'vuk',
+  allein:true,plane:'sead',bruecke:true,kontor:'apparat',blatt:'sonne',danebenstehen:true,sperre:2,
   gavan:0,kuh:true,karte:'tasche',haken:'tuch',veit:'ohne',pruefung:'hebel',patzer:{zeitung:[1]}}
 ];
 const enden=new Set();
 
 async function reise(browser,w,nr){
- const t0=Date.now(),sp=await Spieler.starte(browser,{url,touch:w.touch,ruhig:w.ruhig,einwerfen:w.einwerfen,laut,name:`[${nr}]`});
+ const t0=Date.now(),sp=await Spieler.starte(browser,{url,touch:w.touch,ruhig:w.ruhig,einwerfen:w.einwerfen,eilig:w.eilig,laut,name:`[${nr}]`});
  const stationen=[],bericht={nr,name:w.name,stationen,fehler:sp.fehler,protokoll:sp.protokoll};
  try{
   await sp.weiter();                                             // Vorspann bis zum Hauptmenü

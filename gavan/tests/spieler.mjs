@@ -23,8 +23,8 @@ const zeitraffer=k=>{
 
 export class Spieler{
  /* einwerfen: drückt „Etwas sagen“, sooft es im Bild steht. Auch als Funktion, die jedes Mal neu entscheidet. */
- constructor(page,{touch=false,faktor=1,laut=false,name='',einwerfen=false}={}){
-  Object.assign(this,{page,touch,faktor,laut,name,einwerfen,einwuerfe:0,fehler:[],verdeckt:new Map(),schritte:0,zeilen:0,feldbuch:new Map(),protokoll:[],tafeln:[]});
+ constructor(page,{touch=false,faktor=1,laut=false,name='',einwerfen=false,eilig=''}={}){
+  Object.assign(this,{page,touch,faktor,laut,name,einwerfen,eilig,einwuerfe:0,fehler:[],verdeckt:new Map(),schritte:0,zeilen:0,feldbuch:new Map(),protokoll:[],tafeln:[]});
   page.on('pageerror',e=>this.fehler.push('Seite: '+e.message));
   page.on('console',m=>{if(['error','warning'].includes(m.type())&&!/AudioContext was not allowed|autoplay/i.test(m.text()))this.fehler.push('Konsole: '+m.text())});
   page.on('requestfailed',r=>{if(!r.url().startsWith('blob:'))this.fehler.push('Ladefehler: '+r.url().slice(0,120))});
@@ -84,6 +84,7 @@ export class Spieler{
     const takt=()=>{
      if(mode==='dlg'&&document.querySelector('.dlg'))return fertig(lies());
      if(mode==='hand'&&document.querySelector('.handtisch'))return fertig({...lies(),hand:true});
+     if(mode==='eile'&&document.querySelector('.eile'))return fertig({...lies(),eile:true});
      if(mode==='film'&&!filme&&document.getElementById('skip'))return fertig(lies());
      if(['room','home','end','panel'].includes(mode)){if(++ruhe>3)return fertig({...lies(),frei:true})}else ruhe=0;
      if(performance.now()>ende)return fertig({...lies(),haengt:true});
@@ -98,6 +99,7 @@ export class Spieler{
     /* Die Bronzehand: Der Plan steht als {hand:[0,0,0,1,0],gelenk:2} unter den Antworten. Ohne Plan wird sie erst falsch eingesetzt und dann weggesteckt. */
     const plan=offen&&typeof offen[0]==='object'&&!(offen[0] instanceof RegExp)?offen.shift():null;await this.stelle(plan);continue
    }
+   if(z.eile){await this.spute();continue}
    if(z.mode==='dlg'){
     if(z.wahl.length){
      let a=!offen?antworten(z.wahl,z.themen):offen.length?offen.shift():z.themen?z.wahl.length-1:0;
@@ -117,6 +119,27 @@ export class Spieler{
    }else await this.treffe('#skip').catch(()=>{})
   }
   throw Error('Kein Ende in Sicht: '+JSON.stringify(await this.stand()))
+ }
+ /* Die Szenen mit Tempo. Die Uhr läuft dort wieder in echter Zeit, damit der Spieler mitkommt.
+    eilig: 'ruhig' schaltet den ruhigen Modus ein, 'patzer' greift einmal daneben. */
+ async spute(){
+  this.merke('      Tempo: '+(this.eilig||'im Takt'));
+  await this.page.evaluate(k=>{eile.lauf=Math.min(1,2.5/k)},this.faktor);
+  if(this.eilig==='ruhig'&&!await this.page.evaluate(()=>gemach()))await this.treffe('#ruhig','Ruhiger Modus');
+  let daneben=this.eilig==='patzer';const ende=Date.now()+60000;
+  while(Date.now()<ende){
+   const z=await this.page.evaluate(daneben=>new Promise(r=>{const bis=performance.now()+2e5,takt=()=>{
+    if(mode!=='eile'||!document.querySelector('.eile'))return r({fertig:true});
+    const decke=document.querySelector('.deckung:not([hidden])');
+    if(daneben&&(decke&&!eile.frei&&!document.querySelector('.ertappt')||document.querySelector('.lenke')&&eile.frei))return r({wahl:decke?'.deckung:not([hidden])':`[data-lenke="${-eile.frei}"]`});
+    if(!daneben&&eile.frei)return r({wahl:decke?'.deckung:not([hidden])':document.querySelector('.lenke')?`[data-lenke="${eile.frei}"]`:'#seil'});
+    if(performance.now()>bis)return r({haengt:true});setTimeout(takt,20)};takt()}),daneben);
+   if(z.fertig)return;if(z.haengt)break;
+   if(this.touch)await this.treffe(z.wahl,'Tempo').catch(()=>{});
+   else await this.page.evaluate(w=>document.querySelector(w)?.click(),z.wahl);
+   daneben=false;await this.page.waitForTimeout(60)
+  }
+  if(Date.now()>=ende)throw Error('Die Szene mit Tempo endet nicht')
  }
  async stelle(plan){
   this.merke('      Hand: '+JSON.stringify(plan));

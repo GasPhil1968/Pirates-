@@ -16,4 +16,7 @@ async function ueberzeuge(k,wer,runden){
  }
  return true
 }
+/* Zu zweit oder allein (f.allein, entschieden am Bahnhof von Sarajevo). je() wählt zwischen
+   zwei Listen von Zeilen. beide() lässt Ester reden, und wenn sie nicht da ist, Jakov. */
+const je=(zuZweit,allein)=>f.allein?allein:zuZweit,beide=t=>f.allein?t:'e|'+t;
 const anlaeufe=k=>f.anlauf?.[k]?.n||0;

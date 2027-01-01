@@ -1,0 +1,32 @@
+/* Szenen mit Tempo, siehe js/eile.js. */
+.eile{position:absolute;inset:0;overflow:hidden}
+#movie:has(.eile){pointer-events:auto}
+#movie #ruhig{opacity:.75}#movie #ruhig.an{opacity:1;color:#fbcc8c}
+#movie #ruhig.ruft{animation:ruft 1.1s ease-in-out 4}
+@keyframes ruft{50%{color:#fff2cf;box-shadow:0 0 1.6cqw #fbcc8caa}}
+.eile .ruf{position:absolute;left:50%;top:7%;transform:translateX(-50%);max-width:66cqw;padding:.7cqw 1.6cqw;border-radius:.5cqw;background:#0d0c1cd9;color:#fbe9cb;font:600 2.1cqw/1.3 Georgia,serif;text-align:center}
+.eile .ruf:empty{display:none}
+.eile-hof .nacht{position:absolute;inset:0;background:#070a20;opacity:.62}
+.eile-hof .schein{position:absolute;left:calc(50% - 21cqw);top:6%;width:42cqw;height:96%;background:radial-gradient(closest-side,#ffdf9a 0,#ffc66c88 34%,#ff9c3c22 66%,transparent);mix-blend-mode:soft-light;will-change:transform}
+.eile-hof .schein::after{content:'';position:absolute;inset:12% 26%;background:radial-gradient(closest-side,#ffe9b866,transparent)}
+.eile-hof.ertappt .nacht{opacity:.18;background:#ffcf7c}
+.eile-hof .deckung{position:absolute;width:11cqw;height:11cqw;margin:-9cqw 0 0 -5.5cqw;border:.22cqw dashed #fbcc8c99;border-radius:50%;background:#0d0c1c44;color:#fbe9cb;font:700 1.35cqw Lato,Arial,sans-serif;cursor:pointer}
+.eile-hof .deckung span{position:absolute;left:50%;bottom:-1.1cqw;transform:translateX(-50%);padding:.15cqw .6cqw;border-radius:.3cqw;background:#0d0c1cd9;white-space:nowrap}
+.eile-hof .deckung[hidden]{display:none}
+.eile-hof.jetzt .deckung{border-style:solid;border-color:#fbcc8c}
+.eile-strasse{background:#04060f55}
+.eile-strasse .bahn{position:absolute;inset:0;--kurve:0cqw;transform:translateX(var(--kurve));transition:transform .5s ease-out}
+.eile-strasse .hindernis{--seite:1;--nah:.12;position:absolute;left:50%;top:47%;width:30cqw;height:30cqw;margin:-15cqw 0 0 -15cqw;background:50%/100% 100% no-repeat;opacity:0;transform:translate(calc(var(--seite)*var(--nah)*21cqw),calc(var(--nah)*9cqw)) scale(var(--nah));will-change:transform,opacity}
+.eile-strasse .form{border-radius:18% 22% 6% 6%;background:#02030a;box-shadow:inset .5cqw .4cqw 0 #5d6fae66}
+.eile-strasse .hindernis b{position:absolute;inset:40% 0 auto;color:#8a8f9e;font:700 3.4cqw Lato,Arial,sans-serif;text-align:center}
+.eile-strasse .haube{position:absolute;left:11.5%;right:11.5%;bottom:0;height:22%;border-radius:50% 50% 0 0/34% 34% 0 0;background:#05070f 50%/100% 100% no-repeat}
+.eile-strasse .haube span{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);color:#8a8f9e;font:700 1cqw Lato,Arial,sans-serif;white-space:nowrap}
+.eile-strasse .lenke{position:absolute;top:18%;bottom:0;width:50%;border:0;background:transparent;color:#fbe9cb;cursor:pointer}
+.eile-strasse .links{left:0}.eile-strasse .rechts{right:0}
+.eile-strasse .lenke i{position:absolute;bottom:7%;display:grid;place-items:center;width:8cqw;height:8cqw;border:.2cqw solid #fbcc8c88;border-radius:50%;background:#0d0c1caa;font:400 6cqw/1 Georgia,serif}
+.eile-strasse .links i{left:4cqw}.eile-strasse .rechts i{right:4cqw}
+.eile-strasse .lenke:active i{background:#fbcc8c33}
+.eile-strasse.steht .bahn{animation:ruckt .4s}
+@keyframes ruckt{25%{transform:translate(1cqw,-.6cqw)}60%{transform:translate(-.8cqw,.4cqw)}}
+#changes .feld.skizze{border-color:#f3d6a577;background:none}
+#changes .feld.skizze span{top:auto;bottom:0;transform:translate(-50%,0);font-size:.78cqw;opacity:.85}

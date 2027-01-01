@@ -1,0 +1,66 @@
+/* Schauplätze, die noch nicht gemalt sind. Maße und Wege stehen fest und passen zu den
+   Lageskizzen in entwurf/skizzen. Bis das Bild da ist, zeigt ein unscharfer Ausschnitt
+   eines vorhandenen Bildes die Stimmung, und gestrichelte Felder sagen, was wo hinkommt.
+   Liegt src/assets/<name>.webp da, verschwinden Ausschnitt und Felder von selbst.
+     neu(Kennung, Eintrag in rooms, Eintrag in ersatz, Eintrag in world)
+   world wie in welt.js, dazu ding: [Wort, links, oben, Breite, Höhe] für die Felder.
+   hot nennt wie dort die Mitte. */
+function neu(id,raum,vertreter,plan){rooms[id]=raum;ersatz[id]=vertreter;if(plan)world[id]=plan}
+function platzhalterFelder(k){
+ const plan=world[s.room];if(!plan?.ding||gibt(k))return '';
+ return plan.ding.map(([t,x,y,w,h])=>`<div class="feld skizze" style="left:${pcX(x)}%;top:${pcY(y)}%;width:${pcX(w)}%;height:${pcY(h)}%"><span>${t}</span></div>`).join('')
+}
+neu('kontor',['Mostar','Nikos Kontor',0,100,0,0,0],{aus:'archive',teil:[60,40,620],ton:'#e6c79c',hell:1.05,unscharf:.16,spiegel:true},{
+  sizes:[262,130,530,268],start:[610,318],
+  floor:[[60,530],[95,410],[175,310],[330,264],[560,264],[640,330],[770,440],[890,530]],
+  block:[],layers:[],
+  ding:[['Ofen',62,180,92,185],['Fenster zum Hof',180,84,140,140],['Kopierpresse auf Tisch',345,172,112,96],['Regal mit Ordnern',470,56,126,206],['Tür',610,84,84,196],['Schreibtisch',650,290,280,190],['Telefon',690,246,62,50],['Kaffeetasse',800,266,30,26],['Kalender',718,110,46,62]],
+  mark:{exit:[628,316],ofen:[176,346],fenster:[268,312],presse:[404,296],regal:[530,294],telefon:[660,378],tasse:[748,452],kalender:[640,352],e:[330,372]},
+  hot:{exit:[652,182,84,196],ofen:[108,272,92,185],fenster:[250,154,140,140],presse:[401,220,112,96],regal:[533,159,126,206],telefon:[721,271,62,50],tasse:[815,279,46,40],kalender:[741,141,46,62]},
+  cast:()=>f.allein?[]:[['e',250,360,.95,1]]
+});
+neu('tabak',['Mostar','Nikos Tabakladen',0,100,0,0,0],{aus:'bazaar',teil:[300,40,660],ton:'#ffe0b0',hell:1.0,unscharf:.16,spiegel:true},{
+  sizes:[258,132,530,268],start:[640,330],
+  floor:[[300,530],[350,420],[430,320],[520,260],[700,260],[800,330],[890,430],[925,530]],
+  block:[],layers:[],
+  ding:[['Schubladenwand',40,56,360,220],['Tresen',30,300,390,230],['Kalender mit Kreuzen',436,96,58,78],['Tür zur Straße',590,70,112,192],['Schaufenster',744,76,170,196],['Stuhl für Kunden',830,330,86,130]],
+  mark:{exit:[646,280],n:[424,372],kalender:[486,300],fach:[424,372],stuhl:[800,400]},
+  hot:{exit:[646,166,112,192],kalender:[465,135,58,78],fach:[330,130,130,120],stuhl:[873,395,86,130]},
+  cast:()=>[['n',215,360,1,1]]
+});
+neu('bruecke',['Mostar','An der Alten Brücke',0,100,0,0,0],{aus:'truck',teil:[430,20,410],ton:'#ffe2ba',hell:1.05,unscharf:.16},{
+  sizes:[215,96,530,264],start:[560,430],
+  floor:[[40,530],[60,410],[150,310],[300,245],[470,216],[640,236],[800,322],[925,430],[930,530]],
+  block:[],layers:[],
+  ding:[['Turm, wirft Schatten bis x 430',10,0,220,290],['Mauer, Sitzplatz',110,268,150,66],['Brückenbogen',400,84,400,130],['Steinbrüstung, dahinter Fluss',640,196,310,170]],
+  mark:{hof:[884,474],laden:[470,240],licht:[540,400],turm:[250,300],fluss:[800,360],g:[262,356],v:[430,404],e:[590,420],p:[262,356]},
+  hot:{hof:[900,440,90,140],laden:[470,150,96,90],licht:[560,470,150,70],turm:[120,110,200,180],fluss:[800,250,240,110]},
+  cast:()=>[['g',185,336,.8,1],...(f.yDriver&&!f.blatt?[['v',335,392,1.02,1]]:[]),...(f.allein?[]:[['e',700,436,.95,-1]])]
+});
+neu('cafesplit',['Split','Café an der Riva',0,100,0,0,0],{aus:'quay',teil:[300,60,640],ton:'#fff2da',hell:1.03,unscharf:.16,spiegel:true},{
+  sizes:[250,102,530,262],start:[660,430],
+  floor:[[40,530],[70,440],[200,340],[390,270],[560,250],[720,292],[860,390],[930,530]],
+  block:[[[225,392],[340,372],[360,410],[240,432]],[[440,318],[530,310],[545,338],[452,348]]],layers:[],
+  ding:[['Markise',0,40,420,92],['Cafétür',180,140,76,150],['Schaukasten mit Fotos',300,150,66,96],['Zeitungsständer',88,250,58,130],['Tisch 1',228,340,128,84],['Tisch 2',442,286,100,58],['Laterne',806,84,30,330],['Kai und Dampfer',600,120,340,110]],
+  mark:{kai:[880,470],staender:[176,392],kasten:[352,300],platz:[560,362],c:[420,420],y:[190,440],e:[690,470]},
+  hot:{kai:[880,300,130,200],staender:[117,315,64,130],kasten:[333,198,74,100],platz:[492,315,110,70]},
+  cast:()=>[...(f.offer&&!f.cafe?[['c',344,392,1,-1]]:[]),['y',252,408,1,1],...(f.allein===!f.route||!f.allein?[['e',780,470,.95,-1]]:[])]
+});
+neu('riva1',['Split','An der Riva',0,100,0,0,0],{aus:'quay',teil:[100,0,860],ton:'#fff2da',hell:1.0,unscharf:.16},{
+  sizes:[330,132,530,250],start:[560,470],
+  floor:[[30,530],[40,410],[170,352],[500,330],[800,336],[920,400],[940,530]],
+  block:[],layers:[],
+  ding:[['1 Schaufenster mit Hüten',110,120,240,222],['Zeitungsstand',392,196,100,176],['Laterne',548,90,24,250],['2 Anlegestelle, Steg',620,186,310,146],['Palme',26,70,64,320]],
+  mark:{zurueck:[60,500],stand:[446,392],laterne:[566,372],palme:[118,440],leute:[700,470],c:[330,440],e:[640,470]},
+  hot:{zurueck:[50,470,90,110],stand:[442,284,110,180],laterne:[560,215,56,250],palme:[60,230,80,320],leute:[660,400,130,150]},
+  cast:()=>[['c',...(f.spur?[770,430]:[235,420]),1.02,f.spur?1:-1],...(f.allein?[]:[['e',620,500,.95,-1]])]
+});
+neu('riva2',['Split','An der Riva',0,100,0,0,0],{aus:'quay',teil:[0,60,700],ton:'#fff2da',hell:1.0,unscharf:.16,spiegel:true},{
+  sizes:[330,132,530,250],start:[560,480],
+  floor:[[20,530],[40,400],[200,340],[480,330],[780,338],[920,390],[940,530]],
+  block:[],layers:[],
+  ding:[['Bank',50,290,150,84],['3 Schuhputzer mit Stuhl',250,220,150,150],['Anschlagsäule',470,140,84,214],['4 Kirchentür mit Stufen',640,84,230,264]],
+  mark:{zurueck:[60,500],bank:[126,420],saeule:[512,392],weiter:[640,440],tuer:[756,376],c:[420,400],e:[590,470]},
+  hot:{zurueck:[50,470,90,110],bank:[125,332,150,90],saeule:[512,247,90,220],weiter:[660,440,130,120],tuer:[755,216,190,264]},
+  cast:()=>[['c',...(f.spur>2?[700,392]:[325,380]),1.02,f.spur>2?1:-1],...(f.allein?[]:[['e',620,500,.95,-1]])]
+});

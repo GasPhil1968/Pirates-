@@ -11,7 +11,7 @@ Object.assign(inventory,{
 });
 async function homeStart(){
  note('1. April. In der Stube von Roško Polje ist für zwei gedeckt. Auf der Bank liegen sechs frisch gewaschene Decken. Das Haus hat vier Betten.');
- await say('m|Da ist die Fußmatte.','Auch dir einen schönen guten Abend.','m|Von den Schuhen sehe ich wenigstens, wo sie gewesen sind. Du schreibst ja nie.','e|Meine sind noch sauber, Frau Soldo.','m|Ester! Du hast uns den Kleinen zurückgebracht.','Der Kleine hat inzwischen promoviert.','m|Dann geht das mit den Schuhen ja schon allein.');
+ await say('m|Da ist die Fußmatte.','Auch dir einen schönen guten Abend.','m|Von den Schuhen sehe ich wenigstens, wo sie gewesen sind. Du schreibst ja nie.',...je(['e|Meine sind noch sauber, Frau Soldo.'],['0|Ester sitzt am Tisch und schält Äpfel. Vor ihr steht ein Teller, der nicht zum ersten Mal voll ist.','e|Ich habe gesagt, du kommst nach. Seit gestern stehen zwei Gedecke da.']),f.allein?'m|Ester hat uns den Kleinen zurückgebracht. Einen Tag vor ihm selbst.':'m|Ester! Du hast uns den Kleinen zurückgebracht.','Der Kleine hat inzwischen promoviert.','m|Dann geht das mit den Schuhen ja schon allein.');
  await say('Wir sind wegen Dora hier.','m|Dora hat sich immer ordentlich die Füße abgetreten.','Und David?','m|Ich habe den ganzen Tag am Herd gestanden. Ich will jetzt eine Weile sitzen.');
 }
 function homeQuestion(){

@@ -72,6 +72,7 @@ const raumbild={};
 function applyChanges(){
  let r=s.room;el('changes');
  raumbild[r]?.();
+ $('changes').insertAdjacentHTML('beforeend',platzhalterFelder(ansicht(r)));
  if(r==='museum'&&f.projector)$('changes').innerHTML=`<div class="darkroom" style="background-image:url('${art('vision')}')"></div>`;
  if(r==='museum'&&f.handTaken)$('changes').insertAdjacentHTML('beforeend','<div class="emptyfelt"></div>');
  if(inSarajevo())townChanges();

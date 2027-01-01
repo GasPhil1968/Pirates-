@@ -29,6 +29,7 @@ const wege={
  gasse:[['basar',[18.4303,43.8592],[18.4289,43.8584],[18.425,43.858],[18.4212,43.8573],[18.4188,43.8584],'fenjer']],
  neretva:[['sarajevo',[18.27,43.82],[18.18,43.81],[18.1,43.79],[18.04,43.75],'konjic'],['konjic',[17.86,43.645],[17.76,43.655],[17.722,43.58],[17.718,43.53],[17.8,43.42],'mostar']],
  bus:[['mostar',[17.7,43.37],[17.59,43.385],[17.4,43.41],[17.22,43.45],[17,43.46],[16.82,43.51],[16.6,43.52],'split']],
+ dampfer:[['mostar',[17.75,43.2],[17.7,43.115],[17.65,43.05],[17.45,43.02],[17.3,43.0],[17.28,43.16],[17.05,43.24],[16.9,43.34],[16.65,43.41],[16.5,43.46],'split']],
  cetina:[['split',[16.49,43.56],[16.53,43.63],'sinj'],['sinj',[16.78,43.68],[16.95,43.65],[17.06,43.6],'polje']],
  zavelim:[['polje',[17.205,43.575],[17.245,43.55],[17.262,43.51],[17.235,43.475],'see']]
 };
@@ -42,10 +43,10 @@ const reisen=[,,
   satz:()=>'Zwei Studenten teilen sich ein Extrablatt. In Wien hat die Regierung den Dreimächtepakt unterzeichnet. Als der eine das Blatt zerknüllt, liest der andere noch.'},
  {blatt:'land',zoom:1.14,mitte:[18.02,43.545],alt:[],neu:'neretva',da:['sarajevo'],klang:'train',ort:'Mostar · 27. März 1941',seite:{sarajevo:'<',konjic:'v'},
   satz:()=>'Hinter Konjic steht der Zug eine ganze Nacht auf dem Nebengleis. Im Schlaf sagt Ester einen Namen. David.'},
- {blatt:'land',zoom:1.13,mitte:[17.2,43.39],alt:['neretva'],neu:'bus',da:['mostar'],klang:'motor',ort:'Split · 29. März 1941',seite:{split:'v'},
-  satz:()=>'Am Kai zählt Ester sechs Koffer. Die Passagiere sind längst von Bord. Keiner kommt zurück, um sie abzuholen.'},
- {blatt:'land',zoom:1.9,mitte:[16.92,43.59],alt:['neretva','bus'],neu:'cetina',da:['split'],klang:'train',ort:'Roško Polje · 1. April 1941',seite:{split:'v'},
-  satz:()=>'Am Ende der Bahnstrecke warten ein Postbus und vier Stunden Fußweg. Jakov trägt beide Koffer.'},
+ {blatt:'land',zoom:1.13,mitte:[17.2,43.39],alt:['neretva'],neu:'bus',zweite:()=>f.allein&&'dampfer',da:['mostar'],klang:'motor',ort:'Split · 29. März 1941',seite:{split:'v'},
+  satz:()=>f.allein?'Am Kai stehen sechs Koffer. Die Passagiere sind längst von Bord. An der Laterne daneben ist ein Kreidestrich, so hoch wie Esters Schulter.':'Am Kai zählt Ester sechs Koffer. Die Passagiere sind längst von Bord. Keiner kommt zurück, um sie abzuholen.'},
+ {blatt:'land',zoom:1.9,mitte:[16.92,43.59],alt:['neretva','bus'],neu:'cetina',da:['split'],klang:'motor',ort:'Roško Polje · 1. April 1941',seite:{split:'v'},
+  satz:()=>'Hinter Aržano geht der Motor aus. Das letzte Stück rollt der Wagen bergab, und im Dorf schlägt kein Hund an.'},
  {blatt:'land',zoom:2.7,mitte:[17.13,43.5],alt:['neretva','bus','cetina'],neu:'zavelim',da:['polje'],klang:'stone',ort:'Imotski · 5. April 1941',
   satz:()=>'Die letzte von vier Nächten zu Fuß. Eine Sprengladung erschüttert den Hang. Kurz darauf rollt ein Lastwagen ohne Licht durchs Tal.'}
 ];
@@ -80,7 +81,7 @@ function reisekarte(r,still){
  });
  const [zx,zy]=leg(letzter);
  return {dauer:still?0:zeit,maler:`scale(${k}) translate(${((480-mx)/9.6).toFixed(3)}%,${((270-my)/5.4).toFixed(3)}%)`,
-  svg:`<svg class="reisekarte" viewBox="0 0 960 540" aria-hidden="true">${grund}${r.alt.map(w=>wege[w].map(t=>strich(linie(t),'alt')).join('')).join('')}${neu}<circle class="ankunft" cx="${zx}" cy="${zy}" r="8"/>${r.da.map(n=>marke(n,'da')).join('')}${punkte}${marke(letzter,'ziel')}</svg>`}
+  svg:`<svg class="reisekarte" viewBox="0 0 960 540" aria-hidden="true">${grund}${r.alt.map(w=>wege[w].map(t=>strich(linie(t),'alt')).join('')).join('')}${r.zweite?.()?wege[r.zweite()].map(t=>strich(linie(t),'zweite')).join(''):''}${neu}<circle class="ankunft" cx="${zx}" cy="${zy}" r="8"/>${r.da.map(n=>marke(n,'da')).join('')}${punkte}${marke(letzter,'ziel')}</svg>`}
 }
 /* Zeigt die Karte vor Kapitel n. Vom Rest des Spiels aus gesehen ist sie ein Film: Esc und
    „Überspringen“ beenden sie, Tippen und Leertaste führen weiter. */

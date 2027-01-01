@@ -6,6 +6,7 @@
    ding: Feld der Gegenstandstafeln, nur für Auflagen */
 const ersatz={
  saal:{aus:'museum',ton:'#c3b4cf',hell:.82},
+ strasse:{aus:'ruin',teil:[0,60,760],ton:'#5d6fae',hell:.6},
  bank:{aus:'station',teil:[150,130,260],ton:'#7f8cc8',hell:.8},
  'bank-ester':{aus:'station',teil:[150,130,260],ton:'#7f8cc8',hell:.8},
  'kitchen-morgen':{aus:'kitchen',ton:'#d3dcf0',hell:1.35},
@@ -18,7 +19,7 @@ const ersatz={
  'karte-sarajevo':{aus:'archive',teil:[380,119,24],unscharf:.4}
 };
 /* Wer keine eigene Reihe in den alten Bildtafeln hat: kopf-<name> und figur-<name>. */
-const stimmen={k:'david',s:'selma',i:'irma',w:'emil',x:'else',z:'vermittlung'};
+const stimmen={k:'david',s:'selma',i:'irma',w:'emil',x:'else',z:'vermittlung',g:'sead',c:'bote',y:'vuksmann',q:'junge',o:'korporal',f:'bergleute'};
 const haltungen={david:3};
 const gibt=k=>Object.hasOwn(files,k);
 let gemalt='';
@@ -33,7 +34,7 @@ function male(e,k){
  st.transform=v?.spiegel?'scaleX(-1)':''
 }
 /* Ein Raum kann mehrere Bilder haben. Katas Küche ist am Morgen des 6. April eine andere. */
-const ansicht=r=>r==='saal'?saalBild():r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
+const ansicht=r=>r==='saal'?saalBild():r==='kontor'&&f?.warned?'kontor-leer':r==='kitchen'&&f?.epi?(f.epi>1?'kitchen-offen':'kitchen-morgen'):r;
 /* Tauscht nur das gemalte Bild samt den Kulissen davor. Wer im Raum steht, bleibt. */
 function kulisse(k){
  gemalt=k;male($('painting'),k);belebe(k);
@@ -59,6 +60,6 @@ function kopf(id,active){
 function fremdPose(a,id,n){
  const k='figur-'+stimmen[id],zahl=haltungen[stimmen[id]]||2;
  if(gibt(k)){n=Math.min(n,zahl-1);return framed(a,k,[384*zahl,512,n*384,0,(n+1)*384,512],n*384+192,500,490)}
- if(!a.classList.contains('umriss')){a.classList.add('umriss');a.insertAdjacentHTML('beforeend',`<b class="schild">${names[id].split(' ')[0]} · Bild fehlt noch</b>`)}
+ if(!a.classList.contains('umriss')){a.classList.add('umriss');a.insertAdjacentHTML('beforeend',`<b class="schild">${names[id]==='Vuks Mann'?names[id]:names[id].split(' ')[0]} · Bild fehlt noch</b>`)}
  framed(a,'couple',[1448,1086,0,0,354,543],212,528,506)
 }

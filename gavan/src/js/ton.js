@@ -352,6 +352,13 @@ space('end','Epilog','wood','Morgenstille, der Herd brennt noch.',.07,['stove',-
 space('cafe-radio','Kaffeehaus, Radio gegenüber','carpet','Drinnen redet keiner. Gegenüber liest jemand vor.',.12,['funk',-1,1,.46],['street',-13,.84,.16]);
 space('bank','Bahnsteig in der Nacht','wet','Die Bahnhofsuhr und ein Tropfen, sonst nichts.',.2,['uhr',-3,1,.34],['drip',-12,.82,-.4]);
 space('morgen','Katas Küche, Radio an','wood','Musik aus dem kleinen Radio auf der Fensterbank.',.07,['tanz',-5,1,-.5],['stove',-10,.85,.32]);
+space('kontor','Nikos Kontor','wood','Hinter Glas. Der Hof klingt, als läge er unter Wasser.',.09,['air',-5,1,-.2],['river',-14,.8,.4],['gesang',-16,1,.2]);
+space('tabak','Nikos Tabakladen','wood','Eine Uhr, ein Lampenschirm, draußen der Gesang.',.08,['uhr',-9,.9,-.4],['air',-7,1,.2],['gesang',-13,1,.3]);
+space('bruecke','An der Alten Brücke','stone','Viele Stimmen vor dem Turm, der Fluss weit unten.',.17,['gesang',-3,1,.28],['river',-6,.8,.4],['wind',-9,.94,-.3]);
+space('cafesplit','Café an der Riva','stone','Geschirr, Zeitungen, zwei Tische weiter ein Streit über das Wetter.',.11,['people',-6,1,-.3],['porcelain',-6,1,.4],['shore',-6,1.06,.2]);
+space('riva1','Riva, am Steg','stone','Aussteigende, ein Bootsmotor, Möwen keine.',.12,['shore',-2,1.06,.3],['people',-9,1,-.2],['harbour',-6,.93,.47]);
+space('riva2','Riva, vor der Kirche','stone','Weniger Leute. Der Kai endet hier.',.13,['shore',-4,1,.4],['people',-13,1,-.2]);
+space('strasse','Im Führerhaus','wood','Nur der Motor und der Wind in der Plane.',.05,['rails',-9,.62,0],['wind',-4,.9,.3]);
 space('morgen-still','Katas Küche, Radio stumm','wood','Der Herd ist fast aus. Im Radio rauscht es nicht einmal.',.07,['stove',-12,.7,.32],['wind',-13,.66,.34]);
 
 // Runtime: bounded PCM cache, separate room and foreground buses, soft-knee output.

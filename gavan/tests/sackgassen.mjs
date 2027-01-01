@@ -23,11 +23,12 @@ async function lauf(browser,ch,saat){
   pulver:wahl('buch','tablett'),zeichen:wahl('buch','teller',''),zeuge:wahl(0,1,2),post:wahl('faecher','rahela'),spiegel:wahl('tablett','teller','amboss','ester'),korn:wahl('leine','ester','tasche'),gewicht:wahl('hand','hammer'),bildZuerst:r()<.5,
   druck:wahl('presse','hand'),wachs:wahl('lampe','ester'),koffer:wahl('hand','ester','thema'),pfeife:wahl('ester','pinzette'),plan:wahl('aushang','branko'),anruf:wahl(0,1,2),
   leitung:wahl('fracht','dienst'),leitungZuerst:r()<.5,wand:wahl('laken','vuk'),licht:wahl('laterne','ester'),sead:wahl(0,1,2),fahrt:wahl(0,1,2),waesche:wahl('tasche','bon','buch'),angebot:wahl(0,1,2),kuvert:wahl('voll','name'),durchschlag:wahl('post','vuk'),
-  fragen:r()<.5,bank:wahl(0,1,2),gavan:wahl(0,1,2),karte:wahl('tasche','ester','bild'),haken:wahl('tuch','griff','wegzehrung'),veit:wahl('nein','handel','ohne'),pruefung:wahl('glatt','umweg','abbruch','hebel','dochhebel'),ende:wahl('hand','riegel'),preis:wahl('gut','zweiter','schlecht'),gelenk:wahl('stift','knopf'),patzer:{kaffee:wahl([],[0],[1,2]),zeitung:wahl([],[2],[0,1])}};
+  fragen:r()<.5,bank:wahl(0,1,2),gavan:wahl(0,1,2),karte:wahl('tasche','ester','bild'),haken:wahl('tuch','griff','wegzehrung'),veit:wahl('nein','handel','ohne'),pruefung:wahl('glatt','umweg','abbruch','hebel','dochhebel'),ende:wahl('hand','riegel'),preis:wahl('gut','zweiter','schlecht'),gelenk:wahl('stift','knopf'),patzer:{kaffee:wahl([],[0],[1,2]),zeitung:wahl([],[2],[0,1]),kontor:wahl([],[1])},
+  allein:r()<.5,kontor:wahl('apparat','sead','fenster','ester'),blatt:wahl('sonne','plinius'),blattMit:r()<.5,blattZuerst:r()<.5,veitFragt:r()<.5,plane:wahl('angel','sead'),bruecke:r()<.5,niko:wahl([0,0,1,0],[1,1,0,1],[2,2,2,2]),tisch:wahl(0,1,2),danebenstehen:r()<.5,sperre:wahl(0,1,2)};
  /* Was vor diesem Kapitel entschieden sein kann. Das Spiel übernimmt davon nur, was früher liegt. */
- const flags=Object.fromEntries(Object.entries({stift:r()<.5,bleistift:r()<.5,vonWem:wahl(1,2,3),apology:wahl('press','ester'),stone:r()<.5,toldEarly:r()<.5,setter:r()<.5,sorry:wahl(2,3,5,9),october:wahl(0,1,2),pencils:r()<.5,warned:r()<.5,ySon:wahl(0,1,2),route:wahl('post','vuk'),cow:r()<.5}).filter(([,v])=>v!==false));
+ const flags=Object.fromEntries(Object.entries({stift:r()<.5,bleistift:r()<.5,vonWem:wahl(1,2,3),apology:wahl('press','ester'),stone:r()<.5,toldEarly:r()<.5,setter:r()<.5,sorry:wahl(2,3,5,9),october:wahl(0,1,2),pencils:r()<.5,warned:r()<.5,allein:r()<.5,ySon:wahl(0,1,2),route:wahl('post','vuk'),cow:r()<.5}).filter(([,v])=>v!==false));
  const speicher={['gavan41-v5-start'+ch]:JSON.stringify({v:2,ch,room:'museum',x:50,dir:1,flags,notes:[],asked:{},bag:[],stamp:Date.now()})};
- const sp=await Spieler.starte(browser,{url,name:`[${ch}/${saat}]`,touch:saat%2===0,einwerfen:()=>r()<.4,speicher});
+ const sp=await Spieler.starte(browser,{url,name:`[${ch}/${saat}]`,touch:saat%2===0,eilig:wahl('','ruhig','patzer'),einwerfen:()=>r()<.4,speicher});
  const antwort=a=>Math.floor(r()*a.length);let zahl=0,z,wo='';
  try{
   await sp.weiter();await sp.treffe('#chapters','Kapitel');await sp.treffe(`[data-ch="${ch}"]`,'Kapitel '+ch);

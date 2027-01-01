@@ -148,41 +148,72 @@ function nacht(z,w){
  }
  if(!f.trains)return w.plan==='branko'?{raum:'station',ziel:'Branko Perić',mit:'nStub'}:{raum:'station',ziel:'Aushang der Bahn',mit:'nStub'};
  if(!f.verified)return {raum:'station',ziel:'Ester Altarac',ant:[w.anruf??0]};
- return {raum:'station',ziel:'Zug nach Mostar',ant:[0]}
+ return {raum:'station',ziel:'Zug nach Mostar',ant:[w.allein?/Fahr vor/:/zusammen/]}
 }
 
+/* Der Anrufer im Kontor will, dass man ihn wiederholt. */
+reden.kontor=[[[/^Hadžić/,/spricht denn/],[/^Hadžić/,/Bruder/]],[[/^Der Siebzehner/,/^Wohin/],[/^Siebzehn und/,/Ja\. Und/]],[[/^Samstag um sechs/,/Wer bezahlt/],[/^Um sechs/,/^Am See/]]];
 function mostar(z,w){
- const f=z.f,vorbei=hat(z,'tickets')&&f.yTrust;
- if(w.fragen&&!z.gefragt['truck.e.freude'])return {raum:'truck',ziel:'Ester Altarac',ant:[/Freust du dich/]};
- if(!f.mCall&&(f.yDriver||w.leitungZuerst)){
-  if(w.leitung==='fracht'&&!f.mBale)return {raum:'truck',ziel:'Frachtblock'};
-  if(!f.mAsk)return {raum:'truck',ziel:'Ester Altarac',ant:[/Was brauchst du/]};
-  return {raum:'truck',ziel:'Wandapparat',ant:[w.leitung==='fracht'?/Ballen/:/Dienst/,...(w.fragen||w.einwerfen?[/dazwischen/,/am Schluss/,/ganze Antwort/]:[])]}
- }
- if(vorbei)return {raum:'truck',ziel:'Ibro Hadžić',mit:'tickets',ant:[w.fahrt??0]};
-
+ const f=z.f,vorbei=hat(z,'tickets')&&f.yTrust,hof=x=>({raum:'truck',...x});
+ if(f.yDriver)return bestellung(z,w);
+ if(w.bruecke&&!z.gefragt['bruecke.g.laut'])return {raum:'bruecke',ziel:'Sead Hadžić',ant:[/Was ist da vorn/,/Öl/,...(f.weighed&&!f.yTrust?[/Wiegeschein/]:[])]};
+ if(w.fragen&&!f.allein&&!z.gefragt['truck.e.freude'])return hof({ziel:'Ester Altarac',ant:[/Freust du dich/]});
+ if(!f.allein&&!f.mCall&&w.leitungZuerst)return leitung(z,w);
+ if(vorbei)return hof({ziel:'Ibro Hadžić',mit:'tickets',ant:[w.fahrt??0]});
  if(w.angelZuerst&&!hat(z,'yFishing')){
-  if(!hat(z,'yHook'))return {raum:'truck',ziel:'Paketwaage'};
-  if(!hat(z,'yRope'))return {raum:'truck',ziel:'Poller mit Leine'};
+  if(!hat(z,'yHook'))return hof({ziel:'Paketwaage'});
+  if(!hat(z,'yRope'))return hof({ziel:'Poller mit Leine'});
   return {kombi:['yRope','yHook']}
  }
- if(!f.fender)return {raum:'truck',ziel:'Heller Kotflügel',mit:'photo'};
+ if(!f.fender)return hof({ziel:'Heller Kotflügel',mit:'photo'});
  if(!f.weighed){
-  if(!hat(z,'bill'))return {raum:'truck',ziel:'Frachtblock'};
-  return w.licht==='ester'?{raum:'truck',ziel:'Ester Altarac',mit:'bill'}:{raum:'truck',ziel:'Stalllaterne',mit:'bill'}
+  if(!hat(z,'bill'))return hof({ziel:'Frachtblock'});
+  return hof(w.licht==='ester'&&!f.allein?{ziel:'Ester Altarac',mit:'bill'}:{ziel:'Stalllaterne',mit:'bill'})
  }
- if(!f.yTrust)return {raum:'truck',ziel:'Ibro Hadžić',mit:'weight',ant:[w.sead??0]};
+ if(!f.yTrust)return hof({ziel:'Ibro Hadžić',mit:'weight',ant:[w.sead??0]});
+ if(f.allein&&w.plane==='sead')return f.ySlit?{raum:'bruecke',ziel:'Sead Hadžić',ant:[/Sitzbank/]}:hof({ziel:'Versiegelte Plane'});
  if(!hat(z,'yFishing')){
-  if(!hat(z,'yHook'))return {raum:'truck',ziel:'Paketwaage'};
-  if(!hat(z,'yRope'))return {raum:'truck',ziel:'Poller mit Leine'};
+  if(!hat(z,'yHook'))return hof({ziel:'Paketwaage'});
+  if(!hat(z,'yRope'))return hof({ziel:'Poller mit Leine'});
   return {kombi:['yHook','yRope']}
  }
- return {raum:'truck',ziel:'Versiegelte Plane',mit:'yFishing'}
+ return hof({ziel:'Versiegelte Plane',mit:'yFishing'})
+}
+function leitung(z,w){
+ const f=z.f,nach=w.fragen||w.einwerfen?[/dazwischen/,/am Schluss/,/ganze Antwort/]:[];
+ if(f.allein)return {raum:'truck',ziel:'Wandapparat',ant:nach};
+ if(w.leitung==='fracht'&&!f.mBale)return {raum:'truck',ziel:'Frachtblock'};
+ if(!f.mAsk)return {raum:'truck',ziel:'Ester Altarac',ant:[/Was brauchst du/]};
+ return {raum:'truck',ziel:'Wandapparat',ant:[w.leitung==='fracht'?/Ballen/:/Dienst/,...nach]}
+}
+/* w.kontor: 'apparat' oder 'sead', nach dem Anruf 'fenster' oder 'ester' · w.blatt: 'sonne' oder 'plinius' · w.niko: Antworten im Tabakladen */
+function bestellung(z,w){
+ const f=z.f,treu=f.ySon!==2;
+ if(!f.mCall)return leitung(z,w);
+ if(w.blattZuerst&&!f.blatt)return veitsBlatt(z,w);
+ if(!f.kontor){
+  if(!f.kontorAuf&&!hat(z,'kontorkey'))return treu?{raum:'bruecke',ziel:'Sead Hadžić',ant:[/schließt morgens/]}:{raum:'truck',ziel:'Ibro Hadžić',ant:[/ins Kontor/]};
+  if(!f.imKontor)return z.room==='truck'?{raum:'truck',ziel:'Tür zum Kontor',mit:hat(z,'kontorkey')&&!w.ruhig?'kontorkey':null}:{raum:'truck',ziel:'Tür zum Kontor'};
+  if(!f.warned)return w.kontor==='sead'&&treu?{raum:'bruecke',ziel:'Sead Hadžić',ant:[/Welche Wagen/]}:{raum:'kontor',ziel:'Nikos Telefon',ant:rede(z,w,'kontor')};
+  if(!hat(z,'kopie'))return {raum:'kontor',ziel:'Kopierpresse'};
+  if(w.kontor==='ester')return f.allein?{raum:'bruecke',ziel:'Sead Hadžić',mit:'kopie'}:{raum:'kontor',ziel:'Ester Altarac',mit:'kopie'};
+  return {raum:'kontor',ziel:'Fenster zum Hof',mit:'kopie'}
+ }
+ if(!f.blatt)return veitsBlatt(z,w);
+ if(f.warned&&!f.tabak)return {raum:'bruecke',ziel:'Tabakladen',ant:w.niko||[0,0,1,0]};
+ return {raum:z.room==='bruecke'?'truck':'bruecke',ziel:'Zum Frachthof'}
+}
+function veitsBlatt(z,w){
+ const auf=x=>({raum:'bruecke',ziel:'Dr. Konrad Veit',...x});
+ if(w.veitFragt&&!z.gefragt['bruecke.v.zettel'])return auf({ant:[/für ein Blatt/]});
+ if(w.blatt==='plinius')return auf({ant:[/Plinius/,/achtzig/]});
+ if(!z.f.sonne)return {raum:'bruecke',ziel:'Helle Seite'};
+ return auf(w.blattMit?{mit:'hand'}:{ant:[/sehr klein/]})
 }
 
 function split(z,w){
  const f=z.f;
- if(w.fragen&&!z.gefragt['quay.e.komitee'])return {raum:'quay',ziel:'Ester Altarac',ant:[/auf sie gewartet/]};
+ if(w.fragen&&!f.allein&&!z.gefragt['quay.e.komitee'])return {raum:'quay',ziel:'Ester Altarac',ant:[/auf sie gewartet/]};
  if(!f.clean){
   if(w.waesche==='bon'){
    if(!hat(z,'wash'))return {raum:'inn',ziel:'Bon der Wäscherei'};
@@ -195,6 +226,8 @@ function split(z,w){
  if(!f.yBell)return {raum:'inn',ziel:'Tischglocke'};
  if(!f.mirror)return {raum:'inn',ziel:'Wandspiegel'};
  if(!f.offer)return {raum:'quay',ziel:'Vuk Radović',mit:w.vorwurf==='listen'?'yFalse':null,ant:[w.angebot??0]};
+ if(w.kasten!==f.clean+'/'+f.cafe&&w.fragen){w.kasten=f.clean+'/'+f.cafe;return {raum:'cafesplit',ziel:'Schaukasten'}}
+ if(!f.cafe)return {raum:'cafesplit',ziel:'Freier Tisch',ant:w.tisch&&!f.zusehen?[w.tisch-1]:[2]};
  if(!hat(z,'mail')){
   if(!hat(z,'yDecoy')){
    if(!hat(z,'tag','yNamed'))return {raum:'quay',ziel:'Gepäck am Kai'};
@@ -205,6 +238,7 @@ function split(z,w){
   return {raum:'inn',ziel:'Brieffächer',mit:'yDecoy'}
  }
  if(w.fragen&&!w.sieben&&hat(z,'quittung')){w.sieben=1;return {raum:'inn',ziel:'Schlüsselbrett',mit:'quittung'}}
+ if(!f.schatten)return beschattung(z,w);
  if(!f.route)return w.durchschlag==='vuk'?{raum:'quay',ziel:'Vuk Radović',mit:'copy',ant:[0,...rede(z,w,'zeitung')]}:{raum:'quay',ziel:'Briefkasten',mit:'copy',ant:[0]};
  if(!f.pass){
   if(!f.light)return {raum:'quay',ziel:'Ester Altarac'};
@@ -215,7 +249,13 @@ function split(z,w){
   if(w.wand!=='laken')return {raum:'quay',ziel:'Vuk Radović',ant:[0,...(w.fragen?[1,0]:[])]};
   return hat(z,'laken')?{raum:'inn',ziel:'Schlüsselbrett',mit:'laken'}:{raum:'inn',ziel:'Wäschekorb'}
  }
- return {raum:'quay',ziel:'Ester Altarac'}
+ return {raum:'quay',ziel:'Ester Altarac',ant:f.allein?[w.sperre??0]:w.durchschlag==='vuk'?[w.sperre??0]:[]}
+}
+/* Vier Stationen. w.danebenstehen probiert an jeder erst die falsche Deckung. */
+function beschattung(z,w){
+ const n=z.f.spur||0,raum=n<2?'riva1':'riva2',falsch=['Palme','Zeitungsstand','Bank','Kirchentür'][n];
+ if(w.danebenstehen&&(w.daneben??=0)<=n){w.daneben=n+1;return {raum,ziel:falsch}}
+ return {raum,ziel:['Zeitungsstand','Aussteigende','An ihm vorbei',z.f.allein?'Anschlagsäule':'Ester Altarac'][n]}
 }
 
 function polje(z,w){
@@ -292,13 +332,22 @@ export const wegweiser={auftakt,museum,basar,nacht,mostar,split,polje,see};
 export async function geheNach(sp,z,raum,unterwegs){
  if(!raum||z.room===raum)return z;
  if(z.ch<=3)return sp.reise(raum,unterwegs);
+ if(z.ch===4){
+  if(z.room==='truck')return sp.ziel(raum==='kontor'?'Tür zum Kontor':'Treppe zur Brücke');
+  z=await sp.ziel(z.room==='bruecke'?'Zum Frachthof':z.room==='kontor'?'Zum Hof':'Zur Brücke');
+  return z.ch===4?geheNach(sp,z,raum):z
+ }
+ if(z.ch===5){
+  if(z.room!=='quay')z=await sp.ziel({inn:'Zur Riva',cafesplit:'Zurück zum Kai'}[z.room]||'Zurück zur Pension');
+  return raum==='quay'?z:sp.ziel({inn:'Pension Jadran',cafesplit:'Café an der Riva'}[raum]||'Dem Boten nach')
+ }
  if(z.room==='quay'&&raum==='inn')return sp.ziel('Pension Jadran');
  if(z.room==='inn'&&raum==='quay')return sp.ziel('Zur Riva');
  throw Error(`Kein Weg von ${z.room} nach ${raum}`)
 }
 export async function schritt(sp,z,w){
  const x=wegweiser[abschnitt(z)](z,w);
- z=await geheNach(sp,z,x.raum,x.unterwegs);
+ const ch=z.ch;z=await geheNach(sp,z,x.raum,x.unterwegs);if(z.ch!==ch)return z;   // Manchmal endet ein Kapitel auf dem Weg
  return x.kombi?sp.kombiniere(...x.kombi,x.ant):sp.ziel(x.ziel,{mit:x.mit,ansehen:x.ansehen,ant:x.ant})
 }
 /* Folgt dem Wegweiser, bis der Abschnitt wechselt, das Spiel endet oder bis() zutrifft. */

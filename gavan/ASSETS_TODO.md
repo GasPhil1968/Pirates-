@@ -75,7 +75,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`winterhof`](#winterhof--gavans-winterhof) | Hintergrund | 5 | `winterhof-wasser` | nötig |
 | [`schacht`](#schacht--der-korb-am-seil) | Hintergrund | 5 | `korb` | nötig |
 | [`ruin-motor`](#ruin-motor--veits-motorwinde) | Überlagerung | 3 |  | nötig |
-| [`kopf-sead`](#phase-5-figuren), `kopf-bote`, `kopf-junge`, `kopf-korporal` | Köpfe | 5 |  | nötig |
+| [`kopf-sead`](#phase-5-figuren), `kopf-bote`, `kopf-vuksmann`, `kopf-junge`, `kopf-korporal` | Köpfe | 5 |  | nötig |
 | [`figur-sead`](#phase-5-figuren), `figur-bote`, `figur-vuksmann`, `figur-junge`, `figur-korporal`, `figur-bergleute` | Figuren | 5 |  | nötig |
 | [`figur-selma`](#phase-5-figuren), `figur-irma`, `figur-emil`, `figur-else`, `figur-pferd` | Figuren | 5 |  | nötig |
 | [`figur-1937`](#phase-5-figuren) | Figuren | 5 |  | schöner mit |
@@ -529,7 +529,7 @@ Vorlage für alle: `townSprites` und `npcs`, für die Köpfe `cast`. **Bis dahin
 | --- | --- | --- | --- |
 | `figur-sead`, `kopf-sead` | Sead Hadžić, 16, Ibros Sohn | Mütze wie sein Vater, nur zu groß. Blaue Arbeitsjacke, Ärmel umgeschlagen. Das Öl auf Wangen und Händen hat er sich selbst hingeschmiert. | sitzt auf der Mauer · spricht · steht mit einem Seil in beiden Händen |
 | `figur-bote`, `kopf-bote` | Der Bote, Mitte dreißig | Auffallend schöner heller Hut, gebügelte Hose, leichter Mantel. Ein höfliches Gesicht, das man sofort vergisst. | steht mit gefalteter Zeitung · spricht · sitzt |
-| `figur-vuksmann` | Vuks Mann, Mitte vierzig | Brauner Anzug, an den Ellbogen blank. Man sieht ihn erst beim zweiten Mal. | sitzt und liest Zeitung · sitzt, die Zeitung gesenkt |
+| `figur-vuksmann`, `kopf-vuksmann` | Vuks Mann, Mitte vierzig | Brauner Anzug, an den Ellbogen blank. Man sieht ihn erst beim zweiten Mal. | sitzt und liest Zeitung · sitzt, die Zeitung gesenkt |
 | `figur-junge`, `kopf-junge` | Der Junge vom zweiten Hof, zehn | Weste vom Vater, bis an die Knie. Kurz geschorenes Haar, Strohhalme am Ärmel. | hält ein Halfter · spricht |
 | `figur-korporal`, `kopf-korporal` | Korporal, um die vierzig | Müde, unrasiert, freundlich. Uniform des jugoslawischen Heeres 1941. Für Farbe und Schnitt habe ich keinen Beleg gefunden, bitte nach einem Foto malen. Abzeichen nur angedeutet. | steht mit Notizbuch · spricht |
 | `figur-bergleute` | Zwei Bergleute, Mitte vierzig und Anfang dreißig | Staubige Jacken, Karbidlampen am Gürtel. Einer hat eine zusammengefaltete Zeitung in der Tasche. | beide stehen · beide kurbeln. Felder hier 640 × 512. |

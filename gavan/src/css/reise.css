@@ -32,3 +32,5 @@
 @keyframes linie-neu{from{stroke-dashoffset:1}}
 @keyframes linie-spitze{from{stroke-dashoffset:0;opacity:1}99%{opacity:1}to{stroke-dashoffset:-1;opacity:1}}
 @keyframes ankunft{from{transform:scale(.8);opacity:1}to{transform:scale(4.6);opacity:0}}
+/* Esters eigener Weg, wenn sie vorausfährt. */
+.reisekarte .zweite{fill:none;stroke:#2c5a7d;stroke-width:3;stroke-linecap:round;stroke-dasharray:2 9;opacity:.85}

@@ -24,7 +24,7 @@ const Musik=(()=>{
    z:[[8.1,1.2,3],[9.3,.6,2],[9.9,.7,0],[10.6,2,-1],[22.6,1,2],[23.6,.7,0],[24.3,.7,-2],[25,.8,-4],[25.8,3.4,-5]],s:[[0,-17],[6.4,-12],[13.4,-17],[20.8,-12]]}
  };
  const welches={menu:'see',prologue:'see',museum:'thema',archive:'thema',court:'thema',lab:'thema',cafe:'thema',bazaar:'thema',studio:'thema',print:'thema',station:'thema',
-  intro:'unterwegs',rail:'unterwegs',truck:'unterwegs',quay:'thema',inn:'thema',kitchen:'thema',ruin:'see',lake:'see'};
+  intro:'unterwegs',rail:'unterwegs',truck:'unterwegs',kontor:'unterwegs',bruecke:'unterwegs',cafesplit:'thema',quay:'thema',inn:'thema',kitchen:'thema',ruin:'see',lake:'see'};
  const hz=h=>293.66*2**(h/12);
  let ctx,aus,laut=1,leise=1,ort='menu',jetzt=null,wecker=0,frei=false,zuletzt='',schweigt=false;
  const fertig=new Map(),gespielt={};
