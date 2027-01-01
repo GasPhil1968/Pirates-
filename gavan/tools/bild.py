@@ -112,8 +112,11 @@ def main():
     bild = ImageOps.exif_transpose(Image.open(datei))
     if name.startswith('figur-'):
         neu = figuren(bild)
+    elif name.startswith('kopf-'):
+        # Ein Hundertstel rundum fällt weg: dort malt der Generator manchmal eine dunkle Leiste.
+        neu = ImageOps.fit(bild.convert('RGB'), (512, 512), Image.LANCZOS, bleed=.01)
     else:
-        neu = ImageOps.fit(bild.convert('RGB'), (512, 512) if name.startswith('kopf-') else (1672, 941), Image.LANCZOS)
+        neu = ImageOps.fit(bild.convert('RGB'), (1672, 941), Image.LANCZOS)
     ziel = ZIEL / f'{name}.webp'
     neu.save(ziel, quality=88, method=6, alpha_quality=95)
     print(f'{name}: {bild.width}×{bild.height} → {neu.width}×{neu.height}, {ziel.stat().st_size // 1024} KB')
