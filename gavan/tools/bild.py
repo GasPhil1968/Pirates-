@@ -18,6 +18,9 @@ ding-*   einfarbiger Grund wird entfernt, der Gegenstand füllt ein Feld von 384
 relief-* 768 × 576, der Rand läuft ins Durchsichtige
 sommerhof-tisch
          der Steintisch aus der Nähe, geschnitten aus derselben Vorlage wie sommerhof
+plan-museum
+         Lageplan auf dem alten Blatt. Umriss und Größe kommen von plan-blatt.webp, damit Namen
+         und rote Linien auf den gemalten Räumen sitzen
 karte    2576 × 1449, denn die Reisekarte zeigt in den Nächten nur ein Viertel davon
 sonst    Raum, 1672 × 941
 Das Ergebnis liegt danach in src/assets/<Name>.webp. Braucht Pillow und NumPy."""
@@ -222,6 +225,17 @@ def main():
     elif name == 'sommerhof-tisch':
         m = bild.width / 960
         neu = bild.convert('RGB').crop(tuple(round(v * m) for v in (268, 246, 692, 484.5)))
+    elif name == 'plan-museum':
+        # Das Blatt liegt hell auf dunklem Grund. Gesucht wird sein Rand, den Umriss gibt das leere Blatt vor.
+        blatt = Image.open(ZIEL / 'plan-blatt.webp').convert('RGBA')
+        hell = np.asarray(bild.convert('L').filter(ImageFilter.MedianFilter(5))) > 70
+        x, y = np.flatnonzero(hell.mean(0) > .3), np.flatnonzero(hell.mean(1) > .3)
+        b = np.asarray(blatt)[..., 3] > 128
+        u, v = np.flatnonzero(b.mean(0) > .3), np.flatnonzero(b.mean(1) > .3)
+        mx, my = (x[-1] - x[0]) / (u[-1] - u[0]), (y[-1] - y[0]) / (v[-1] - v[0])
+        links, oben = x[0] - u[0] * mx, y[0] - v[0] * my
+        neu = bild.convert('RGB').transform(blatt.size, Image.EXTENT, (links, oben, links + blatt.width * mx, oben + blatt.height * my), Image.BICUBIC).convert('RGBA')
+        neu.putalpha(blatt.getchannel('A'))
     else:
         neu = ImageOps.fit(bild.convert('RGB'), (2576, 1449) if name == 'karte' else (1672, 941), Image.LANCZOS)
     ziel = ZIEL / f'{name}.webp'

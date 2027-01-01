@@ -1,13 +1,14 @@
-# Oberfläche: Hauptmenü, Intro und Rätsel aus der Nähe
+# Oberfläche: Hauptmenü, Intro, Ortskarte und Rätsel aus der Nähe
 
 Warum die Bildschirme so aussehen, wie sie aussehen, und wo der Code dafür steht. Was sich wann geändert hat, steht im [CHANGELOG](CHANGELOG.md).
 
-Ein Gedanke gilt überall: **Das Licht kommt aus dem Bild.** Im Hauptmenü kommt es aus der angelehnten Tür, in den Rätseln fällt es auf das, was man gerade in der Hand hat. Ausgewählt ist, was im Licht liegt. Kästen, Rahmen und Schalterfarben braucht es dann nicht.
+Ein Gedanke gilt überall: **Das Licht kommt aus dem Bild.** Im Hauptmenü kommt es aus der angelehnten Tür, in den Rätseln fällt es auf das, was man gerade in der Hand hat, und auf der Ortskarte wandert die Lampe zu dem Ort, auf den man zeigt. Ausgewählt ist, was im Licht liegt. Kästen, Rahmen und Schalterfarben braucht es dann nicht.
 
 | Bildschirm | Aufbau | Aussehen |
 | --- | --- | --- |
 | Hauptmenü, Tafeln, Einstellungen | `menu()`, `config()` in `src/js/menue.js`, Ebenen in `src/js/titelbild.js` | `src/css/menue.css` |
 | Intro | `src/js/vorspiel.js` | `src/css/vorspiel.css` |
+| Ortskarte von Sarajevo | `travel()` in `src/js/ortskarte.js`, Orte je Kapitel in `src/js/kapitel/sarajevo.js` | `src/css/ortskarte.css` |
 | Hand | `stelleHand()` in `src/js/hand.js` | `src/css/hand.css` |
 | Steintisch | `steintisch()` in `src/js/kapitel/gavan.js` | `src/css/raetsel.css` |
 | Korb mit Waage | `korbtisch()` in `src/js/kapitel/rettung.js` | `src/css/raetsel.css` |
@@ -112,6 +113,56 @@ Für Metall wird nur der Verlauf messingfarben. Eine zweite Textur ist nicht nö
 - Schatten und Masken werden einmal gezeichnet und bleiben stehen, solange sich nichts ändert.
 - Ist „Atmosphäre und Animationen“ ausgeschaltet, entfallen alle Bewegungen.
 
+## Ortskarte von Sarajevo
+
+### Warum es nach Dashboard aussah
+
+- **Kacheln statt Orte.** Ein Panoramabild, darunter vier gleich große Karten mit Vorschaubild. So sieht eine Startseite aus. Wo etwas liegt, erfuhr man nicht.
+- **Das Bild passte nicht zur Auswahl.** In Kapitel I liegen alle vier Orte im Landesmuseum, das Panorama zeigte aber die Stadt.
+- **Dunkler Kasten, goldener Rahmen.** Menü und Rätsel hatten beides längst nicht mehr.
+
+### Der Entwurf
+
+Jakovs Stadtplan liegt unter der Lampe, und er arbeitet darauf mit Rotstift.
+
+1. Der gemalte Stadtplan füllt den Bildschirm. Er klappt beim Öffnen am gemalten Falz auf.
+2. In Kapitel I liegt der Lageplan des Museums darauf. Jeder Raum ist als Ganzes die Tippfläche.
+3. In Kapitel II und III stehen Tintenzeichen in den Gassen.
+4. Die Lampe wandert zum gezeigten Ort, der Rotstift zieht den Weg dorthin.
+5. Kapitel, Datum und Wetter stehen links im Schatten, ohne Kasten.
+
+### Der Aufbau
+
+Alles, was man verschieben möchte, steht in zwei Tabellen am Anfang von `ortskarte.js`:
+
+```js
+// Stadtplan, Maße auf dem Gemälde von 960 × 540
+cafe:{at:[590,337],weg:[[590,337],[587,305],[581,278],[578,254]],wort:'unten',bild:'…'}
+// Lageplan, Maße auf dem Blatt von 1000 × 678
+lab:{raum:[700,275,252,245],weg:[[730,336],[648,339]]}
+```
+
+- `weg` führt von der Tür bis auf die Hauptgasse oder in den Garten. `ortsweg(a,b)` setzt daraus jeden Weg zusammen, einzeln gezeichnet ist keiner.
+- Ein neuer Ort braucht eine Zeile hier und einen Eintrag in `routeSet` und `coordinates`.
+- Orte in der Stadt liegen zwischen x 130 und 830, y 60 und 480. Nur dieser Teil ist auf jedem Bildschirm zu sehen.
+
+### Die Handgriffe im CSS
+
+```css
+/* Die Lampe ist ein einziger Verlauf. Verschoben wird er, nicht neu gezeichnet. */
+.lampe{width:200%;height:200%;background:radial-gradient(…);transition:transform .7s}
+/* pathLength=1: Jeder Weg wächst gleich lang, egal wie weit er ist. */
+.gang path{stroke-dasharray:1 1.2;animation:gangzieht .5s both}
+/* Ein Rotstift ist nicht gerade. */
+.ort b::after{background:var(--rot);clip-path:polygon(0 62%,30% 18%,72% 0,…);transform:scaleX(0)}
+```
+
+Die Farben je Tageszeit stehen als vier Variablen in `.nachmittag` und `.nacht`. Wer es heller mag, senkt `--rand2` und `--rand3`.
+
+### Was gemalt ist und was nicht
+
+Gemalt sind der Stadtplan und das leere Blatt. Mauern, Stühle, Bäume, Zeichen und der Rotstift sind Striche aus dem Code. Für die Zeichnung auf dem Lageplan gibt es einen Auftrag ([`plan-museum`](ASSETS_TODO.md#plan-museum--lageplan-des-landesmuseums)). Liegt das Bild da, ersetzt es die Striche von selbst, Namen und rote Linien bleiben.
+
 ## Hauptmenü
 
 **Vorher:** Der Titel lag wie ein Aufkleber auf dem Bild, alle Punkte waren gleich groß, und die Einstellungen waren ein Kasten mit Kippschaltern.
@@ -147,4 +198,5 @@ Beide neuen Schriften stehen unter der SIL Open Font License und liegen im Spiel
 ```
 node tests/menue.mjs      Hauptmenü, Tafeln, Intro
 node tests/raetsel.mjs    Hand, Steintisch, Korb
+node tests/ortskarte.mjs  Ortskarte in Kapitel I bis III
 ```

@@ -202,6 +202,18 @@ Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel:
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt. Musik und Geräusche sind gemessen, aber nicht mit dem Ohr abgehört.
 
+## Nach V5 · Die Ortskarte von Sarajevo
+
+- **Kein Fenster mehr mit Bild und Kacheln:** Wer in Sarajevo „Orte“ öffnet, sieht Jakovs Stadtplan. Er füllt den ganzen Bildschirm und klappt beim Öffnen am gemalten Falz auf.
+- **Kapitel I** spielt ganz im Landesmuseum. Darum liegt auf dem Stadtplan ein zweites Blatt: der Lageplan mit vier Häusern um den botanischen Garten. Man tippt direkt in den Raum. Die Anordnung mit vier Pavillons, Terrassen und Garten entspricht dem wirklichen Museum, die Verteilung der Räume ist erfunden.
+- **Kapitel II und III:** Die Orte stehen als Tintenzeichen in den Gassen der Stadt. Was noch zu ist, ist blass und gestrichelt.
+- **Zeigen und wählen:** Die Lampe wandert mit, der Name wird mit Rotstift unterstrichen, und ein roter Strich wächst von „Hier bist du“ bis zur Tür. Es ist derselbe Stift wie auf der Reisekarte.
+- **Jedes Kapitel hat sein Licht:** Gewitterschatten über der Stadt und Sonne im Garten, später Nachmittag, Nacht.
+- **Bedienung:** Maus, Finger, Pfeiltasten mit Eingabe. Schließen mit dem Kreuz, mit Escape, mit M oder durch Tippen auf den Ort, an dem man steht.
+- **Neu:** `plan-blatt.webp`, das leere alte Blatt. `tools/planblatt.py` schneidet es aus der gemalten Reisekarte.
+- **Tempo:** Ohne Grafikkarte gemessen 60 Bilder in der Sekunde, solange die Karte liegt. Die Szene darunter steht so lange still.
+- Neu: `tests/ortskarte.mjs` prüft alle Orte, Wege und Arten zu schließen auf fünf Bildschirmen.
+
 ## Nach V5 · Hauptmenü und Intro
 
 - **Ein Gedanke für alles:** Licht kommt nur aus der angelehnten Tür. Der Schriftzug ist auf der Türseite hell und wirft den Schatten von ihr weg. Wer einen Punkt wählt, zieht das Licht unter das Wort, und die gemalte Tür leuchtet mit.
@@ -245,7 +257,7 @@ Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch,
 
 ## Noch offen
 
-- 1 von 83 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md): das Archiv im Morgengrauen. Bis dahin steht dort der alte Nachtraum, mit `tools/morgen.py` auf sechs Uhr früh gestellt: heller Streifen über den Dächern, graues Licht im Gang.
+- 2 von 84 Bildern aus [ASSETS_TODO.md](ASSETS_TODO.md). Der gemalte Lageplan des Museums (`plan-museum`) ist nur schöner, nicht nötig: Papier und Plan liegen schon im Spiel, die Zeichnung darauf kommt aus dem Code. Das zweite ist das Archiv im Morgengrauen. Bis dahin steht dort der alte Nachtraum, mit `tools/morgen.py` auf sechs Uhr früh gestellt: heller Streifen über den Dächern, graues Licht im Gang.
 - Eine Fachperson liest einmal die vier spaniolischen Sätze, bevor das Spiel veröffentlicht wird. Sie stehen in [DESIGN 7.4](DESIGN.md#74-die-spaniolischen-sätze).
 - Ein Probelauf auf einem echten Tablet und bei Netlify.
 - Die Markierungen der Phasen fehlen auf GitHub, dort ließen sie sich aus meiner Umgebung nicht anlegen. Auf deinem Rechner genügen im geklonten Projekt diese Zeilen:

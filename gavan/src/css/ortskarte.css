@@ -1,0 +1,100 @@
+/* ── Ortskarte für Sarajevo (js/ortskarte.js) ─────────────────────────────────────────────
+   Kein Fenster: Der gemalte Stadtplan liegt auf dem ganzen Bildschirm, die Lampe zeigt, worum es
+   geht. Was auf dem Papier steht, ist Tinte, alles Rote hat Jakov gezeichnet. Titel und Datum
+   stehen im Dunkeln am Rand und sehen aus wie in den Rätseln (raetsel.css).
+   Bewegt werden nur transform, opacity und stroke-dashoffset. */
+.ortskarte{--tinte:#2c1c14;--rot:#b02a1c;--schein:#ecd3a0;position:absolute;inset:var(--wy) var(--wx);overflow:hidden;outline:0;color:var(--tinte);background:#120a24;animation:appear .18s}
+#stage:has(.ortskarte) :is(#hud,#badge,#hover){opacity:0}
+/* Die Szene darunter ist ganz verdeckt. Sie muss auch nicht weitergezeichnet werden. */
+#stage:has(.ortskarte) #set{visibility:hidden;transition:visibility 0s .2s}
+
+/* Der Plan deckt auch hohe und sehr breite Bildschirme. Orte liegen deshalb zwischen x 130 und
+   830, y 60 und 480 und sind überall zu sehen. */
+.stadtblatt{position:absolute;left:50%;top:50%;translate:-50% -50%;aspect-ratio:16/9;width:max(calc(100cqw - 2*var(--wx)),calc((56.25cqw - 2*var(--wy))*1.7778));perspective:120cqw}
+.stadtblatt>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.stadtblatt.orte{pointer-events:none}.stadtblatt.orte .ort{pointer-events:auto}
+/* Zwei Hälften am gemalten Falz. Beim Öffnen klappt die rechte auf. */
+.haelfte{position:absolute;top:0;bottom:0;width:50.05%;background-size:200% 100%}
+.haelfte.links{left:0;background-position:0 0}.haelfte.rechts{right:0;background-position:100% 0;transform-origin:0 50%;animation:aufklappen .5s cubic-bezier(.2,.75,.3,1) both}
+@keyframes aufklappen{from{transform:rotateY(-84deg);opacity:.5}}
+
+/* Die Lampe: ein Verlauf, doppelt so groß wie der Bildschirm, in der Mitte offen. */
+.lampe{position:absolute;left:-50%;top:-50%;width:200%;height:200%;pointer-events:none;transition:transform .7s cubic-bezier(.2,.7,.25,1);
+ background:radial-gradient(ellipse 50% 50%,var(--hof,#ffdb9a14) 0%,var(--rand1,#24133838) 32%,var(--rand2,#170c2e9e) 62%,var(--rand3,#0f0922eb) 100%)}
+.ortskarte:not(.offen) .lampe{transition:none}
+.ortskarte::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 9cqw 1.5cqw #0f0922b3}
+.nachmittag{--hof:#ff9f3f26;--rand1:#8a3d1a38;--rand2:#35152fb0;--rand3:#170b2ef0}
+.nacht{--hof:#ffc46a2b;--rand1:#1c164252;--rand2:#100b2ebd;--rand3:#090620f5}
+/* Gewitter über der Stadt: ein Wolkenschatten, der langsam zieht. Der Garten auf dem Lageplan liegt
+   in der Sonne. Die Wolken kommen erst, wenn die Karte aufgeklappt ist, und sind klein gezeichnet und großgezogen, weich sind sie ohnehin. */
+.wolken{position:absolute;left:-60%;top:-10%;width:36.7%;height:20%;transform-origin:0 0;will-change:transform;pointer-events:none;background:radial-gradient(ellipse 22% 46% at 30% 34%,#1a153cb8,transparent 72%),radial-gradient(ellipse 26% 50% at 52% 62%,#1a153ca6,transparent 72%),radial-gradient(ellipse 20% 42% at 72% 28%,#1a153c94,transparent 72%);transform:translateX(-50%) scale(6);animation:wolkenzug 46s .7s ease-in-out infinite alternate,appear 1.6s .7s backwards}
+@keyframes wolkenzug{from{transform:translateX(-50%) scale(6)}to{transform:translateX(70%) scale(6)}}
+
+/* ── Der Lageplan des Museums ── */
+.lageplan{position:absolute;left:calc(50% + 13.6cqw);top:50%;translate:-50% -50%;rotate:-.7deg;width:64.5cqw;aspect-ratio:1000/678}
+.lageplan .papier{position:absolute;inset:0;background-size:100% 100%;animation:hinlegen .42s .1s cubic-bezier(.2,.75,.3,1) backwards}
+/* Der Schatten ist ein einfaches Rechteck unter dem Blatt. Ein Filter um den Papierrand kostete die halbe Bildrate. */
+.lageplan::before{content:'';position:absolute;inset:1.1cqw;box-shadow:.2cqw .5cqw 1.5cqw 1cqw #0b0620a8;animation:appear .3s .3s backwards}
+@keyframes hinlegen{from{opacity:0;transform:translate(7cqw,2.4cqw) rotate(5deg)}}
+.lageplan>svg{position:absolute;inset:0;width:100%;height:100%}
+.ortskarte :is(.lageplan>svg,.ort){animation:appear .3s .22s backwards}
+.tinte path,.brunnen circle{fill:none;stroke:#4a2f1f;stroke-linecap:round;stroke-linejoin:round}
+.tinte .duenn{stroke-width:1.7;opacity:.72}.tinte .mittel{stroke-width:2.6;opacity:.85}
+.tinte .mauer{stroke:#3c2417;stroke-width:7.5;stroke-linecap:butt}
+.tinte .wasser{stroke:#3f6f86;stroke-width:5;opacity:.8}.brunnen circle{stroke:#3c2417;stroke-width:2.4;fill:#7fa6ad40}
+.tinte text{fill:#4a2f1f;font:700 15px Lora,Georgia,serif;text-anchor:middle}
+.tinte .blattname{font:700 35px var(--zier,Almendra,Georgia,serif);text-anchor:start;fill:var(--tinte)}.tinte .legende{text-anchor:start;font-size:18px}
+
+/* ── Orte ── */
+.ortskarte .ort{position:absolute;padding:0;color:var(--tinte);background:none;border:0;cursor:pointer;touch-action:manipulation;text-align:center}
+.ort:focus-visible{outline:0}
+.ort b{position:relative;display:inline-block;white-space:nowrap;font:700 2.5cqw/1.06 var(--zier,Almendra,Georgia,serif);letter-spacing:.004em;transition:color .25s}
+.ort small{display:block;margin-top:.3cqw;font:700 max(1.34cqw,11.5px)/1.2 Lato,Arial,sans-serif;color:#553827;text-wrap:balance;transition:color .25s}
+/* Unterstrichen wird mit dem Rotstift, von links nach rechts. */
+.ort b::after{content:'';position:absolute;left:-.5cqw;right:-.6cqw;bottom:-.34cqw;height:.3cqw;background:var(--rot);clip-path:polygon(0 62%,30% 18%,72% 0,100% 30%,99% 58%,64% 46%,28% 74%,1% 100%);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s cubic-bezier(.3,.6,.3,1)}
+.ort:is(.nah,.gewaehlt) b::after{transform:none}
+.ort:is(.nah,.gewaehlt) :is(b,small){color:#7e1a10}
+.ort.hier small{color:#92200f}
+.ortskarte .ort:disabled{cursor:default;opacity:1}.ort:disabled :is(b,small){color:#4a372c}
+/* Im Museum ist der ganze Raum das Ziel. Wer hineinzeigt, macht Licht an. */
+.raum::before{content:'';position:absolute;inset:.35cqw;z-index:-1;opacity:0;transition:opacity .35s;background:radial-gradient(ellipse 72% 78%,#ffc15cb8,#f4913a66 62%,#e0703012)}
+.raum:is(.nah,.gewaehlt)::before{opacity:1}
+.raum{display:grid;place-items:center}.raum>span{display:block}
+.raum b{font-size:2.3cqw}
+.raum[data-to=museum]>span{margin:0 0 1cqw 11cqw}.raum[data-to=court]>span{margin-top:7.4cqw}.raum:is([data-to=archive],[data-to=lab])>span{margin-top:2.4cqw}
+/* In der Stadt steht ein Zeichen am Haus und der Name daneben. */
+.zeichen{width:max(4.2cqw,44px);height:max(4.2cqw,44px);translate:-50% -50%}
+.zeichen>svg{position:absolute;left:50%;top:50%;width:3.7cqw;height:3.7cqw;min-width:30px;min-height:30px;translate:-50% -50%;padding:.55cqw;border-radius:47% 53% 51% 49%/53% 48% 52% 47%;rotate:-4deg;background:#f0dbad;border:.2cqw solid #3c2417;box-shadow:0 0 0 .22cqw #f0dbad,0 .25cqw .6cqw .2cqw #1a0c2466;transition:background .25s,border-color .25s,scale .35s cubic-bezier(.3,1.7,.5,1)}
+.zeichen path{fill:none;stroke:#3c2417;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:stroke .25s}
+.zeichen>span{position:absolute;left:50%;width:max-content;translate:-50% 0;text-shadow:0 0 .3cqw var(--schein),0 0 .3cqw var(--schein),0 0 .6cqw var(--schein),0 0 .9cqw var(--schein),0 0 1.3cqw var(--schein)}
+/* Ein Hauch leeres Papier hinter der Schrift, damit Häuser und Fluss sie nicht stören. */
+.zeichen>span::before{content:'';position:absolute;z-index:-1;inset:-.9cqw -1.8cqw -1cqw;background:radial-gradient(closest-side,#ecd3a0e6 30%,#ecd3a0a6 62%,#ecd3a000);pointer-events:none}
+.zeichen.innen>span{left:0;translate:none}.zeichen.oben>span{bottom:calc(100% + .35cqw)}.zeichen.unten>span{top:calc(100% + .35cqw)}
+.zeichen:is(.nah,.gewaehlt)>svg{background:var(--rot);border-color:#6d140c}.zeichen:is(.nah,.gewaehlt) path{stroke:#fbe9c4}
+.zeichen.hier>svg{border-color:var(--rot)}.zeichen.hier:not(.nah) path{stroke:var(--rot)}
+.zeichen:is(.nah,.gewaehlt)>svg{scale:1.16}
+.zeichen:disabled>svg{border-style:dashed;background:#cdb78c}.zeichen:disabled path{stroke:#6a5140}
+
+/* ── Rotstift ── */
+.rotstift{pointer-events:none}.rotstift path{fill:none;stroke:var(--rot);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;opacity:.88}.rotstift circle{fill:var(--rot)}
+.lageplan .rotstift path{stroke-width:3}
+.ortskarte .gang path{stroke-width:3.4;stroke-dasharray:1 1.2;animation:gangzieht .5s cubic-bezier(.45,.1,.4,1) both}
+.ortskarte .gang .breit{stroke-width:7;opacity:.26}
+.ortskarte .lageplan .gang path{stroke-width:5}.ortskarte .lageplan .gang .breit{stroke-width:10}
+@keyframes gangzieht{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.frueher{fill:none;stroke:#6b4023;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:.1 8;opacity:.75}
+
+/* ── Titel, Datum und Wetter: hell im Schatten am linken Rand ── */
+.ortskarte :is(header,footer){position:absolute;z-index:2;isolation:isolate;left:calc(var(--left) + 1.4cqw);width:26cqw;pointer-events:none;color:#f3dfc4;text-shadow:0 .1cqw .3cqw #0d0628,0 0 1cqw #0d0628a6}
+.ortskarte :is(header,footer)::before{content:'';position:absolute;z-index:-1;inset:-9cqw -9cqw -7cqw -12cqw;background:radial-gradient(closest-side,#0f0922d1,#0f0922ab 46%,#0f092200)}
+.ortskarte header{top:calc(var(--top) + 1.2cqw)}.ortskarte footer{bottom:calc(var(--bottom) + .8cqw)}
+.ortskarte header p{margin:0 0 .5cqw;font:700 max(1.3cqw,11px)/1.2 Lato,Arial,sans-serif;letter-spacing:.09em;color:#f0bd84}
+.ortskarte header h2{margin:0;font:700 4cqw/1 var(--zier,Almendra,Georgia,serif);color:#ffe9c2;text-wrap:balance}
+.ortskarte footer b{display:block;font:700 1.95cqw/1.15 var(--zier,Almendra,Georgia,serif);color:#ffe2b0}
+.ortskarte footer span{display:block;margin-top:.35cqw;font:400 max(1.55cqw,11.5px)/1.3 'Lora Text',Lora,Georgia,serif;text-wrap:balance}
+.ortskarte .x{z-index:3;right:var(--right);top:var(--top);width:max(4cqw,44px);height:max(4cqw,44px);line-height:1;color:#f8d9a4;background:#1b1030c7;border:0;border-radius:50%;cursor:pointer;transition:color .25s,rotate .4s}
+.ortskarte .x:is(:hover,:focus-visible){color:#fff3cf;rotate:90deg}
+
+/* Ohne Bewegung liegt die Karte einfach da, und der Strich ist sofort fertig. */
+#stage[data-reduced=true] .ortskarte :is(.haelfte,.papier,svg,.ort,.wolken,.gang path),#stage[data-reduced=true] .lageplan::before{animation:none}
+#stage[data-reduced=true] .ortskarte :is(.lampe,.ort *,.ort::before,.ort b::after,.x){transition:none}

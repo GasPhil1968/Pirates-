@@ -20,14 +20,6 @@ function townPose(a,id,n){
 const routeSet={1:['museum','archive','court','lab'],2:['cafe','bazaar','studio'],3:['print','post','station']};
 const coordinates={museum:[43,1],archive:[81,-1],lab:[43,1],court:[41,1],cafe:[47,1],bazaar:[40,1],studio:[41,1],print:[59,-1],post:[40,1],station:[50,1]};
 function travelButton(){return `<button id="town" class="sq" aria-label="Orte in Sarajevo"><svg viewBox="0 0 36 32"><path d="M2 6 13 2l10 4 11-4v24l-11 4-10-4-11 4z" fill="#b68e59" stroke="#fddc97"/><path d="M13 2v24l10 4V6" fill="#735134"/><path d="M6 22Q7 7 15 16T30 10" stroke="#482127" stroke-width="1.8" stroke-dasharray="3,2" fill="none"/><circle cx="29" cy="10" r="3" fill="#b72921" stroke="#ffdfaa"/></svg><span>Orte</span></button>`}
-function travel(){
- if(!inSarajevo())return;
- const locs=routeSet[s.ch];
- lock();mode='panel';panelClose=idle;sound('map');selected='';
- el('panel',`<div class="city"><section class="atlas"><button class="x" aria-label="Schließen">×</button><div class="eyebrow">Sarajevo · Kapitel ${roman[s.ch]}</div><h2>${chapterNames[s.ch]}</h2><div class="panorama" style="background-image:url('${art('sarajevo')}')"></div><div class="traces">${locs.map(k=>`<button data-to="${k}" ${lockedPlace(k)?"disabled":""} ${s.room===k?'class="here"':''}><span style="background-image:url('${art(k)}')"></span>${k==='museum'?'Vortragssaal':k==='archive'?'Fotoarchiv':rooms[k][1]}<small>${k===s.room?'Hier bist du':travelLabel(k)}</small></button>`).join('')}</div><div class="cityGoal">${['','Landesmuseum  ·  25. März 1941  ·  Über der Stadt noch Gewitter, im Garten schon Sonne','Baščaršija  ·  Spätnachmittag','Sarajevo  ·  Von der Abendpost bis zum ersten Zug'][s.ch]}</div></section></div>`);
- one('.atlas .x').onclick=idle;one('.city').onclick=e=>{if(e.target===e.currentTarget)idle()};
- all('[data-to]').forEach(x=>x.onclick=async()=>{let target=x.dataset.to;lock();if(target!==s.room)await go(target,...coordinates[target]);idle()})
-}
 function lockedPlace(k){return k==='post'&&!f.carbon?'Später am Abend':k==='station'&&!f.green?'Öffnet um fünf Uhr':''}
 function travelLabel(k){const unten=esterInLab()&&f.eBook;return lockedPlace(k)||{museum:unten?'Leuchttisch':'Ester · Leuchttisch',archive:'Fundkartei · Schrank C',court:'Brunnen · Wasserlauf',lab:unten?'Lejla · Ester':'Lejla · Werkbank',cafe:'Rahela',bazaar:'Hamdija',studio:'Ester',print:'Vito',post:'Anka',station:'Branko · Ester'}[k]}
 function localRoom(){

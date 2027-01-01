@@ -1,6 +1,6 @@
 # Gavans letzter Gast V5 · Prompts für Gemini
 
-Ein Startprompt und 83 Aufträge, einer für jedes Bild aus [ASSETS_TODO.md](ASSETS_TODO.md).
+Ein Startprompt und 84 Aufträge, einer für jedes Bild aus [ASSETS_TODO.md](ASSETS_TODO.md).
 
 1. Öffne für jede Gruppe einen neuen Chat in Gemini.
 2. Hänge die Stilbilder der Gruppe an und schick sie mit dem Startprompt ab.
@@ -49,9 +49,25 @@ Bestätige in einem Satz, dass du bereit bist. Male noch nichts.
 ÄNDERUNG am angehängten Archivraum. Male denselben Raum zu einer anderen Tageszeit: Es wird gerade Tag. Das ist die einzige Aufgabe, und man muss sie auf den ersten Blick sehen. Der Himmel im großen Fenster ist hell: oben taubengrau, zum Horizont hin immer heller, direkt über den Bergen und Dächern ein breiter blassgelber Streifen. Die Stadt dahinter liegt im Morgendunst, in zwei oder drei Häusern brennt noch Licht. Kein Mond, keine Sterne, kein Nachtblau. Es nieselt nur noch, die Scheiben sind nass. Durch das Fenster fällt kühles, blasses Tageslicht auf den Boden und die Wand, die Fensterkreuze zeichnen sich darin ab. Der Raum ist insgesamt deutlich heller als auf der Vorlage. Die Schreibtischlampe brennt noch, wirkt gegen das Tageslicht aber schwach. Der Gang rechts hinter der offenen Tür ist hell und grau. Alle Möbel, das Bild an der Wand, die Tür und der Bildausschnitt bleiben genau an ihrer Stelle.
 ```
 
+### 84 · plan-museum
+
+**Anhängen:** [`plan-museum` (Vorlage)](entwurf/skizzen/plan-museum.png), dazu als Stilbild [`karte-sarajevo`](src/assets/karte-sarajevo.webp)
+
+```text
+ÄNDERUNG am angehängten alten Blatt Papier. Darauf ist ein Gebäudeplan von oben mit einfachen Strichen gezeichnet: vier Häuser um einen Garten. Zeichne denselben Plan schöner, mit Feder und Wasserfarbe von Hand, in derselben Hand wie der angehängte Stadtplan. Jede Mauer, jede Tür und jeder Weg bleibt genau an seiner Stelle und genau so groß, denn darüber werden später Wörter gelegt.
+MAUERN: kräftige dunkelbraune Tuschelinien mit etwas Leben im Strich, an der rechten und unteren Seite ein schmaler lasierter Schatten. Die Böden der drei offenen Häuser sind ganz leicht ockerfarben getönt.
+OBERES HAUS: links eine schmale Leinwand, davor achtzig kleine Klappstühle von oben, zehn Spalten und acht Reihen. Die rechte Hälfte bleibt leer.
+LINKES HAUS: oben und unten an der Wand eine Reihe Karteischränke von oben. Die Mitte bleibt leer.
+RECHTES HAUS: oben ein schmales Regal, unten eine Werkbank mit drei Schalen und einem Schraubstock. Die Mitte bleibt leer.
+UNTERES HAUS: geschlossen, nur schräg schraffiert.
+GARTEN: in der Mitte ein runder Steinbrunnen mit Wasser, davon geht ein schmaler blaugrüner Wasserlauf nach rechts ab. Vier runde Baumkronen von oben in gedämpftem Olivgrün, dazwischen einzelne Stauden, helle Kieswege. Die Fläche unter dem Brunnen bleibt leer.
+Die Terrassen, die die Häuser an den Ecken verbinden, und die Straße mit der Treppe am oberen Rand bleiben dünne Linien.
+Papier, Falz, Flecken, die eingerissenen Ränder, die Eselsohren und der einfarbige dunkle Grund rundherum bleiben genau, wie sie sind. Keine Schrift, keine Buchstaben, keine Zahlen, kein Nordpfeil, kein Maßstab.
+```
+
 ## Erledigt
 
-82 von 83 Bildern sind gemalt und eingebaut.
+82 von 84 Bildern sind gemalt und eingebaut.
 
 **A · Köpfe:** `kopf-david`, `kopf-selma`, `kopf-irma`, `kopf-emil`, `kopf-else`, `kopf-sead`, `kopf-bote`, `kopf-vuksmann`, `kopf-junge`, `kopf-korporal`, `kopf-bergleute`
 
