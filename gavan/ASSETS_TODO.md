@@ -84,7 +84,7 @@ Die Szenen dazu stehen in [DESIGN.md](DESIGN.md) und sind freigegeben. Mit dem M
 | [`ding-gelenkstift`](#gegenstände) | Gegenstände | 4 |  | nötig |
 | [`ding-kopierblatt`](#gegenstände), `ding-abreibung`, `ding-kerze`, `ding-feder`, `ding-wehrpass`, `ding-kohle` | Gegenstände | 5 |  | schöner mit |
 
-Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selma`, `kopf-irma`, `figur-irma`, `kopf-emil`, `figur-emil`, `kopf-else`, `figur-else`, `kopf-sead`, `figur-sead`, `kopf-bote`, `figur-bote`, `kopf-vuksmann`, `figur-vuksmann`, `kopf-junge`, `figur-junge`.
+Schon im Spiel: `kontor`, `kopf-david`, `figur-david`, `kopf-selma`, `figur-selma`, `kopf-irma`, `figur-irma`, `kopf-emil`, `figur-emil`, `kopf-else`, `figur-else`, `kopf-sead`, `figur-sead`, `kopf-bote`, `figur-bote`, `kopf-vuksmann`, `figur-vuksmann`, `kopf-junge`, `figur-junge`, `kopf-korporal`, `figur-korporal`.
 
 Zusammen sind das 82 Dateien: 24 Hintergründe, 7 Zustände, 12 Überlagerungen und lose Bildteile, 7 Einzelbilder, 11 Köpfe, 12 Figurenbögen und 9 Gegenstände. Grob gerechnet wächst `index.html` damit von 20,7 auf rund 38 MB. Wird das einem Tablet zu viel, spare ich zuerst an der Bildqualität.
 
@@ -544,7 +544,7 @@ Vorlage für alle: `townSprites` und `npcs`, für die Köpfe `cast`. **Bis dahin
 | `figur-bote`, `kopf-bote` | Der Bote, Mitte dreißig | Auffallend schöner heller Hut, gebügelte Hose, leichter Mantel. Ein höfliches Gesicht, das man sofort vergisst. | steht mit gefalteter Zeitung · spricht · sitzt |
 | `figur-vuksmann`, `kopf-vuksmann` | Vuks Mann, Mitte vierzig | Brauner Anzug, an den Ellbogen blank. Man sieht ihn erst beim zweiten Mal. | sitzt und liest Zeitung · sitzt, die Zeitung gesenkt |
 | `figur-junge`, `kopf-junge` | Der Junge vom zweiten Hof, zehn | Weste vom Vater, bis an die Knie. Kurz geschorenes Haar, Strohhalme am Ärmel. | hält ein Halfter · spricht |
-| `figur-korporal`, `kopf-korporal` | Korporal, um die vierzig | Müde, unrasiert, freundlich. Uniform des jugoslawischen Heeres 1941. Für Farbe und Schnitt habe ich keinen Beleg gefunden, bitte nach einem Foto malen. Abzeichen nur angedeutet. | steht mit Notizbuch · spricht |
+| `figur-korporal`, `kopf-korporal` | Korporal, um die vierzig | Müde, unrasiert, freundlich. Uniform des jugoslawischen Heeres 1941, Abzeichen nur angedeutet. Gemalt und im Spiel, aber nicht belegt: Farbe und Kragenspiegel sind ungeprüft, und statt der langen Hose in Schnürstiefeln gehören nach dem, was ich finden konnte, eine Kniehose und Wickelgamaschen hin. | steht mit Notizbuch · spricht |
 | `kopf-bergleute` | Zwei Bergleute, Mitte vierzig und Anfang dreißig | Beide auf einem Bild, der Jüngere halb hinter dem Älteren. Staubige Jacken, Karbidlampen am Helm, einer hält eine gefaltete Zeitung. | keine Figur nötig, sie stehen oben am Schacht und sind nur zu hören |
 | `figur-selma`, `figur-irma` | Die Schwestern Blumau | wie ihre Köpfe, feste Schuhe, jede mit einer Tasche | steht · spricht · sitzt |
 | `figur-emil`, `figur-else` | Das Ehepaar Lichtenau | wie ihre Köpfe. Er hält eine Taschenuhr, sie den Schlüssel. | steht · spricht · sitzt |

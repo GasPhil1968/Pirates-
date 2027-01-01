@@ -221,7 +221,7 @@ function pferdehof(){
   if(f.tuch)return say(f.korporal?'Es steht da wie ein Schrank.':'Es lässt den Kopf hängen und wartet. So ruhig war ich nicht einmal vor dem Examen.');
   f.scheu=true;return say('Bei jedem Schritt draußen stellt es die Ohren auf.','q|Es sieht den Spalt unter der Tür. Wenn es nichts sieht, hört es auch nichts.','Das kenne ich aus der Verwaltung.')
  },'Klein, dunkelbraun, Winterfell. Es füllt die halbe Stube und tut, als wäre es nicht da.');
- hot('fenster','Verhängtes Fenster',0,0,0,0,0,'Hinaussehen',()=>say(...(f.korporal?['Der Weg ist leer. Ganz unten glänzt etwas. Vierzig Rücken in der Sonne.']:['Ein Korporal, unrasiert, mit einem Heft unter dem Arm. Er bleibt stehen und verschnauft.','e|Allein?','Allein. Und freundlich. Das wird schwieriger.'])),'Ein Sack mit einem Loch, gerade groß genug für ein Auge.');
+ hot('fenster','Verhängtes Fenster',0,0,0,0,0,'Hinaussehen',()=>say(...(f.korporal?['Der Weg ist leer. Ganz unten glänzt etwas. Vierzig Rücken in der Sonne.']:['Ein Korporal, unrasiert, mit einem Heft in der Hand. Er bleibt stehen und verschnauft.','e|Allein?','Allein. Und freundlich. Das wird schwieriger.'])),'Ein Sack mit einem Loch, gerade groß genug für ein Auge.');
  hot('krippe','Krippe',0,0,0,0,0,'Anfassen',()=>say('Das gute Heu. In der Stube, damit es keiner riecht.','q|Großvater schläft solange im Stall.'),'Ein Backtrog, umgedreht und wieder umgedreht.');
  hot('bank','Bank',0,0,0,0,0,'Anfassen',async()=>{
   if(f.gemessen)return say('Sieben Kerben im Pfosten. Die letzte ist noch hell.');
