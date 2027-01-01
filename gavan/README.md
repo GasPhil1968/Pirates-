@@ -8,6 +8,7 @@ Ausgeliefert wird eine einzelne `index.html` samt Begleitdateien, offline spielb
 - [DESIGN.md](DESIGN.md): Entwurf für die Phasen 3 bis 6, Stimmenblatt und historische Belege
 - [ASSETS_TODO.md](ASSETS_TODO.md): Aufträge für die fehlenden Bilder
 - [GEMINI-PROMPTS.md](GEMINI-PROMPTS.md): dieselben Aufträge als fertige Prompts
+- [SOUNDKONZEPT.md](SOUNDKONZEPT.md): alle neuen Klänge mit Beschreibung, Priorität und Prompt, dazu Technik und was zuerst ersetzt wird
 
 ## Aufbau
 
