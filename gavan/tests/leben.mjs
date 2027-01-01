@@ -150,6 +150,7 @@ async function ruhe(){
  await p.evaluate(()=>{geste(roomActors.j,gestenVon(roomActors.j)[0]);walkTo([640,420])});
  gilt(await p.waitForFunction(()=>roomActors.j.classList.contains('moving')&&!roomActors.j._geste,null,{timeout:4000}).then(()=>true,()=>false),'Jakov geht los und behält die Geste');
  // Jakov sieht sich um und wird dabei unterbrochen: Er steht wieder in seiner Richtung.
+ await p.waitForFunction(()=>!roomActors.j.classList.contains('moving'),null,{timeout:8000});
  for(const dir of [1,-1]){
   const blick=await p.evaluate(async dir=>{
    const a=roomActors.j,bild=()=>a.style.transform+a._feld.join(),g=gesten['jakovDepth 0 0'].find(g=>g.dann);
