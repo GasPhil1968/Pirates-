@@ -217,6 +217,7 @@ const esterInLab=()=>!!f.file&&(f.toldEarly?!f.layers:!f.keyGiven),imAusgabebuch
 async function museumArrival(){
  if(f.eBook||!esterInLab()||!roomActors.e)return;
  f.eBook=true;const hall=s.room==='museum';
+ if(hall&&settings.motion&&pxX(s.x)<220){await walkTo([330,372],99);mode='busy'}   // macht ihr die Tür frei
  if(hall)await say('Ich brauche die Platte von siebenunddreißig. Damals war ich wirklich dort.','e|Und dann?','Dann sieht man, was auf deiner neuen nicht stimmt. Dazu fehlt mir nur das Siegel der Restaurierung.','e|Und ich warte hier, bis du es gefunden hast?','Hier ist es am wärmsten.');
  else await say('Ester? Ich dachte, du wartest oben.','e|Oben gibt es nur Stühle.','Ich suche die Platte von siebenunddreißig. Damals war ich wirklich dort.');
  await say('e|Lejla hat die Ausgabebücher. Als ich die Platte damals abgegeben habe, habe ich unterschrieben.','Auf der Mappe steht, wer sie aufgenommen hat.','e|Auf der Mappe steht dein Name. Du hast gesagt, das war der Setzer.',hall?'e|Ich sehe lieber im Buch nach. Ich fange bei August an.':'e|Ich sehe lieber im Buch nach. Ich bin bei Band drei.');

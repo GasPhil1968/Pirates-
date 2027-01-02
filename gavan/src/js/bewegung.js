@@ -32,6 +32,7 @@ async function tut(name,folge,a=roomActors.j){
 /* Womit Jakov hinlangt. Schweres steht hier mit Namen, sonst entscheidet die Höhe des Ziels:
    Was an den Füßen liegt, hebt er auf, was über dem Kopf hängt, holt er herunter. */
 const schwer={court:{water:()=>f.disc||f.flow?null:'rad'},grabung:{winde:()=>'zieht'},print:{pull:()=>'zieht'},ruin:{winch:()=>'zieht'}};
+const aufDemTisch={saal:'stuhl',truck:'bill'};   // liegt im Bild tief, aber nicht am Boden
 const griffe={
  hebtAuf:[[0,.11],[1,.13],[2,.2],[3,.13]],greiftHoch:[[0,.12],[1,.14],[2,.18],[3,.14]],gibt:[[0,.16],[1,.13],[2,.3],[3,.14]],
  zieht:[[0,.14],[1,.18],[2,.32]],rad:[[0,.14],[1,.18],[2,.3],[3,.34]]};
@@ -39,11 +40,13 @@ function griffart(z,hand){
  if(z.verb==='Ansprechen')return hand?'gibt':null;
  const wie=schwer[s.room]?.[z.id]?.();if(wie)return wie==='rad'&&hand==='stopPin'?'zieht':wie;
  if(/sehen|gehen|hören|horchen|warten|treten|setzen|stellen|rufen|nicken|brechen|lesen|schlagen|zeigen|benutzen|telefonieren|steigen|klingeln/i.test(z.verb))return null;
+ if(aufDemTisch[s.room]===z.id)return null;
  const fuss=pxY(s.y),hoch=(fuss-pxY(z.y))/heightAt(fuss);
  return hoch>-.25&&hoch<.26?'hebtAuf':hoch>1.02&&hoch<1.45?'greiftHoch':null
 }
 async function handgriff(z,hand){
  const a=roomActors.j,wie=griffart(z,hand);
+ if(wie==='gibt'&&a&&Math.abs(z.x-s.x)>2){s.dir=z.x<s.x?-1:1;s.heading=s.dir<0?'W':'E';face(a,s.dir);pose(a)}   // erst hinsehen, dann hinhalten
  if(wie&&await tut(wie==='rad'?'zieht':wie,griffe[wie]))return;
  if(z.verb==='Ansprechen')return;
  pose(a,z.y>61?3:2);await wait(settings.fast?145:330);pose(a)
@@ -61,7 +64,7 @@ const wo=a=>[pxX(parseFloat(a.style.left)),pxY(100-parseFloat(a.style.bottom))];
  pose=function(a,n=a?._halt||0,walk=false){
   if(a?._gang&&!imSchritt)return;
   if(Array.isArray(n)&&kann(a,n[0]))return zeigt(a,...n);
-  if(!n&&!walk&&a?.dataset.person==='e'&&imAusgabebuch()&&kannEster('sucht'))return zeigt(a,'sucht',1);
+  if((!n||n===2)&&!walk&&a?.dataset.person==='e'&&imAusgabebuch()&&kannEster('sucht'))return zeigt(a,'sucht',n?3:1);   // beim Reden sieht sie vom Buch auf
   p(a,Array.isArray(n)?2:n,walk)
  };
  face=function(a,dir){if(!a?._gang||imSchritt)d(a,dir)}
@@ -105,16 +108,16 @@ const ausgang={museum:()=>world.museum.entry,lab:()=>[664,176]};
 async function esterAb(){
  const a=roomActors.e;
  if(!a||!settings.motion||!kannEster('geht'))return place(s.room,s.x,s.dir,true);
- mode='busy';await geht(a,ausgang[s.room]());await a.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished.catch(()=>{});players()
+ const ziel=ausgang[s.room]();mode='busy';await geht(a,ziel,{blick:Math.sign(ziel[0]-wo(a)[0])||1});await a.animate([{opacity:1},{opacity:0}],{duration:220,fill:'forwards'}).finished.catch(()=>{});players()
 }
 /* Wo sie mit Jakov unterwegs ist, kommt sie hinter ihm herein und geht an ihren Platz. Im
    Kontor, an der Brücke, im Café und an der Ruine steht sie einen Schritt neben der Tür. */
 const mitgehen={4:['truck'],5:['quay','inn','riva1','riva2'],7:['tischhof','pferdehof','grenzhof']};
-const tuer={riva1:'zurueck',riva2:'zurueck',tischhof:'tuer',pferdehof:'tuer'};
+const herkunft={cafesplit:'cafe',riva1:'folgen',riva2:'folgen'},tuer={riva1:'zurueck',riva2:'zurueck',tischhof:'tuer',pferdehof:'tuer'};
 function kommtMit(woher){
- const a=roomActors.e,plan=world[s.room];if(!a||f.allein||!settings.motion||!mitgehen[s.ch]?.includes(s.room))return;
+ const a=roomActors.e,plan=world[s.room];if(!a||!settings.motion||!mitgehen[s.ch]?.includes(s.room))return;
  const ziel=wo(a),j=[pxX(s.x),pxY(s.y)],h=heightAt(j[1]),fern=(p,q)=>Math.hypot(p[0]-q[0],1.52*(p[1]-q[1]))/h;
- let von=plan.mark[woher]||plan.mark[tuer[s.room]]||plan.entry;
+ let von=plan.mark[herkunft[woher]||woher]||plan.mark[tuer[s.room]]||(s.room==='quay'?null:plan.entry);   // die Tür am Kai gehört zur Pension
  if(!von||fern(von,j)<.5)von=ground.snap(j[0]+Math.sign(ziel[0]-j[0]||1)*h*.44,j[1]-4);
  if(fern(von,ziel)>.6)geht(a,ziel,{von})
 }
@@ -134,7 +137,7 @@ function kommtMit(woher){
   g('umsehen',[[1,.2],[2,1.5],[1,.25],[3,1.5],[1,.25]]),
   g('gruebelt',[[1,.4],[2,1.9],[1,.35],[3,.9]]));
  /* Ester. Auf der Riva trägt sie die Kamera verdeckt, und ab den Höfen sind die Platten gezählt. */
- const offen=()=>!/^riva/.test(s?.room),hell=()=>['truck','bruecke','quay','cafesplit','studio','ruin','tischhof'].includes(s?.room);
+ const offen=()=>!/^riva/.test(s?.room),hell=()=>['truck','bruecke','quay','cafesplit','studio','ruin'].includes(s?.room)||s?.room==='tischhof'&&!!f?.abend;
  gesten['couple 0 543'].push(
   e('straehne',[[1,.3],[2,.9],[1,.3],[3,.7]]),
   e('putzt',[[0,.6],[1,1],[2,1.1],[1,.5],[2,.8],[3,1]],offen),

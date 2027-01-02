@@ -37,7 +37,7 @@ const laternenweg={mitte:480,weite:410,dauer:7000,schein:92,sprung:800};
 function hofBeiNacht(deckungen,ruf){
  const licht=t=>laternenweg.mitte+laternenweg.weite*Math.sin(t*2*Math.PI/laternenweg.dauer);
  return szeneMitTempo('hof',`<div class="nacht"></div><div class="schein"></div>${deckungen.map(([wort,x,y],i)=>`<button class="deckung" data-decke="${i}" style="left:${pcX(x)}%;top:${pcY(y)}%"><span>${wort}</span></button>`).join('')}<div class="ruf" aria-live="polite"></div>`,spiel=>{
-  let wo=0,unterwegs=false,uhr=0;const e=one('.eile .schein'),j=roomActors.j,zweite=roomActors.e,punkt=i=>deckungen[i].slice(1),daneben=([x,y])=>[x-34,y-6];
+  let wo=0,unterwegs=false,uhr=0;const e=one('.eile .schein'),j=roomActors.j,zweite=roomActors.e,punkt=i=>deckungen[i].slice(1),daneben=([x,y])=>y>450?[x-22,y+48]:[x-.47*heightAt(y),y+.1*heightAt(y)];   // Ester, geduckt neben ihm
   /* Sicher ist ein Sprung, wenn der Schein bis zur Ankunft keinen Punkt des Wegs berührt. */
   const sicher=()=>{const [a]=punkt(wo),[b]=punkt(wo+1),l=Math.min(a,b)-laternenweg.schein,r=Math.max(a,b)+laternenweg.schein;for(let d=0;d<=laternenweg.sprung;d+=100){const x=licht(uhr+d);if(x>l&&x<r)return false}return true};
   const zeige=()=>all('.deckung').forEach((b,i)=>{b.hidden=i!==wo+1});
