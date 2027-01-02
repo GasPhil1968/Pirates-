@@ -17,6 +17,9 @@ function* texte(d){
  const t=quelle[d],muster=/\/\*[\s\S]*?\*\/|\/\/[^\n]*|'(?:\\.|[^'\\\n])*'/g;
  for(const m of t.matchAll(muster))if(m[0][0]==="'")yield [m[0].slice(1,-1),m.index]
 }
+/* 0. Alle Dateien teilen einen Namensraum: Die spätere Funktion gleichen Namens ersetzt still die frühere. */
+{const wo={};for(const d of dateien)for(const m of quelle[d].matchAll(/^(?:async )?function\*? ?([\wäöüÄÖÜß$]+)/gm))(wo[m[1]]??=[]).push(d);
+for(const [n,w] of Object.entries(wo))if(w.length>1)fehler.push(`Funktion ${n} steht mehrfach: ${w.join(', ')}`)}
 /* 1. Keine Gedankenstriche im Dialog. Auslassungspunkte als ein Zeichen, deutsche Anführungszeichen. */
 for(const d of dateien.filter(d=>d.includes('kapitel')||/ablauf|wechsel|menue/.test(d)))for(const [t,i] of texte(d)){
  if(!/[a-zäöü] [a-zäöüA-ZÄÖÜ]/.test(t))continue;

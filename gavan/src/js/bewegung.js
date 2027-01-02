@@ -84,17 +84,17 @@ function geht(a,ziel,{von=wo(a),blick=a._blick??a._sign}={}){
    if(a.isConnected){a._blick=blick;hin(...ziel);face(a,mode==='dlg'&&roomActors.j?pxX(s.x)-ziel[0]||1:blick);pose(a);if(ground)orderScenery(pxX(s.x),pxY(s.y))}
    fertig()
   }};
-  a.classList.add('moving');
+  a.classList.add('moving');const rennt=r=>settings.fast&&/[EW]/.test(r)&&kannEster('rennt');
   const lauf=t=>{
    if(a._gang!==gang)return;if(!a.isConnected||!ground)return gang.ende();
    const schnell=settings.fast;let rest=lim(t-zuletzt,0,85)*.001*(schnell?2.16:1.26)*hast;zuletzt=t;
    while(rest>1e-6&&weg.length){
     const [u,v]=weg[0],dx=u-x,dy=v-y,len=Math.hypot(dx,1.52*dy);if(len<.1){weg.shift();continue}
-    const h=heightAt(y),n=Math.min(len/h,rest);rest-=n;phase+=n*(schnell?6.6:9);x+=dx*n*h/len;y+=dy*n*h/len;dir=lookDir(dx,dy);
+    const h=heightAt(y),n=Math.min(len/h,rest);rest-=n;phase+=n*(rennt(dir)?5:9);x+=dx*n*h/len;y+=dy*n*h/len;dir=lookDir(dx,dy);
     if(n*h>=len-1e-5){x=u;y=v;weg.shift()}
    }
    if(!dir){if(weg.length)requestAnimationFrame(lauf);else gang.ende();return}   // noch kein Stück gegangen
-   const nach=dir.replace('W','E'),rennt=schnell&&nach.includes('E')&&kannEster('rennt'),[name,halb]=rennt?['rennt',0]:schrittbild[nach];
+   const nach=dir.replace('W','E'),[name,halb]=rennt(dir)?['rennt',0]:schrittbild[nach];
    setze(()=>{zeigt(a,name,Math.floor(phase)%8>>halb);face(a,dir.includes('W')?-1:1);hin(x,y)});
    orderScenery(pxX(s.x),pxY(s.y));
    if(Math.floor(phase/4)!==tritt){tritt=Math.floor(phase/4);if(!roomActors.j?.classList.contains('moving'))sound(schnell?'run':'step',{x:pcX(x),gain:.45})}

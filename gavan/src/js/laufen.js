@@ -205,7 +205,7 @@ async function walkTo(point,target){
      const [u,v]=route[0],dx=u-x,dy=v-y,len=Math.hypot(dx,1.52*dy);
      if(len<.1){route.shift();continue}
      const dir=lookDir(dx,dy),h=heightAt(y),walk=Math.min(len/h,travel);
-     travel-=walk;phase+=walk*9.3;x+=dx*walk*h/len;y+=dy*walk*h/len;
+     travel-=walk;phase+=walk*(String(a._feld?.[0]).startsWith('jakov-rennt')?5:9.3);x+=dx*walk*h/len;y+=dy*walk*h/len;
      s.heading=dir;
      if(dir.includes('E')||dir.includes('W'))s.dir=dir.includes('E')?1:-1;
      const frame=Math.floor(phase)%8;

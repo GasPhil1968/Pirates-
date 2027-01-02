@@ -213,6 +213,8 @@ Elf gemalte Bewegungsblätter aus ChatGPT, 88 Einzelbilder. Der Auftrag dazu ste
 - **Wenn sie wartet,** streicht sie eine Strähne zurück, putzt das Objektiv, prüft das Licht, stemmt die Hand in die Hüfte, wechselt die Platte oder sieht sich um. Auf der Riva bleibt die Kamera in Ruhe, und ab den Höfen wechselt sie keine Platten mehr, weil nur drei übrig sind.
 - **Mit „Lauftempo: Schnell“** rennt sie. Wem ein Gang in einer Szene zu lange dauert, der tippt, dann geht es dreimal so schnell.
 - **Dabei berichtigt:** Im Saal tritt Jakov aus der Tür, bevor sie hinausgeht. Wem er etwas gibt, den sieht er dabei an. Den Bleistift im Saal und den Frachtblock in Mostar nimmt er vom Tisch, statt davor zu knien.
+- **Feldbuch:** „Die Sage“ und „Andere Wege“ öffnen wieder. Seit den Ruhebewegungen hatten zwei Funktionen denselben Namen. `tests/statisch.mjs` meldet das jetzt.
+- **Rennen:** Die Beine laufen nicht mehr schneller, als beide vorankommen.
 - **Noch nicht benutzt:** wie sie etwas aufhebt und wie sie schiebt. Dafür gibt es noch keine Szene.
 - **Technik:** `geht`, `esterAb` und `kommtMit` in `src/js/bewegung.js`. `tools/bewegung.py` gleicht Esters Farben nach Stoffen an: Jacke, Rock, Bluse, Haut und Haar einzeln. `tests/bewegung.mjs` prüft jetzt beide.
 

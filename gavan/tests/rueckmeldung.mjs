@@ -37,6 +37,8 @@ async function lauf(name,groesse,extra={}){
  await p.evaluate(()=>{toene.length=0});await sp.waehle('pair');gilt(await p.evaluate(()=>!!document.querySelector('#held')),wo('Der gewählte Gegenstand steht nicht unten'));await sp.treffe('#bag');await sp.treffe('[data-prop="key"]');await p.waitForTimeout(200);z=await schild();gilt(z.art==='paar',wo('Beim Zusammenlegen fehlt das Schild: '+JSON.stringify(z)));await p.waitForTimeout(520);z=await schild();await bild('nicht');
  gilt(z.art==='nicht'&&/Bleibt, wie es ist/.test(z.text)&&await p.evaluate(()=>got('pair')&&got('key')&&toene.includes('reject')),wo('Unpassende Teile: '+JSON.stringify(z)));
  while(await p.evaluate(()=>mode!=='room')){await p.evaluate(()=>advancer?.());await p.waitForTimeout(60)}
+ // Das Feldbuch blättert auf alle drei Seiten.
+ await p.evaluate(()=>journal());for(const k of ['sage','wege','notizen']){await sp.treffe(`[data-leiste="${k}"]`);gilt(await p.evaluate(k=>document.querySelector('.leisten .an')?.dataset.leiste===k&&document.querySelector('.diary').textContent.length>60,k),wo('Feldbuch öffnet die Seite nicht: '+k))}await p.evaluate(()=>panelClose());
  // Zwischentafel und Hauptmenü räumen das Schild ab, am Kapitelanfang bleibt es still.
  await p.evaluate(()=>{take('photo')});await p.waitForTimeout(250);await p.evaluate(()=>menu());gilt(!(await schild()).text,wo('Das Schild steht im Hauptmenü'));
  befunde.push(...sp.fehler.map(wo));await sp.ende()

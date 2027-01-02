@@ -71,7 +71,7 @@ const gesten={};
 let malt=false;
 {const alt=framed;framed=function(a,src,rect,...rest){
  if(!malt){gesteAus(a);a.querySelector('.alt')?.remove()}
- alt(a,src,rect,...rest);a._feld=[src,rect];if(a.dataset.person==='v')blatt(a)
+ alt(a,src,rect,...rest);a._feld=[src,rect];if(a.dataset.person==='v')veitsBlatt(a)
 }}
 const gestenVon=a=>{const [src,r]=a._feld||[];return gesten[`${({wrapped:'couple',jakovWrap:'jakovDepth'})[src]||src} ${r?.[2]} ${r?.[3]}`]||(a.querySelector('.kopf')?gesten.sonst:null)};
 function gesteAus(a){
@@ -88,7 +88,7 @@ function ding(a,bild,[u,v],breit,grad){
  e.style.cssText=`left:${(u-x)/(x2-x)*100}%;top:${(v-y)/(y2-y)*100}%;width:${breit/(x2-x)*100}%;--grad:${grad}deg`;return e
 }
 /* An der Brücke hält Veit ein gefaltetes Blatt in der linken Hand, die Schrift nach innen. */
-function blatt(a){
+function veitsBlatt(a){
  const leib=a.firstElementChild.firstElementChild,[,[,,,y]]=a._feld;a.querySelector('.blatt')?.remove();
  if(s?.room!=='bruecke'||!gibt('ding-kopierblatt'))return;
  const halter=document.createElement('div');halter.className='blatt';
