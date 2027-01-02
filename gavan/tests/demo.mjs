@@ -74,8 +74,8 @@ const browser=await chromium.launch({args:['--mute-audio','--autoplay-policy=no-
 async function hochkant(){
  if(!ordner)return 0;
  const sp=await Spieler.starte(browser,{url,touch:true,groesse:{width:820,height:1180}});
- const lies=()=>sp.page.evaluate(()=>!!document.elementFromPoint(innerWidth/2,innerHeight/2)?.shadowRoot?.getElementById('turn-title')?.getClientRects().length);
- await sp.page.waitForTimeout(400);const an=await lies();await sp.page.setViewportSize({width:1180,height:820});await sp.page.waitForTimeout(400);const aus=!await lies();
+ const wird=soll=>sp.page.waitForFunction(soll=>!!document.elementFromPoint(innerWidth/2,innerHeight/2)?.shadowRoot?.getElementById('turn-title')?.getClientRects().length===soll,soll,{timeout:8000}).then(()=>true,()=>false);
+ const an=await wird(true);await sp.page.setViewportSize({width:1180,height:820});const aus=await wird(false);
  console.log(`${an&&aus?'ok    ':'FEHLER'} Hochkant bittet das Spiel ums Querformat, quer läuft es weiter`);await sp.ende();return an&&aus?0:1
 }
 const n=(await Promise.all([...reisen.map((w,k)=>reise(browser,w,k+1)),hochkant()])).reduce((a,b)=>a+b,0);

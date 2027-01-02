@@ -11,6 +11,7 @@
    ohne   Umrisse, die der Leib so lange nicht zeigt
    teile  [Bewegung, Umriss, Drehpunkt, {auf: wohin der Drehpunkt kommt, vorn, flicken: Weg
           zu der Farbe, die eine Lücke füllt, haelt: Gegenstand, der mitgeht}]
+   folge  gemalte Einzelbilder einer Bewegung, siehe bewegung.js
    bild   zeigt so lange ein anderes Feld derselben Figur (Haltung wie in pose)
    blick  wendet Jakov in eine andere Richtung und zurück
    wenn   Bedingung */
@@ -110,16 +111,16 @@ function teil(a,[regel,form,um,{auf=um,vorn,haelt,flicken:[fx,fy]=[0,0]}={}],t){
  kasten.append(e,ding(a,inventory[was][0],[u+dx,v+dy],...lage));a.firstElementChild.append(kasten)
 }
 /* Wechselt das gemalte Feld weich: Das alte liegt obenauf und verblasst. */
-function ueberblende(a,fn,ende){
- const anim=a.firstElementChild,alt=document.createElement('div');alt.className='teil alt';
+function ueberblende(a,fn,ende,ms=420){
+ const anim=a.firstElementChild,alt=document.createElement('div');alt.className='teil alt';alt.style.animationDuration=ms+'ms';a.querySelector('.alt')?.remove();
  for(const e of anim.querySelectorAll(':scope>:is(.cel:not(.teil),.kopf)'))alt.append(e.cloneNode());
  if(ende)gesteAus(a);
- malt=true;fn();malt=false;anim.append(alt);setTimeout(()=>alt.remove(),460)
+ malt=true;fn();malt=false;anim.append(alt);setTimeout(()=>alt.remove(),ms+40)
 }
 function geste(a,g){
  gesteAus(a);
  const leib=a.firstElementChild.firstElementChild,uhren=[],nach=(sek,fn)=>uhren.push(setTimeout(()=>{if(a._geste===lauf&&a.isConnected)fn()},sek*1000));
- const lauf=a._geste={uhren,leib:leib.style.clipPath,haltung:g.bild!==undefined||!!g.blick};
+ const lauf=a._geste={uhren,leib:leib.style.clipPath,haltung:g.bild!==undefined||!!g.blick||!!g.folge};
  const setze=()=>{
   lauf.leib=leib.style.clipPath;const [,[,,x,y,x2,y2]]=a._feld,b=x2-x,h=y2-y,px=parseFloat(leib.style.height)/h,hals=koepfe[a._feld[0]]?.[x+' '+y];
   a.style.setProperty('--px',px+'cqh');
@@ -134,7 +135,11 @@ function geste(a,g){
   for(const e of g.teile||[])teil(a,e,g.t);
   if(g.blatt)a.style.setProperty('--geste-blatt',`idle-veit-blatt ${g.t}s ease-in-out both`)
  };
- if(g.bild!==undefined){
+ if(g.folge){
+  // Gemalte Einzelbilder aus bewegung.js, jedes geht kurz ins nächste über.
+  let t=0;for(const [i,sek] of g.folge){const zeig=()=>ueberblende(a,()=>zeigt(a,g.name,i),false,130);if(t)nach(t,zeig);else zeig();t+=sek}
+  nach(t,()=>ueberblende(a,()=>pose(a),true,130))
+ }else if(g.bild!==undefined){
   ueberblende(a,()=>pose(a,g.bild));if(g.klang&&mode==='room')sound(g.klang);setze();
   nach(g.t,()=>ueberblende(a,()=>pose(a),true))
  }else if(g.blick){

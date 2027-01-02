@@ -128,9 +128,7 @@ async function act(z,look=false){
  if(look){await say(typeof z.look==='function'?z.look():z.look);if(z.verb==='Ansprechen')merkePerson(z.id)}
  else if(hand&&!z.item.split(' ').includes(hand)){sound('reject');await say(refusal(hand,z))}
  else{
- if(z.near!==null&&z.verb!=='Ansprechen'&&z.verb!=='Gehen'){
- pose(roomActors.j,z.y>61?3:2);await wait(settings.fast?145:330);pose(roomActors.j)
- }
+ if(z.verb==='Ansprechen'?hand:z.near!==null&&z.verb!=='Gehen')await handgriff(z,hand);
  if(hand)sound('use');await z.fn(hand)}
  if(mode!=='end'&&mode!=='home')idle()
  }catch(err){console.error(err);idle();notice('Die Aktion wurde unterbrochen. Versuche es noch einmal.')}

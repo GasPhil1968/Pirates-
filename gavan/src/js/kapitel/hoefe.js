@@ -285,13 +285,13 @@ async function grenzstein(k){
  const wort=besieh('hof3','Am dritten Hof, im Grenzstein');
  const r=await stelleHand({titel:'Die Mulde im Grenzstein',grund:'stein',text:`Fünf Finger tief im Stein. Darüber ist ${wort} eingeschlagen.`,relief:fassungen[relief('hof3')][2],pruefe:finger=>haltlos(krumm('hof3'),finger)});
  if(!r)return say('Ich nehme sie wieder heraus. Der Stein hat Zeit.');
- f.rinne=true;weg('mulde',f.mulde?'papier':'sage');sound('stone');
+ f.rinne=true;weg('mulde',f.mulde?'papier':'sage');sound('stone');await tut('schiebt',[[0,.3],[1,.5],[2,1]]);
  await say('0|Der Stein gibt nach. Er dreht sich um eine Handbreit und bleibt stehen.','Darunter läuft eine Rinne. Schnurgerade hangabwärts.','e|Und die hat in vier Wochen keiner von uns gefunden.','Wir haben oben gesucht.');
  note('Der Grenzstein dreht sich, wenn man ihm die richtige Hand gibt. Darunter zeigt eine Rinne zum See.')
 }
 async function derSchlag(){
  await say('e|Sonntag esse ich bei meiner Mutter.','Das schaffst du nicht.','e|Ich habe ihr gesagt, Sonntag.','Welchen?','e|Das habe ich offengelassen. Ich bin ja nicht dumm.','0|Sie lacht. Ich habe das seit Mostar nicht gehört.');
- f.schein=true;sound('collapse');wipe('flash');applyChanges();
+ f.schein=true;sound('collapse');wipe('flash');applyChanges();await inDieKnie();
  await say('0|Zuerst spüre ich es in den Knien. Dann kommt der Ton.','e|Das war kein Gewitter.','Nein.','e|Wie weit ist es noch?','Zwei Kilometer. Im Dunkeln die halbe Nacht.','0|Sie hat die Kamera schon umgehängt.');
  note('Vom See kam ein dumpfer Schlag. Danach stand Staub in der Luft, und darunter brannte etwas.');
  await kellerStart()

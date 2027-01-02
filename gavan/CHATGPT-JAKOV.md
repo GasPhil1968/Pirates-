@@ -7,7 +7,7 @@
 3. Jedes weitere Blatt: Vorlage **neu anhängen**, Auftrag kopieren, abschicken. Nach drei oder vier Blättern einen neuen Chat anfangen, wieder mit Startprompt, sonst wandert das Gesicht.
 4. Das Bild herunterladen (PNG, kein Bildschirmfoto) und unter dem Namen des Blatts speichern.
 
-Die Blätter bewegen im Spiel noch nichts. Sie müssen freigestellt, auf Maß gebracht und eingebaut werden.
+**Stand 2. Januar 2027:** Alle zehn Blätter sind eingebaut. Offen ist nur noch der [Verband für den See](#für-den-see), am ehesten für Blatt 1, 3, 6, 7 und 10.
 
 ## Startprompt
 

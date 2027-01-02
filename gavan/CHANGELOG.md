@@ -202,6 +202,18 @@ Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel:
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt. Musik und Geräusche sind gemessen, aber nicht mit dem Ohr abgehört.
 
+## Nach V5 · Jakov bewegt sich
+
+Zehn gemalte Bewegungsblätter aus ChatGPT, 80 Einzelbilder. Der Auftrag dazu steht in [CHATGPT-JAKOV.md](CHATGPT-JAKOV.md).
+
+- **Wenn er wartet,** reibt er sich den Nacken, rückt die Tasche zurecht, schreibt ins Notizbuch, verschränkt die Arme oder lockert das Halstuch. Von vorn sieht er sich um oder fährt sich durchs Haar. Draußen in der Kälte haucht er in die Hände, in Archiv, Restaurierung, Druckerei, Post und Kontor liest er einen Zettel.
+- **Wenn er etwas anfasst,** richtet sich der Griff nach der Höhe: Am Boden kniet er, über dem Kopf streckt er sich. Gibt er jemandem etwas, holt er es aus der Tasche und hält es hin. An Seilwinde und Presse zieht er mit dem ganzen Gewicht, und das Handrad am Brunnen wirft ihn einen Schritt zurück, solange der Stift fehlt.
+- **Mit „Lauftempo: Schnell“** rennt er, außer genau auf uns zu oder von uns weg.
+- **Im Hof bei Nacht** schleicht er geduckt und hockt hinter jeder Deckung.
+- **Am Grenzstein** stemmt er sich gegen den Stein. Der Schlag vom See holt ihn auf Hände und Knie.
+- **Noch ohne neue Bilder:** der See. Dort trägt er den Verband, und bis es diese Blätter gibt, bleiben die alten Haltungen.
+- **Technik:** `src/js/bewegung.js`, `tools/bewegung.py` (löst den grünen Grund, gleicht die Farben jedes Bilds an die ruhige Haltung an) und `tests/bewegung.mjs`. „Atmosphäre und Animationen“ schaltet auch das ab.
+
 ## Nach V5 · Ruhebewegungen und stille Hintergründe
 
 Bisher sprang alle drei Sekunden irgendeine Figur in ihre Sprechhaltung, auch wenn niemand redete. Diese Uhr ist weg.

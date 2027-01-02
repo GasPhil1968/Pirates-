@@ -243,4 +243,5 @@ def main():
     print(f'{name}: {bild.width}×{bild.height} → {neu.width}×{neu.height}, {ziel.stat().st_size // 1024} KB')
 
 
-main()
+if __name__ == "__main__":
+    main()
