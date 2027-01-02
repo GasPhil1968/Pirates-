@@ -291,7 +291,7 @@ async function grenzstein(k){
 }
 async function derSchlag(){
  await say('e|Sonntag esse ich bei meiner Mutter.','Das schaffst du nicht.','e|Ich habe ihr gesagt, Sonntag.','Welchen?','e|Das habe ich offengelassen. Ich bin ja nicht dumm.','0|Sie lacht. Ich habe das seit Mostar nicht gehört.');
- f.schein=true;sound('collapse');wipe('flash');applyChanges();await inDieKnie();
+ f.schein=true;sound('collapse');wipe('flash');applyChanges();await Promise.all([inDieKnie(),tut('deckung',[[1,.4],[2,1.4],[1,.5]],roomActors.e)]);
  await say('0|Zuerst spüre ich es in den Knien. Dann kommt der Ton.','e|Das war kein Gewitter.','Nein.','e|Wie weit ist es noch?','Zwei Kilometer. Im Dunkeln die halbe Nacht.','0|Sie hat die Kamera schon umgehängt.');
  note('Vom See kam ein dumpfer Schlag. Danach stand Staub in der Luft, und darunter brannte etwas.');
  await kellerStart()

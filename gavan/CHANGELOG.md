@@ -202,6 +202,19 @@ Gefahren am 1. Januar 2027 auf den fertigen Auslieferungen von V5. Ganzes Spiel:
 
 Nicht geprüft: das Spiel auf einem echten Tablet und bei Netlify selbst. Touch, Bildschirmgrößen und Webserver sind hier nachgestellt. Musik und Geräusche sind gemessen, aber nicht mit dem Ohr abgehört.
 
+## Nach V5 · Ester geht
+
+Elf gemalte Bewegungsblätter aus ChatGPT, 88 Einzelbilder. Der Auftrag dazu steht in [CHATGPT-ESTER.md](CHATGPT-ESTER.md). Bisher stand Ester in jedem Raum einfach da oder verschwand in einer Blende.
+
+- **Sie geht auf eigenen Füßen,** in alle acht Richtungen, um Möbel und Menschen herum. In Mostars Frachthof, an der Riva, in der Pension und auf den drei Höfen kommt sie hinter Jakov herein und geht an ihren Platz. Reden kann sie dabei, und ansprechen lässt sie sich auch schon.
+- **Kapitel I:** Sie verlässt den Saal durch die Tür. In der Restaurierung steht sie mit dem Ausgabebuch in der Hand, fährt mit dem Finger über die Zeile und blättert um. Nach dem Geständnis geht sie mit Lejlas Schlüssel hinaus, kommt mit der Platte zurück und hält sie Jakov hin. Zum Leuchttisch geht sie voraus.
+- **Mostar:** Sie geht selbst an den Wandapparat, und Jakov macht ihr Platz. Im Hof bei Nacht schleicht sie geduckt mit.
+- **Dritter Hof und Ruine:** Beim Schlag vom See duckt sie sich. Während Jakov Dr. Veit beschäftigt, zieht sie hinter dessen Rücken Stück für Stück den Stift aus der Säule.
+- **Wenn sie wartet,** streicht sie eine Strähne zurück, putzt das Objektiv, prüft das Licht, stemmt die Hand in die Hüfte, wechselt die Platte oder sieht sich um. Auf der Riva bleibt die Kamera in Ruhe, und ab den Höfen wechselt sie keine Platten mehr, weil nur drei übrig sind.
+- **Mit „Lauftempo: Schnell“** rennt sie. Wem ein Gang in einer Szene zu lange dauert, der tippt, dann geht es dreimal so schnell.
+- **Noch nicht benutzt:** wie sie etwas aufhebt und wie sie schiebt. Dafür gibt es noch keine Szene.
+- **Technik:** `geht`, `esterAb` und `kommtMit` in `src/js/bewegung.js`. `tools/bewegung.py` gleicht Esters Farben nach Stoffen an: Jacke, Rock, Bluse, Haut und Haar einzeln. `tests/bewegung.mjs` prüft jetzt beide.
+
 ## Nach V5 · Jakov bewegt sich
 
 Zehn gemalte Bewegungsblätter aus ChatGPT, 80 Einzelbilder. Der Auftrag dazu steht in [CHATGPT-JAKOV.md](CHATGPT-JAKOV.md).

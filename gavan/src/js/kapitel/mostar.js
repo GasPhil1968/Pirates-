@@ -33,7 +33,9 @@ async function yardPhone(){
  if(a===1&&!f.mBale){await say('z|Welche Sendung?','Das suche ich noch heraus.','z|Dann melden Sie sich, wenn Sie es wissen.');return sound('auflegen')}
  if(a===1)await say('z|Was ist damit?','Die Empfängerin muss selbst an den Apparat.','z|Drei Minuten.');
  else await say('a|Marić. Sie sind kein Dienst, Herr Doktor.','Es ist für Frau Altarac.','a|Dann hat die Leitung nach Mostar jetzt eine Störung. Sie dauert drei Minuten. Ich beobachte sie.');
- wipe();roomActors.e?.remove();dress('e',208,378,.95,-1);fit(roomActors.j,274,396);face(roomActors.j,-1);
+ if(settings.motion&&roomActors.e){await Promise.all([walkTo([274,396]),geht(roomActors.e,[208,378],{blick:-1})]);mode='busy';s.dir=-1;s.heading='W'}
+ else{wipe();roomActors.e?.remove();dress('e',208,378,.95,-1)}
+ fit(roomActors.j,274,396);face(roomActors.j,-1);pose(roomActors.j);
  f.mCut=await zuhoeren([
   '0|Ester hält die Hand über die Muschel.','e|Unser Telefon steht im Atelier. Im Haus hat nur die Apotheke eins.',
   'e|Hier Ester Altarac. Können Sie meine Mutter holen? Zweiter Stock.','p|Eine Minute ist herum.','e|Sie muss zwei Treppen herunter.',

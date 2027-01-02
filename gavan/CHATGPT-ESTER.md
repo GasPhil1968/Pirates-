@@ -7,7 +7,7 @@
 3. Ab Blatt 2 jedes Mal **zwei Bilder anhängen**: die Vorlage und dein fertiges Blatt 1. Nach drei oder vier Blättern einen neuen Chat anfangen, wieder mit Startprompt.
 4. Als PNG herunterladen und unter dem Namen des Blatts speichern.
 
-Ester gleitet im Spiel bisher, statt zu gehen. Deshalb kommen die Blätter 1 bis 4 zuerst. Blatt 5 bis 7 beleben Kapitel I, der Rest ist für später.
+**Stand 2. Januar 2027:** Alle elf Blätter sind eingebaut. Ungenutzt sind noch „hebt auf“ (Blatt 8) und „schiebt“ (Blatt 9), dafür fehlt bisher eine Szene.
 
 ## Startprompt
 

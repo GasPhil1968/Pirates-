@@ -175,7 +175,7 @@ async function examine(){
     await say(weit?'0|Er dreht sich um. Ester lässt den Haken los.':'0|Er dreht sich um. Ester fotografiert die Aussicht.');
     weit=Math.max(0,weit-1);continue
    }
-   halte(2);await say(...zeilen);sound(['metal','rattle','slide'][weit++]);
+   halte(['zieht',weit]);await say(...zeilen);sound(['metal','rattle','slide'][weit++]);
    await say('0|'+[,'Hinter ihm setzt Ester den Haken an.','Hinter ihm dreht sich etwas im Stein.','Hinter ihm gibt der Stein etwas her.'][weit]);
    if(weit<3)continue;
    f.pillar=true;weg('achse','pruefung');take('pin');take('hook');note('Veit hat mich geprüft, und ich bin durchgefallen. In der Zeit hat Ester den Achsstift aus der Säule geholt. Er hat nur auf mich geachtet.');

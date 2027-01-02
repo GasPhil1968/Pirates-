@@ -36,7 +36,7 @@ const daten=file=>{
  return `data:${typ};base64,${fs.readFileSync(path.join(src,file)).toString('base64')}`;
 };
 /* Die Demo braucht nur die Bilder ihrer Kapitel. */
-const demoBilder=['lake prologue vision sarajevo cast npcs couple walk jakovDepth jakov-ruhe-1 jakov-ruhe-2 jakov-ruhe-3 jakov-ruhe-4 jakov-greift jakov-zieht jakov-gibt jakov-rennt jakov-schleicht faces townSprites townFaces items caseitems props','karte-sarajevo plan-blatt museum archive court court-still lab lab-buecher ruin saal saal-halb saal-leer saal-veit saal-platz grabung hand-offen hand-zu hand-jakov hand-jakov-zu mulde figur-1937','cafe bazaar studio','print post station bank bank-ester'].slice(0,demo+1).join(' ').split(' ');
+const demoBilder=['lake prologue vision sarajevo cast npcs couple walk jakovDepth jakov-ruhe-1 jakov-ruhe-2 jakov-ruhe-3 jakov-ruhe-4 jakov-greift jakov-zieht jakov-gibt jakov-rennt jakov-schleicht ester-ansichten ester-geht-seite ester-kommt-und-geht ester-geht-schraeg ester-ruhe-1 ester-ruhe-2 ester-sucht-und-wechselt ester-greift ester-rennt faces townSprites townFaces items caseitems props','karte-sarajevo plan-blatt museum archive court court-still lab lab-buecher ruin saal saal-halb saal-leer saal-veit saal-platz grabung hand-offen hand-zu hand-jakov hand-jakov-zu mulde figur-1937','cafe bazaar studio','print post station bank bank-ester'].slice(0,demo+1).join(' ').split(' ');
 const bilder=()=>{
  const namen=fs.readdirSync(path.join(src,'assets')).filter(n=>n.endsWith('.webp')&&(!demo||demoBilder.includes(n.slice(0,-5)))).sort((a,b)=>{a=a.toLowerCase();b=b.toLowerCase();return a<b?-1:a>b?1:0});
  return '{'+namen.map(n=>`${JSON.stringify(n.slice(0,-5))}:${JSON.stringify(daten('assets/'+n))}`).join(',')+'}';

@@ -147,7 +147,11 @@ function makeOccluders(cast){
  }
 }
 function orderScenery(x,y){
- for(const {cut,edge,base} of scenery)cut.style.zIndex=Math.round(before(edge,x,y)?Math.min(base,y*2-1):Math.max(base,y*2+1))
+ const e=roomActors.e?._gang&&wo(roomActors.e);
+ for(const {cut,edge,base} of scenery){
+  const ordne=(z,x,y)=>before(edge,x,y)?Math.min(z,y*2-1):Math.max(z,y*2+1);
+  cut.style.zIndex=Math.round(e?ordne(ordne(base,x,y),...e):ordne(base,x,y))
+ }
 }
 function lookDir(x,y){
  const i=Math.round(Math.atan2(1.48*y,x)*4/Math.PI);

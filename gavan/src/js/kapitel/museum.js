@@ -213,7 +213,7 @@ function garden(){
 /* Ester wartet nicht. Sobald die Fundnummer feststeht, geht sie in die Restaurierung und
    sucht in Lejlas Ausgabebüchern ihre eigene Unterschrift. Sie bleibt dort, bis die Platte
    freigegeben ist: über Lejlas Siegel oder weil Jakov ihr die Wahrheit gesagt hat. */
-const esterInLab=()=>!!f.file&&(f.toldEarly?!f.layers:!f.keyGiven);
+const esterInLab=()=>!!f.file&&(f.toldEarly?!f.layers:!f.keyGiven),imAusgabebuch=()=>s?.room==='lab'&&esterInLab()&&!f.toldEarly;
 async function museumArrival(){
  if(f.eBook||!esterInLab()||!roomActors.e)return;
  f.eBook=true;const hall=s.room==='museum';
@@ -221,7 +221,7 @@ async function museumArrival(){
  else await say('Ester? Ich dachte, du wartest oben.','e|Oben gibt es nur Stühle.','Ich suche die Platte von siebenunddreißig. Damals war ich wirklich dort.');
  await say('e|Lejla hat die Ausgabebücher. Als ich die Platte damals abgegeben habe, habe ich unterschrieben.','Auf der Mappe steht, wer sie aufgenommen hat.','e|Auf der Mappe steht dein Name. Du hast gesagt, das war der Setzer.',hall?'e|Ich sehe lieber im Buch nach. Ich fange bei August an.':'e|Ich sehe lieber im Buch nach. Ich bin bei Band drei.');
  note('Ester sucht in der Restaurierung nach ihrer Unterschrift. Sie hat die Platte von 1937 selbst abgegeben. Ich brauche sie auch. Es ist dieselbe Mauer, und damals war ich wirklich dort.');
- if(hall)place(s.room,s.x,s.dir,true)
+ if(hall)await esterAb()
 }
 async function ledger(){
  if(!f.entry){
@@ -236,7 +236,8 @@ async function ledger(){
   f.toldEarly=f.unlocked=true;weg('freigabe','ester');bereut('buch');
   await say('e|Das weiß ich seit dem fünften Tag.','Warum hast du nie etwas gesagt?','e|Weil ich es von dir hören wollte.','Es ist ein schlechter Zeitpunkt. Ich brauche gerade deine Unterschrift.','e|Vier Jahre lang hast du sie nicht gebraucht. Da kam auch nichts.','l|Wer eingestellt hat, darf herausnehmen. Dafür braucht es kein Siegel. Nur dieselbe Hand.');
   sound('write');await say('Ester schreibt ihren Namen unter ihren Namen. Dann geht sie mit Lejlas Schlüssel hinaus und lässt die Tür offen.');
-  wipe();sound('key');take('old');
+  const a=roomActors.e,platz=wo(a),tuer=ausgang.lab();if(settings.motion){mode='busy';await geht(a,tuer)}
+  wipe();sound('key');await geht(a,platz,{von:tuer});await esterGibt();take('old');
   note('Ich habe Ester gesagt, wer ihren Namen gestrichen hat. Danach genügte ihre Unterschrift. Die Platte von 1937 trägt zwei Etiketten übereinander. Auf dem oberen steht mein Name. Am Rand des unteren ein blauer Schnörkel.');
   await say('e|Schrank C klemmt immer noch. Hier. Meine Platte.','Zwei Etiketten übereinander. Das obere ist von mir. Ich hatte auf der ganzen Reise nur einen roten Stift.');
  }else if(a===1&&!f.setter){
@@ -255,7 +256,7 @@ async function castSeal(){
  note('Lejla hat mit den drei Bruchstücken noch ein einziges Mal gesiegelt. Eine Rosette mit einem schiefen Blatt, in der Mitte ein C. Dafür habe ich den Schlüssel zu Schrank C. Im Ausgabebuch steht über meinem Namen der von Ester.');
  await say('Drei Stücke nacheinander in warmes Wachs. Es wird eine Rosette daraus. Ein Blütenblatt steht schief, in der Mitte ein C.','l|Schief, aber echt. Die Mappe bleibt hier, bis sie trocken ist. Schrank C. Unterschreib im Ausgabebuch.',
   'e|Die Zeile darüber ist von mir. '+(f.setter?'Der Setzer hat sie nicht geschrieben.':'Zwölfter September siebenunddreißig.'),'Ich weiß.','e|Bring erst die Platte. Dann reden wir. Ich bin oben beim Leuchttisch.');
- place(s.room,s.x,s.dir,true);return ENDE
+ await esterAb();return ENDE
 }
 function workshop(){
  if(roomActors.e)npc('e',async k=>{
@@ -311,7 +312,7 @@ function workshop(){
   f.layers=true;take('proof');note('Unter meinem Etikett stand „Aufnahme und Deutung E. Altarac“. Auf der alten Druckfahne habe ich beide Angaben gestrichen.');
   const beide=!!roomActors.e;
   await say('Unter meinem Zettel steht noch einer. „Ester Altarac. Ein Beschlag, den zwei Hände fassen.“','l|Hier ist der Durchschlag der Druckfahne. Auf der Rückseite habe ich ein Rezept für Quittengelee.',...(beide?['e|Der Strich ist gerader, als ich dachte.','Ich habe ein Lineal genommen.','e|Ich gehe vor zum Leuchttisch. Hier unten ist mir das Licht zu genau.']:['Der rote Strich ist von mir. Ich habe behauptet, der Setzer hätte ihren Namen vergessen.','l|Ich weiß. Seitdem bewahre ich Rezepte auf.']));
-  if(beide)place(s.room,s.x,s.dir,true)
+  if(beide)await esterAb()
  },'Das Licht streift fast waagerecht über die Arbeitsfläche. Jede Unebenheit wirft einen langen Schatten.','old glass record proof')
 }
 async function leaveMuseum(){

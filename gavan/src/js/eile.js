@@ -26,7 +26,7 @@ function huscht(a,von,bis,ms){
  return new Promise(r=>{
   const t0=performance.now();face(a,bis[0]-von[0]||1);
   const lauf=()=>{const n=lim((performance.now()-t0)*eile.lauf/ms,0,1),x=von[0]+(bis[0]-von[0])*n,y=von[1]+(bis[1]-von[1])*n;
-   if(a.dataset.person==='j')fit(a,x,y);else alignActor(a,x,y,heightAt(y)*.95);const duckt=a.dataset.person==='j'&&kannJakov('schleicht');if(!duckt)pose(a,Math.floor(n*7)%4,true);else if(n<1)zeigt(a,'schleicht',Math.floor(n*7)%4);else zeigt(a,'deckung',2);if(n<1)requestAnimationFrame(lauf);else{if(!duckt)pose(a);r()}};
+   if(a.dataset.person==='j')fit(a,x,y);else alignActor(a,x,y,heightAt(y)*.95);const duckt=kann(a,'schleicht');if(!duckt)pose(a,Math.floor(n*7)%4,true);else if(n<1)zeigt(a,'schleicht',Math.floor(n*7)%4);else zeigt(a,'deckung',2);if(n<1)requestAnimationFrame(lauf);else{if(!duckt)pose(a);r()}};
   lauf()
  })
 }
@@ -44,11 +44,11 @@ function hofBeiNacht(deckungen,ruf){
   const spring=async()=>{
    if(unterwegs||wo>=deckungen.length-1)return;unterwegs=true;const gut=sicher(),von=punkt(wo),ziel=punkt(wo+1),bis=gut?ziel:[von[0]+(ziel[0]-von[0])*.4,von[1]+(ziel[1]-von[1])*.4];
    const gleite=(a,p,q,ms)=>Promise.all([huscht(j,p,q,ms),zweite&&huscht(zweite,daneben(p),daneben(q),ms)]);
-   if(gut){sound('cloth');await gleite(j,von,ziel,laternenweg.sprung);wo++;sound('put');if(wo===deckungen.length-1){pose(j);return spiel.ende()}}
+   if(gut){sound('cloth');await gleite(j,von,ziel,laternenweg.sprung);wo++;sound('put');if(wo===deckungen.length-1){pose(j);pose(zweite);return spiel.ende()}}
    else{await gleite(j,von,bis,360);one('.eile')?.classList.add('ertappt');sound('reject');el2('.eile .ruf',ruf());await gleite(j,bis,von,300);one('.eile')?.classList.remove('ertappt');spiel.fehler()}
    unterwegs=false;zeige()
   };
-  fit(j,...punkt(0));if(kannJakov('deckung'))zeigt(j,'deckung',2);if(zweite)alignActor(zweite,...daneben(punkt(0)),heightAt(punkt(0)[1])*.95);
+  fit(j,...punkt(0));if(kannJakov('deckung'))zeigt(j,'deckung',2);if(zweite){zweite._gang?.ende();alignActor(zweite,...daneben(punkt(0)),heightAt(punkt(0)[1])*.95);if(kannEster('deckung'))zeigt(zweite,'deckung',2)}
   all('.deckung').forEach(b=>b.onclick=ev=>{ev.stopPropagation();spring()});zeige();
   return {taste:k=>{if([' ','Enter','ArrowRight','ArrowUp'].includes(k))spring()},takt(t,dt){
    // Im ruhigen Modus bleibt die Laterne stehen, sobald der Weg frei ist.

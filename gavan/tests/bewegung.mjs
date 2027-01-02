@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-/* Prüft Jakovs gemalte Bewegungen (bewegung.js): Jede Tafel ist da, die Sohlen stehen auf dem
+/* Prüft Jakovs und Esters gemalte Bewegungen (bewegung.js): Jede Tafel ist da, die Sohlen stehen auf dem
    Boden, der richtige Handgriff gehört zum richtigen Ziel, mit schnellem Schritt rennt er,
    im Hof schleicht er, und danach steht er wieder ruhig da. Mit Verband und ohne
-   Animationen bleibt alles beim Alten.
+   Animationen bleibt alles beim Alten. Ester geht auf eigenen Füßen herein und hinaus,
+   kommt genau an ihrem Platz an und lässt sich auch unterwegs ansprechen.
 
      node tests/bewegung.mjs [--seite <html>]                                            */
 import {chromium,seiteVon,Spieler} from './spieler.mjs';
@@ -58,5 +59,51 @@ async function wege(){
  gilt(!sp.fehler.length,sp.fehler.join(' | '));await sp.context.close();
  sp=await sitzung({motion:false});p=sp.page;await sp.raum(1,'court',50,{greeting:1});await sp.tue('grate');gilt(!(await sp.felder()).length,'Animationen sind aus, und er kniet trotzdem');await sp.context.close()
 }
-await Promise.all([handgriffe(),wege()]);await browser.close();
+async function ester(){
+ let sp=await sitzung(),p=sp.page;
+ // Dieselbe Aufzeichnung für Ester
+ const merke=()=>p.evaluate(()=>{window.hers=[];window.ortung=[];const alt=framed;framed=function(a,src,r,...m){if(a.dataset.person==='e'){hers.push(src+' '+(r[3]/512|0)+(r[2]/384|0));ortung.push([a.style.left,a._sign])}alt(a,src,r,...m)}});
+ await merke();
+ const sie=()=>p.evaluate(()=>hers.filter((e,i)=>e!==hers[i-1])),steht=()=>p.evaluate(()=>{const a=roomActors.e;return !a._gang&&!a.classList.contains('moving')&&a._feld.slice(0,1)+' '+a._feld[1].slice(2,4)}),leer=()=>p.evaluate(()=>{hers.length=0;ortung.length=0});
+ const tafeln=await p.evaluate(async()=>{const aus=[];for(const n of new Set(Object.values(bewegungenE).map(b=>b[0]))){const i=new Image();i.src=art('ester-'+n);await i.decode();aus.push([n,i.naturalWidth,i.naturalHeight])}return aus});
+ gilt(tafeln.length===11&&tafeln.every(t=>t[1]===1536&&t[2]===1024),'Ester, Tafeln: '+tafeln.join(' | '));
+ // Hereinkommen: in jedem Raum, in dem sie mit Jakov unterwegs ist, endet der Gang auf ihrem Platz
+ const ziele=await p.evaluate(()=>Object.entries(mitgehen).flatMap(([ch,r])=>r.map(x=>[+ch,x])));
+ for(const [ch,raum] of ziele){
+  await sp.raum(ch,raum);await leer();
+  const r=await p.evaluate(async raum=>{const soll=castForRoom().find(c=>c[0]==='e');s.room='';place(raum,50,1);idle();const a=roomActors.e,z=active.find(z=>z.id==='e'),los=!!a._gang,start=wo(a),zone=[z.x,z.y,z.h];for(let n=0;a._gang&&n<400;n++)await new Promise(r=>setTimeout(r,30));idle();const y=active.find(z=>z.id==='e');
+   return {los,weit:Math.hypot(start[0]-soll[1],start[1]-soll[2]),rest:Math.hypot(wo(a)[0]-soll[1],wo(a)[1]-soll[2]),hoch:pxY(a._size)*a._depth-heightAt(soll[2])*soll[3],sinn:a._sign===soll[4],zone:Math.max(...zone.map((v,i)=>Math.abs(v-[y.x,y.y,y.h][i])))}},raum);
+  gilt(r.los&&r.weit>20,`${raum}: Ester kommt nicht herein (${r.weit|0})`);gilt(r.rest<.5&&Math.abs(r.hoch)<.5&&r.sinn,`${raum}: falscher Platz ${JSON.stringify(r)}`);gilt(r.zone<.2,`${raum}: unterwegs nicht dort ansprechbar, wo sie ankommt (${r.zone})`);
+  gilt(new Set((await sie()).filter(x=>/geht-|kommt-/.test(x))).size>2,`${raum}: Sie gleitet, ${(await sie()).join()}`);gilt(/^couple /.test(await steht()),`${raum}: steht danach nicht ruhig`)
+ }
+ // Alle acht Richtungen: die richtige Tafel, nach links gespiegelt
+ await sp.raum(4,'truck',60);
+ const richtung=await p.evaluate(async()=>{const a=roomActors.e,aus=[];for(const [x,y,soll,sinn] of [[90,0,'geht-seite ',1],[-90,0,'geht-seite ',-1],[0,60,'kommt-und-geht 0',0],[0,-60,'kommt-und-geht 1',0],[60,40,'geht-schraeg 0',1],[-60,40,'geht-schraeg 0',-1],[60,-40,'geht-schraeg 1',1],[-60,-40,'geht-schraeg 1',-1]]){hers.length=ortung.length=0;const m=[520,330];await geht(a,[m[0]+x/2,m[1]+y/2],{von:[m[0]-x/2,m[1]-y/2]});const g=hers.slice(1,-2),o=ortung.slice(1,-2);aus.push(g.length&&g.every(e=>e.startsWith('ester-'+soll))&&(!sinn||o.at(-1)[1]===sinn)?'':[x,y,g[0],o.at(-1)].join('/'))}return aus.filter(Boolean)});
+ gilt(!richtung.length,'Ester, Richtungen: '+richtung.join(' | '));
+ // Aus dem Saal in die Restaurierung: Sie geht hinaus, und danach ist der Platz frei
+ await sp.raum(1,'museum',50,{greeting:1,file:1,projector:1});await p.evaluate(()=>{f.eBook=true;mode='busy';hers.length=0;window._e=esterAb()});await p.waitForTimeout(500);
+ gilt(await p.evaluate(()=>!!roomActors.e?._gang&&!roomActors.e.style.opacity),'Saal: Sie verschwindet, statt zu gehen');await p.evaluate(()=>window._e);gilt(await p.evaluate(()=>!roomActors.e&&!!roomActors.j)&&(await sie()).some(x=>x.startsWith('ester-')),'Saal: Sie ist noch da');
+ // Restaurierung: Sie liest im Ausgabebuch, blättert, und gibt später die Platte her
+ await sp.raum(1,'lab',50,{greeting:1,file:1,eBook:1});gilt(await steht()==='ester-sucht-und-wechselt 384,0','Restaurierung: Sie liest nicht, sondern '+await steht());
+ await leer();gilt(await p.evaluate(async()=>{const a=roomActors.e,g=gestenVon(a);geste(a,{...g[0],folge:g[0].folge.map(([i])=>[i,.03])});await new Promise(r=>setTimeout(r,500));return g.length===3&&!a._geste&&a._feld[1].slice(2,4).join()==='384,0'}),'Restaurierung: Blättern endet nicht im Buch');
+ await sp.raum(1,'lab',50,{greeting:1,file:1,eBook:1,toldEarly:1,unlocked:1});gilt((await steht()).startsWith('couple'),'Restaurierung: Nach dem Geständnis liest sie weiter');await leer();await p.evaluate(()=>esterGibt());gilt((await sie()).join()==='ester-greift 00,ester-greift 01,ester-greift 02,ester-greift 03,couple 10','Geben: '+(await sie()).join());
+ // Ruhebewegungen von Anfang bis Ende, verkürzt
+ await sp.raum(4,'truck',60);
+ const ruhe=await p.evaluate(async()=>{const a=roomActors.e,aus=[];pose(a,0);const feld=a._feld.join();for(const g of gesten['couple 0 543'].filter(g=>g.folge)){if(!g.wenn())aus.push(g.name+' gesperrt');hers.length=0;geste(a,{...g,folge:g.folge.map(([i])=>[i,.03])});await new Promise(r=>setTimeout(r,500));const soll=new Set(g.folge.map(e=>e[0])).size,ist=new Set(hers.filter(e=>e.startsWith('ester-'))).size;aus.push(soll===ist&&!a._geste&&a._feld.join()===feld?'':g.name+` ${ist}/${soll}`)}return aus});
+ gilt(ruhe.length===7&&ruhe.every(x=>!x),'Ester, Ruhe: '+ruhe);
+ // Wer sie anspricht, während sie noch geht, unterbricht den Gang nicht. Ein neuer Raum schon.
+ await p.evaluate(()=>{s.room='';place('truck',50,1);idle();window._g=roomActors.e._gang;window._t=say('e|Da bist du ja.')});gilt(await p.evaluate(()=>!!roomActors.e._gang&&roomActors.e._feld[0].startsWith('ester-')),'Reden hält sie an');
+ await p.waitForFunction(()=>!roomActors.e._gang,null,{timeout:12000});gilt(await p.evaluate(()=>mode==='dlg'&&Math.sign(s.x-parseFloat(roomActors.e.style.left))===roomActors.e._sign),'Nach dem Gang sieht sie Jakov nicht an');
+ await p.evaluate(()=>{advancer();s.room='';place('truck',50,1);const a=roomActors.e;window._r=geht(a,[700,420]).then(()=>'fertig');place('kontor',50,1)});gilt(await p.evaluate(()=>Promise.race([window._r,new Promise(r=>setTimeout(()=>r('hängt'),3000))]))==='fertig','Ein Raumwechsel lässt den Gang hängen');
+ gilt(!sp.fehler.length,sp.fehler.join(' | '));await sp.context.close();
+ // Mit schnellem Schritt rennt sie, im Hof schleicht sie mit, 1937 bleibt sie jung, ohne Animationen steht sie sofort da
+ sp=await sitzung({fast:true});p=sp.page;await merke();await sp.raum(4,'truck',60);await leer();await p.evaluate(()=>geht(roomActors.e,[640,400],{von:[300,400]}));gilt(new Set((await p.evaluate(()=>hers)).filter(x=>x.startsWith('ester-rennt'))).size>5,'Schnell: Ester rennt nicht');
+ await p.evaluate(()=>{settings.ruhig=true;hers.length=0;window._h=hofBeiNacht([['Waagtisch',172,474],['Kisten',268,362],['Siebzehner',640,392]],()=>'Da war doch was.')});gilt(await p.evaluate(()=>hers.at(-1)==='ester-schleicht 02'),'Hof: Ester hockt nicht');
+ for(let i=0;i<2;i++){await p.waitForFunction(()=>eile.frei,null,{timeout:20000});await p.keyboard.press(' ');await p.waitForTimeout(1100)}
+ await p.waitForFunction(()=>mode!=='eile');gilt(new Set((await sie()).filter(x=>x.startsWith('ester-schleicht 1'))).size===4&&(await steht()).startsWith('couple'),'Hof, Ester: '+(await sie()).join());
+ await sp.raum(6,'grabung',50,{});gilt(await p.evaluate(()=>!kannEster('geht')&&!roomActors.e._feld[0].startsWith('ester-')),'1937 trägt sie die Jacke von 1941');
+ gilt(!sp.fehler.length,sp.fehler.join(' | '));await sp.context.close();
+ sp=await sitzung({motion:false});p=sp.page;await merke();await sp.raum(5,'quay',50,{});await p.evaluate(()=>{s.room='';place('inn',16,1)});gilt(await p.evaluate(()=>!roomActors.e._gang&&!hers.some(x=>x.startsWith('ester-'))),'Animationen sind aus, und sie geht trotzdem');await sp.context.close()
+}
+await Promise.all([handgriffe(),wege(),ester()]);await browser.close();
 console.log(befunde.length?befunde.map(x=>'✗ '+x).join('\n'):`Alle ${geprueft} Prüfungen bestanden.`);process.exit(befunde.length?1:0);

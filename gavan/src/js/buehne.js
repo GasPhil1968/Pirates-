@@ -64,7 +64,7 @@ function place(room,x,dir=1,restore=false){
   if(!restore||!Number.isFinite(s.y))s.y=pcY(p[1]);
   if(!restore||!['N','S','E','W','NE','NW','SE','SW'].includes(s.heading))s.heading=dir<0?'W':'E'
  }
- s.room=stage.dataset.raum=room;s.x=x;s.dir=dir;scenePic(ansicht(room));applyChanges();players();wipe();S.scene(f.epi&&room==='kitchen'?'morgen-still':room);
+ const woher=s.room;s.room=stage.dataset.raum=room;s.x=x;s.dir=dir;scenePic(ansicht(room));applyChanges();players();if(!restore)kommtMit(woher);wipe();S.scene(f.epi&&room==='kitchen'?'morgen-still':room);
  markers=false;selected='';el('badge');owner=''
 }
 /* Was ein Kapitel in seinem eigenen Raum ins Bild legt: raumbild.<raum>=()=>… */
@@ -96,7 +96,7 @@ function hot(id,title,x,y,w,h,near,verb,fn,look='',item=''){
  const z={id,title,x,y,w,h,near:ground?.plan.mark[id]??near,verb,fn,look,item};active.push(z);return z
 }
 function npc(id,fn,look='',item=''){
- const a=roomActors[id],x=parseFloat(a.style.left),y=100-parseFloat(a.style.bottom),h=a._size*(a._depth||1);
+ const a=roomActors[id],[u,v]=a._gang?.ziel||wo(a),x=pcX(u),y=pcY(v),h=a._gang?pcY(heightAt(v)*a._gang.mass):a._size*(a._depth||1);   // wer noch geht, wird dort angesprochen, wo er ankommt
  return hot(id,names[id],x,y-h*.51,h*.24,h,null,'Ansprechen',fn,look,item)
 }
 function hideTips(){el('hover');el('badge');el('msg')}
